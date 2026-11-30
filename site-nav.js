@@ -184,6 +184,18 @@
       shortName: '動物生理',
       items: [
         {
+          href: 'nasal-mucosa-cilia.html',
+          title: '鼻腔黏膜纖毛：呼吸上皮、三區分界與往咽部擺動',
+          tag: '呼吸生理',
+          keywords: '鼻腔 鼻腔黏膜 纖毛 纖毛擺動 咽部 咽喉 呼吸上皮 假複層纖毛柱狀上皮 偽複層 杯狀細胞 黏液纖毛運送系統 mucociliary escalator 鼻前庭 鼻毛 嗅區 嗅覺上皮 不動纖毛 nonmotile cilia 抽菸 冷空氣 Guyton Junqueira Hole Prescott Becker Sadava Tortora'
+        },
+        {
+          href: 'primary-oocyte-dna-replication.html',
+          title: '卵巢中的初級卵母細胞已複製 DNA 了嗎？（2n／4C 與前期 I 停滯）',
+          tag: '生殖生理',
+          keywords: '初級卵母細胞 primary oocyte 卵原細胞 oogonia DNA複製 2n 4C 4a 姊妹染色分體 減數分裂前期I prophase I 雙線期 diplotene 網絲期 dictyate 聯會 互換 LH 不分離 Vander Sherwood Campbell Becker Gilbert Pierce 高中6版'
+        },
+        {
           href: 'abo-transfusion-self-tolerance.html',
           title: 'ABO 血型輸血、自體耐受與為何本來就有 A 抗原？',
           tag: '輸血與免疫',

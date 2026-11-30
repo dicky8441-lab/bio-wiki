@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>鼻腔黏膜纖毛：呼吸上皮、三區分界與往咽部擺動｜Bio-Wiki</title>
+<script>
+  (function() {
+    try {
+      var saved = localStorage.getItem('biowiki-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root {
+    --bg-primary: #181614;
+    --bg-pillbar: #24201c;
+    --bg-card: #211e1a;
+    --bg-quote: #26221e;
+    --bg-tag: #2d2823;
+    --text-primary: #f6f1ea;
+    --text-body: #ddd5ca;
+    --text-secondary: #bfb5a8;
+    --text-muted: #9a8e80;
+    --primary: #5bc0eb;
+    --primary-light: rgba(91, 192, 235, 0.12);
+    --primary-border: rgba(91, 192, 235, 0.32);
+    --accent: #f4c44e;
+    --accent-light: rgba(244, 196, 78, 0.12);
+    --warn: #f87171;
+    --warn-bg: rgba(248, 113, 113, 0.10);
+    --border-color: rgba(246, 241, 234, 0.09);
+    --border-strong: rgba(246, 241, 234, 0.16);
+    --taupe-fab: rgba(104, 91, 78, 0.94);
+    --radius: 16px;
+    --radius-sm: 12px;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  html[data-theme="light"] {
+    --bg-primary: #fbf8f4;
+    --bg-pillbar: #f0ece3;
+    --bg-card: #ffffff;
+    --bg-quote: #f6f2ea;
+    --bg-tag: #eee8dd;
+    --text-primary: #2f2820;
+    --text-body: #4a3f35;
+    --text-secondary: #5e5043;
+    --text-muted: #756656;
+    --primary: #1b9dce;
+    --primary-light: rgba(27, 157, 206, 0.12);
+    --primary-border: rgba(27, 157, 206, 0.35);
+    --accent: #b86b11;
+    --accent-light: rgba(244, 196, 78, 0.22);
+    --warn: #dc2626;
+    --warn-bg: rgba(220, 38, 38, 0.08);
+    --border-color: rgba(74, 63, 53, 0.12);
+    --border-strong: rgba(74, 63, 53, 0.22);
+    --taupe-fab: rgba(105, 90, 74, 0.94);
+    --shadow: 0 4px 18px rgba(47, 40, 32, 0.08);
+    color-scheme: light;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; background-color: var(--bg-primary); }
+  body {
+    font-family: "Noto Sans TC", "PingFang TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-body);
+    font-size: 18px;
+    line-height: 1.78;
+    padding: 0 0 96px 0;
+    -webkit-font-smoothing: antialiased;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .ro-header-wrap {
+    max-width: 720px; margin: 0 auto; padding: 12px 16px 0;
+    position: sticky; top: 0; z-index: 100;
+    background: linear-gradient(180deg, var(--bg-primary) 70%, rgba(24, 22, 20, 0));
+  }
+  html[data-theme="light"] .ro-header-wrap {
+    background: linear-gradient(180deg, #fbf8f4 70%, rgba(251, 248, 244, 0));
+  }
+  .ro-pillbar {
+    background: var(--bg-pillbar); border: 1px solid var(--border-color); border-radius: 18px;
+    padding: 10px 14px; display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; box-shadow: var(--shadow);
+  }
+  .ro-brand-group { display: flex; align-items: center; gap: 11px; min-width: 0; }
+  .ro-menu-circle {
+    width: 38px; height: 38px; border-radius: 50%; background: #5bc0eb; color: #181614;
+    border: none; display: inline-flex; flex-direction: column; align-items: center;
+    justify-content: center; gap: 4px; cursor: pointer; flex-shrink: 0;
+  }
+  html[data-theme="light"] .ro-menu-circle { background: #67c3eb; color: #1f1a15; }
+  .ro-menu-circle span { display: block; width: 16px; height: 2.2px; background: #181614; border-radius: 2px; }
+  .ro-brand-link { text-decoration: none; display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
+  .ro-brand-zh { font-size: 15.5px; font-weight: 800; color: var(--text-primary); letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ro-brand-en { font-size: 10px; font-weight: 700; color: var(--text-muted); letter-spacing: 0.08em; }
+  .ro-top-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .ro-theme-btn {
+    appearance: none; background: var(--bg-card); color: var(--text-primary);
+    border: 1px solid var(--border-strong); border-radius: 999px; padding: 6px 10px;
+    font-size: 13px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+  }
+  .ro-cta-pill {
+    appearance: none; background: #f4c44e; color: #1c1814; border: none; border-radius: 999px;
+    padding: 6px 12px; font-size: 13px; font-weight: 700; cursor: pointer; flex-shrink: 0; white-space: nowrap;
+  }
+  html[data-theme="light"] .ro-cta-pill { background: #f6c84c; color: #2f2820; }
+
+  main.container { max-width: 700px; width: 100%; margin: 0 auto; padding: 20px 22px 0; }
+  .hero { text-align: left; margin-bottom: 32px; padding: 4px 0 20px; border-bottom: 1px solid var(--border-color); }
+  .meta-line { display: flex; justify-content: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .meta-pill, .meta-pill-muted {
+    display: inline-block; font-size: 13px; font-weight: 600; padding: 4px 11px;
+    border-radius: 999px; background: var(--bg-tag); color: var(--text-secondary); border: 1px solid var(--border-color);
+  }
+  .meta-pill { background: var(--primary-light); color: var(--primary); border-color: var(--primary-border); }
+  h1 { font-size: clamp(26px, 6.2vw, 34px); line-height: 1.38; font-weight: 800; color: var(--text-primary); letter-spacing: -0.015em; margin: 6px 0 14px; text-align: left; }
+  .subtitle { font-size: 17px; line-height: 1.68; color: var(--text-muted); margin: 0; }
+
+  section { background: transparent; border: none; padding: 0; margin-bottom: 42px; scroll-margin-top: 84px; }
+  h2 { font-size: clamp(22px, 5.2vw, 27px); line-height: 1.45; font-weight: 700; color: var(--text-primary); margin: 44px 0 18px; padding: 0 0 10px 0; border-bottom: 1px solid var(--border-color); display: block; }
+  h2 .sec-num { color: var(--accent); margin-right: 6px; font-weight: 800; }
+  h3 { font-size: 20px; line-height: 1.5; font-weight: 700; color: var(--text-primary); margin: 28px 0 12px; }
+  p { font-size: 18px; line-height: 1.78; color: var(--text-body); margin-bottom: 18px; }
+  ul, ol { margin: 0 0 22px 24px; color: var(--text-body); }
+  li { font-size: 18px; line-height: 1.75; margin-bottom: 10px; }
+  strong { color: var(--text-primary); font-weight: 700; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.9em; background: var(--bg-tag); color: var(--accent); padding: 1px 6px; border-radius: 5px; }
+  main a:not(.ro-cta-pill):not(.ro-brand-link) { color: var(--text-primary); text-decoration: underline; text-decoration-color: var(--primary); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+  .tldr-card, .source-card, .callout, .callout-warn {
+    background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius);
+    padding: 20px; margin: 20px 0;
+  }
+  .tldr-card { border-left: 4px solid var(--accent); }
+  .callout { border-left: 4px solid var(--primary); }
+  .callout-warn { border-left: 4px solid var(--warn); background: var(--warn-bg); }
+  .tldr-label, .callout-title, .source-book {
+    font-size: 18px; font-weight: 700; color: var(--accent); margin-bottom: 10px;
+    display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px;
+  }
+  .callout-warn .callout-title { color: var(--warn); }
+
+  .figure-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius); overflow: hidden; margin: 24px 0; }
+  .figure-img-wrap { padding: 14px; background: #f8fafc; cursor: zoom-in; }
+  main img { display: block; width: 100%; max-width: 100%; height: auto; border-radius: 10px; background: #ffffff; padding: 8px; margin: 0 auto; cursor: zoom-in; }
+  .zoom-hint { display: block; text-align: right; font-size: 12px; font-weight: 600; color: #475569; padding: 6px 4px 0; }
+  .figure-body { padding: 14px 16px 16px; }
+  .figure-title { font-size: 16.5px; font-weight: 700; color: var(--text-primary); margin-bottom: 6px; }
+  .figure-caption { font-size: 15.5px; line-height: 1.68; color: var(--text-secondary); margin-bottom: 8px; }
+  .figure-caption-en { font-size: 13.5px; line-height: 1.58; color: var(--text-muted); font-style: italic; margin-bottom: 10px; }
+  .figure-guide { padding: 10px 14px; border-radius: 10px; background: var(--bg-quote); border-left: 3px solid var(--accent); font-size: 15px; line-height: 1.68; color: var(--text-body); }
+  .figure-guide strong { color: var(--accent); }
+
+  .source-header { padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--border-color); }
+  .source-loc { font-size: 13px; font-weight: 600; color: var(--primary); }
+  .quote-block { margin-bottom: 18px; padding-bottom: 18px; border-bottom: 1px dashed var(--border-color); }
+  .quote-block:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+  .quote-label { font-size: 15px; font-weight: 700; color: var(--accent); margin-bottom: 8px; }
+  .quote-en {
+    background: var(--bg-quote); border-left: 3px solid var(--primary); border-radius: 0 10px 10px 0;
+    padding: 12px 15px; font-family: Georgia, "Times New Roman", serif; font-style: italic;
+    font-size: 15.5px; line-height: 1.65; color: var(--text-secondary); margin: 10px 0 12px; word-break: break-word;
+  }
+  body.hide-en .quote-en { display: none; }
+  .quote-tw { font-size: 17.5px; line-height: 1.78; color: var(--text-body); }
+  .quote-tw strong { color: var(--accent); background: rgba(244, 196, 78, 0.10); padding: 0 4px; border-radius: 4px; }
+  html[data-theme="light"] .quote-tw strong { color: #8c4d06; background: rgba(246, 200, 76, 0.28); }
+  .toggle-en-btn {
+    appearance: none; background: var(--bg-tag); color: var(--accent);
+    border: 1px solid rgba(244, 196, 78, 0.35); border-radius: 999px; padding: 6px 14px;
+    font-size: 14px; font-weight: 700; cursor: pointer; margin-top: 6px;
+  }
+
+  table { width: 100%; border-collapse: collapse; margin: 18px 0 26px; font-size: 16px; }
+  th, td { padding: 12px 14px; border: 1px solid var(--border-color); text-align: left; vertical-align: top; color: var(--text-body); }
+  th { background: var(--bg-pillbar); color: var(--text-primary); font-weight: 700; }
+
+  @media (max-width: 680px) {
+    table.ro-resp-table, table.ro-resp-table thead, table.ro-resp-table tbody,
+    table.ro-resp-table th, table.ro-resp-table td, table.ro-resp-table tr { display: block; width: 100%; }
+    table.ro-resp-table thead { display: none; }
+    table.ro-resp-table tr { background: var(--bg-card); border: 1px solid var(--border-strong); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 14px; }
+    table.ro-resp-table td { border: none; border-bottom: 1px dashed var(--border-color); padding: 8px 0; text-align: left !important; }
+    table.ro-resp-table td:last-child { border-bottom: none; padding-bottom: 0; }
+    table.ro-resp-table td:first-child { padding-top: 0; font-size: 17.5px; font-weight: 700; color: var(--accent); }
+    table.ro-resp-table td::before { content: attr(data-label); display: block; font-size: 12.5px; font-weight: 700; color: var(--text-muted); margin-bottom: 2px; }
+  }
+
+  .ro-bottom-toc {
+    position: fixed; left: 16px; bottom: 20px; z-index: 95; background: var(--taupe-fab); color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 12px; padding: 9px 15px;
+    font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: var(--shadow);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); max-width: calc(100vw - 88px);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .ro-up-btn {
+    position: fixed; right: 16px; bottom: 20px; z-index: 95; width: 44px; height: 44px; border-radius: 12px;
+    background: var(--taupe-fab); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.12);
+    display: inline-flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800;
+    cursor: pointer; box-shadow: var(--shadow); text-decoration: none !important;
+  }
+
+  .ro-drawer-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.7); z-index: 200; display: none; align-items: flex-end; justify-content: center; }
+  .ro-drawer-backdrop.open { display: flex; }
+  @media (min-width: 640px) { .ro-drawer-backdrop { align-items: center; padding: 24px; } }
+  .ro-drawer-panel {
+    width: 100%; max-width: 500px; max-height: 78vh; overflow-y: auto; background: var(--bg-pillbar);
+    border: 1px solid var(--border-strong); border-radius: 20px 20px 0 0; padding: 18px 18px 28px; box-shadow: var(--shadow);
+  }
+  @media (min-width: 640px) { .ro-drawer-panel { border-radius: 18px; } }
+  .ro-drawer-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border-color); }
+  .ro-drawer-title { font-size: 16px; font-weight: 800; color: var(--text-primary); }
+  .ro-drawer-close { background: transparent; border: none; color: var(--text-muted); font-size: 20px; cursor: pointer; padding: 4px 8px; }
+  .ro-drawer-list { display: flex; flex-direction: column; gap: 8px; }
+  .ro-drawer-list a {
+    display: block; text-decoration: none !important; color: var(--text-body) !important;
+    padding: 12px 14px; border-radius: 12px; background: var(--bg-card); border: 1px solid var(--border-color);
+    font-size: 16px; font-weight: 600;
+  }
+  .ro-drawer-list a.active { color: #181614 !important; background: var(--accent); border-color: var(--accent); font-weight: 800; }
+
+  .ro-lightbox { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.92); z-index: 300; display: none; align-items: center; justify-content: center; padding: 16px; cursor: zoom-out; }
+  .ro-lightbox.open { display: flex; }
+  .ro-lightbox img { max-width: 100%; max-height: 92vh; background: #ffffff; border-radius: 10px; padding: 8px; }
+
+  footer { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border-color); text-align: center; font-size: 14px; color: var(--text-muted); }
+</style>
+</head>
+<body>
+
+<div class="ro-header-wrap">
+  <div class="ro-pillbar">
+    <div class="ro-brand-group">
+      <button class="ro-menu-circle" type="button" aria-label="開啟專題選單" onclick="roOpenDrawer('roSiteDrawer')">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="ro-brand-link" href="index.html">
+        <span class="ro-brand-zh">400X 的日常切片</span>
+        <span class="ro-brand-en">BIO-WIKI EVIDENCE</span>
+      </a>
+    </div>
+    <div class="ro-top-actions">
+      <button class="ro-theme-btn" id="roThemeBtn" type="button" onclick="roToggleTheme()">☀️ 亮色</button>
+      <button class="ro-cta-pill" type="button" onclick="roOpenDrawer('roSiteDrawer')">專題目錄</button>
+    </div>
+  </div>
+</div>
+
+<!-- Site-Wide Topics Drawer -->
+<div class="ro-drawer-backdrop" id="roSiteDrawer" onclick="if(event.target===this)roCloseDrawer('roSiteDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📚 Bio-Wiki 全站專題</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roSiteDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list">
+      <a href="index.html">🏠 首頁：主題分類總覽</a>
+      <a href="nasal-mucosa-cilia.html" class="active">鼻腔黏膜纖毛：呼吸上皮與往咽部擺動</a>
+    </div>
+  </div>
+</div>
+
+<!-- In-Page TOC Drawer -->
+<div class="ro-drawer-backdrop" id="roTocDrawer" onclick="if(event.target===this)roCloseDrawer('roTocDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📑 本篇段落導覽</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roTocDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list" id="roTocList" onclick="roCloseDrawer('roTocDrawer')"></div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="ro-lightbox" id="roLightbox" onclick="this.classList.remove('open')">
+  <img id="roLightboxImg" src="" alt="">
+</div>
+
+<main class="container" id="top">
+  <header class="hero">
+    <div class="meta-line">
+      <span class="meta-pill">動物構造與生理調控</span>
+      <span class="meta-pill-muted">7 部正典＋高中教材</span>
+      <span class="meta-pill-muted">4 張原書圖解</span>
+    </div>
+    <h1>鼻腔黏膜會有纖毛不停擺動嗎？而且是往咽喉方向掃嗎？</h1>
+    <p class="subtitle">高中課本常把纖毛擺動寫在氣管，讓學生以為鼻腔只有鼻毛。對照 Guyton &amp; Hall、Junqueira、Hole、Prescott、Becker、Sadava 與 Tortora 七部原文教科書，一次釐清鼻腔三區上皮分界、向下往咽部擺動的生理機制，以及抽菸與冷空氣的影響。</p>
+  </header>
+
+  <div class="tldr-card">
+    <div class="tldr-label">💡 一句話先講結論</div>
+    <p style="margin-bottom:0;"><strong>對！鼻腔大部分區域（呼吸區）覆蓋著假複層纖毛柱狀上皮，在正常生理狀態下以每秒 10～20 次的頻率持續協調擺動，將黏液與異物向後、向下推往咽部（而氣管與支氣管纖毛則是向上推往咽部），兩者在咽部匯合後被吞進胃裡消化或咳出；但鼻腔頂部的嗅區為「不動纖毛」，且抽菸與冷空氣會讓呼吸纖毛變慢甚至停擺。</strong></p>
+  </div>
+
+  <!-- Section 1 -->
+  <section id="sec-zones">
+    <h2><span class="sec-num">01</span> 鼻腔不是每一處都一樣：三區上皮與纖毛性質對照</h2>
+    <p>很多學生容易把「鼻毛」和「鼻腔黏膜纖毛」混在一起，或以為整個鼻腔都長滿會擺動的纖毛。依照組織學正典 Junqueira 17e（Ch. 17），鼻腔依位置分成三個功能截然不同的區域：</p>
+
+    <table class="ro-resp-table">
+      <thead>
+        <tr>
+          <th>鼻腔分區</th>
+          <th>解剖位置</th>
+          <th>上皮類型</th>
+          <th>纖毛與運動性</th>
+          <th>主要功能</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-label="鼻腔分區"><strong>鼻前庭（Vestibule）</strong></td>
+          <td data-label="解剖位置">靠近鼻孔入口處</td>
+          <td data-label="上皮類型">角化至非角化複層鱗狀上皮</td>
+          <td data-label="纖毛與運動性">無纖毛；具粗而濕潤的<strong>鼻毛（vibrissae）</strong></td>
+          <td data-label="主要功能">初步過濾空氣中較大顆粒</td>
+        </tr>
+        <tr>
+          <td data-label="鼻腔分區"><strong>呼吸區（Respiratory region）</strong></td>
+          <td data-label="解剖位置">鼻腔大部分區域（覆蓋中、下鼻甲）</td>
+          <td data-label="上皮類型">假複層纖毛柱狀上皮（呼吸上皮）＋杯狀細胞</td>
+          <td data-label="纖毛與運動性"><strong>有能動纖毛</strong>（每細胞約 200～300 根，具 9+2 微管軸絲）</td>
+          <td data-label="主要功能">加溫、潤溼空氣，並以黏液黏附異物、持續掃往<strong>咽部</strong></td>
+        </tr>
+        <tr>
+          <td data-label="鼻腔分區"><strong>嗅區（Olfactory region）</strong></td>
+          <td data-label="解剖位置">上鼻甲與鼻腔頂部（成人約 5～10 cm²）</td>
+          <td data-label="上皮類型">特化假複層柱狀上皮（嗅覺上皮）</td>
+          <td data-label="纖毛與運動性"><strong>有不動纖毛（nonmotile cilia）</strong>（每嗅覺神經元約 4～25 根）</td>
+          <td data-label="主要功能">增加表面積，以受器結合溶於黏液的氣味分子產生嗅覺</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout-warn">
+      <div class="callout-title">⚠️ 兩個最常見的觀念陷阱</div>
+      <ul style="margin-bottom:0;">
+        <li><strong>鼻毛 ≠ 纖毛</strong>：鼻毛長在鼻前庭皮膚上，是肉眼可見的毛髮；黏膜纖毛是顯微等級（直徑約 0.25 μm、長約 2–10 μm），由呼吸上皮細胞頂端伸出的細胞質突起。</li>
+        <li><strong>嗅纖毛不會主動擺動</strong>：嗅覺受器神經元末端伸出的纖毛（嗅毛）是 <strong>nonmotile cilia（不動纖毛）</strong>，只用來擴大結合氣味分子的表面積，不負責清掃黏液。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Section 2 -->
+  <section id="sec-direction">
+    <h2><span class="sec-num">02</span> 擺動方向與「不停擺動」的機制</h2>
+    <p>呼吸道的清潔策略並不是把鼻腔的灰塵往鼻孔外面推出去，而是把上、下呼吸道捕捉到的黏液與微生物<strong>統一集中到咽部</strong>，再交給耐酸且具消化酵素的<strong>胃</strong>處理（吞嚥），或經由咳嗽、吐痰排出體外。</p>
+
+    <table class="ro-resp-table">
+      <thead>
+        <tr>
+          <th>呼吸道區段</th>
+          <th>纖毛有效擺動方向</th>
+          <th>黏液移動速度</th>
+          <th>最終去向</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-label="呼吸道區段"><strong>鼻腔（上呼吸道）</strong></td>
+          <td data-label="纖毛有效擺動方向"><strong>向下、向後</strong>朝向咽部（鼻咽）</td>
+          <td data-label="黏液移動速度">每分鐘數 mm 至 1–2 cm</td>
+          <td data-label="最終去向">匯入咽部 → 吞嚥進胃（胃液摧毀微生物）或吐出</td>
+        </tr>
+        <tr>
+          <td data-label="呼吸道區段"><strong>氣管與支氣管（下呼吸道）</strong></td>
+          <td data-label="纖毛有效擺動方向"><strong>向上</strong>朝向咽部</td>
+          <td data-label="黏液移動速度">約 1–2 cm/min</td>
+          <td data-label="最終去向">匯入咽部 → 吞嚥進胃或形成痰咳出</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>纖毛真的會「不停擺動」嗎？</h3>
+    <ul>
+      <li><strong>正常生理下確實持續不斷</strong>：每平方公分呼吸道上皮約有十億根纖毛（Becker 10e），內部為 9+2 微管軸絲結構，由動力蛋白（dynein）消耗 ATP 驅動「快速前擺（動力衝程）＋緩慢回擺（恢復衝程）」的不對稱循環。相鄰纖毛協調接力，以<strong>每秒 10～20 次</strong>（每循環約 0.1–0.2 秒）呈波浪狀推進。正常人每天不知不覺會吞下超過 1 品脫（約 470 mL）的鼻黏液（Solomon 11e）。</li>
+      <li><strong>但外在環境可讓它變慢甚至停擺</strong>：
+        <ul>
+          <li><strong>抽菸與空污</strong>：香菸煙霧會抑制並麻痺纖毛——Sadava 12e 指出「吸 1 根香菸即可使氣道纖毛停擺數小時」，Junqueira 17e 更明言重度吸菸與空污毒物會<strong>從鼻腔開始</strong>使呼吸上皮纖毛不動，長期甚至造成鱗狀化生。</li>
+          <li><strong>冷空氣</strong>：Tortora 13e 指出較冷的空氣會使纖毛輸送梯的纖毛運作變慢，讓吸入的病毒（如鼻病毒）更容易在上呼吸道擴散。</li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+
+  <!-- Section 3: Figures -->
+  <section id="sec-figures">
+    <h2><span class="sec-num">03</span> 經典教科書原圖解析（點擊圖片可全螢幕放大）</h2>
+
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Hole15e_Fig16-3_nasal_mucus_movement.png" alt="Hole 15e Fig 16.3 鼻腔黏膜纖毛將黏液推向咽部">
+        <span class="zoom-hint">🔍 點擊圖片放大</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 1｜Hole’s Essentials of Human A&amp;P 15e — Fig. 16.3 呼吸道中的黏液運動</div>
+        <div class="figure-caption">(a) 纖毛把黏液與被捕捉的微粒從鼻腔推向咽部。(b) 呼吸道偽複層纖毛上皮顯微照片（275×）。</div>
+        <div class="figure-caption-en">Figure 16.3 Mucus movement in the respiratory tract. (a) Cilia move mucus and trapped particles from the nasal cavity to the pharynx. (b) Micrograph of pseudostratified ciliated epithelium in the respiratory tract (275x).</div>
+        <div class="figure-guide"><strong>看圖重點：</strong>(a) 圖箭頭直接標出杯狀細胞分泌的黏液毯如何被底下的纖毛協調推往咽部；(b) 圖可見細胞核位於不同高度（假複層／偽複層）以及頂端整齊茂密的纖毛層。</div>
+      </div>
+    </div>
+
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Junqueira17e_Fig17-2_respiratory_epithelium.png" alt="Junqueira 17e Fig 17-2 呼吸上皮光學顯微照與掃描式電鏡圖">
+        <span class="zoom-hint">🔍 點擊圖片放大</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 2｜Junqueira’s Basic Histology 17e — Fig. 17–2 呼吸上皮（Respiratory Epithelium）</div>
+        <div class="figure-caption">(a) 典型纖毛偽複層柱狀上皮位於厚基底膜（BM）上，具纖毛柱狀細胞（C）、杯狀細胞（G）與固有層血管（V）。(b)(c) 掃描式電子顯微鏡（×3,000）顯示密集纖毛叢與分泌黏液的杯狀細胞腔面。</div>
+        <div class="figure-caption-en">FIGURE 17–2 Respiratory epithelium. ... The film of mucus traps most airborne dust particles and microorganisms, and the ciliary movements continuously propel the sheet of mucus toward the pharynx for elimination.</div>
+        <div class="figure-guide"><strong>看圖重點：</strong>電鏡實拍圖（b, c）直觀呈現「每細胞 250–300 根纖毛」宛如地毯般包圍著杯狀細胞（G），一旦杯狀細胞釋出黏液，整片黏液膜便被纖毛持續推往咽部。</div>
+      </div>
+    </div>
+
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Junqueira17e_Fig17-3_olfactory_mucosa_nonmotile_cilia.png" alt="Junqueira 17e Fig 17-3 嗅黏膜與不動纖毛">
+        <span class="zoom-hint">🔍 點擊圖片放大</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 3｜Junqueira’s Basic Histology 17e — Fig. 17–3 嗅黏膜（Olfactory Mucosa）對照</div>
+        <div class="figure-caption">覆蓋鼻腔頂部與上鼻甲的嗅覺上皮，包含雙極嗅覺神經元（ON）、支持細胞（S）與基底幹細胞（B）；神經元頂端伸出長而<strong>不動的纖毛（nonmotile cilia）</strong>（C）浸於黏液（M）中。</div>
+        <div class="figure-caption-en">FIGURE 17–3 Olfactory mucosa. ... The dendrites of these neurons expand at the mucosal surface and have long nonmotile cilia specialized with many membrane receptors for odor molecules.</div>
+        <div class="figure-guide"><strong>看圖重點：</strong>與圖 2 對照可知，同樣都在鼻腔內，中下鼻甲的呼吸上皮是「能動纖毛」負責掃黏液，而頂部嗅覺上皮的纖毛是「不動纖毛」專職結合氣味分子。</div>
+      </div>
+    </div>
+
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Prescott12e_Fig31-3_respiratory_tract_cilia_SEM.png" alt="Prescott 12e Fig 31.3 呼吸道示意圖與纖毛 5000 倍電鏡">
+        <span class="zoom-hint">🔍 點擊圖片放大</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 4｜Prescott’s Microbiology 12e — Fig. 31.3 呼吸道黏膜防禦與纖毛電鏡（×5,000）</div>
+        <div class="figure-caption">(a) 上、下呼吸道結構位置。(b) 呼吸道纖毛上皮掃描式電鏡（×5,000），顯示纖毛如何將黏附微生物的黏液掃向口腔以便咳出或吞嚥。</div>
+        <div class="figure-caption-en">Figure 31.3 Respiratory Tract. (a) A schematic of the respiratory tract showing its components. (b) The respiratory tract is lined with a mucous membrane of ciliated epithelial cells. SEM of cilia; these specialized structures sweep particles toward the mouth to be expectorated or swallowed (×5,000).</div>
+        <div class="figure-guide"><strong>看圖重點：</strong>微生物學視角強調先天免疫防線：大於 10 μm 的微生物在鼻腔即被鼻毛與纖毛攔截並「向下往咽部」掃走；小於 10 μm 進入下呼吸道者，則由氣管與支氣管纖毛「向上」推回咽部。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Bilingual Textbook Sources -->
+  <section id="sec-sources">
+    <h2>
+      <span class="sec-num">04</span> 經典教科書原始文獻考證
+      <br>
+      <button class="toggle-en-btn" id="toggleEnBtn" type="button" onclick="toggleEnglish()">精簡：隱藏英文原文</button>
+    </h2>
+
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">1. Guyton &amp; Hall《醫學生理學》15e</span>
+        <span class="source-loc">Ch. 38 肺通氣 · 呼吸道表面的黏液與纖毛清除作用</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-label">明確對比「肺內纖毛向上、鼻內纖毛向下」，永遠朝向咽部</div>
+        <div class="quote-en">"The entire surface of the respiratory passages, in the nose and the lower passages, down as far as the terminal bronchioles, is lined with ciliated epithelium, with about 200 cilia on each epithelial cell. These cilia beat continually at a rate of 10 to 20 times/sec by the mechanism explained in Chapter 2, and the direction of their 'power stroke' is always toward the pharynx. That is, the cilia in the lungs beat upward, whereas those in the nose beat downward. This continual beating causes the coat of mucus to flow slowly, at a velocity of a few millimeters per minute, toward the pharynx. Then the mucus and its entrapped particles are swallowed or coughed and spit to the exterior."</div>
+        <div class="quote-tw">「從鼻腔到下呼吸道，再向下延伸至終末細支氣管，呼吸道的整個表面都覆有纖毛上皮，每個上皮細胞約有 200 根纖毛。這些纖毛會以<strong>每秒 10～20 次的頻率持續擺動</strong>，而其『有效擺動』的方向永遠朝向咽部。也就是說，<strong>肺內的纖毛向上擺動，鼻內的纖毛則向下擺動</strong>。這種持續擺動會使黏液層以每分鐘數毫米的速度，緩慢流向咽部。之後，黏液及其中捕捉的顆粒會被吞下，或經咳嗽後吐到體外。」</div>
+      </div>
+    </div>
+
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">2. Junqueira’s Basic Histology 17e（組織學正典）</span>
+        <span class="source-loc">Ch. 17 呼吸系統 · 鼻前庭、呼吸上皮與嗅覺上皮</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-label">呼吸上皮組成與吸菸從鼻腔開始影響纖毛</div>
+        <div class="quote-en">"The mucosa lining most regions of the nasal cavities and conducting portion of the respiratory system bears ciliated pseudostratified columnar epithelium, described with epithelia in Chapter 4 and commonly known as respiratory epithelium (Figure 17–2). ... The chronic presence or accumulation of toxins that occur with heavy cigarette smoking or industrial air pollution affects the respiratory epithelium beginning in the nasal cavities. Immobilization of the cilia causes failure to clear mucus containing filtered material..."</div>
+        <div class="quote-tw">「襯裡鼻腔大部分區域與呼吸系統傳導部的黏膜，具有<strong>纖毛偽複層柱狀上皮</strong>，通常稱為<strong>呼吸上皮</strong>（圖 17.2）。……重度吸菸或工業空氣污染所造成的毒物長期存在或累積，會<strong>由鼻腔開始</strong>影響呼吸上皮。纖毛不動使含過濾物質的黏液無法清除……」</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-label">嗅覺上皮的嗅纖毛為「不動纖毛」</div>
+        <div class="quote-en">"About 20 very long, nonmotile cilia emerge radially from basal bodies in this knob and collectively provide a large surface with transmembrane receptors for inhaled odorant molecules solubilized in the mucus."</div>
+        <div class="quote-tw">「約 20 根很長、<strong>不動纖毛（nonmotile cilia）</strong>由此球狀構造內基體呈放射狀伸出，共同提供具有跨膜受器的大表面，可接收溶於黏液的吸入氣味分子。」</div>
+      </div>
+    </div>
+
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">3. Hole’s Essentials of Human A&amp;P 15e ＆ Prescott’s Microbiology 12e</span>
+        <span class="source-loc">Hole Ch. 16 · Prescott Ch. 31</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-label">Hole 15e：鼻腔黏液推往咽部吞嚥，在胃中由胃液摧毀微生物</div>
+        <div class="quote-en">"As the cilia of the epithelial lining move, they push a thin layer of mucus and entrapped particles toward the pharynx, where the mucus is swallowed (fig. 16.3). In the stomach, gastric juice destroys microorganisms in the mucus."</div>
+        <div class="quote-tw">「當上皮襯裡的纖毛擺動時，它們把一層薄薄的黏液和被捕捉的微粒<strong>推向咽部，黏液在那裡被吞嚥</strong>（圖 16.3）。<strong>在胃裡，胃液會摧毀黏液中的微生物</strong>。」</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-label">Prescott 12e：鼻腔纖毛朝下往咽部擺動（攔截 &gt;10 μm 微生物）</div>
+        <div class="quote-en">"Microbes larger than 10 μm usually are trapped by hairs and cilia lining the nasal cavity. The cilia in the nasal cavity beat downward, toward the pharynx, moving mucus with trapped microorganisms toward the mouth to be expelled (figure 31.3)."</div>
+        <div class="quote-tw">「大於 10 μm 的微生物通常會被鼻腔內的鼻毛與纖毛攔住。<strong>鼻腔纖毛朝下、往咽部擺動</strong>，把黏液與其中捕捉的微生物移向口腔，再排出體外（圖 31.3）。」</div>
+      </div>
+    </div>
+
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">4. Becker 10e（細胞生物學）、Sadava 12e ＆ Tortora 13e</span>
+        <span class="source-loc">Becker Ch. 14 · Sadava Ch. 47 · Tortora Ch. 24</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-label">Becker 10e：每平方公分約十億根纖毛，協調波浪狀擺動</div>
+        <div class="quote-en">"The cells that line the air passages of the human respiratory tract, for example, have several hundred cilia each, which means that every square centimeter of epithelial tissue lining the respiratory tract has about a billion cilia (Figure 14-7a). The coordinated, wavelike beating of these cilia carries mucus, dust, dead cells, and other foreign matter out of the lungs. ... Each cycle requires about 0.1–0.2 sec."</div>
+        <div class="quote-tw">「人類呼吸道內壁的細胞各自具有數百根纖毛，表示每平方公分的呼吸道上皮組織約有十億根纖毛（圖 14-7a）。這些纖毛<strong>協調一致、呈波浪狀的擺動</strong>，會把黏液、灰塵、死細胞及其他異物帶出肺部。……每個循環約需 0.1–0.2 秒。」</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-label">Sadava 12e（吸菸停擺數小時）＆ Tortora 13e（冷空氣減慢纖毛運作）</div>
+        <div class="quote-en">"Smoking one cigarette can immobilize the cilia of the airways for hours." (Sadava 12e)<br>"At the same time, the cooler air causes the cilia of the ciliary escalator to work more slowly, allowing inhaled viruses to spread in the upper respiratory system." (Tortora 13e)</div>
+        <div class="quote-tw">「<strong>吸 1 根香菸，就可能使氣道纖毛停擺數小時</strong>。」（Sadava 12e）<br>「同時，<strong>較冷的空氣會使纖毛輸送梯的纖毛運作變慢</strong>，讓吸入的病毒得以在上呼吸系統擴散。」（Tortora 13e）</div>
+      </div>
+    </div>
+
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">5. 臺灣高中 108 課綱教材寫法對照</span>
+        <span class="source-loc">選修生物 III（呼吸、免疫）各版教材</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-label">高中課本與大學原文書的敘述差異（僅有中文原文）</div>
+        <div class="quote-tw">
+          <strong>〔高中免疫系統 7 版跨版本整合〕</strong>「<strong>物理性</strong>：表皮角質化的多層細胞、黏膜分泌的黏液可阻隔黏附病原體，<strong>呼吸道纖毛擺動</strong>、消化道蠕動、排尿等運動則排除病原體。」<br><br>
+          <strong>〔高中選修生物 III 呼吸章節〕</strong>三民、龍騰、泰宇、翰林在「鼻腔」段落均僅寫鼻毛、黏液、微血管調溫潤溼與嗅覺受器，並未在鼻腔處細寫纖毛，而是將「纖毛柱狀上皮把黏液推至咽部／喉部」集中寫於「<strong>氣管</strong>」段落。教學時若學生問起「鼻腔有沒有纖毛」，可直接補上本頁之大學生理與組織學依據。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5 -->
+  <section id="sec-teaching">
+    <h2><span class="sec-num">05</span> 教學提示與考證邊界</h2>
+    <div class="callout">
+      <div class="callout-title">🎓 課堂引導與命題角度</div>
+      <ul style="margin-bottom:0;">
+        <li><strong>為何要往咽部掃、而不是往鼻孔外掃？</strong>因為胃部有強酸與蛋白酶，是人體處理外來微生物最安全的「焚化爐」；把上、下呼吸道的黏液統一匯集到咽部吞下，比不停流鼻水或打噴嚏更能穩定清除微小顆粒。</li>
+        <li><strong>跨單元串連</strong>：這題可同時串起「細胞骨架（9+2 微管與 dynein 耗 ATP）」、「動物組織（假複層纖毛柱狀上皮 vs. 複層鱗狀上皮）」、「呼吸系統（空氣加溫潤溼過濾）」與「先天性免疫（第一道防線皮膜屏障）」。</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    400X 的日常切片 Bio-Wiki · 依 Guyton &amp; Hall 15e、Junqueira 17e、Hole 15e、Prescott 12e、Becker 10e、Sadava 12e、Tortora 13e 與臺灣高中教材編整
+  </footer>
+</main>
+
+<button class="ro-bottom-toc" type="button" onclick="roOpenDrawer('roTocDrawer')">📑 本篇段落導覽</button>
+<a class="ro-up-btn" href="#top" aria-label="回到頂部" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑</a>
+
+<script>
+  function roToggleTheme() {
+    var root = document.documentElement;
+    var current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    var next = current === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('biowiki-theme', next); } catch (e) {}
+    roUpdateThemeBtn();
+  }
+  function roUpdateThemeBtn() {
+    var btn = document.getElementById('roThemeBtn');
+    if (!btn) return;
+    var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    btn.innerHTML = isLight ? '🌙 深色' : '☀️ 亮色';
+    btn.setAttribute('aria-label', isLight ? '切換為深色閱讀模式' : '切換為亮色閱讀模式');
+  }
+  roUpdateThemeBtn();
+  function roOpenDrawer(id) { var el = document.getElementById(id); if (el) el.classList.add('open'); }
+  function roCloseDrawer(id) { var el = document.getElementById(id); if (el) el.classList.remove('open'); }
+  function openLightbox(src, alt) {
+    var lb = document.getElementById('roLightbox');
+    var img = document.getElementById('roLightboxImg');
+    if (lb && img) { img.src = src; img.alt = alt || ''; lb.classList.add('open'); }
+  }
+  function toggleEnglish() {
+    document.body.classList.toggle('hide-en');
+    var btn = document.getElementById('toggleEnBtn');
+    if (btn) { btn.textContent = document.body.classList.contains('hide-en') ? '完整：顯示英文原文' : '精簡：隱藏英文原文'; }
+  }
+  (function initReadingOutpostShell() {
+    var tocList = document.getElementById('roTocList');
+    var headings = document.querySelectorAll('h2');
+    if (tocList && headings.length) {
+      headings.forEach(function(h, idx) {
+        if (!h.id) h.id = 'ro-sec-' + (idx + 1);
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent.trim();
+        tocList.appendChild(a);
+      });
+    }
+    document.querySelectorAll('table').forEach(function(table) {
+      var headers = Array.from(table.querySelectorAll('thead th, tr:first-child th')).map(function(th) {
+        return th.innerText.trim().replace(/[\r\n\t ]+/g, ' ');
+      });
+      if (!headers.length) return;
+      table.classList.add('ro-resp-table');
+      table.querySelectorAll('tr').forEach(function(tr) {
+        if (tr.querySelector('th')) return;
+        Array.from(tr.children).forEach(function(td, idx) {
+          if (td.tagName === 'TD' && !td.getAttribute('data-label') && headers[idx]) {
+            td.setAttribute('data-label', headers[idx]);
+          }
+        });
+      });
+    });
+    document.querySelectorAll('main img').forEach(function(img) {
+      img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+    });
+  })();
+</script>
+<script src="site-nav.js"></script>
+</body>
+</html>

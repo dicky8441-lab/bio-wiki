@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>卵巢中的初級卵母細胞已複製 DNA 了嗎？2n／4C 與前期 I 雙線期停滯｜Bio-Wiki</title>
+<script>
+  (function() {
+    try {
+      var saved = localStorage.getItem('biowiki-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root {
+    --bg-primary: #181614;
+    --bg-pillbar: #24201c;
+    --bg-card: #211e1a;
+    --bg-quote: #26221e;
+    --bg-tag: #2d2823;
+    --text-primary: #f6f1ea;
+    --text-body: #ddd5ca;
+    --text-secondary: #bfb5a8;
+    --text-muted: #9a8e80;
+    --primary: #5bc0eb;
+    --primary-light: rgba(91, 192, 235, 0.12);
+    --primary-border: rgba(91, 192, 235, 0.32);
+    --accent: #f4c44e;
+    --accent-light: rgba(244, 196, 78, 0.12);
+    --warn: #f87171;
+    --warn-bg: rgba(248, 113, 113, 0.10);
+    --border-color: rgba(246, 241, 234, 0.09);
+    --border-strong: rgba(246, 241, 234, 0.16);
+    --taupe-fab: rgba(104, 91, 78, 0.94);
+    --radius: 16px;
+    --radius-sm: 12px;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  html[data-theme="light"] {
+    --bg-primary: #fbf8f4;
+    --bg-pillbar: #f0ece3;
+    --bg-card: #ffffff;
+    --bg-quote: #f6f2ea;
+    --bg-tag: #eee8dd;
+    --text-primary: #2f2820;
+    --text-body: #4a3f35;
+    --text-secondary: #5e5043;
+    --text-muted: #756656;
+    --primary: #1b9dce;
+    --primary-light: rgba(27, 157, 206, 0.12);
+    --primary-border: rgba(27, 157, 206, 0.35);
+    --accent: #b86b11;
+    --accent-light: rgba(244, 196, 78, 0.22);
+    --warn: #dc2626;
+    --warn-bg: rgba(220, 38, 38, 0.08);
+    --border-color: rgba(74, 63, 53, 0.12);
+    --border-strong: rgba(74, 63, 53, 0.22);
+    --taupe-fab: rgba(105, 90, 74, 0.94);
+    --shadow: 0 4px 18px rgba(47, 40, 32, 0.08);
+    color-scheme: light;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; background-color: var(--bg-primary); }
+  body {
+    font-family: "Noto Sans TC", "PingFang TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-body);
+    font-size: 18px;
+    line-height: 1.78;
+    padding: 0 0 96px 0;
+    -webkit-font-smoothing: antialiased;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .ro-header-wrap {
+    max-width: 720px; margin: 0 auto; padding: 12px 16px 0;
+    position: sticky; top: 0; z-index: 100;
+    background: linear-gradient(180deg, var(--bg-primary) 70%, rgba(24, 22, 20, 0));
+  }
+  html[data-theme="light"] .ro-header-wrap {
+    background: linear-gradient(180deg, #fbf8f4 70%, rgba(251, 248, 244, 0));
+  }
+  .ro-pillbar {
+    background: var(--bg-pillbar); border: 1px solid var(--border-color); border-radius: 18px;
+    padding: 10px 14px; display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; box-shadow: var(--shadow);
+  }
+  .ro-brand-group { display: flex; align-items: center; gap: 11px; min-width: 0; }
+  .ro-menu-circle {
+    width: 38px; height: 38px; border-radius: 50%; background: #5bc0eb; color: #181614;
+    border: none; display: inline-flex; flex-direction: column; align-items: center;
+    justify-content: center; gap: 4px; cursor: pointer; flex-shrink: 0;
+  }
+  html[data-theme="light"] .ro-menu-circle { background: #67c3eb; color: #1f1a15; }
+  .ro-menu-circle span { display: block; width: 16px; height: 2.2px; background: #181614; border-radius: 2px; }
+  .ro-brand-link { text-decoration: none; display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
+  .ro-brand-zh { font-size: 15.5px; font-weight: 800; color: var(--text-primary); letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ro-brand-en { font-size: 10px; font-weight: 700; color: var(--text-muted); letter-spacing: 0.08em; }
+  .ro-top-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .ro-theme-btn {
+    appearance: none; background: var(--bg-card); color: var(--text-primary);
+    border: 1px solid var(--border-strong); border-radius: 999px; padding: 6px 10px;
+    font-size: 13px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+  }
+  .ro-cta-pill {
+    appearance: none; background: #f4c44e; color: #1c1814; border: none; border-radius: 999px;
+    padding: 6px 12px; font-size: 13px; font-weight: 700; cursor: pointer; flex-shrink: 0; white-space: nowrap;
+  }
+  html[data-theme="light"] .ro-cta-pill { background: #f6c84c; color: #2f2820; }
+
+  main.container { max-width: 700px; width: 100%; margin: 0 auto; padding: 20px 22px 0; }
+  .hero { text-align: left; margin-bottom: 32px; padding: 4px 0 20px; border-bottom: 1px solid var(--border-color); }
+  .meta-line { display: flex; justify-content: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .meta-pill, .meta-pill-muted {
+    display: inline-block; font-size: 13px; font-weight: 600; padding: 4px 11px;
+    border-radius: 999px; background: var(--bg-tag); color: var(--text-secondary); border: 1px solid var(--border-color);
+  }
+  .meta-pill { background: var(--primary-light); color: var(--primary); border-color: var(--primary-border); }
+  h1 { font-size: clamp(26px, 6.2vw, 34px); line-height: 1.38; font-weight: 800; color: var(--text-primary); letter-spacing: -0.015em; margin: 6px 0 14px; text-align: left; }
+  .subtitle { font-size: 17px; line-height: 1.68; color: var(--text-muted); margin: 0; }
+
+  section { background: transparent; border: none; padding: 0; margin-bottom: 42px; scroll-margin-top: 84px; }
+  h2 { font-size: clamp(22px, 5.2vw, 27px); line-height: 1.45; font-weight: 700; color: var(--text-primary); margin: 44px 0 18px; padding: 0 0 10px 0; border-bottom: 1px solid var(--border-color); display: block; }
+  h2 .sec-num { color: var(--accent); margin-right: 6px; font-weight: 800; }
+  h3 { font-size: 20px; line-height: 1.5; font-weight: 700; color: var(--text-primary); margin: 28px 0 12px; }
+  p { font-size: 18px; line-height: 1.78; color: var(--text-body); margin-bottom: 18px; }
+  ul, ol { margin: 0 0 22px 24px; color: var(--text-body); }
+  li { font-size: 18px; line-height: 1.75; margin-bottom: 10px; }
+  strong { color: var(--text-primary); font-weight: 700; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.9em; background: var(--bg-tag); color: var(--accent); padding: 1px 6px; border-radius: 5px; }
+  main a:not(.ro-cta-pill):not(.ro-brand-link) { color: var(--text-primary); text-decoration: underline; text-decoration-color: var(--primary); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+  .tldr-card, .source-card, .callout, .callout-warn {
+    background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius);
+    padding: 20px; margin: 20px 0;
+  }
+  .tldr-card { border-left: 4px solid var(--accent); }
+  .callout { border-left: 4px solid var(--primary); }
+  .callout-warn { border-left: 4px solid var(--warn); background: var(--warn-bg); }
+  .tldr-label, .callout-title, .source-book {
+    font-size: 18px; font-weight: 700; color: var(--accent); margin-bottom: 10px;
+    display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px;
+  }
+  .callout-warn .callout-title { color: var(--warn); }
+
+  .figure-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius); overflow: hidden; margin: 24px 0; }
+  .figure-img-wrap { padding: 14px; background: #f8fafc; cursor: zoom-in; }
+  main img { display: block; width: 100%; max-width: 100%; height: auto; border-radius: 10px; background: #ffffff; padding: 8px; margin: 0 auto; cursor: zoom-in; }
+  .zoom-hint { display: block; text-align: right; font-size: 12px; font-weight: 600; color: #475569; padding: 6px 4px 0; }
+  .figure-body { padding: 14px 16px 16px; }
+  .figure-title { font-size: 16.5px; font-weight: 700; color: var(--text-primary); margin-bottom: 6px; }
+  .figure-caption { font-size: 15.5px; line-height: 1.68; color: var(--text-secondary); margin-bottom: 8px; }
+  .figure-caption-en { font-size: 13.5px; line-height: 1.58; color: var(--text-muted); font-style: italic; margin-bottom: 10px; }
+  .figure-guide { padding: 10px 14px; border-radius: 10px; background: var(--bg-quote); border-left: 3px solid var(--accent); font-size: 15px; line-height: 1.68; color: var(--text-body); }
+  .figure-guide strong { color: var(--accent); }
+
+  .source-header { padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--border-color); }
+  .source-loc { font-size: 13px; font-weight: 600; color: var(--primary); }
+  .quote-block { margin-bottom: 18px; padding-bottom: 18px; border-bottom: 1px dashed var(--border-color); }
+  .quote-block:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+  .quote-label { font-size: 15px; font-weight: 700; color: var(--accent); margin-bottom: 8px; }
+  .quote-en {
+    background: var(--bg-quote); border-left: 3px solid var(--primary); border-radius: 0 10px 10px 0;
+    padding: 12px 15px; font-family: Georgia, "Times New Roman", serif; font-style: italic;
+    font-size: 15.5px; line-height: 1.65; color: var(--text-secondary); margin: 10px 0 12px; word-break: break-word;
+  }
+  body.hide-en .quote-en { display: none; }
+  .quote-tw { font-size: 17.5px; line-height: 1.78; color: var(--text-body); }
+  .quote-tw strong { color: var(--accent); background: rgba(244, 196, 78, 0.10); padding: 0 4px; border-radius: 4px; }
+  html[data-theme="light"] .quote-tw strong { color: #8c4d06; background: rgba(246, 200, 76, 0.28); }
+  .toggle-en-btn {
+    appearance: none; background: var(--bg-tag); color: var(--accent);
+    border: 1px solid rgba(244, 196, 78, 0.35); border-radius: 999px; padding: 6px 14px;
+    font-size: 14px; font-weight: 700; cursor: pointer; margin-top: 6px;
+  }
+
+  table { width: 100%; border-collapse: collapse; margin: 18px 0 26px; font-size: 16px; }
+  th, td { padding: 12px 14px; border: 1px solid var(--border-color); text-align: left; vertical-align: top; color: var(--text-body); }
+  th { background: var(--bg-pillbar); color: var(--text-primary); font-weight: 700; }
+
+  @media (max-width: 680px) {
+    table.ro-resp-table, table.ro-resp-table thead, table.ro-resp-table tbody,
+    table.ro-resp-table th, table.ro-resp-table td, table.ro-resp-table tr { display: block; width: 100%; }
+    table.ro-resp-table thead { display: none; }
+    table.ro-resp-table tr { background: var(--bg-card); border: 1px solid var(--border-strong); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 14px; }
+    table.ro-resp-table td { border: none; border-bottom: 1px dashed var(--border-color); padding: 8px 0; text-align: left !important; }
+    table.ro-resp-table td:last-child { border-bottom: none; padding-bottom: 0; }
+    table.ro-resp-table td:first-child { padding-top: 0; font-size: 17.5px; font-weight: 700; color: var(--accent); }
+    table.ro-resp-table td::before { content: attr(data-label); display: block; font-size: 12.5px; font-weight: 700; color: var(--text-muted); margin-bottom: 2px; }
+  }
+
+  .ro-bottom-toc {
+    position: fixed; left: 16px; bottom: 20px; z-index: 95; background: var(--taupe-fab); color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 12px; padding: 9px 15px;
+    font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: var(--shadow);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); max-width: calc(100vw - 88px);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .ro-up-btn {
+    position: fixed; right: 16px; bottom: 20px; z-index: 95; width: 44px; height: 44px; border-radius: 12px;
+    background: var(--taupe-fab); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.12);
+    display: inline-flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800;
+    cursor: pointer; box-shadow: var(--shadow); text-decoration: none !important;
+  }
+
+  .ro-drawer-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.7); z-index: 200; display: none; align-items: flex-end; justify-content: center; }
+  .ro-drawer-backdrop.open { display: flex; }
+  @media (min-width: 640px) { .ro-drawer-backdrop { align-items: center; padding: 24px; } }
+  .ro-drawer-panel {
+    width: 100%; max-width: 500px; max-height: 78vh; overflow-y: auto; background: var(--bg-pillbar);
+    border: 1px solid var(--border-strong); border-radius: 20px 20px 0 0; padding: 18px 18px 28px; box-shadow: var(--shadow);
+  }
+  @media (min-width: 640px) { .ro-drawer-panel { border-radius: 18px; } }
+  .ro-drawer-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border-color); }
+  .ro-drawer-title { font-size: 16px; font-weight: 800; color: var(--text-primary); }
+  .ro-drawer-close { background: transparent; border: none; color: var(--text-muted); font-size: 20px; cursor: pointer; padding: 4px 8px; }
+  .ro-drawer-list { display: flex; flex-direction: column; gap: 8px; }
+  .ro-drawer-list a {
+    display: block; text-decoration: none !important; color: var(--text-body) !important;
+    padding: 12px 14px; border-radius: 12px; background: var(--bg-card); border: 1px solid var(--border-color);
+    font-size: 16px; font-weight: 600;
+  }
+  .ro-drawer-list a.active { color: #181614 !important; background: var(--accent); border-color: var(--accent); font-weight: 800; }
+
+  .ro-lightbox { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.92); z-index: 300; display: none; align-items: center; justify-content: center; padding: 16px; cursor: zoom-out; }
+  .ro-lightbox.open { display: flex; }
+  .ro-lightbox img { max-width: 100%; max-height: 92vh; background: #ffffff; border-radius: 10px; padding: 8px; }
+
+  footer { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border-color); text-align: center; font-size: 14px; color: var(--text-muted); }
+</style>
+</head>
+<body>
+
+<div class="ro-header-wrap">
+  <div class="ro-pillbar">
+    <div class="ro-brand-group">
+      <button class="ro-menu-circle" type="button" aria-label="開啟專題選單" onclick="roOpenDrawer('roSiteDrawer')">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="ro-brand-link" href="index.html">
+        <span class="ro-brand-zh">400X 的日常切片</span>
+        <span class="ro-brand-en">BIO-WIKI EVIDENCE</span>
+      </a>
+    </div>
+    <div class="ro-top-actions">
+      <button class="ro-theme-btn" id="roThemeBtn" type="button" onclick="roToggleTheme()">☀️ 亮色</button>
+      <button class="ro-cta-pill" type="button" onclick="roOpenDrawer('roSiteDrawer')">專題目錄</button>
+    </div>
+  </div>
+</div>
+
+<!-- Site-Wide Topics Drawer -->
+<div class="ro-drawer-backdrop" id="roSiteDrawer" onclick="if(event.target===this)roCloseDrawer('roSiteDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📚 Bio-Wiki 全站專題</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roSiteDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list">
+      <a href="index.html">🏠 首頁：主題分類總覽</a>
+      <a href="primary-oocyte-dna-replication.html" class="active">初級卵母細胞：已完成 DNA 複製與前期 I 停滯</a>
+    </div>
+  </div>
+</div>
+
+<!-- In-Page TOC Drawer -->
+<div class="ro-drawer-backdrop" id="roTocDrawer" onclick="if(event.target===this)roCloseDrawer('roTocDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📑 本篇段落導覽</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roTocDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list" id="roTocList" onclick="roCloseDrawer('roTocDrawer')"></div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="ro-lightbox" id="roLightbox" onclick="this.classList.remove('open')">
+  <img id="roLightboxImg" src="" alt="">
+</div>
+
+<main class="container" id="top">
+  <header class="hero">
+    <div class="meta-line">
+      <span class="meta-pill">動物構造與生理調控</span>
+      <span class="meta-pill-muted">6 部正典＋高中 6 版</span>
+      <span class="meta-pill-muted">3 張原書圖解</span>
+    </div>
+    <h1>卵巢中的初級卵母細胞是已經複製完的狀態，還是還沒複製的？</h1>
+    <p class="subtitle">看到「初級卵母細胞是 2n」，學生常直覺以為它還沒複製 DNA。對照 Vander、Sherwood、Campbell、Becker、Gilbert、Pierce 六部正典與臺灣高中 6 版教材，一次釐清 2n 與 4C 的差別，以及胎兒期雙線期停滯的遺傳意義。</p>
+  </header>
+
+  <div class="tldr-card">
+    <div class="tldr-label">💡 一句話先講結論</div>
+    <p style="margin-bottom:0;"><strong>已經複製完了！女性在胎兒時期（出生前），卵巢中的卵原細胞就已完成減數分裂前 S 期的 DNA 複製，成為初級卵母細胞並進入第一次減數分裂前期（雙線期／網絲期）停滯；因此女嬰出生時與青春期排卵前，卵巢中的初級卵母細胞皆處於「2n、4C（每條染色體含 2 條姊妹染色分體）」的已複製狀態。</strong></p>
+  </div>
+
+  <!-- Section 1 -->
+  <section id="sec-table">
+    <h2><span class="sec-num">01</span> 卵子發生各階段染色體數（n）與 DNA 量（C）總表</h2>
+    <p>判斷是否完成複製時，最關鍵的是把「<strong>染色體套數（看中節數）</strong>」與「<strong>DNA 含量（看染色分體數）</strong>」分開看。DNA 在 S 期複製後，兩條姊妹染色分體仍由同一個中節相連，因此染色體數維持 <strong>2n</strong>，但 DNA 含量加倍為 <strong>4C（高中亦記作 4a）</strong>：</p>
+
+    <table class="ro-resp-table">
+      <thead>
+        <tr>
+          <th>細胞階段</th>
+          <th>所在時期與位置</th>
+          <th>染色體套數與條數</th>
+          <th>每條染色體之染色分體數</th>
+          <th>DNA 含量（總染色分體數）</th>
+          <th>是否已完成 DNA 複製</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-label="細胞階段"><strong>卵原細胞（S 期前）</strong></td>
+          <td data-label="所在時期與位置">胎兒期卵巢</td>
+          <td data-label="染色體套數與條數">2n（46 條）</td>
+          <td data-label="每條染色體之染色分體數">1 條</td>
+          <td data-label="DNA 含量（總染色分體數）">2C（46）</td>
+          <td data-label="是否已完成 DNA 複製">尚未複製</td>
+        </tr>
+        <tr>
+          <td data-label="細胞階段"><strong>初級卵母細胞</strong></td>
+          <td data-label="所在時期與位置"><strong>胎兒期出生前～青春期排卵前</strong>（停滯於<strong>前期 I 雙線期</strong>）</td>
+          <td data-label="染色體套數與條數"><strong>2n（46 條）</strong></td>
+          <td data-label="每條染色體之染色分體數"><strong>2 條（姊妹染色分體）</strong></td>
+          <td data-label="DNA 含量（總染色分體數）"><strong>4C（92）</strong></td>
+          <td data-label="是否已完成 DNA 複製"><strong>已完成複製</strong></td>
+        </tr>
+        <tr>
+          <td data-label="細胞階段"><strong>次級卵母細胞</strong>＆第一極體</td>
+          <td data-label="所在時期與位置">排卵前受 LH 刺激完成減數分裂 I → 排出後停滯於<strong>中期 II</strong></td>
+          <td data-label="染色體套數與條數">1n（23 條）</td>
+          <td data-label="每條染色體之染色分體數">2 條（姊妹染色分體）</td>
+          <td data-label="DNA 含量（總染色分體數）">2C（46）</td>
+          <td data-label="是否已完成 DNA 複製">仍含姊妹染色分體（尚未分離）</td>
+        </tr>
+        <tr>
+          <td data-label="細胞階段"><strong>成熟卵細胞</strong>＆第二極體</td>
+          <td data-label="所在時期與位置">輸卵管內受精後完成減數分裂 II</td>
+          <td data-label="染色體套數與條數">1n（23 條）</td>
+          <td data-label="每條染色體之染色分體數">1 條</td>
+          <td data-label="DNA 含量（總染色分體數）">1C（23）</td>
+          <td data-label="是否已完成 DNA 複製">姊妹染色分體已分離</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <div class="callout-title">🔗 延伸閱讀</div>
+      <p style="margin-bottom:0;">想進一步了解「卵原細胞何時進入間期形成二分體」與高中 6 版課本的命名切點，可搭配閱讀本站專題：<a href="oogenesis-interphase-dyad.html">《初級卵母細胞、間期與二分體》</a>。</p>
+    </div>
+  </section>
+
+  <!-- Section 2 -->
+  <section id="sec-meaning">
+    <h2><span class="sec-num">02</span> 為什麼「出生前就停在前期 I 雙線期」這麼重要？</h2>
+    <ul>
+      <li><strong>聯會與互換早已在胎兒期完成</strong>：初級卵母細胞並不是停在減數分裂剛開始，而是已經完成同源染色體聯會（synapsis）與交叉互換（crossing over），進入前期 I 的<strong>雙線期／網絲期（diplotene / dictyate stage）</strong>才按下暫停鍵。此時同源染色體靠交叉點（chiasmata）緊密拉住，染色體適度去凝縮以便轉錄累積日後胚胎發育所需的 RNA 與養分。</li>
+      <li><strong>與高齡產婦染色體不分離的關聯</strong>：由於這段雙線期停滯可長達 <strong>12～40 年以上</strong>（Gilbert 13e），隨著年齡增長，維持同源染色體與姊妹染色分體相連的蛋白質複合體可能逐漸退化，導致排卵前恢復減數分裂 I 時較容易發生不分離（nondisjunction），使唐氏症等非整倍體風險上升。</li>
+      <li><strong>LH 激增解除停滯</strong>：青春期後，每個月在 FSH 刺激下雖有多個濾泡生長，但其中的初級卵母細胞仍處於前期 I 停滯；直到排卵前的<strong>黃體成長激素（LH）激增</strong>，才解除阻斷、讓優勢濾泡內的初級卵母細胞完成第一次減數分裂，形成大型次級卵母細胞與第一極體。</li>
+    </ul>
+  </section>
+
+  <!-- Section 3: Figures -->
+  <section id="sec-figures">
+    <h2><span class="sec-num">03</span> 經典教科書原圖解析（點擊圖片可全螢幕放大）</h2>
+
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Vander16e_Fig17-19_oogenesis_summary.png" alt="Vander 16e Fig 17.19 卵子生成總結與染色體及染色分體數">
+        <span class="zoom-hint">🔍 點擊圖片放大</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 1｜Vander’s Human Physiology 16e — Fig. 17.19 卵子生成總結（含染色體與染色分體數）</div>
+        <div class="figure-caption">從胎兒期卵原細胞到受精後成熟卵的完整流程，右側直接標出各階段的「每細胞染色體數（46、46、23、23）」與「每條染色體的染色分體數（2、2、2、1）」。</div>
+        <div class="figure-caption-en">Figure 17.19 Summary of oogenesis. ... Chromosomes per cell: 46, 46, 23, 23. Chromatid(s) per chromosome: 2, 2, 2, 1.</div>
+        <div class="figure-guide"><strong>看圖重點：</strong>對齊圖中「Primary oocyte（初級卵母細胞）」那一列：出生前就已完成複製並開始第一次減數分裂，標示為 <strong>46 條染色體、每條含 2 條姊妹染色分體</strong>（共 92 條染色分體）。</div>
+      </div>
+    </div>
+
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Campbell13e_Fig46-11_oogenesis_follicles.jpg" alt="Campbell 13e Fig 46.11 卵子發生與濾泡發育序列">
+        <span class="zoom-hint">🔍 點擊圖片放大</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 2｜Campbell Biology 13e — Fig. 46.11 卵子發生與濾泡發育對照</div>
+        <div class="figure-caption">左側呈現胚胎期卵原細胞（2n）→ 初級卵母細胞（2n，出生前停於前期 I）→ 青春期後完成減數分裂 I 成次級卵母細胞（n，停於中期 II）→ 受精後完成減數分裂 II；右側對應濾泡生長、排卵與黃體形成。</div>
+        <div class="figure-caption-en">The oogonia divide by mitosis to form cells that begin meiosis, but stop the process at prophase I before birth. These developmentally arrested cells, which are primary oocytes, each reside within a small follicle...</div>
+        <div class="figure-guide"><strong>看圖重點：</strong>從「原始濾泡」到「生長中濾泡」再到排卵前的「成熟濾泡」，裡面的生殖細胞始終都是停在前期 I 的<strong>初級卵母細胞</strong>，直到排卵前夕才完成減數分裂 I。</div>
+      </div>
+    </div>
+
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Gilbert13e_Fig6-23_human_oocyte_population.png" alt="Gilbert 13e Fig 6.23 人類卵巢生殖細胞數量隨年齡變化">
+        <span class="zoom-hint">🔍 點擊圖片放大</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 3｜Gilbert Developmental Biology 13e — Fig. 6.23 人類卵巢生殖細胞數量隨一生改變</div>
+        <div class="figure-caption">妊娠第 5–7 個月達約 700 萬高峰後卵原細胞停止增殖，存活者全數轉為停滯於前期 I 雙線期的初級卵母細胞，出生時剩約 100–200 萬、青春期剩約 30–40 萬，一生僅約 400–500 個排卵。</div>
+        <div class="figure-caption-en">FIGURE 6.23 Changes in the number of germ cells in the human ovary over the lifespan.</div>
+        <div class="figure-guide"><strong>看圖重點：</strong>女嬰出生後曲線一路單調下降，正因為所有卵原細胞都在胎兒期轉換為已複製、停滯於前期 I 的初級卵母細胞，不再有新的有絲分裂補充。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Bilingual Textbook Sources -->
+  <section id="sec-sources">
+    <h2>
+      <span class="sec-num">04</span> 經典教科書原始文獻考證
+      <br>
+      <button class="toggle-en-btn" id="toggleEnBtn" type="button" onclick="toggleEnglish()">精簡：隱藏英文原文</button>
+    </h2>
+
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">1. Vander’s Human Physiology 16e ＆ Sherwood Animal Physiology</span>
+        <span class="source-loc">Vander Ch. 17 · Sherwood Ch. 16</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-label">Vander 16e：先複製 DNA、各含 46 條染色體與兩條姊妹染色分體</div>
+        <div class="quote-en">"In the fetal ovary, all the oogonia develop into primary oocytes (analogous to primary spermatocytes), which then begin a first meiotic division by replicating their DNA. They do not, however, complete the division in the fetus. Accordingly, all the eggs present in the ovary of the newborn female are primary oocytes containing 46 chromosomes, each with two sister chromatids. The cells are said to be in a state of meiotic arrest."</div>
+        <div class="quote-tw">「胎兒卵巢中的所有卵原細胞都會發育成初級卵母細胞，並<strong>先複製 DNA、開始第一次減數分裂</strong>；但它們不會在胎兒期完成這次分裂。因此，新生女嬰卵巢內的所有卵都是初級卵母細胞，<strong>各含 46 條染色體，每條染色體有兩條姊妹染色分體</strong>；這些細胞處於減數分裂停滯狀態。」</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-label">Sherwood：含有二倍數 2N 的已複製染色體，聚集成同源染色體對但不分離</div>
+        <div class="quote-en">"During the last part of fetal life, the oogonia begin the early steps of the first meiotic division but do not complete it. Known now as primary oocytes, they contain the diploid number of 2N replicated chromosomes, which are gathered into homologous pairs but do not separate. The primary oocytes remain in this state of meiotic arrest until they are prepared for ovulation."</div>
+        <div class="quote-tw">「胎兒期後段，卵原細胞開始進行第一次減數分裂的早期步驟，但不會完成分裂。這些細胞此時稱為初級卵母細胞，<strong>含有二倍數 2N 的已複製染色體</strong>；這些染色體會聚集成同源染色體對，但不會分離。初級卵母細胞會維持在這種減數分裂停滯狀態，直到準備排卵。」</div>
+      </div>
+    </div>
+
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">2. Becker’s World of the Cell 10e（細胞生物學正典）</span>
+        <span class="source-loc">Ch. 25 有性生殖、減數分裂與遺傳重組</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-label">2n 與 4C 的嚴格定義：DNA 複製後仍是 2n，但 DNA 含量加倍至 4C</div>
+        <div class="quote-en">"In a diploid cell prior to S phase, the chromosome number is 2n and the DNA content is 2C because two sets of chromosomes are present. When DNA undergoes replication during S phase, the DNA content is doubled to 4C because each chromosome now consists of two chromatids (but is still considered 2n)."</div>
+        <div class="quote-tw">「S 期前的二倍體細胞具有兩套染色體，因此染色體數為 2n、DNA 含量為 2C。<strong>DNA 在 S 期複製時，因每條染色體現由兩條染色分體組成，DNA 含量加倍至 4C（但仍視為 2n）</strong>。」</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-label">雌性哺乳類在雙線期去凝縮並長期暫停休息</div>
+        <div class="quote-en">"In some organisms—female mammals, for instance—the chromosomes decondense during diplotene, transcription resumes, and the cells 'take a break' from meiosis for a prolonged period of growth, sometimes lasting for years."</div>
+        <div class="quote-tw">「在某些生物中，例如雌性哺乳類，染色體在<strong>雙線期去凝縮</strong>，轉錄恢復，細胞並會從減數分裂『暫停休息』，進入可能長達數年的長期生長階段。」</div>
+      </div>
+    </div>
+
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">3. Gilbert Developmental Biology 13e ＆ Pierce Genetics 7e</span>
+        <span class="source-loc">Gilbert Ch. 6 · Pierce Ch. 2 習題 40</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-label">Gilbert 13e：雙線期／網絲期休止長達 12–40 年，由 LH 解除阻斷</div>
+        <div class="quote-en">"This first meiotic division does not proceed very far, and primary oocytes remain in a prolonged diplotene stage of first meiotic prophase, sometimes referred to as the dictyate resting stage, that can last from 12 to 40 years (Pinkerton et al. 1961). ... At that time, luteinizing hormone (LH) from the pituitary gland releases the resting stage block and permits the oocytes to resume meiotic division..."</div>
+        <div class="quote-tw">「初級卵母細胞會長期停留在第一次減數分裂前期的<strong>雙線期（有時稱為網絲期休止階段）</strong>；這段時間可能長達 <strong>12 至 40 年</strong>。……青春期開始後，腦垂腺分泌的<strong>黃體成長激素（LH）會解除休止階段的阻斷</strong>，使卵母細胞得以恢復減數分裂……」</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-label">Pierce 7e 定量例題（馬 2n = 64）：初級卵母細胞為 64 染色體／128 DNA 分子</div>
+        <div class="quote-en">"(a) Spermatogonium: 64 chromosomes / 64 DNA molecules; (b) First polar body: 32 chromosomes / 64 DNA molecules; (c) Primary oocyte: 64 chromosomes / 128 DNA molecules; (d) Secondary spermatocyte: 32 chromosomes / 64 DNA molecules."</div>
+        <div class="quote-tw">馬的體細胞 2n = 64：(a) 精原細胞 64 染色體／64 DNA 分子；<strong>(c) 初級卵母細胞 64 染色體／128 DNA 分子</strong>（明確為已複製完成之 2n、4C 狀態）。</div>
+      </div>
+    </div>
+
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">4. 臺灣高中 108 課綱 6 版跨版本整合</span>
+        <span class="source-loc">選修生物 III《生殖系統》· 必修生物《細胞的構造與功能》</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-label">高中共同核心（僅有中文原文）</div>
+        <div class="quote-tw">
+          <strong>〔生殖系統跨版本整合〕</strong>「雌性胚胎發育時，卵巢中的<strong>卵原細胞（2n）即完成染色質複製，形成初級卵母細胞並停滯在減數分裂第一階段的前期</strong>。因此女嬰一出生即擁有固定數量的初級卵母細胞，不再新增。」<br><br>
+          <strong>〔各版對照〕</strong>三民、南一、翰林、龍騰與泰宇在選修生物 III 或必修生物中皆明確寫出「出生前已完成染色質（DNA）複製，形成初級卵母細胞並停滯在減數分裂 I 前期」；唯獨全華版選修敘述較簡略，未明寫複製與停滯亞期。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5 -->
+  <section id="sec-teaching">
+    <h2><span class="sec-num">05</span> 教學提示與常見陷阱</h2>
+    <div class="callout-warn">
+      <div class="callout-title">⚠️ 學生與考題最容易踩雷的兩個點</div>
+      <ul style="margin-bottom:0;">
+        <li><strong>套數 ≠ 複製狀態</strong>：初級卵母細胞和卵原細胞都是 <strong>2n</strong>，差別在於 S 期複製前的卵原細胞是 <strong>2C（未複製）</strong>，而卵巢中停滯的初級卵母細胞是 <strong>4C（已複製，含姊妹染色分體）</strong>。</li>
+        <li><strong>排卵排出的不是初級卵母細胞</strong>：人類在排卵前受 LH 激增刺激，初級卵母細胞會先完成減數分裂 I，因此排卵時排出的是<strong>次級卵母細胞（1n、2C，停滯於中期 II）</strong>，受精後才完成減數分裂 II。</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    400X 的日常切片 Bio-Wiki · 依 Vander 16e、Sherwood Animal Physiology、Campbell 13e、Becker 10e、Gilbert 13e、Pierce 7e 與臺灣高中 6 版教材編整
+  </footer>
+</main>
+
+<button class="ro-bottom-toc" type="button" onclick="roOpenDrawer('roTocDrawer')">📑 本篇段落導覽</button>
+<a class="ro-up-btn" href="#top" aria-label="回到頂部" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑</a>
+
+<script>
+  function roToggleTheme() {
+    var root = document.documentElement;
+    var current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    var next = current === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('biowiki-theme', next); } catch (e) {}
+    roUpdateThemeBtn();
+  }
+  function roUpdateThemeBtn() {
+    var btn = document.getElementById('roThemeBtn');
+    if (!btn) return;
+    var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    btn.innerHTML = isLight ? '🌙 深色' : '☀️ 亮色';
+    btn.setAttribute('aria-label', isLight ? '切換為深色閱讀模式' : '切換為亮色閱讀模式');
+  }
+  roUpdateThemeBtn();
+  function roOpenDrawer(id) { var el = document.getElementById(id); if (el) el.classList.add('open'); }
+  function roCloseDrawer(id) { var el = document.getElementById(id); if (el) el.classList.remove('open'); }
+  function openLightbox(src, alt) {
+    var lb = document.getElementById('roLightbox');
+    var img = document.getElementById('roLightboxImg');
+    if (lb && img) { img.src = src; img.alt = alt || ''; lb.classList.add('open'); }
+  }
+  function toggleEnglish() {
+    document.body.classList.toggle('hide-en');
+    var btn = document.getElementById('toggleEnBtn');
+    if (btn) { btn.textContent = document.body.classList.contains('hide-en') ? '完整：顯示英文原文' : '精簡：隱藏英文原文'; }
+  }
+  (function initReadingOutpostShell() {
+    var tocList = document.getElementById('roTocList');
+    var headings = document.querySelectorAll('h2');
+    if (tocList && headings.length) {
+      headings.forEach(function(h, idx) {
+        if (!h.id) h.id = 'ro-sec-' + (idx + 1);
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent.trim();
+        tocList.appendChild(a);
+      });
+    }
+    document.querySelectorAll('table').forEach(function(table) {
+      var headers = Array.from(table.querySelectorAll('thead th, tr:first-child th')).map(function(th) {
+        return th.innerText.trim().replace(/[\r\n\t ]+/g, ' ');
+      });
+      if (!headers.length) return;
+      table.classList.add('ro-resp-table');
+      table.querySelectorAll('tr').forEach(function(tr) {
+        if (tr.querySelector('th')) return;
+        Array.from(tr.children).forEach(function(td, idx) {
+          if (td.tagName === 'TD' && !td.getAttribute('data-label') && headers[idx]) {
+            td.setAttribute('data-label', headers[idx]);
+          }
+        });
+      });
+    });
+    document.querySelectorAll('main img').forEach(function(img) {
+      img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+    });
+  })();
+</script>
+<script src="site-nav.js"></script>
+</body>
+</html>
