@@ -190,12 +190,6 @@
           keywords: '鼻腔 鼻腔黏膜 纖毛 纖毛擺動 咽部 咽喉 呼吸上皮 假複層纖毛柱狀上皮 偽複層 杯狀細胞 黏液纖毛運送系統 mucociliary escalator 鼻前庭 鼻毛 嗅區 嗅覺上皮 不動纖毛 nonmotile cilia 抽菸 冷空氣 Guyton Junqueira Hole Prescott Becker Sadava Tortora'
         },
         {
-          href: 'primary-oocyte-dna-replication.html',
-          title: '卵巢中的初級卵母細胞已複製 DNA 了嗎？（2n／4C 與前期 I 停滯）',
-          tag: '生殖生理',
-          keywords: '初級卵母細胞 primary oocyte 卵原細胞 oogonia DNA複製 2n 4C 4a 姊妹染色分體 減數分裂前期I prophase I 雙線期 diplotene 網絲期 dictyate 聯會 互換 LH 不分離 Vander Sherwood Campbell Becker Gilbert Pierce 高中6版'
-        },
-        {
           href: 'abo-transfusion-self-tolerance.html',
           title: 'ABO 血型輸血、自體耐受與為何本來就有 A 抗原？',
           tag: '輸血與免疫',
@@ -210,9 +204,9 @@
         },
         {
           href: 'oogenesis-interphase-dyad.html',
-          title: '卵原細胞何時複製並形成二分體？（初級卵母細胞與間期）',
+          title: '卵原細胞何時複製並形成二分體？（出生後初級卵母細胞已複製與男女對照）',
           tag: '生殖生理',
-          keywords: '卵原細胞 初級卵母細胞 卵子生成 間期 S期 DNA複製 二分體 四分體 單分體 聯會 前期I 雙線期 減數分裂 Vander Gilbert Campbell Alberts'
+          keywords: '卵原細胞 初級卵母細胞 卵子生成 間期 S期 DNA複製 出生後已複製 男女對照 2n 4C 4a 二分體 四分體 單分體 聯會 前期I 雙線期 減數分裂 Vander Sherwood Pierce Gilbert Campbell Alberts'
         },
         {
           href: 'spermatogonia-hole.html',
