@@ -232,6 +232,20 @@
       ]
     },
     {
+      id: 'metabolism',
+      icon: '⚡',
+      name: '細胞與能量代謝',
+      shortName: '細胞與代謝',
+      items: [
+        {
+          href: 'krebs-cycle-atp-or-gtp.html',
+          title: '克氏循環是產生 ATP 還是 GTP？（琥珀醯輔酶 A 合成酶同功酶與能量等價）',
+          tag: '細胞呼吸',
+          keywords: '克氏循環 檸檬酸循環 Krebs cycle citric acid cycle TCA cycle ATP GTP 琥珀醯輔酶A succinyl-CoA synthetase 同功酶 isozyme 骨骼肌 心肌 肝臟 植物 細菌 核苷二磷酸激酶 NDK 受質層次磷酸化 Stryer Lehninger Campbell Freeman Alberts Taiz Vander 高中課本 114竹科實中'
+        }
+      ]
+    },
+    {
       id: 'evolution',
       icon: '🦠',
       name: '細胞演化與生物多樣性',

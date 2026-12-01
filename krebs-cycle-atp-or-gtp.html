@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>克氏循環是產生 ATP 還是 GTP？琥珀醯輔酶 A 合成酶同功酶與能量等價｜Bio-Wiki</title>
+<script>
+  (function() {
+    try {
+      var saved = localStorage.getItem('biowiki-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root {
+    --bg-primary: #181614;
+    --bg-pillbar: #24201c;
+    --bg-card: #211e1a;
+    --bg-quote: #26221e;
+    --bg-tag: #2d2823;
+    --text-primary: #f6f1ea;
+    --text-body: #ddd5ca;
+    --text-secondary: #bfb5a8;
+    --text-muted: #9a8e80;
+    --primary: #5bc0eb;
+    --primary-light: rgba(91, 192, 235, 0.12);
+    --primary-border: rgba(91, 192, 235, 0.32);
+    --accent: #f4c44e;
+    --accent-light: rgba(244, 196, 78, 0.12);
+    --warn: #f87171;
+    --warn-bg: rgba(248, 113, 113, 0.10);
+    --border-color: rgba(246, 241, 234, 0.09);
+    --border-strong: rgba(246, 241, 234, 0.16);
+    --taupe-fab: rgba(104, 91, 78, 0.94);
+    --radius: 16px;
+    --radius-sm: 12px;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  html[data-theme="light"] {
+    --bg-primary: #fbf8f4;
+    --bg-pillbar: #f0ece3;
+    --bg-card: #ffffff;
+    --bg-quote: #f6f2ea;
+    --bg-tag: #eee8dd;
+    --text-primary: #2f2820;
+    --text-body: #4a3f35;
+    --text-secondary: #5e5043;
+    --text-muted: #756656;
+    --primary: #1b9dce;
+    --primary-light: rgba(27, 157, 206, 0.12);
+    --primary-border: rgba(27, 157, 206, 0.35);
+    --accent: #b86b11;
+    --accent-light: rgba(244, 196, 78, 0.22);
+    --warn: #dc2626;
+    --warn-bg: rgba(220, 38, 38, 0.08);
+    --border-color: rgba(74, 63, 53, 0.12);
+    --border-strong: rgba(74, 63, 53, 0.22);
+    --taupe-fab: rgba(105, 90, 74, 0.94);
+    --shadow: 0 4px 18px rgba(47, 40, 32, 0.08);
+    color-scheme: light;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; background-color: var(--bg-primary); }
+  body {
+    font-family: "Noto Sans TC", "PingFang TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-body);
+    font-size: 18px;
+    line-height: 1.78;
+    padding: 0 0 96px 0;
+    -webkit-font-smoothing: antialiased;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .ro-header-wrap {
+    max-width: 720px; margin: 0 auto; padding: 12px 16px 0;
+    position: sticky; top: 0; z-index: 100;
+    background: linear-gradient(180deg, var(--bg-primary) 70%, rgba(24, 22, 20, 0));
+  }
+  html[data-theme="light"] .ro-header-wrap {
+    background: linear-gradient(180deg, #fbf8f4 70%, rgba(251, 248, 244, 0));
+  }
+  .ro-pillbar {
+    background: var(--bg-pillbar); border: 1px solid var(--border-color); border-radius: 18px;
+    padding: 10px 14px; display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; box-shadow: var(--shadow);
+  }
+  .ro-brand-group { display: flex; align-items: center; gap: 11px; min-width: 0; }
+  .ro-menu-circle {
+    width: 38px; height: 38px; border-radius: 50%; background: #5bc0eb; color: #181614;
+    border: none; display: inline-flex; flex-direction: column; align-items: center;
+    justify-content: center; gap: 4px; cursor: pointer; flex-shrink: 0;
+  }
+  html[data-theme="light"] .ro-menu-circle { background: #67c3eb; color: #1f1a15; }
+  .ro-menu-circle span { display: block; width: 16px; height: 2.2px; background: #181614; border-radius: 2px; }
+  .ro-brand-link { text-decoration: none; display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
+  .ro-brand-zh { font-size: 15.5px; font-weight: 800; color: var(--text-primary); letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ro-brand-en { font-size: 10px; font-weight: 700; color: var(--text-muted); letter-spacing: 0.08em; }
+  .ro-top-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .ro-theme-btn {
+    appearance: none; background: var(--bg-card); color: var(--text-primary);
+    border: 1px solid var(--border-strong); border-radius: 999px; padding: 6px 10px;
+    font-size: 13px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+  }
+  .ro-cta-pill {
+    appearance: none; background: #f4c44e; color: #1c1814; border: none; border-radius: 999px;
+    padding: 6px 12px; font-size: 13px; font-weight: 700; cursor: pointer; flex-shrink: 0; white-space: nowrap;
+  }
+  html[data-theme="light"] .ro-cta-pill { background: #f6c84c; color: #2f2820; }
+
+  main.container { max-width: 700px; width: 100%; margin: 0 auto; padding: 20px 22px 0; }
+  .hero { text-align: left; margin-bottom: 32px; padding: 4px 0 20px; border-bottom: 1px solid var(--border-color); }
+  .meta-line { display: flex; justify-content: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .meta-pill, .meta-pill-muted {
+    display: inline-block; font-size: 13px; font-weight: 600; padding: 4px 11px;
+    border-radius: 999px; background: var(--bg-tag); color: var(--text-secondary); border: 1px solid var(--border-color);
+  }
+  .meta-pill { background: var(--primary-light); color: var(--primary); border-color: var(--primary-border); }
+  h1 { font-size: clamp(26px, 6.2vw, 34px); line-height: 1.38; font-weight: 800; color: var(--text-primary); letter-spacing: -0.015em; margin: 6px 0 14px; text-align: left; }
+  .subtitle { font-size: 17px; line-height: 1.68; color: var(--text-muted); margin: 0; }
+
+  section { background: transparent; border: none; padding: 0; margin-bottom: 42px; scroll-margin-top: 84px; }
+  h2 { font-size: clamp(22px, 5.2vw, 27px); line-height: 1.45; font-weight: 700; color: var(--text-primary); margin: 44px 0 18px; padding: 0 0 10px 0; border-bottom: 1px solid var(--border-color); display: block; }
+  h2 .sec-num { color: var(--accent); margin-right: 6px; font-weight: 800; }
+  h3 { font-size: 20px; line-height: 1.5; font-weight: 700; color: var(--text-primary); margin: 28px 0 12px; }
+  p { font-size: 18px; line-height: 1.78; color: var(--text-body); margin-bottom: 18px; }
+  ul, ol { margin: 0 0 22px 24px; color: var(--text-body); }
+  li { font-size: 18px; line-height: 1.75; margin-bottom: 10px; }
+  strong { color: var(--text-primary); font-weight: 700; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.9em; background: var(--bg-tag); color: var(--accent); padding: 1px 6px; border-radius: 5px; }
+  main a:not(.ro-cta-pill):not(.ro-brand-link) { color: var(--text-primary); text-decoration: underline; text-decoration-color: var(--primary); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+  .eq-box {
+    background: var(--bg-quote); border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
+    padding: 14px 16px; margin: 16px 0 20px; font-size: 17px; font-weight: 700;
+    color: var(--text-primary); text-align: center; letter-spacing: 0.01em;
+  }
+
+  .tldr-card, .source-card, .callout, .callout-warn {
+    background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius);
+    padding: 20px; margin: 20px 0;
+  }
+  .tldr-card { border-left: 4px solid var(--accent); }
+  .callout { border-left: 4px solid var(--primary); }
+  .callout-warn { border-left: 4px solid var(--warn); background: var(--warn-bg); }
+  .tldr-label, .callout-title, .source-book {
+    font-size: 18px; font-weight: 700; color: var(--accent); margin-bottom: 10px;
+    display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px;
+  }
+  .callout-warn .callout-title { color: var(--warn); }
+
+  .figure-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius); overflow: hidden; margin: 24px 0; }
+  .figure-img-wrap { padding: 14px; background: #f8fafc; cursor: zoom-in; }
+  main img { display: block; width: 100%; max-width: 100%; height: auto; border-radius: 10px; background: #ffffff; padding: 8px; margin: 0 auto; cursor: zoom-in; }
+  .zoom-hint { display: block; text-align: right; font-size: 12px; font-weight: 600; color: #475569; padding: 6px 4px 0; }
+  .figure-body { padding: 14px 16px 16px; }
+  .figure-title { font-size: 16.5px; font-weight: 700; color: var(--text-primary); margin-bottom: 6px; }
+  .figure-caption { font-size: 15.5px; line-height: 1.68; color: var(--text-secondary); margin-bottom: 8px; }
+  .figure-caption-en { font-size: 13.5px; line-height: 1.58; color: var(--text-muted); font-style: italic; margin-bottom: 10px; }
+  .figure-guide { padding: 10px 14px; border-radius: 10px; background: var(--bg-quote); border-left: 3px solid var(--accent); font-size: 15px; line-height: 1.68; color: var(--text-body); }
+  .figure-guide strong { color: var(--accent); }
+
+  .source-header { padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--border-color); }
+  .source-loc { font-size: 13px; font-weight: 600; color: var(--primary); }
+  .quote-block { margin-bottom: 18px; padding-bottom: 18px; border-bottom: 1px dashed var(--border-color); }
+  .quote-block:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+  .quote-label { font-size: 15px; font-weight: 700; color: var(--accent); margin-bottom: 8px; }
+  .quote-en {
+    background: var(--bg-quote); border-left: 3px solid var(--primary); border-radius: 0 10px 10px 0;
+    padding: 12px 15px; font-family: Georgia, "Times New Roman", serif; font-style: italic;
+    font-size: 15.5px; line-height: 1.65; color: var(--text-secondary); margin: 10px 0 12px; word-break: break-word;
+  }
+  body.hide-en .quote-en { display: none; }
+  .quote-tw { font-size: 17.5px; line-height: 1.78; color: var(--text-body); }
+  .quote-tw strong { color: var(--accent); background: rgba(244, 196, 78, 0.10); padding: 0 4px; border-radius: 4px; }
+  html[data-theme="light"] .quote-tw strong { color: #8c4d06; background: rgba(246, 200, 76, 0.28); }
+  .toggle-en-btn {
+    appearance: none; background: var(--bg-tag); color: var(--accent);
+    border: 1px solid rgba(244, 196, 78, 0.35); border-radius: 999px; padding: 6px 14px;
+    font-size: 14px; font-weight: 700; cursor: pointer; margin-top: 6px;
+  }
+
+  table { width: 100%; border-collapse: collapse; margin: 18px 0 26px; font-size: 16px; }
+  th, td { padding: 12px 14px; border: 1px solid var(--border-color); text-align: left; vertical-align: top; color: var(--text-body); }
+  th { background: var(--bg-pillbar); color: var(--text-primary); font-weight: 700; }
+
+  @media (max-width: 680px) {
+    table.ro-resp-table, table.ro-resp-table thead, table.ro-resp-table tbody,
+    table.ro-resp-table th, table.ro-resp-table td, table.ro-resp-table tr { display: block; width: 100%; }
+    table.ro-resp-table thead { display: none; }
+    table.ro-resp-table tr { background: var(--bg-card); border: 1px solid var(--border-strong); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 14px; }
+    table.ro-resp-table td { border: none; border-bottom: 1px dashed var(--border-color); padding: 8px 0; text-align: left !important; }
+    table.ro-resp-table td:last-child { border-bottom: none; padding-bottom: 0; }
+    table.ro-resp-table td:first-child { padding-top: 0; font-size: 17.5px; font-weight: 700; color: var(--accent); }
+    table.ro-resp-table td::before { content: attr(data-label); display: block; font-size: 12.5px; font-weight: 700; color: var(--text-muted); margin-bottom: 2px; }
+  }
+
+  .ro-bottom-toc {
+    position: fixed; left: 16px; bottom: 20px; z-index: 95; background: var(--taupe-fab); color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 12px; padding: 9px 15px;
+    font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: var(--shadow);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); max-width: calc(100vw - 88px);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .ro-up-btn {
+    position: fixed; right: 16px; bottom: 20px; z-index: 95; width: 44px; height: 44px; border-radius: 12px;
+    background: var(--taupe-fab); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.12);
+    display: inline-flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800;
+    cursor: pointer; box-shadow: var(--shadow); text-decoration: none !important;
+  }
+
+  .ro-drawer-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.7); z-index: 200; display: none; align-items: flex-end; justify-content: center; }
+  .ro-drawer-backdrop.open { display: flex; }
+  @media (min-width: 640px) { .ro-drawer-backdrop { align-items: center; padding: 24px; } }
+  .ro-drawer-panel {
+    width: 100%; max-width: 500px; max-height: 78vh; overflow-y: auto; background: var(--bg-pillbar);
+    border: 1px solid var(--border-strong); border-radius: 20px 20px 0 0; padding: 18px 18px 28px; box-shadow: var(--shadow);
+  }
+  @media (min-width: 640px) { .ro-drawer-panel { border-radius: 18px; } }
+  .ro-drawer-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border-color); }
+  .ro-drawer-title { font-size: 16px; font-weight: 800; color: var(--text-primary); }
+  .ro-drawer-close { background: transparent; border: none; color: var(--text-muted); font-size: 20px; cursor: pointer; padding: 4px 8px; }
+  .ro-drawer-list { display: flex; flex-direction: column; gap: 8px; }
+  .ro-drawer-list a {
+    display: block; text-decoration: none !important; color: var(--text-body) !important;
+    padding: 12px 14px; border-radius: 12px; background: var(--bg-card); border: 1px solid var(--border-color);
+    font-size: 16px; font-weight: 600;
+  }
+  .ro-drawer-list a.active { color: #181614 !important; background: var(--accent); border-color: var(--accent); font-weight: 800; }
+
+  .ro-lightbox { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.92); z-index: 300; display: none; align-items: center; justify-content: center; padding: 16px; cursor: zoom-out; }
+  .ro-lightbox.open { display: flex; }
+  .ro-lightbox img { max-width: 100%; max-height: 92vh; background: #ffffff; border-radius: 10px; padding: 8px; }
+
+  footer { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border-color); text-align: center; font-size: 14px; color: var(--text-muted); }
+</style>
+</head>
+<body>
+
+<div class="ro-header-wrap">
+  <div class="ro-pillbar">
+    <div class="ro-brand-group">
+      <button class="ro-menu-circle" type="button" aria-label="開啟專題選單" onclick="roOpenDrawer('roSiteDrawer')">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="ro-brand-link" href="index.html">
+        <span class="ro-brand-zh">400X 的日常切片</span>
+        <span class="ro-brand-en">BIO-WIKI EVIDENCE</span>
+      </a>
+    </div>
+    <div class="ro-top-actions">
+      <button class="ro-theme-btn" id="roThemeBtn" type="button" onclick="roToggleTheme()">☀️ 亮色</button>
+      <button class="ro-cta-pill" type="button" onclick="roOpenDrawer('roSiteDrawer')">專題目錄</button>
+    </div>
+  </div>
+</div>
+
+<!-- Site-Wide Topics Drawer -->
+<div class="ro-drawer-backdrop" id="roSiteDrawer" onclick="if(event.target===this)roCloseDrawer('roSiteDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📚 Bio-Wiki 全站專題</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roSiteDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list">
+      <a href="index.html">🏠 首頁：主題分類總覽</a>
+      <a href="krebs-cycle-atp-or-gtp.html" class="active">克氏循環是產生 ATP 還是 GTP？</a>
+    </div>
+  </div>
+</div>
+
+<!-- In-Page TOC Drawer -->
+<div class="ro-drawer-backdrop" id="roTocDrawer" onclick="if(event.target===this)roCloseDrawer('roTocDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📑 本篇段落導覽</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roTocDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list" id="roTocList" onclick="roCloseDrawer('roTocDrawer')"></div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="ro-lightbox" id="roLightbox" onclick="this.classList.remove('open')">
+  <img id="roLightboxImg" src="" alt="">
+</div>
+
+<main class="container" id="top">
+  <header class="hero">
+    <div class="meta-line">
+      <span class="meta-pill">細胞與能量代謝</span>
+      <span class="meta-pill-muted">7 部正典＋高中教材</span>
+      <span class="meta-pill-muted">4 張原書圖解</span>
+    </div>
+    <h1>克氏循環是產生 ATP 還是 GTP？</h1>
+    <p class="subtitle">高中課本寫「產生 2 ATP」、人體生理學寫「先產生 GTP 再轉成 ATP」、植物生理學卻又寫「直接產生 ATP」。對照 Stryer、Lehninger、Campbell、Freeman、Alberts、Taiz 與 Vander 七部原文教科書，一次釐清琥珀醯輔酶 A 合成酶的同功酶分岔與能量等價機制。</p>
+  </header>
+
+  <div class="tldr-card">
+    <div class="tldr-label">💡 一句話先講結論</div>
+    <p style="margin-bottom:0;"><strong>兩者都可以！克氏循環第 5 步究竟直接產生 ATP 還是 GTP，取決於物種、組織類型與所表現的琥珀醯輔酶 A 合成酶同功酶（由 β 亞基決定對 ADP 或 GDP 的專一性）；而且即使生成 GTP，粒線體中的核苷二磷酸激酶（NDK，ΔG°′ = 0 kJ/mol）也能直接將它可逆轉為 ATP，兩者在能量上完全等價。</strong></p>
+  </div>
+
+  <!-- Section 1 -->
+  <section id="sec-branch">
+    <h2><span class="sec-num">01</span> 決定產 ATP 還是 GTP 的真正分岔點</h2>
+    <p>克氏循環（檸檬酸循環）共有八個步驟，其中只有<strong>第 5 步</strong>（琥珀醯輔酶 A 轉變為琥珀酸）透過<strong>受質層次磷酸化</strong>直接合成高能核苷三磷酸：</p>
+
+    <div class="eq-box">琥珀醯輔酶 A + Pᵢ + ADP（或 GDP）⇌ 琥珀酸 + CoA + ATP（或 GTP）<br><span style="font-size:14px;color:var(--text-muted);font-weight:600;">ΔG°′ ≈ −2.9 至 −3.4 kJ/mol</span></div>
+
+    <p>催化這個可逆反應的酵素是<strong>琥珀醯輔酶 A 合成酶（succinyl-CoA synthetase，又稱琥珀酸硫激酶 succinic thiokinase）</strong>。它利用琥珀醯輔酶 A 高能硫酯鍵水解所釋放的能量，先把無機磷酸（Pᵢ）暫存在 α 亞基活性位的組胺酸殘基（His²⁴⁶）上，再轉交給結合在 <strong>β 亞基</strong>上的 ADP 或 GDP（Lehninger 8e Ch16）。</p>
+    <p>因此，這一步究竟直接做出 ATP 還是 GTP，取決於該細胞表現哪一種 β 亞基<strong>同功酶（isozyme）</strong>：</p>
+
+    <table class="ro-resp-table">
+      <thead>
+        <tr>
+          <th>生物／組織類型</th>
+          <th>主要表現同功酶</th>
+          <th>第 5 步直接產物</th>
+          <th>生理意義與代表正典</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>植物粒線體</td>
+          <td>ADP 專一性</td>
+          <td>直接產生 <strong>ATP</strong></td>
+          <td>直接以 ATP 形式保存能量供細胞利用（Taiz 7e Ch13、Alberts ECB6 Ch13、Becker 10e Ch10）</td>
+        </tr>
+        <tr>
+          <td>哺乳類骨骼肌、心肌（高呼吸代謝組織）</td>
+          <td>ADP 專一性為主</td>
+          <td>直接產生 <strong>ATP</strong></td>
+          <td>高耗能肌肉組織直接產出 ATP，不必再經由 GTP 中轉（Stryer 10e Ch17、Freeman 8e Ch09）</td>
+        </tr>
+        <tr>
+          <td>哺乳類肝臟等組織（高合成代謝組織）</td>
+          <td>GDP 專一性為主</td>
+          <td>直接產生 <strong>GTP</strong>（亦可逆向作用）</td>
+          <td>肝臟常逆向消耗 GTP 將琥珀酸轉為琥珀醯輔酶 A，供應血基質（heme）合成所需前驅物（Stryer 10e Ch17、Freeman 8e Ch09）</td>
+        </tr>
+        <tr>
+          <td>細菌（如大腸桿菌）</td>
+          <td>多可同時利用 ADP 或 GDP</td>
+          <td><strong>ATP</strong>（或依菌種與條件產 GTP）</td>
+          <td>大腸桿菌酵素可同時接受 ADP 或 GDP（Stryer 10e Ch17）；Campbell 13e 與 Alberts ECB6 歸為主要形成 ATP</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout-warn">
+      <div class="callout-title">⚠️ 常見迷思：「動物細胞的克氏循環一定只產生 GTP？」</div>
+      <p style="margin-bottom:0;">這是早期教科書沿用的簡化印象。現代生物化學（Stryer 10e、Lehninger 8e）與新版普通生物學（Campbell 13e、Freeman 8e，引用 Johnson et al., 1998 研究）都明確指出：<strong>哺乳類體內同時擁有 ADP 專一性與 GDP 專一性兩種同功酶</strong>——骨骼肌與心肌等大量進行細胞呼吸的組織以直接產 ATP 為主，肝臟等合成代謝旺盛的組織才以 GDP 專一性酵素為主。</p>
+    </div>
+  </section>
+
+  <!-- Section 2 -->
+  <section id="sec-equiv">
+    <h2><span class="sec-num">02</span> 就算先產 GTP，為何總帳都算 ATP？與四層教材光譜</h2>
+    <p>即便在產生 GTP 的細胞中，粒線體基質裡也存在<strong>核苷二磷酸激酶（nucleoside diphosphate kinase, NDK）</strong>，催化可逆的末端磷醯基轉移反應：</p>
+
+    <div class="eq-box">GTP + ADP ⇌ GDP + ATP　（ΔG°′ = 0 kJ/mol）</div>
+
+    <p>這個反應的標準自由能變化為 0，表示 <strong>1 個 GTP 與 1 個 ATP 在能量上完全等價</strong>，而且能隨細胞需求隨時互換（Lehninger 8e Ch16；Stryer 10e Ch17）。因此計算細胞呼吸總能量時，每轉一輪克氏循環的受質層次磷酸化一律相當於 <strong>1 個 ATP</strong>（每分子葡萄糖轉兩輪，合計 <strong>2 個 ATP</strong>）。</p>
+
+    <h3>為什麼不同版本的課本寫法不一樣？</h3>
+    <p>把高中教材到大學各科正典排開，就會發現各書並不是互相矛盾，而是<strong>教學層級與成書傳統不同</strong>：</p>
+
+    <table class="ro-resp-table">
+      <thead>
+        <tr>
+          <th>教材層級</th>
+          <th>代表版本</th>
+          <th>對克氏循環第 5 步的敘述</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>臺灣高中 108 課綱課本</td>
+          <td>三民、全華、南一、龍騰等跨版本整合</td>
+          <td>統一簡化為「產生少量 <strong>ATP</strong>（每分子葡萄糖兩輪淨得 2 ATP）」，不教琥珀醯輔酶 A 中間產物，也不提 GTP</td>
+        </tr>
+        <tr>
+          <td>傳統生理學與多數普生</td>
+          <td>Vander 16e、Fox 16e、Sherwood、Hill 4e、Solomon 11e、Sadava 12e、Raven 13e、Lodish 9e</td>
+          <td>沿用動物模板，寫「先透過受質層次磷酸化產生 <strong>GTP</strong>，再將末端磷酸基轉移給 ADP 變成 ATP」</td>
+        </tr>
+        <tr>
+          <td>細胞生物學分群寫法</td>
+          <td>Alberts ECB6、Becker 10e</td>
+          <td>明確切分生物類群：「動物粒線體先產 <strong>GTP</strong> 再轉 ATP；植物粒線體與細菌直接產 <strong>ATP</strong>」</td>
+        </tr>
+        <tr>
+          <td>現代生化與新版普生</td>
+          <td>Stryer 10e、Lehninger 8e、Campbell 12e/13e、Freeman 8e</td>
+          <td>最精準：點出<strong>兩種同功酶差異</strong>（哺乳類肌肉偏 ATP、肝臟偏 GTP），並說明植物／細菌直接產 ATP 與 NDK 能量等價</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 3 -->
+  <section id="sec-figures">
+    <h2><span class="sec-num">03</span> 原書機制與構造圖解（點擊放大）</h2>
+
+    <figure class="figure-card">
+      <div class="figure-img-wrap" onclick="openLightbox('images/Lehninger8e_Fig16-13_succinyl_CoA_synthetase.png', 'Lehninger 8e Fig 16-13')">
+        <img src="images/Lehninger8e_Fig16-13_succinyl_CoA_synthetase.png" alt="Lehninger 8e 圖 16-13：琥珀醯輔酶 A 合成酶反應與活性位結構">
+        <span class="zoom-hint">🔍 點擊放大檢視原圖細節</span>
+      </div>
+      <figcaption class="figure-body">
+        <div class="figure-title">圖 1｜Lehninger《生物化學原理》8e 圖 16-13：琥珀醯輔酶 A 合成酶的三步驟反應與 α／β 亞基活性位</div>
+        <div class="figure-caption">（a）無機磷酸先取代琥珀醯輔酶 A 的 CoA 形成琥珀醯磷酸，再將磷醯基交給酵素的 His 殘基，最後轉給 GDP（或 ADP）形成 GTP（或 ATP）。（b）活性位位於 α 亞基（藍）與 β 亞基（棕）交界處，其中 β 亞基決定對 ADP 或 GDP 的專一性。</div>
+        <div class="figure-caption-en">FIGURE 16-13 The succinyl-CoA synthetase reaction. (a) A phosphoryl group replaces the CoA of succinyl-CoA, is donated to a His residue, and is then transferred to GDP (or ADP) to form GTP (or ATP). (b) Active site of succinyl-CoA synthetase showing the α (blue) and β (brown) subunits and power helices stabilizing phosphohistidyl His246.</div>
+        <div class="figure-guide"><strong>讀圖重點：</strong>注意（a）圖最下方的受體標示同時寫出 <code>GDP (or ADP) → GTP (or ATP)</code>，關鍵就在 β 亞基的結合口袋偏好哪一種核苷二磷酸。</div>
+      </figcaption>
+    </figure>
+
+    <figure class="figure-card">
+      <div class="figure-img-wrap" onclick="openLightbox('images/Campbell13e_Fig9-11_citric_acid_cycle.jpg', 'Campbell 13e Fig 9.11')">
+        <img src="images/Campbell13e_Fig9-11_citric_acid_cycle.jpg" alt="Campbell 13e 圖 9.11：檸檬酸循環八步驟詳圖">
+        <span class="zoom-hint">🔍 點擊放大檢視原圖細節</span>
+      </div>
+      <figcaption class="figure-body">
+        <div class="figure-title">圖 2｜Campbell《生物學》13e 圖 9.11：檸檬酸循環完整八步驟與步驟 5 的 GTP → ATP 接力</div>
+        <div class="figure-caption">圖中步驟 ❺（Succinyl CoA → Succinate）完整畫出「GDP + Pᵢ → GTP」，並緊接著透過 <code>GTP + ADP → GDP + ATP</code> 轉為 ATP；正文則補充說明植物、細菌與部分動物組織可直接在此步形成 ATP。</div>
+        <div class="figure-caption-en">Figure 9.11 A closer look at the citric acid cycle. Step 5 couples the cleavage of succinyl CoA to substrate-level phosphorylation, forming GTP (which may be used to make ATP) or forming ATP directly in plants, bacteria, and some animal tissues.</div>
+        <div class="figure-guide"><strong>讀圖重點：</strong>把步驟 ❺ 放大看，會看到左下方雙向交錯的 GTP／GDP 與 ADP／ATP 小圈，正是受質層次磷酸化接力 NDK 的經典視覺呈現。</div>
+      </figcaption>
+    </figure>
+
+    <figure class="figure-card">
+      <div class="figure-img-wrap" onclick="openLightbox('images/Alberts_ECB6_Fig13-13_GTP_FADH2.png', 'Alberts ECB6 Fig 13-13')">
+        <img src="images/Alberts_ECB6_Fig13-13_GTP_FADH2.png" alt="Alberts ECB6 圖 13-13：GTP 與 ATP 結構比較及 FADH2">
+        <span class="zoom-hint">🔍 點擊放大檢視原圖細節</span>
+      </div>
+      <figcaption class="figure-body">
+        <div class="figure-title">圖 3｜Alberts《Essential Cell Biology》6e 圖 13-13：GTP 與 ATP 的結構高度相似性</div>
+        <div class="figure-caption">（A）GTP 與 ATP 皆具有三個磷酸基與相同的高能磷酸酐鍵，唯一的差別在於含氮鹼基：GTP 為鳥糞嘌呤（guanine），ATP 為腺嘌呤（adenine）。因此兩者末端磷酸基的水解自由能幾乎完全相同。</div>
+        <div class="figure-caption-en">Figure 13–13 One molecule of GTP and one of FADH2 are generated in each turn of the citric acid cycle. (A) GTP and GDP are close relatives of ATP and ADP, differing only in the substitution of the base guanine for adenine.</div>
+        <div class="figure-guide"><strong>讀圖重點：</strong>正因為高能鍵位於右側三個磷酸基之間（與左側鹼基無關），GTP 與 ATP 在能量上才會等價，NDK 轉移末端磷酸基時幾乎沒有自由能變化。</div>
+      </figcaption>
+    </figure>
+
+    <figure class="figure-card">
+      <div class="figure-img-wrap" onclick="openLightbox('images/Alberts_ECB6_Panel13-2_Step5_succinyl_CoA.png', 'Alberts ECB6 Panel 13-2 Step 5')">
+        <img src="images/Alberts_ECB6_Panel13-2_Step5_succinyl_CoA.png" alt="Alberts ECB6 Panel 13-2 步驟 5：琥珀醯輔酶 A 轉為琥珀酸">
+        <span class="zoom-hint">🔍 點擊放大檢視原圖細節</span>
+      </div>
+      <figcaption class="figure-body">
+        <div class="figure-title">圖 4｜Alberts《Essential Cell Biology》6e Panel 13-2 步驟 5：高能硫酯鍵能量轉換</div>
+        <div class="figure-caption">無機磷酸取代 CoA 與琥珀酸形成高能中間物，接著磷酸基轉移至 GDP 形成 GTP（原書同段括號明確補充：細菌與植物則形成 ATP）。</div>
+        <div class="figure-caption-en">Panel 13–2 STEP 5: An inorganic phosphate displaces the CoA, forming a high-energy phosphate linkage to succinate. This phosphate is then passed to GDP to form GTP. (In bacteria and plants, ATP is formed instead.)</div>
+        <div class="figure-guide"><strong>讀圖重點：</strong>一步看懂硫酯鍵（C–S 鍵）如何換成高能磷酸酐鍵，這是整條檸檬酸循環中唯一直接產生核苷三磷酸的反應。</div>
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- Section 4 -->
+  <section id="sec-sources">
+    <h2><span class="sec-num">04</span> 經典教科書原始文獻考證</h2>
+    <p>以下完整保留各部原文教科書的英文原句與臺灣審定術語繁中譯文，點擊下方按鈕可隨時隱藏或展開英文原文：</p>
+    <button class="toggle-en-btn" id="toggleEnBtn" type="button" onclick="toggleEnglish()">精簡：隱藏英文原文</button>
+
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">1. Stryer《Biochemistry》10e（生物化學正典）</span>
+        <span class="source-loc">Ch. 17 丙酮酸去氫酶與檸檬酸循環</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-label">① 哺乳類骨骼肌／心肌（ADP 專一）vs. 肝臟（GDP 專一），以及大腸桿菌兩者皆可用</div>
+        <div class="quote-en">"This reaction is the only step in the citric acid cycle that directly yields a compound with high phosphoryl-transfer potential. In mammals, there are two isozymic forms of the enzyme, one specific for ADP and one for GDP. In tissues that perform large amounts of cellular respiration, such as skeletal and heart muscle, the ADP-requiring isozyme predominates. In tissues that perform many anabolic reactions, such as the liver, the GDP-requiring enzyme is common. The GDP-requiring enzyme is believed to work in reverse of the direction observed in the TCA cycle; that is, GTP is used to power the synthesis of succinyl CoA, which is a precursor for heme synthesis (Section 25.4). The specificity and nucleoside used varies also by species. For example, the enzyme in E. coli can use either GDP or ADP as the phosphoryl-group acceptor."</div>
+        <div class="quote-tw">這項反應是檸檬酸循環中唯一直接產生高磷醯基轉移位能化合物的步驟。<strong>哺乳類有兩種同功酵素形式，一種專一使用 ADP，另一種專一使用 GDP。骨骼肌與心肌等大量進行細胞呼吸的組織，以需要 ADP 的同功酵素為主；肝臟等進行許多合成代謝反應的組織，則常見需要 GDP 的酵素。</strong>需要 GDP 的酵素被認為會以 TCA 循環相反的方向運作，也就是使用 GTP 驅動琥珀醯輔酶 A 合成；琥珀醯輔酶 A 是血基質合成的前驅物（第 25.4 節）。酵素專一性與使用的核苷酸也會因物種而異，例如<strong>大腸桿菌的酵素可以 GDP 或 ADP 作為磷醯基接受者</strong>。</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-label">② 核苷二磷酸激酶（NDK）讓細胞內 GTP 與 ATP 保持平衡</div>
+        <div class="quote-en">"Note that the enzyme nucleoside diphosphokinase, which catalyzes the following reaction, XTP + YDP ⇌ XDP + YTP allows the γ phosphoryl group to be readily transferred from any nucleotide triphosphate (XTP) to any other nucleotide diphosphate (YDP); for example, from GTP to form ATP from ADP. This reaction thereby allows the adjustment of the concentration of GTP or ATP to meet the cell’s need and keeps the concentrations of all the various nucleoside triphosphates in the cell near equilibrium with one another."</div>
+        <div class="quote-tw">請注意，核苷二磷酸激酶催化 <code>XTP + YDP ⇌ XDP + YTP</code>，使 γ 磷醯基能輕易從任何核苷三磷酸（XTP）轉移給其他核苷二磷酸（YDP）；例如，<strong>從 GTP 轉移給 ADP 以形成 ATP</strong>。因此，細胞可依需求調整 GTP 或 ATP 的濃度，並使各種核苷三磷酸的濃度彼此接近平衡。</div>
+      </div>
+    </div>
+
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">2. Lehninger《Principles of Biochemistry》8e（生物化學原理）</span>
+        <span class="source-loc">Ch. 16 檸檬酸循環</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-label">① α 亞基負責暫存磷醯基（His²⁴⁶），β 亞基決定 ADP 或 GDP 專一性</div>
+        <div class="quote-en">"Animal cells have two isozymes of succinyl-CoA synthetase, one specific for ADP and the other for GDP. The enzyme has two subunits, α (Mr 32,000), which has the –His residue (His246) and the binding site for CoA, and β (Mr 42,000), which confers specificity for either ADP or GDP."</div>
+        <div class="quote-tw"><strong>動物細胞有兩種琥珀醯輔酶 A 合成酶同功酶，一種對 ADP 專一，另一種對 GDP 專一。</strong>酵素有兩個亞基：α 亞基（相對分子質量 Mr = 32,000）含有 —His 殘基（His²⁴⁶）與 CoA 結合位；<strong>β 亞基（Mr = 42,000）決定對 ADP 或 GDP 的專一性</strong>。</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-label">② NDK 反應 ΔG°′ = 0 kJ/mol，ATP 與 GTP 能量等價</div>
+        <div class="quote-en">"Thus the net result of the activity of either isozyme of succinyl-CoA synthetase is the conservation of energy as ATP. There is no change in free energy for the nucleoside diphosphate kinase reaction; ATP and GTP are energetically equivalent."</div>
+        <div class="quote-tw">因此，<strong>無論哪一種琥珀醯輔酶 A 合成酶同功酶作用，淨結果都是以 ATP 形式保存能量。核苷二磷酸激酶反應的自由能沒有變化；ATP 與 GTP 在能量上等價。</strong></div>
+      </div>
+    </div>
+
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">3. Campbell《Biology》13e &amp; Freeman《Biological Science》8e（新版普通生物學）</span>
+        <span class="source-loc">Campbell Ch. 9 · Freeman Ch. 9</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-label">Campbell 13e：區分許多動物組織（GTP）與植物、細菌及某些動物組織（直接 ATP）</div>
+        <div class="quote-en">"In many animal tissue cells, the reaction in step 5 produces a guanosine triphosphate (GTP) molecule by substrate-level phosphorylation. GTP is a molecule similar to ATP in its structure and cellular function. This GTP may be used to make an ATP molecule (as shown) or directly power work in the cell. In the cells of plants, bacteria, and some animal tissues, step 5 forms an ATP molecule directly by substrate-level phosphorylation."</div>
+        <div class="quote-tw">在許多動物組織的細胞中，步驟 ❺ 的反應透過受質層次磷酸化產生一個鳥苷三磷酸（GTP）分子。這個 GTP 可被用來製造一個 ATP 分子，或直接驅動細胞做功。<strong>在植物、細菌和某些動物組織的細胞中，步驟 ❺ 透過受質層次磷酸化直接形成一個 ATP 分子。</strong></div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-label">Freeman 8e：引用 Johnson et al. (1998)，指出肌肉細胞產 ATP、肝細胞產 GTP</div>
+        <div class="quote-en">"Whether ATP or GTP is produced depends on the version of the enzyme used in the fifth reaction. For example, the enzyme used in muscle cells of mammals produces ATP, while the enzyme used in liver cells produces GTP. For simplicity, ATP has been used as the product of the citric acid cycle throughout this chapter."</div>
+        <div class="quote-tw"><strong>產生 ATP 或 GTP，取決於第五個反應所使用的酵素版本。例如，哺乳類肌肉細胞所使用的酵素會產生 ATP，肝細胞所使用的酵素則會產生 GTP。</strong>為了簡化，本章都以 ATP 作為檸檬酸循環的產物。</div>
+      </div>
+    </div>
+
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">4. Alberts ECB6、Taiz 7e 與 Vander 16e（細生、植物生理與人體生理學對照）</span>
+        <span class="source-loc">Alberts Ch. 13 · Taiz Ch. 13 · Vander Ch. 3</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-label">Alberts《Essential Cell Biology》6e（細生分群寫法）</div>
+        <div class="quote-en">"An inorganic phosphate displaces the CoA, forming a high-energy phosphate linkage to succinate. This phosphate is then passed to GDP to form GTP. (In bacteria and plants, ATP is formed instead.)"</div>
+        <div class="quote-tw">無機磷酸取代 CoA，與琥珀酸形成高能磷酸鍵。接著，這個磷酸基會轉移給 GDP，形成 GTP。<strong>（細菌與植物則形成 ATP。）</strong></div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-label">Taiz《Plant Physiology and Development》7e（植物生理學：直接合成 ATP）</div>
+        <div class="quote-en">"Initially the large amount of free energy available in the thioester bond of succinyl-CoA is conserved through the synthesis of ATP from ADP and Pi via a substrate-level phosphorylation catalyzed by succinyl-CoA synthetase."</div>
+        <div class="quote-tw">首先，琥珀醯輔酶 A 硫酯鍵中大量可用的自由能，會透過琥珀醯輔酶 A 合成酶所催化的受質層次磷酸化，<strong>經由 ADP 與 Pᵢ 合成 ATP 而被保存</strong>。</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-label">Vander《Human Physiology》16e（人體生理學傳統寫法）</div>
+        <div class="quote-en">"The Krebs cycle directly produces only one high-energy nucleotide triphosphate. This occurs during reaction 5 in which inorganic phosphate is transferred to guanosine diphosphate (GDP) to form guanosine triphosphate (GTP). The energy in GTP can be transferred to ATP by the reaction GTP + ADP → GDP + ATP."</div>
+        <div class="quote-tw">事實上，克氏循環只直接產生一個高能量核苷三磷酸：反應 5 把無機磷酸轉給 GDP，形成 GTP。GTP 的能量可藉 <code>GTP + ADP → GDP + ATP</code> 轉移給 ATP。</div>
+      </div>
+    </div>
+
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">5. 臺灣高中 108 課綱跨版本整合</span>
+        <span class="source-loc">選修生物 I 第一章《細胞的代謝與能量》（6 來源整合）</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-label">高中課本統一簡化為 ATP（僅有中文原文）</div>
+        <div class="quote-tw"><strong>〔高中跨版本整合 §19.3〕</strong>「以一分子葡萄糖的完整循環收支計，糖解淨 2 ATP，<strong>兩輪循環另有 2 ATP</strong>，直接磷酸轉移的淨額合計 4 ATP。」<br><br>高中各版本均不要求記憶琥珀醯輔酶 A 中間產物，也未將 GTP 與檸檬酸循環串接（僅部分版本於補充段簡介 GTP、CTP、UTP 可供蛋白質／脂質／醣類生合成能量）。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5 -->
+  <section id="sec-teaching">
+    <h2><span class="sec-num">05</span> 教學提示、教甄實戰與考證邊界</h2>
+    <div class="callout">
+      <div class="callout-title">🎓 高中教學與教甄應對策略</div>
+      <ul style="margin-bottom:0;">
+        <li><strong>高中段考與學測準繩</strong>：依 108 課綱選修生物 I，寫「受質層次磷酸化產生少量 ATP（每分子葡萄糖淨得 2 ATP）」即可，不必主動要求學生背誦八步驟中間產物。</li>
+        <li><strong>教甄筆試／口試高分答法</strong>：若遇「舉出細胞生成或消耗 GTP 的反應」（例如 114 竹科實中問答題），克氏循環第 5 步仍是經典標準答案；若遇是非／單選題考「動物克氏循環是否只能產生 GTP」，務必指出<strong>同功酶差異（哺乳類肌肉偏 ADP 產 ATP、肝臟偏 GDP 產 GTP）＋植物直接產 ATP＋NDK 能量等價</strong>。</li>
+        <li><strong>考證邊界</strong>：人類編碼兩類 β 亞基之基因符號（<code>SUCLA2</code> 對應 ADP 專一性、<code>SUCLG2</code> 對應 GDP 專一性）及肝臟粒線體 PEPCK 於糖質新生偶聯消耗 GTP 之跨章細節，未見於上述引文原節，列為外部生化背景補充。</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    400X 的日常切片 Bio-Wiki · 依 Stryer 10e、Lehninger 8e、Campbell 13e、Freeman 8e、Alberts ECB6、Taiz 7e、Vander 16e 與臺灣高中 108 課綱教材編整
+  </footer>
+</main>
+
+<button class="ro-bottom-toc" type="button" onclick="roOpenDrawer('roTocDrawer')">📑 本篇段落導覽</button>
+<a class="ro-up-btn" href="#top" aria-label="回到頂部" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑</a>
+
+<script>
+  function roToggleTheme() {
+    var root = document.documentElement;
+    var current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    var next = current === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('biowiki-theme', next); } catch (e) {}
+    roUpdateThemeBtn();
+  }
+  function roUpdateThemeBtn() {
+    var btn = document.getElementById('roThemeBtn');
+    if (!btn) return;
+    var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    btn.innerHTML = isLight ? '🌙 深色' : '☀️ 亮色';
+    btn.setAttribute('aria-label', isLight ? '切換為深色閱讀模式' : '切換為亮色閱讀模式');
+  }
+  roUpdateThemeBtn();
+  function roOpenDrawer(id) { var el = document.getElementById(id); if (el) el.classList.add('open'); }
+  function roCloseDrawer(id) { var el = document.getElementById(id); if (el) el.classList.remove('open'); }
+  function openLightbox(src, alt) {
+    var lb = document.getElementById('roLightbox');
+    var img = document.getElementById('roLightboxImg');
+    if (lb && img) { img.src = src; img.alt = alt || ''; lb.classList.add('open'); }
+  }
+  function toggleEnglish() {
+    document.body.classList.toggle('hide-en');
+    var btn = document.getElementById('toggleEnBtn');
+    if (btn) { btn.textContent = document.body.classList.contains('hide-en') ? '完整：顯示英文原文' : '精簡：隱藏英文原文'; }
+  }
+  (function initReadingOutpostShell() {
+    var tocList = document.getElementById('roTocList');
+    var headings = document.querySelectorAll('h2');
+    if (tocList && headings.length) {
+      headings.forEach(function(h, idx) {
+        if (!h.id) h.id = 'ro-sec-' + (idx + 1);
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent.trim();
+        tocList.appendChild(a);
+      });
+    }
+    document.querySelectorAll('table').forEach(function(table) {
+      var headers = Array.from(table.querySelectorAll('thead th, tr:first-child th')).map(function(th) {
+        return th.innerText.trim().replace(/[\r\n\t ]+/g, ' ');
+      });
+      if (!headers.length) return;
+      table.classList.add('ro-resp-table');
+      table.querySelectorAll('tr').forEach(function(tr) {
+        if (tr.querySelector('th')) return;
+        Array.from(tr.children).forEach(function(td, idx) {
+          if (td.tagName === 'TD' && !td.getAttribute('data-label') && headers[idx]) {
+            td.setAttribute('data-label', headers[idx]);
+          }
+        });
+      });
+    });
+    document.querySelectorAll('main img').forEach(function(img) {
+      img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+    });
+  })();
+</script>
+<script src="site-nav.js"></script>
+</body>
+</html>
