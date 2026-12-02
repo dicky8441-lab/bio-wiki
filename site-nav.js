@@ -164,6 +164,12 @@
           keywords: '鐮刀型貧血 sickle cell 不完全顯性 中間型遺傳 等顯性 共顯性 codominance 血紅素 HbA HbS Campbell Goldberg Griffiths'
         },
         {
+          href: 'incomplete-dominance-vs-codominance.html',
+          title: '紅白相間／斑點花算不算等顯性？（不完全顯性、沙毛牛與斑塊機制）',
+          tag: '顯隱性辨析',
+          keywords: '不完全顯性 中間型遺傳 等顯性 共顯性 incomplete dominance codominance 紫茉莉 金魚草 粉紅花 紅白相間 紅白斑點 山茶花 沙毛牛 roan 短角牛 小扁豆 玳瑁貓 三花貓 X染色體去活化 轉位子 花斑玉米 嵌合體 葉綠體母系遺傳 Campbell Pierce Brooker Solomon Goldberg'
+        },
+        {
           href: 'wheat-polygenic.html',
           title: '小麥穀粒顏色的多基因累加模型怎麼推導？',
           tag: '數量性狀',

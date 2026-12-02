@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>不完全顯性與等顯性：紅白相間／斑點花算不算等顯性？｜Bio-Wiki</title>
+<style>
+  :root {
+    --bg-primary: #181614;
+    --bg-pillbar: #24201c;
+    --bg-card: #211e1a;
+    --bg-quote: #26221e;
+    --bg-tag: #2d2823;
+    --text-primary: #f6f1ea;
+    --text-body: #ddd5ca;
+    --text-secondary: #bfb5a8;
+    --text-muted: #9a8e80;
+    --primary: #5bc0eb;
+    --primary-light: rgba(91, 192, 235, 0.12);
+    --primary-border: rgba(91, 192, 235, 0.32);
+    --accent: #f4c44e;
+    --accent-light: rgba(244, 196, 78, 0.12);
+    --border-color: rgba(246, 241, 234, 0.09);
+    --border-strong: rgba(246, 241, 234, 0.16);
+    --taupe-fab: rgba(104, 91, 78, 0.94);
+    --radius: 16px;
+    --radius-sm: 12px;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+  }
+
+  body {
+    font-family: "Noto Sans TC", "PingFang TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-body);
+    font-size: 18px;
+    line-height: 1.78;
+    padding: 0 0 96px 0;
+    -webkit-font-smoothing: antialiased;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .ro-header-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 12px 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(180deg, var(--bg-primary) 70%, rgba(24, 22, 20, 0));
+  }
+
+  .ro-pillbar {
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+
+  .ro-brand-group {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+
+  .ro-menu-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #181614;
+    border: none;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .ro-menu-circle span {
+    display: block;
+    width: 16px;
+    height: 2.2px;
+    background: #181614;
+    border-radius: 2px;
+  }
+
+  .ro-brand-link {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    min-width: 0;
+  }
+
+  .ro-brand-zh {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-brand-en {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+
+  .ro-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .ro-theme-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    transition: transform 0.15s ease;
+  }
+
+  .ro-theme-btn:active {
+    transform: scale(0.96);
+  }
+
+  .ro-cta-pill {
+    appearance: none;
+    background: var(--accent);
+    color: #1c1814;
+    border: none;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .container {
+    max-width: 700px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 22px 0;
+  }
+
+  header.hero {
+    text-align: left;
+    margin-bottom: 32px;
+    padding: 4px 0 20px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .badge-bar {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .badge {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--bg-tag);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+  }
+
+  .badge-primary {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: var(--primary-border);
+  }
+
+  .badge-accent {
+    background: var(--accent-light);
+    color: var(--accent);
+    border-color: rgba(244, 196, 78, 0.32);
+  }
+
+  h1 {
+    font-size: clamp(26px, 6.2vw, 34px);
+    line-height: 1.38;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.015em;
+    margin: 6px 0 14px;
+    text-align: left;
+  }
+
+  .subtitle {
+    font-size: 17px;
+    line-height: 1.68;
+    color: var(--text-muted);
+    margin: 0;
+    text-align: left;
+  }
+
+  section {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin-bottom: 42px;
+    scroll-margin-top: 84px;
+  }
+
+  h2 {
+    font-size: clamp(22px, 5.2vw, 27px);
+    line-height: 1.45;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 44px 0 18px;
+    padding: 0 0 10px 0;
+    border-bottom: 1px solid var(--border-color);
+    display: block;
+  }
+
+  h2 .sec-num {
+    color: var(--accent);
+    margin-right: 6px;
+    font-weight: 800;
+  }
+
+  h3 {
+    font-size: 20px;
+    line-height: 1.5;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 30px 0 12px;
+  }
+
+  p {
+    font-size: 18px;
+    line-height: 1.78;
+    color: var(--text-body);
+    margin-bottom: 18px;
+  }
+
+  ul, ol {
+    margin: 0 0 22px 24px;
+    color: var(--text-body);
+  }
+
+  li {
+    font-size: 18px;
+    line-height: 1.75;
+    margin-bottom: 10px;
+    color: var(--text-body);
+  }
+
+  strong, b {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.9em;
+    background: var(--bg-tag);
+    color: var(--accent);
+    padding: 2px 6px;
+    border-radius: 6px;
+  }
+
+  main a:not(.ro-cta-pill):not(.ro-brand-link) {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  .tldr-card, .source-card, .callout, .callout-warn, .boundary, .glossary-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 20px 20px;
+    margin: 20px 0;
+  }
+
+  .tldr-card {
+    border-left: 4px solid var(--accent);
+  }
+
+  .callout {
+    border-left: 4px solid var(--primary);
+  }
+
+  .callout-warn {
+    border-left: 4px solid var(--accent);
+  }
+
+  .boundary {
+    border-left: 4px solid var(--text-muted);
+  }
+
+  .tldr-label, .callout-title, .source-book {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .glossary-item {
+    padding-bottom: 14px;
+    margin-bottom: 14px;
+    border-bottom: 1px dashed var(--border-color);
+  }
+
+  .glossary-item:last-child {
+    padding-bottom: 0;
+    margin-bottom: 0;
+    border-bottom: none;
+  }
+
+  .glossary-term {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 6px;
+  }
+
+  .source-header {
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .source-loc {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  .quote-block {
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed var(--border-color);
+  }
+
+  .quote-block:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .quote-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .quote-en {
+    background: var(--bg-quote);
+    border-left: 3px solid var(--primary);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 15px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin: 10px 0 12px;
+    word-break: break-word;
+  }
+
+  body.hide-en .quote-en {
+    display: none;
+  }
+
+  .quote-tw {
+    font-size: 17.5px;
+    line-height: 1.78;
+    color: var(--text-body);
+  }
+
+  .quote-tw strong {
+    color: var(--accent);
+    background: rgba(244, 196, 78, 0.10);
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+
+  .toggle-en-btn {
+    appearance: none;
+    background: var(--bg-tag);
+    color: var(--accent);
+    border: 1px solid rgba(244, 196, 78, 0.35);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+
+  .figure-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 24px 0;
+  }
+
+  .figure-title {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    padding: 12px 16px 4px;
+  }
+
+  .figure-img-wrap {
+    padding: 14px;
+    background: #f8fafc;
+    cursor: zoom-in;
+  }
+
+  main img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    background: #ffffff;
+    padding: 8px;
+    margin: 0 auto;
+    cursor: zoom-in;
+  }
+
+  .zoom-hint {
+    display: block;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    padding: 6px 4px 0;
+  }
+
+  .figure-caption {
+    font-size: 15px;
+    line-height: 1.68;
+    color: var(--text-secondary);
+    padding: 10px 16px 8px;
+  }
+
+  .figure-caption ul {
+    margin: 8px 0 6px 20px;
+    color: var(--text-secondary);
+  }
+
+  .figure-caption li {
+    font-size: 15px;
+    line-height: 1.66;
+    margin-bottom: 6px;
+    color: var(--text-secondary);
+  }
+
+  .figure-caption-en {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    font-style: italic;
+    padding: 0 16px 14px;
+  }
+
+  .table-wrap {
+    width: 100%;
+    margin: 18px 0 26px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0 24px;
+    font-size: 16px;
+  }
+
+  th, td {
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+    vertical-align: top;
+    color: var(--text-body);
+  }
+
+  th {
+    background: var(--bg-pillbar);
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  tr.highlight-tr td {
+    background: rgba(244, 196, 78, 0.12);
+    color: var(--text-primary);
+  }
+
+  @media (max-width: 680px) {
+    table.ro-resp-table,
+    table.ro-resp-table thead,
+    table.ro-resp-table tbody,
+    table.ro-resp-table th,
+    table.ro-resp-table td,
+    table.ro-resp-table tr {
+      display: block;
+      width: 100%;
+    }
+
+    table.ro-resp-table thead {
+      display: none;
+    }
+
+    table.ro-resp-table tr {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    table.ro-resp-table td {
+      border: none;
+      border-bottom: 1px dashed var(--border-color);
+      padding: 8px 0;
+      text-align: left !important;
+    }
+
+    table.ro-resp-table td:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    table.ro-resp-table td:first-child {
+      padding-top: 0;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    table.ro-resp-table td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+  }
+
+  .ro-bottom-toc {
+    position: fixed;
+    left: 16px;
+    bottom: 20px;
+    z-index: 95;
+    background: var(--taupe-fab);
+    color: #f6f1ea;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 9px 15px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    max-width: calc(100vw - 88px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-up-btn {
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    z-index: 95;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--taupe-fab);
+    color: #f6f1ea;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    text-decoration: none !important;
+  }
+
+  .ro-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 200;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .ro-drawer-backdrop.open {
+    display: flex;
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-backdrop {
+      align-items: center;
+      padding: 24px;
+    }
+  }
+
+  .ro-drawer-panel {
+    width: 100%;
+    max-width: 500px;
+    max-height: 78vh;
+    overflow-y: auto;
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-strong);
+    border-radius: 20px 20px 0 0;
+    padding: 18px 18px 28px;
+    box-shadow: var(--shadow);
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-panel {
+      border-radius: 18px;
+    }
+  }
+
+  .ro-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .ro-drawer-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .ro-drawer-close {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+
+  .ro-drawer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ro-drawer-list a {
+    display: block;
+    text-decoration: none !important;
+    color: var(--text-body) !important;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .ro-drawer-list a.active {
+    color: #181614 !important;
+    background: var(--accent);
+    border-color: var(--accent);
+    font-weight: 800;
+  }
+
+  .ro-lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 300;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    cursor: zoom-out;
+  }
+
+  .ro-lightbox.open {
+    display: flex;
+  }
+
+  .ro-lightbox img {
+    max-width: 100%;
+    max-height: 92vh;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 8px;
+  }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+
+  html[data-theme="light"] {
+    --bg-primary: #fbf8f4;
+    --bg-pillbar: #f0ece3;
+    --bg-card: #ffffff;
+    --bg-quote: #f6f2ea;
+    --bg-tag: #eee8dd;
+    --text-primary: #2f2820;
+    --text-body: #4a3f35;
+    --text-secondary: #5e5043;
+    --text-muted: #756656;
+    --primary: #1b9dce;
+    --primary-light: rgba(27, 157, 206, 0.12);
+    --primary-border: rgba(27, 157, 206, 0.35);
+    --accent: #b86b11;
+    --accent-light: rgba(244, 196, 78, 0.22);
+    --border-color: rgba(74, 63, 53, 0.12);
+    --border-strong: rgba(74, 63, 53, 0.22);
+    --taupe-fab: rgba(105, 90, 74, 0.94);
+    --shadow: 0 4px 18px rgba(47, 40, 32, 0.08);
+    color-scheme: light;
+  }
+
+  html[data-theme="light"] .ro-header-wrap {
+    background: linear-gradient(180deg, #fbf8f4 70%, rgba(251, 248, 244, 0));
+  }
+
+  html[data-theme="light"] .ro-menu-circle {
+    background: #67c3eb;
+    color: #1f1a15;
+  }
+
+  html[data-theme="light"] .ro-cta-pill {
+    background: #f6c84c;
+    color: #2f2820;
+  }
+
+  html[data-theme="light"] .ro-bottom-toc,
+  html[data-theme="light"] .ro-up-btn {
+    color: #ffffff;
+  }
+
+  html[data-theme="light"] .ro-drawer-list a.active {
+    background: #f6c84c;
+    border-color: #e0b034;
+    color: #2f2820 !important;
+  }
+
+  html[data-theme="light"] .quote-tw strong {
+    color: #8c4d06;
+    background: rgba(246, 200, 76, 0.28);
+  }
+</style>
+<script>
+  (function() {
+    try {
+      var saved = localStorage.getItem('biowiki-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<!-- Reading Outpost Dark Style Shell -->
+<div class="ro-header-wrap" id="top">
+  <div class="ro-pillbar">
+    <div class="ro-brand-group">
+      <button class="ro-menu-circle" type="button" aria-label="開啟專題選單" onclick="roOpenDrawer('roSiteDrawer')">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="ro-brand-link" href="index.html">
+        <span class="ro-brand-zh">400X 的日常切片</span>
+        <span class="ro-brand-en">BIO-WIKI EVIDENCE</span>
+      </a>
+    </div>
+    <div class="ro-top-actions">
+      <button class="ro-theme-btn" id="roThemeBtn" type="button" onclick="roToggleTheme()">☀️ 亮色</button>
+      <button class="ro-cta-pill" type="button" onclick="roOpenDrawer('roSiteDrawer')">專題目錄</button>
+    </div>
+  </div>
+</div>
+
+<!-- Site-Wide Topics Drawer -->
+<div class="ro-drawer-backdrop" id="roSiteDrawer" onclick="if(event.target===this)roCloseDrawer('roSiteDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📚 Bio-Wiki 全站專題</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roSiteDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list">
+      <a href="index.html">🏠 首頁：主題分類總覽</a>
+      <a href="sickle-cell-dominance.html">鐮刀型貧血顯隱性層次分析</a>
+      <a href="incomplete-dominance-vs-codominance.html" class="active">不完全顯性與等顯性：紅白相間／斑點花算不算等顯性？</a>
+    </div>
+  </div>
+</div>
+
+<!-- In-Page TOC Drawer -->
+<div class="ro-drawer-backdrop" id="roTocDrawer" onclick="if(event.target===this)roCloseDrawer('roTocDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📑 本篇段落導覽</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roTocDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list" id="roTocList" onclick="roCloseDrawer('roTocDrawer')"></div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="ro-lightbox" id="roLightbox" onclick="this.classList.remove('open')">
+  <img id="roLightboxImg" src="" alt="">
+</div>
+
+<main class="container">
+
+  <header class="hero">
+    <div class="badge-bar">
+      <span class="badge badge-accent">高中易讀版 · 遺傳迷思考證</span>
+      <span class="badge badge-primary">遺傳學與顯隱性判準</span>
+      <span class="badge">5 部正典＋高中 6 版 · 5 張原書圖解</span>
+    </div>
+    <h1>不完全顯性與等顯性：紅白相間／斑點花算不算等顯性？</h1>
+    <p class="subtitle">高中課本說紫茉莉純系紅花 × 白花開出粉紅花，是中間型遺傳（不完全顯性）。那如果假設紅花與白花生出「紅白相間」或「紅白斑點」的花，這算等顯性嗎？從理想模型到沙毛牛、小扁豆、玳瑁貓與花斑玉米一次釐清。</p>
+  </header>
+
+  <section class="tldr-card">
+    <div class="tldr-label">⚡ 一句話核心結論</div>
+    <p><strong>在「單一基因座異型合子」的教學理想假設下，可以算等顯性（共顯性）；但在嚴格的分子與細胞遺傳學上，不能只憑外觀有紅白斑塊就直接判定為等顯性。</strong>必須先區分「每顆細胞同時表現兩種產物」（如 MN 血型、ABO 血型 IᴬIᴮ）與「不同細胞或組織各自表現一種」（如沙毛短角牛），更須排除轉位子、X 染色體隨機去活化、遺傳嵌合體與葉綠體母系遺傳等非等顯性機制。</p>
+  </section>
+
+  <!-- Section 1 -->
+  <section id="sec-compare">
+    <h2><span class="sec-num">01</span> 不完全顯性 vs. 等顯性：核心分岔在哪裡？</h2>
+    <p>要回答「紅白相間的花算不算等顯性」，得先抓住 <strong>Campbell 13e（Ch. 14）</strong>與 <strong>Pierce 7e（Ch. 5）</strong>對這兩個名詞最根本的界定：兩者在 F₂ 代都會出現 <strong>1：2：1</strong> 的表現型比例（＝基因型比例），也都完全遵守孟德爾分離律；真正的差別在於<strong>異型合子表現出的是「單一居中狀態」還是「兩種親代產物同時獨立並存」</strong>。</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>比較項目</th>
+            <th>不完全顯性／中間型遺傳<br>(Incomplete dominance)</th>
+            <th>等顯性／共顯性<br>(Codominance)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="highlight-tr">
+            <td><strong>異型合子表現型</strong></td>
+            <td>呈現<strong>單一、居中</strong>的表現型，落在兩種同型合子之間</td>
+            <td><strong>同時、獨立</strong>完整表現兩種同型合子的特徵，互不遮蔽</td>
+          </tr>
+          <tr>
+            <td><strong>分子／產物機制</strong></td>
+            <td>常見為<strong>基因劑量效應</strong>：單份功能基因的產物量減半（只合成約一半紅色素）</td>
+            <td>兩個等位基因各自編碼<strong>不同且皆可偵測的產物</strong>並存</td>
+          </tr>
+          <tr>
+            <td><strong>F₂ 表現型比例</strong></td>
+            <td>1：2：1（＝基因型比例）</td>
+            <td>1：2：1（＝基因型比例）</td>
+          </tr>
+          <tr>
+            <td><strong>是否遵守分離律</strong></td>
+            <td>是（F₂ 重現純紅與純白，否定混融假說）</td>
+            <td>是（等位基因在形成配子時仍彼此分離）</td>
+          </tr>
+          <tr class="highlight-tr">
+            <td><strong>無爭議教科書正例</strong></td>
+            <td>紫茉莉／金魚草／牽牛花花色、茄子果色、安達魯西亞藍雞</td>
+            <td>人類 MN 血型、ABO 血型（IᴬIᴮ）、小扁豆種皮斑紋／點紋、鐮刀型血紅素分子層次（HbA/HbS）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <div class="callout-title">💡 Pierce 7e 的反面澄清：粉紅花為何「不是」共顯性？</div>
+      <p style="margin-bottom:0;">很多學生以為「紅＋白＝粉紅」也是兩種顏色都表現。但 <strong>Pierce 7e Ch. 5</strong> 明講：粉紅花只有在異型合子<strong>同時合成紅色素與白色素</strong>時才算共顯性；實際上異型合子<strong>只製造紅色素，只是產量比紅色同型合子少</strong>，因此屬於不完全顯性。相對地，若題目理想假設「單一基因座異型合子同時完整呈現紅與白兩種親代特徵」，在概念模型上就落在等顯性這一側。</p>
+    </div>
+
+    <div class="figure-card">
+      <div class="figure-title">圖一 · Solomon 11e Fig. 11-17｜紫茉莉花色的不完全顯性（R¹R² 異型合子呈單一粉紅色）</div>
+      <div class="figure-img-wrap" onclick="openLightbox('images/Solomon11e_Fig11-17_four_oclock_incomplete_dominance.png','Solomon 11e Fig 11-17 Incomplete dominance in four o clocks')">
+        <img src="images/Solomon11e_Fig11-17_four_oclock_incomplete_dominance.png" alt="Solomon Biology 11e Figure 11-17 showing incomplete dominance in four o'clocks Mirabilis jalapa with red R1R1, white R2R2, pink F1 R1R2, and 1:2:1 F2 ratio">
+        <span class="zoom-hint">🔍 點擊放大檢視原圖</span>
+      </div>
+      <div class="figure-caption"><strong>看圖重點</strong>：德國植物學家 Carl Correns 最早以紫茉莉（<em>Mirabilis jalapa</em>）進行此雜交。F₁ 全為粉紅花（R¹R²），自交後 F₂ 重現紅花與白花並呈 1：2：1，證明等位基因並未不可逆地融合成新物質。</div>
+      <div class="figure-caption-en">Source: Solomon et al., Biology, 11th ed., Ch. 11, Figure 11-17 (Incomplete dominance in four o'clocks).</div>
+    </div>
+
+    <div class="figure-card">
+      <div class="figure-title">圖二 · Campbell 13e Fig. 14.10｜金魚草花色的不完全顯性（色素量減半造成中間色）</div>
+      <div class="figure-img-wrap" onclick="openLightbox('images/Campbell13e_Fig14-10_snapdragon_incomplete_dominance.jpg','Campbell 13e Fig 14.10 Incomplete dominance in snapdragon color')">
+        <img src="images/Campbell13e_Fig14-10_snapdragon_incomplete_dominance.jpg" alt="Campbell Biology 13e Figure 14.10 showing incomplete dominance in snapdragon flower color">
+        <span class="zoom-hint">🔍 點擊放大檢視原圖</span>
+      </div>
+      <div class="figure-caption"><strong>看圖重點</strong>：Campbell 13e 以金魚草（CᴿCᴿ × CᵂCᵂ → F₁ 粉紅 CᴿCᵂ）示範不完全顯性，並明言粉紅色來自異型合子的紅色素含量低於紅色同型合子。</div>
+      <div class="figure-caption-en">Source: Urry et al., Campbell Biology, 13th ed., Ch. 14, Figure 14.10 (Incomplete dominance in snapdragon color).</div>
+    </div>
+
+    <div class="figure-card">
+      <div class="figure-title">圖三 · Goldberg 7e Fig. 2.3｜無爭議的共顯性正例：斑紋／點紋小扁豆種皮與 ABO 血型雙糖</div>
+      <div class="figure-img-wrap" onclick="openLightbox('images/Goldberg7e_Fig2-3_codominance_lentil_abo.png','Goldberg 7e Fig 2.3 Codominance in lentil seed coat patterns and ABO blood groups')">
+        <img src="images/Goldberg7e_Fig2-3_codominance_lentil_abo.png" alt="Goldberg Genetics 7e Figure 2.3 showing codominance in spotted and dotted lentil seed coats and human I^A I^B red blood cell surface sugars">
+        <span class="zoom-hint">🔍 點擊放大檢視原圖</span>
+      </div>
+      <div class="figure-caption"><strong>看圖重點</strong>：（a）純系斑紋小扁豆（CˢCˢ）× 純系點紋小扁豆（CᴰCᴰ）→ F₁（CˢCᴰ）同時出現斑紋與點紋，F₂ 呈 1：2：1；（b）IᴬIᴮ 異型合子的每一顆紅血球表面同時帶著 A 糖與 B 糖，是分子層次共顯性的黃金標準。</div>
+      <div class="figure-caption-en">Source: Goldberg et al., Genetics: From Genes to Genomes, 7th ed., Ch. 2, Figure 2.3 (In codominance, F₁ hybrids display the traits of both parents).</div>
+    </div>
+  </section>
+
+  <!-- Section 2 -->
+  <section id="sec-roan">
+    <h2><span class="sec-num">02</span> 嚴格檢驗一：「單一細胞並存」vs.「逐根毛髮／組織分開表現」</h2>
+    <p>如果把問題從「純概念假設」拉回真實生物體，教科書最常拿來檢視「紅＋白 → 紅白相間」爭議的例子，是<strong>短角牛與馬的沙毛色（roan）</strong>：純紅毛（HᴿHᴿ）× 純白毛（HᵂHᵂ）生出的異型合子（HᴿHᵂ）遠看偏淡紅，但近看其實是<strong>一根全紅毛、一根全白毛</strong>混生在一起。</p>
+
+    <div class="callout-warn">
+      <div class="callout-title">⚠️ Brooker 8e 與 Solomon 11e 點出的層次落差</div>
+      <p style="margin-bottom:0;"><strong>Solomon 11e（Ch. 11）</strong>提到，因為紅褐色與白色是「逐根毛髮（hair by hair）各自獨立表現」，科學家有時把它視為共顯性的例子。但 <strong>Brooker Genetics 8e（Ch. 4 習題 C12 官方解答）</strong>劃出了更精準的紅線：沙毛牛頂多只能在「<strong>單根毛層次（hair level）</strong>」稱為共顯性，<strong>它不同於 ABO 或 MN 血型那種「每一個細胞都能同時表現兩個等位基因」的共顯性</strong>。也正因觀察層次不同，<em>Klug 12e</em> 習題將沙毛牛歸入共顯性，<em>Vodopich Lab 13e</em> 卻歸入不完全顯性。</p>
+    </div>
+
+    <p>把這把尺放回「紅白相間／紅白斑點的花」就一目了然：即使假設它真的由單一基因座控制，若其實際呈現方式是「這塊花瓣細胞只表現紅、那塊花瓣細胞只表現白」，它就跟沙毛牛一樣屬於<strong>組織／細胞群層次的並存</strong>，而不等同於每顆細胞內同時合成兩種可偵測產物的分子共顯性。</p>
+  </section>
+
+  <!-- Section 3 -->
+  <section id="sec-mosaic">
+    <h2><span class="sec-num">03</span> 嚴格檢驗二：自然界「雙色斑塊」多半不是等顯性</h2>
+    <p>在真實動植物身上看到「雙色斑點」或「花斑相間」，背後常見的是以下 <strong>4 種完全不屬於等顯性</strong>的遺傳或細胞機制——若沒做交配實驗與分子驗證，絕不能看圖說故事直接歸為等顯性：</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>機制名稱</th>
+            <th>基因組成與發生原因</th>
+            <th>單一細胞內表現狀況</th>
+            <th>經典案例與出處</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="highlight-tr">
+            <td><strong>1. 轉位子（跳躍基因）</strong></td>
+            <td>發育期體細胞內轉位子（如 Ac/Ds）插入或切出色素基因</td>
+            <td>不同細胞譜系的 <strong>DNA 序列本身不同</strong>，斑點大小反映轉位發生早晚</td>
+            <td>花斑玉米粒（Campbell 13e Ch. 21 圖 21.7）</td>
+          </tr>
+          <tr>
+            <td><strong>2. X 染色體隨機去活化</strong></td>
+            <td>雌性哺乳類早期胚胎每個細胞隨機關閉一條 X 染色體形成巴爾體</td>
+            <td><strong>單一細胞只表現其中一條 X 的等位基因</strong>，後代維持同一選擇</td>
+            <td>玳瑁貓／三花貓的橘黑斑（Campbell 13e Ch. 15 圖 15.8）</td>
+          </tr>
+          <tr class="highlight-tr">
+            <td><strong>3. 遺傳嵌合體（體細胞突變／互換）</strong></td>
+            <td>胚胎或發育期發生體細胞突變、有絲分裂不分離或有絲分裂互換（雙生斑）</td>
+            <td>同一個體混有<strong>基因型不同的細胞群</strong></td>
+            <td>果蠅雙生斑（見本站 <a href="mitotic-crossing-over.html">有絲分裂互換與重組</a>）</td>
+          </tr>
+          <tr>
+            <td><strong>4. 細胞質葉綠體異質性（母系遺傳）</strong></td>
+            <td>卵細胞質內正常與突變葉綠體在細胞分裂時隨機分配</td>
+            <td>不同細胞含正常／缺陷葉綠體比例不同，與核基因顯隱性無關</td>
+            <td><strong>紫茉莉的綠白斑駁葉</strong>（Pierce 7e Ch. 5；Brooker 8e Ch. 5）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="figure-card">
+      <div class="figure-title">圖四 · Campbell 13e Fig. 15.8｜非等顯性斑塊例一：X 染色體隨機去活化造成玳瑁貓橘黑斑</div>
+      <div class="figure-img-wrap" onclick="openLightbox('images/Campbell13e_Fig15-8_x_inactivation_tortoiseshell_cat.jpg','Campbell 13e Fig 15.8 X inactivation and the tortoiseshell cat')">
+        <img src="images/Campbell13e_Fig15-8_x_inactivation_tortoiseshell_cat.jpg" alt="Campbell Biology 13e Figure 15.8 showing random X chromosome inactivation producing orange and black fur patches in a tortoiseshell cat">
+        <span class="zoom-hint">🔍 點擊放大檢視原圖</span>
+      </div>
+      <div class="figure-caption"><strong>看圖重點</strong>：雌性異型合子貓同時帶橘毛與黑毛等位基因，但每個胚胎細胞隨機關閉其中一條 X 染色體，因此單一細胞只表現一種顏色，形成橘黑相間的嵌合斑塊——這不是等顯性。</div>
+      <div class="figure-caption-en">Source: Urry et al., Campbell Biology, 13th ed., Ch. 15, Figure 15.8 (X inactivation and the tortoiseshell cat).</div>
+    </div>
+
+    <div class="figure-card">
+      <div class="figure-title">圖五 · Campbell 13e Fig. 21.7｜非等顯性斑塊例二：轉位子在體細胞跳躍造成花斑玉米</div>
+      <div class="figure-img-wrap" onclick="openLightbox('images/Campbell13e_Fig21-7_mcclintock_transposon_corn.jpg','Campbell 13e Fig 21.7 Barbara McClintock and transposable elements in calico corn')">
+        <img src="images/Campbell13e_Fig21-7_mcclintock_transposon_corn.jpg" alt="Campbell Biology 13e Figure 21.7 showing Barbara McClintock and variegated corn kernels caused by transposable elements">
+        <span class="zoom-hint">🔍 點擊放大檢視原圖</span>
+      </div>
+      <div class="figure-caption"><strong>看圖重點</strong>：麥克林托克（Barbara McClintock）發現花斑玉米粒上的紫斑來自轉位子在發育中跳入或跳出色素基因，使不同細胞的 DNA 序列出現局部差異。真實園藝花卉的斑紋也常與轉位子有關。</div>
+      <div class="figure-caption-en">Source: Urry et al., Campbell Biology, 13th ed., Ch. 21, Figure 21.7 (Barbara McClintock and variegations in corn kernels).</div>
+    </div>
+  </section>
+
+  <!-- Section 4: Original Textbook Quotes -->
+  <section id="sec-sources">
+    <div class="sec-head-row">
+      <h2><span class="sec-num">04</span> 經典教科書原始文獻段落考證</h2>
+      <button class="toggle-en-btn" id="toggleEnBtn" type="button" onclick="toggleEnglish()">精簡：隱藏英文原文</button>
+    </div>
+
+    <div class="source-card">
+      <div class="source-head">
+        <span class="source-book">Campbell Biology 13e</span>
+        <span class="source-loc">Ch. 14 · 孟德爾與基因概念（不完全顯性與共顯性定義）</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">For some genes, however, neither allele is completely dominant, and the F1 hybrids have a phenotype somewhere between those of the two parental varieties. This phenomenon, called incomplete dominance, is seen when red snapdragons are crossed with white snapdragons: All the F1 hybrids have pink flowers (Figure 14.10). This third, intermediate phenotype results from flowers of the heterozygotes having less red pigment than the red homozygotes.</div>
+        <div class="quote-tw">然而對某些基因而言，兩個等位基因都不完全顯性，F₁ 雜種的表現型介於兩種親代品種之間。這種現象稱為<strong>不完全顯性</strong>（incomplete dominance），例如將紅花金魚草與白花金魚草雜交時：所有 F₁ 雜種的花都是粉紅色（圖 14.10）。這第三種中間表現型，是因為<strong>異型合子的花含有的紅色素少於紅色同型合子</strong>。</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">Another variation on dominance relationships between alleles is called codominance; in this variation, the two alleles each affect the phenotype in separate, distinguishable ways... Note that the MN phenotype is not intermediate between the M and N phenotypes, which distinguishes codominance from incomplete dominance. Rather, both M and N phenotypes are exhibited by heterozygotes, since both molecules are present.</div>
+        <div class="quote-tw"><strong>共顯性</strong>是等位基因顯性關係的另一種變體；在共顯性中，<strong>兩個等位基因各自以不同且可辨別的方式影響表現型</strong>……值得注意的是，MN 表現型並非介於 M 和 N 表現型之間，這與不完全顯性不同——<strong>異型合子中兩種分子都存在，因此兩種表現型都表現出來</strong>。</div>
+      </div>
+    </div>
+
+    <div class="source-card">
+      <div class="source-head">
+        <span class="source-book">Pierce Genetics 7e</span>
+        <span class="source-loc">Ch. 5 · 孟德爾原則的延伸與修正（粉紅花為何不是共顯性）</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">In codominance, the phenotype of the heterozygote is not intermediate between the phenotypes of the homozygotes; rather, the heterozygote simultaneously expresses the phenotypes of both homozygotes. An example of codominance is seen in the MN blood types of humans.</div>
+        <div class="quote-tw">在共顯性中，異型合子的表現型不是介於兩個同型合子表現型之間；而是<strong>異型合子同時表現兩個同型合子的表現型</strong>。共顯性的一個例子見於人類的 MN 血型。</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">The flowers would exhibit codominance only if the heterozygote produced both red and white pigments, which then combined to produce a pink phenotype. However, in our example, the heterozygote produces only red pigment. The pink phenotype comes about because the amount of pigment produced by the heterozygote is less than the amount produced by the A1A1 homozygote.</div>
+        <div class="quote-tw"><strong>只有當異型合子同時產生紅色和白色色素、然後兩者結合產生粉紅表現型時，這些花才會表現共顯性。</strong>然而在我們的例子中，異型合子只產生紅色素。粉紅表現型的出現，是因為異型合子產生的色素量少於 A¹A¹ 同型合子產生的量。</div>
+      </div>
+    </div>
+
+    <div class="source-card">
+      <div class="source-head">
+        <span class="source-book">Brooker Genetics 8e</span>
+        <span class="source-loc">Ch. 4 · Conceptual Q12 附錄 B 官方解答（沙毛短角牛層次辨析）</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">It might be called codominance at the “hair level” because one or the other allele is dominant with regard to each individual hair. However, this is not the same as codominance in blood types, in which every cell can express both alleles.</div>
+        <div class="quote-tw">可在「<strong>單根毛</strong>」層次稱為共顯性，因每根毛表現紅或白其中一種；但<strong>這不同於 ABO 血型那種每個細胞都能同時表現兩個等位基因的共顯性</strong>。</div>
+      </div>
+    </div>
+
+    <div class="source-card">
+      <div class="source-head">
+        <span class="source-book">Solomon Biology 11e</span>
+        <span class="source-loc">Ch. 11 · 遺傳的基本原理（沙毛牛馬與兩名詞嚴格定義）</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">Because the reddish and white colors are expressed independently (hair by hair) in the roan heterozygote, scientists sometimes refer to it as a case of codominance. Strictly speaking, the term incomplete dominance refers to instances in which the heterozygote is intermediate in phenotype, and codominance refers to instances in which the heterozygote simultaneously expresses the phenotypes of both types of homozygotes.</div>
+        <div class="quote-tw">由於紅褐色與白色在沙毛色異型合子中是各自獨立表現的（<strong>逐根毛髮表現</strong>），科學家有時將它視為共顯性的例子。嚴格來說，不完全顯性是指異型合子的表現型介於兩種同型合子之間；共顯性則是指異型合子同時表現兩種同型合子的表現型。</div>
+      </div>
+    </div>
+
+    <div class="source-card">
+      <div class="source-head">
+        <span class="source-book">Goldberg Genetics 7e</span>
+        <span class="source-loc">Ch. 2 · 孟德爾定律的延伸（斑紋／點紋小扁豆種皮）</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">A cross between pure-breeding spotted lentils and pure-breeding dotted lentils produces heterozygotes that are both spotted and dotted (Fig. 2.3a)... Because both traits show up equally in the heterozygote’s phenotype, the alleles are termed codominant.</div>
+        <div class="quote-tw">純系斑紋小扁豆與純系點紋小扁豆雜交，會產生<strong>同時有斑紋和點紋的異型合子</strong>（圖 2.3a）……由於兩種性狀在異型合子的表現型中同等地出現，這些等位基因稱為<strong>共顯性</strong>。</div>
+      </div>
+    </div>
+
+    <div class="source-card">
+      <div class="source-head">
+        <span class="source-book">Campbell Biology 13e</span>
+        <span class="source-loc">Ch. 15 &amp; Ch. 21 · 玳瑁貓 X 去活化與花斑玉米轉位子</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">Thus, if a female is heterozygous for a sex-linked trait, about half of her cells will express one allele, while the others will express the alternate allele. Figure 15.8 shows how this mosaicism results in the patchy coloration of a tortoiseshell cat.</div>
+        <div class="quote-tw">因此，如果一位雌性對某個性聯性狀為異型合子，她大約一半的細胞會表現其中一個等位基因，另一半則表現另一個等位基因。圖 15.8 顯示這種<strong>鑲嵌現象</strong>如何造成玳瑁貓的斑塊毛色。</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">The first evidence for wandering DNA segments came from American geneticist Barbara McClintock's breeding experiments with calico corn (maize) in the 1940s and 1950s (Figure 21.7)... The patterns she saw led her to propose that there were genetic elements capable of moving from other locations in the genome into the genes for kernel color, disrupting the genes and changing the kernel color.</div>
+        <div class="quote-tw">關於游走 DNA 片段的第一個證據，來自美國遺傳學家芭芭拉．麥克林托克在 1940 與 1950 年代用<strong>花斑玉米</strong>所做的育種實驗（圖 21.7）……她提出存在著能從基因體其他位置移入玉米粒顏色基因、擾亂這些基因並改變玉米粒顏色的遺傳因子。</div>
+      </div>
+    </div>
+
+    <div class="source-card">
+      <div class="source-head">
+        <span class="source-book">高中必修生物跨版本整合</span>
+        <span class="source-loc">生殖與遺傳 §5（三民／全華／南一／泰宇／翰林／龍騰）</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-tw">有些性狀的異型合子不與任何一種同型合子相同，而呈現兩者之間的表徵，稱為<strong>不完全顯性（incomplete dominance）</strong>，也稱中間型遺傳。金魚草純紅花與純白花雜交，F₁ 為粉紅花；紫茉莉與牽牛花也可呈現相同型式。讓 F₁ 粉紅花自交，F₂ 的紅：粉紅：白為 1：2：1。（註：本來源為高中中文教材整合，無英文原文。）</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Teaching & Boundary -->
+  <section id="sec-teaching">
+    <h2><span class="sec-num">05</span> 高中課堂怎麼說、延伸閱讀與查證邊界</h2>
+
+    <div class="callout">
+      <div class="callout-title">🎯 高中課堂可直接口述的精準說法</div>
+      <p style="margin-bottom:0;"><strong>幫學生抓直覺時</strong>：「紫茉莉紅花 × 白花開粉紅花，是因為紅色素只剩一半，表現出單一中間色，叫不完全顯性（中間型遺傳）。如果我們<strong>假設</strong>有一種受單一基因座控制的花，紅花 × 白花開出紅白斑點、兩種親代顏色各自完整保留，在概念上就像等顯性。」<br><br>
+      <strong>補上嚴謹但書</strong>：「但真實世界看到紅白斑點花，常常不是等顯性，而是轉位子跳躍或體細胞嵌合造成；所以考試與定義上，最沒有爭議的等顯性標準例還是 <strong>ABO 血型的 AB 型（IᴬIᴮ）、MN 血型與鐮刀型血紅素的分子層次</strong>。」</p>
+    </div>
+
+    <h3>延伸閱讀（本站遺傳學專題）</h3>
+    <ul>
+      <li>同一基因在不同觀察層次呈現不同顯隱性：<a href="sickle-cell-dominance.html">鐮刀型貧血顯隱性層次分析（個體、細胞與分子三層次）</a>。</li>
+      <li>體細胞有絲分裂互換如何產生雙生斑鑲嵌體：<a href="mitotic-crossing-over.html">有絲分裂互換與重組：中節位置與雙生斑機率推導</a>。</li>
+      <li>花色變動若不是基因型差異，而是環境因子：<a href="environment-phenotype-vs-gene-regulation.html">環境影響表現型＝基因調控嗎？（繡球花、喜馬拉雅兔與雪靴兔）</a>。</li>
+      <li>ABO 血型複等位基因與紅血球表面抗原機制：<a href="abo-transfusion-self-tolerance.html">ABO 血型輸血、自體耐受與為何本來就有 A 抗原？</a>。</li>
+    </ul>
+
+    <div class="boundary">
+      <div class="callout-title">📌 本機資料庫（Vault）與外部常識查證邊界聲明</div>
+      <p style="margin-bottom:0;"><strong>本機 Vault 查有</strong>：不完全顯性與共顯性定義、粉紅花為何非共顯性、沙毛短角牛的毛髮層次辨析、小扁豆種皮共顯性正例，以及玳瑁貓 X 去活化與花斑玉米轉位子，皆已由 <code>400_Knowledge/_原文書翻譯/</code> 多部正典逐字核對。<br>
+      <strong>外部常識補充（本機 Vault 查無）</strong>：網路或坊間偶見以「紅白山茶花雜交開紅白斑點花」作為等顯性案例，但遍查本機知識庫所有普生與遺傳學原文書譯本，<strong>均無任何正典教科書將山茶花列為等顯性實例</strong>；園藝斑紋山茶花實務上多涉及轉位子、芽變嵌合體或病毒斑駁，正式講義與命題建議改採上述正典案例。</p>
+    </div>
+  </section>
+
+  <footer>
+    Bio-Wiki 概念考證庫 · 繁體中文與審定名詞遵循臺灣教育部規範 · 原文書與圖片引自 Ze-Agent Vault 正式譯本
+  </footer>
+</main>
+
+<!-- Reading Outpost Bottom Bar & Script -->
+<button class="ro-bottom-toc" type="button" onclick="roOpenDrawer('roTocDrawer')">📑 本篇段落導覽</button>
+<a class="ro-up-btn" href="#top" aria-label="回到頂部" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑</a>
+
+<script>
+  function roToggleTheme() {
+    var root = document.documentElement;
+    var current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    var next = current === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('biowiki-theme', next); } catch (e) {}
+    roUpdateThemeBtn();
+  }
+  function roUpdateThemeBtn() {
+    var btn = document.getElementById('roThemeBtn');
+    if (!btn) return;
+    var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    btn.innerHTML = isLight ? '🌙 深色' : '☀️ 亮色';
+    btn.setAttribute('aria-label', isLight ? '切換為深色閱讀模式' : '切換為亮色閱讀模式');
+  }
+  roUpdateThemeBtn();
+  function roOpenDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.add('open');
+  }
+  function roCloseDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.remove('open');
+  }
+  function openLightbox(src, alt) {
+    var lb = document.getElementById('roLightbox');
+    var img = document.getElementById('roLightboxImg');
+    if (lb && img) {
+      img.src = src;
+      img.alt = alt || '';
+      lb.classList.add('open');
+    }
+  }
+  function toggleEnglish() {
+    document.body.classList.toggle('hide-en');
+    var btn = document.getElementById('toggleEnBtn');
+    if (btn) {
+      btn.textContent = document.body.classList.contains('hide-en')
+        ? '完整：顯示英文原文'
+        : '精簡：隱藏英文原文';
+    }
+  }
+  (function initReadingOutpostShell() {
+    var tocList = document.getElementById('roTocList');
+    var headings = document.querySelectorAll('h2');
+    if (tocList && headings.length) {
+      headings.forEach(function(h, idx) {
+        if (!h.id) h.id = 'ro-sec-' + (idx + 1);
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent.trim();
+        tocList.appendChild(a);
+      });
+    }
+    document.querySelectorAll('table').forEach(function(table) {
+      var headers = Array.from(table.querySelectorAll('thead th, tr:first-child th')).map(function(th) {
+        return th.innerText.trim().replace(/[\r\n\t ]+/g, ' ');
+      });
+      if (!headers.length) return;
+      table.classList.add('ro-resp-table');
+      table.querySelectorAll('tr').forEach(function(tr) {
+        if (tr.querySelector('th')) return;
+        Array.from(tr.children).forEach(function(td, idx) {
+          if (td.tagName === 'TD' && !td.getAttribute('data-label') && headers[idx]) {
+            td.setAttribute('data-label', headers[idx]);
+          }
+        });
+      });
+    });
+    document.querySelectorAll('main img').forEach(function(img) {
+      img.addEventListener('click', function() {
+        openLightbox(img.src, img.alt);
+      });
+    });
+  })();
+</script>
+<script src="site-nav.js"></script>
+</body>
+</html>
