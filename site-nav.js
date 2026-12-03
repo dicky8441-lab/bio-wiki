@@ -258,6 +258,12 @@
       shortName: '演化與多樣性',
       items: [
         {
+          href: 'evolution-definition-and-luca-evidence.html',
+          title: '演化定義與共祖證據：微演化、當代種化實證與 LUCA 網狀樹根邊界',
+          tag: '定義與共祖',
+          keywords: '演化定義 微演化 microevolution 巨演化 macroevolution 種化 speciation 個體不演化 族群演化 馴化 acclimatization 適應 adaptation 加拉巴哥中地雀 皂莓蟲 MRSA 婆羅門參 Big Bird 蘋果蛆蠅 共同祖先 LUCA 通用遺傳密碼 L-型胺基酸 Pax6 eyeless 過渡化石 Tiktaalik 內在一致性 水平基因轉移 HGT 纏結的生命網 tangled web of life 生命起源 abiogenesis Campbell Freeman Futuyma'
+        },
+        {
           href: 'evolution-history-and-theory-status.html',
           title: '演化論奠基科學史與理論定位：居維葉災變說與「事實 vs. 理論」之辨',
           tag: '演化科學史',

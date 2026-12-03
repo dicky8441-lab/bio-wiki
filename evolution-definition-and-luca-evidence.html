@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>演化定義與共祖證據：微演化、當代種化實證與 LUCA 網狀樹根邊界｜Bio-Wiki</title>
+<style>
+  :root {
+    --bg-primary: #181614;
+    --bg-pillbar: #24201c;
+    --bg-card: #211e1a;
+    --bg-quote: #26221e;
+    --bg-tag: #2d2823;
+    --text-primary: #f6f1ea;
+    --text-body: #ddd5ca;
+    --text-secondary: #bfb5a8;
+    --text-muted: #9a8e80;
+    --primary: #5bc0eb;
+    --primary-light: rgba(91, 192, 235, 0.12);
+    --primary-border: rgba(91, 192, 235, 0.32);
+    --accent: #f4c44e;
+    --accent-light: rgba(244, 196, 78, 0.12);
+    --border-color: rgba(246, 241, 234, 0.09);
+    --border-strong: rgba(246, 241, 234, 0.16);
+    --taupe-fab: rgba(104, 91, 78, 0.94);
+    --radius: 16px;
+    --radius-sm: 12px;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+  }
+
+  body {
+    font-family: "Noto Sans TC", "PingFang TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-body);
+    font-size: 18px;
+    line-height: 1.78;
+    padding: 0 0 96px 0;
+    -webkit-font-smoothing: antialiased;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .ro-header-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 12px 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(180deg, var(--bg-primary) 70%, rgba(24, 22, 20, 0));
+  }
+
+  .ro-pillbar {
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+
+  .ro-brand-group {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+
+  .ro-menu-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #181614;
+    border: none;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .ro-menu-circle span {
+    display: block;
+    width: 16px;
+    height: 2.2px;
+    background: #181614;
+    border-radius: 2px;
+  }
+
+  .ro-brand-link {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    min-width: 0;
+  }
+
+  .ro-brand-zh {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-brand-en {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+
+  .ro-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .ro-theme-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    transition: transform 0.15s ease;
+  }
+
+  .ro-theme-btn:active {
+    transform: scale(0.96);
+  }
+
+  .ro-cta-pill {
+    appearance: none;
+    background: var(--accent);
+    color: #1c1814;
+    border: none;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .container {
+    max-width: 700px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 22px 0;
+  }
+
+  header.hero {
+    text-align: left;
+    margin-bottom: 32px;
+    padding: 4px 0 20px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .badge-bar {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .badge {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--bg-tag);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+  }
+
+  .badge-primary {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: var(--primary-border);
+  }
+
+  .badge-accent {
+    background: var(--accent-light);
+    color: var(--accent);
+    border-color: rgba(244, 196, 78, 0.32);
+  }
+
+  h1 {
+    font-size: clamp(26px, 6.2vw, 34px);
+    line-height: 1.38;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.015em;
+    margin: 6px 0 14px;
+    text-align: left;
+  }
+
+  .subtitle {
+    font-size: 17px;
+    line-height: 1.68;
+    color: var(--text-muted);
+    margin: 0;
+    text-align: left;
+  }
+
+  section {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin-bottom: 42px;
+    scroll-margin-top: 84px;
+  }
+
+  h2 {
+    font-size: clamp(22px, 5.2vw, 27px);
+    line-height: 1.45;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 44px 0 18px;
+    padding: 0 0 10px 0;
+    border-bottom: 1px solid var(--border-color);
+    display: block;
+  }
+
+  h2 .sec-num {
+    color: var(--accent);
+    margin-right: 6px;
+    font-weight: 800;
+  }
+
+  h3 {
+    font-size: 20px;
+    line-height: 1.5;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 30px 0 12px;
+  }
+
+  p {
+    font-size: 18px;
+    line-height: 1.78;
+    color: var(--text-body);
+    margin-bottom: 18px;
+  }
+
+  ul, ol {
+    margin: 0 0 22px 24px;
+    color: var(--text-body);
+  }
+
+  li {
+    font-size: 18px;
+    line-height: 1.75;
+    margin-bottom: 10px;
+    color: var(--text-body);
+  }
+
+  strong, b {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.9em;
+    background: var(--bg-tag);
+    color: var(--accent);
+    padding: 2px 6px;
+    border-radius: 6px;
+  }
+
+  main a:not(.ro-cta-pill):not(.ro-brand-link) {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  .tldr-card, .source-card, .callout, .callout-warn, .boundary, .glossary-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 20px 20px;
+    margin: 20px 0;
+  }
+
+  .tldr-card {
+    border-left: 4px solid var(--accent);
+  }
+
+  .callout {
+    border-left: 4px solid var(--primary);
+  }
+
+  .callout-warn {
+    border-left: 4px solid var(--accent);
+  }
+
+  .boundary {
+    border-left: 4px solid var(--text-muted);
+  }
+
+  .tldr-label, .callout-title, .source-book {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .glossary-item {
+    padding-bottom: 14px;
+    margin-bottom: 14px;
+    border-bottom: 1px dashed var(--border-color);
+  }
+
+  .glossary-item:last-child {
+    padding-bottom: 0;
+    margin-bottom: 0;
+    border-bottom: none;
+  }
+
+  .glossary-term {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 6px;
+  }
+
+  .source-header {
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .source-loc {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  .quote-block {
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed var(--border-color);
+  }
+
+  .quote-block:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .quote-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .quote-en {
+    background: var(--bg-quote);
+    border-left: 3px solid var(--primary);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 15px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin: 10px 0 12px;
+    word-break: break-word;
+  }
+
+  body.hide-en .quote-en {
+    display: none;
+  }
+
+  .quote-tw {
+    font-size: 17.5px;
+    line-height: 1.78;
+    color: var(--text-body);
+  }
+
+  .quote-tw strong {
+    color: var(--accent);
+    background: rgba(244, 196, 78, 0.10);
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+
+  .toggle-en-btn {
+    appearance: none;
+    background: var(--bg-tag);
+    color: var(--accent);
+    border: 1px solid rgba(244, 196, 78, 0.35);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+
+  .figure-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 24px 0;
+  }
+
+  .figure-title {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    padding: 12px 16px 4px;
+  }
+
+  .figure-img-wrap {
+    padding: 14px;
+    background: #f8fafc;
+    cursor: zoom-in;
+  }
+
+  main img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    background: #ffffff;
+    padding: 8px;
+    margin: 0 auto;
+    cursor: zoom-in;
+  }
+
+  .zoom-hint {
+    display: block;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    padding: 6px 4px 0;
+  }
+
+  .figure-caption {
+    font-size: 15px;
+    line-height: 1.68;
+    color: var(--text-secondary);
+    padding: 10px 16px 8px;
+  }
+
+  .figure-caption ul {
+    margin: 8px 0 6px 20px;
+    color: var(--text-secondary);
+  }
+
+  .figure-caption li {
+    font-size: 15px;
+    line-height: 1.66;
+    margin-bottom: 6px;
+    color: var(--text-secondary);
+  }
+
+  .figure-caption-en {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    font-style: italic;
+    padding: 0 16px 14px;
+  }
+
+  .table-wrap {
+    width: 100%;
+    margin: 18px 0 26px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0 24px;
+    font-size: 16px;
+  }
+
+  th, td {
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+    vertical-align: top;
+    color: var(--text-body);
+  }
+
+  th {
+    background: var(--bg-pillbar);
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  tr.highlight-tr td {
+    background: rgba(244, 196, 78, 0.12);
+    color: var(--text-primary);
+  }
+
+  @media (max-width: 680px) {
+    table.ro-resp-table,
+    table.ro-resp-table thead,
+    table.ro-resp-table tbody,
+    table.ro-resp-table th,
+    table.ro-resp-table td,
+    table.ro-resp-table tr {
+      display: block;
+      width: 100%;
+    }
+
+    table.ro-resp-table thead {
+      display: none;
+    }
+
+    table.ro-resp-table tr {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    table.ro-resp-table td {
+      border: none;
+      border-bottom: 1px dashed var(--border-color);
+      padding: 8px 0;
+      text-align: left !important;
+    }
+
+    table.ro-resp-table td:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    table.ro-resp-table td:first-child {
+      padding-top: 0;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    table.ro-resp-table td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+  }
+
+  .ro-bottom-toc {
+    position: fixed;
+    left: 16px;
+    bottom: 20px;
+    z-index: 95;
+    background: var(--taupe-fab);
+    color: #f6f1ea;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 9px 15px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    max-width: calc(100vw - 88px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-up-btn {
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    z-index: 95;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--taupe-fab);
+    color: #f6f1ea;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    text-decoration: none !important;
+  }
+
+  .ro-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 200;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .ro-drawer-backdrop.open {
+    display: flex;
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-backdrop {
+      align-items: center;
+      padding: 24px;
+    }
+  }
+
+  .ro-drawer-panel {
+    width: 100%;
+    max-width: 500px;
+    max-height: 78vh;
+    overflow-y: auto;
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-strong);
+    border-radius: 20px 20px 0 0;
+    padding: 18px 18px 28px;
+    box-shadow: var(--shadow);
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-panel {
+      border-radius: 18px;
+    }
+  }
+
+  .ro-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .ro-drawer-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .ro-drawer-close {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+
+  .ro-drawer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ro-drawer-list a {
+    display: block;
+    text-decoration: none !important;
+    color: var(--text-body) !important;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .ro-drawer-list a.active {
+    color: #181614 !important;
+    background: var(--accent);
+    border-color: var(--accent);
+    font-weight: 800;
+  }
+
+  .ro-lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 300;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    cursor: zoom-out;
+  }
+
+  .ro-lightbox.open {
+    display: flex;
+  }
+
+  .ro-lightbox img {
+    max-width: 100%;
+    max-height: 92vh;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 8px;
+  }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+
+  html[data-theme="light"] {
+    --bg-primary: #fbf8f4;
+    --bg-pillbar: #f0ece3;
+    --bg-card: #ffffff;
+    --bg-quote: #f6f2ea;
+    --bg-tag: #eee8dd;
+    --text-primary: #2f2820;
+    --text-body: #4a3f35;
+    --text-secondary: #5e5043;
+    --text-muted: #756656;
+    --primary: #1b9dce;
+    --primary-light: rgba(27, 157, 206, 0.12);
+    --primary-border: rgba(27, 157, 206, 0.35);
+    --accent: #b86b11;
+    --accent-light: rgba(244, 196, 78, 0.22);
+    --border-color: rgba(74, 63, 53, 0.12);
+    --border-strong: rgba(74, 63, 53, 0.22);
+    --taupe-fab: rgba(105, 90, 74, 0.94);
+    --shadow: 0 4px 18px rgba(47, 40, 32, 0.08);
+    color-scheme: light;
+  }
+
+  html[data-theme="light"] .ro-header-wrap {
+    background: linear-gradient(180deg, #fbf8f4 70%, rgba(251, 248, 244, 0));
+  }
+
+  html[data-theme="light"] .ro-menu-circle {
+    background: #67c3eb;
+    color: #1f1a15;
+  }
+
+  html[data-theme="light"] .ro-cta-pill {
+    background: #f6c84c;
+    color: #2f2820;
+  }
+
+  html[data-theme="light"] .ro-bottom-toc,
+  html[data-theme="light"] .ro-up-btn {
+    color: #ffffff;
+  }
+
+  html[data-theme="light"] .ro-drawer-list a.active {
+    background: #f6c84c;
+    border-color: #e0b034;
+    color: #2f2820 !important;
+  }
+
+  html[data-theme="light"] .quote-tw strong {
+    color: #8c4d06;
+    background: rgba(246, 200, 76, 0.28);
+  }
+</style>
+<script>
+  (function() {
+    try {
+      var saved = localStorage.getItem('biowiki-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<!-- Reading Outpost Dark Style Shell -->
+<div class="ro-header-wrap" id="top">
+  <div class="ro-pillbar">
+    <div class="ro-brand-group">
+      <button class="ro-menu-circle" type="button" aria-label="開啟專題選單" onclick="roOpenDrawer('roSiteDrawer')">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="ro-brand-link" href="index.html">
+        <span class="ro-brand-zh">400X 的日常切片</span>
+        <span class="ro-brand-en">BIO-WIKI EVIDENCE</span>
+      </a>
+    </div>
+    <div class="ro-top-actions">
+      <button class="ro-theme-btn" id="roThemeBtn" type="button" onclick="roToggleTheme()">☀️ 亮色</button>
+      <button class="ro-cta-pill" type="button" onclick="roOpenDrawer('roSiteDrawer')">專題目錄</button>
+    </div>
+  </div>
+</div>
+
+<!-- Site-Wide Topics Drawer -->
+<div class="ro-drawer-backdrop" id="roSiteDrawer" onclick="if(event.target===this)roCloseDrawer('roSiteDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📚 Bio-Wiki 全站專題</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roSiteDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list">
+      <a href="index.html">🏠 首頁：主題分類總覽</a>
+      <a href="evolution-history-and-theory-status.html">演化論奠基科學史與理論定位</a>
+      <a href="evolution-definition-and-luca-evidence.html" class="active">演化定義與共祖證據</a>
+      <a href="endosymbiosis.html">內共生假說的宿主是原核還是真核？</a>
+    </div>
+  </div>
+</div>
+
+<!-- In-Page TOC Drawer -->
+<div class="ro-drawer-backdrop" id="roTocDrawer" onclick="if(event.target===this)roCloseDrawer('roTocDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📑 本篇段落導覽</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roTocDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list" id="roTocList" onclick="roCloseDrawer('roTocDrawer')"></div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="ro-lightbox" id="roLightbox" onclick="this.classList.remove('open')">
+  <img id="roLightboxImg" src="" alt="">
+</div>
+
+<main class="container">
+
+  <header class="hero">
+    <div class="badge-bar">
+      <span class="badge badge-accent">高中易讀版 · 演化定義與共祖考證</span>
+      <span class="badge badge-primary">演化與生物多樣性</span>
+      <span class="badge">3 部正典＋高中 6 版 · 4 張原書圖解</span>
+    </div>
+    <h1>演化定義與共祖證據：微演化、當代種化實證與 LUCA 網狀樹根邊界</h1>
+    <p class="subtitle">演化的嚴格定義究竟是什麼？物種真的會隨時間演化、我們看得到嗎？地球上所有現生生物真的可以追溯到共同祖先（LUCA）嗎？從族群等位基因頻率改變、當代直擊種化，到通用遺傳密碼、L-型胺基酸鎖定與「纏結的生命網」邊界一次釐清。</p>
+  </header>
+
+  <section class="tldr-card">
+    <div class="tldr-label">⚡ 一句話核心結論</div>
+    <p><strong>演化在最小尺度的嚴格定義是「族群中等位基因頻率隨世代改變（微演化）」——個體不會演化，是族群在演化——並透過「種化（生殖隔離）」銜接至物種層級以上的「累世修飾（巨演化）」。無論族群演化或新物種形成皆已在當代直接觀測；而「所有現生已知生物源自約 37–40 億年前的共同祖先（LUCA）」獲多線獨立證據支持，但同時須留意三個科學邊界：LUCA 是祖先細胞族群、早期頻繁的水平基因轉移使樹基呈現「纏結的生命網」，且共祖演化與生命起源分屬獨立問題。</strong></p>
+  </section>
+
+  <!-- Section 1 -->
+  <section id="sec-definition">
+    <h2><span class="sec-num">01</span> 演化的嚴格定義：微演化、種化與巨演化如何銜接？</h2>
+    <p>許多對演化的困惑，源自把它想像成「一隻動物在一生中變強」或「某物種突然變身成另一種物種」。現代演化生物學用三個相互銜接的尺度，把演化的定義界定得非常清楚：</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>尺度</th>
+            <th>正式定義</th>
+            <th>發生單位</th>
+            <th>主要機制與關鍵銜接</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="highlight-tr">
+            <td><strong>微演化<br>(Microevolution)</strong></td>
+            <td>族群中的<strong>等位基因頻率隨世代改變</strong></td>
+            <td><strong>族群</strong>（絕非個體）</td>
+            <td>天擇（唯一持續導向適應）、遺傳漂變、基因流、生殖細胞突變</td>
+          </tr>
+          <tr>
+            <td><strong>種化<br>(Speciation)</strong></td>
+            <td>一個物種因生殖隔離分裂成兩個物種</td>
+            <td>族群間的基因流中斷</td>
+            <td><strong>微演化與巨演化之間的概念橋梁</strong>（Campbell 13e Ch. 24）：異域／同域分化、多倍體化、棲地與行為隔離</td>
+          </tr>
+          <tr>
+            <td><strong>巨演化<br>(Macroevolution)</strong></td>
+            <td><strong>累世修飾（descent with modification）</strong>：物種層級以上的廣泛演化型態</td>
+            <td>物種以上高階類群</td>
+            <td>一連串種化事件與微演化機制在漫長地質時間中的持續累積</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout-warn">
+      <div class="callout-title">⚠️ 關鍵鐵律：天擇作用於個體，但演化只發生在族群</div>
+      <p style="margin-bottom:0;"><strong>Campbell 13e Ch. 22 &amp; Ch. 23</strong>、<strong>Freeman 8e Ch. 22</strong> 與 <strong>Futuyma 5e Ch. 1</strong> 反覆強調：單一個體在一生中的生理調整（例如登高山後紅血球增加）稱為<strong>馴化（acclimatization）</strong>，不會改變 DNA 序列，不是演化；只有當不同個體因遺傳差異而有不同存活與繁殖率，導致<strong>下一代族群中的等位基因頻率改變</strong>，才稱為演化。</p>
+    </div>
+  </section>
+
+  <!-- Section 2 -->
+  <section id="sec-observed">
+    <h2><span class="sec-num">02</span> 物種真的會隨時間演化嗎？人類有生之年直接觀測到的實證</h2>
+    <p>演化絕非只能靠遠古化石間接推論。在過去數十年間，生物學家不僅直接測量到族群性狀的快速演化，也直擊了生殖隔離與新物種形成：</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>案例</th>
+            <th>觀測時間尺度</th>
+            <th>直接觀測到的演化現象（出處）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>加拉巴哥中地雀<br>(<em>Geospiza fortis</em>)</strong></td>
+            <td><strong>1 個世代</strong>（1977 → 1978）</td>
+            <td>1977 年乾旱淘汰小喙個體（84% 死亡）後，1978 年下一代平均喙深由約 8.9 mm 增至 9.7 mm；1983 年豪雨後小種子回升，小喙又反獲優勢（Campbell 13e Ch. 23；Freeman 8e Ch. 22）。</td>
+          </tr>
+          <tr>
+            <td><strong>皂莓蟲口器長度<br>(<em>Jadera haematoloma</em>)</strong></td>
+            <td><strong>35 年</strong></td>
+            <td>佛羅里達改食外來淺種子金雨樹的族群，喙長在 35 年內顯著短於取食原生深種子氣球藤的族群（Campbell 13e Ch. 22）。</td>
+          </tr>
+          <tr>
+            <td><strong>抗藥性病原體<br>(MRSA / 結核菌 / 新冠)</strong></td>
+            <td><strong>數個月至 2 年</strong></td>
+            <td>甲氧苯青黴素 1959 年引入、1961 年即見 MRSA（Campbell 13e Ch. 22）；單一肺結核病人體內 10 個月即因 <em>rpoB</em> 單點突變演化出抗 rifampin 菌株（Freeman 8e Ch. 22）；SARS-CoV-2 兩年內連續天擇替代為 Alpha → Delta → Omicron（Futuyma 5e Ch. 1）。</td>
+          </tr>
+          <tr class="highlight-tr">
+            <td><strong>婆羅門參異源多倍體<br>(<em>Tragopogon</em>)</strong></td>
+            <td><strong>數十年（1950 年代起）</strong></td>
+            <td>歐洲二倍體物種（2<em>n</em> = 12）引入北美後，野外直接記錄到雜交加倍形成的可孕新種（2<em>n</em> = 24）；1850 年以來野外已記錄至少 5 種多倍體植物新種（Campbell 13e Ch. 24）。</td>
+          </tr>
+          <tr class="highlight-tr">
+            <td><strong>加拉巴哥雜交新譜系<br>「Big Bird」</strong></td>
+            <td><strong>3 個世代</strong></td>
+            <td>2018 年研究記錄到大仙人掌地雀與中地雀雜交後代，在短短 3 代內便開始與兩個親種產生生殖隔離（Campbell 13e Ch. 24；Freeman 8e Ch. 22）。</td>
+          </tr>
+          <tr>
+            <td><strong>北美蘋果蛆蠅<br>(<em>Rhagoletis pomonella</em>)</strong></td>
+            <td><strong>約 200 年</strong></td>
+            <td>部分族群從原生山楂轉移至外來蘋果樹，因寄主成熟期不同且在寄主上交配，已演化出棲地與時間隔離，正處於同域種化進程（Campbell 13e Ch. 24；Futuyma 5e Ch. 21）。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="figure-card">
+      <div class="figure-title">圖一 · Campbell 13e Fig. 23.2｜單一世代內直接量測到的天擇微演化：加拉巴哥中地雀喙深變化</div>
+      <div class="figure-img-wrap" onclick="openLightbox('images/Campbell13e_Fig23-2_finch_beak_depth_selection.jpg','Campbell 13e Fig 23.2 Evidence of selection by food source in medium ground finches')">
+        <img src="images/Campbell13e_Fig23-2_finch_beak_depth_selection.jpg" alt="Campbell Biology 13e Figure 23.2 bar chart showing adult medium ground finch average beak depth increasing from 1976 to 1978 after the 1977 drought">
+        <span class="zoom-hint">🔍 點擊放大檢視原圖</span>
+      </div>
+      <div class="figure-caption"><strong>看圖重點</strong>：1977 年乾旱使大而硬的種子成為主要食物，大喙雀鳥存活率顯著較高。每隻雀鳥本身的喙並未變大，但 1978 年下一代成鳥的平均喙深從約 8.9 mm 上升到 9.7 mm——這就是「個體不演化、族群在演化」最簡潔的定量實證。</div>
+      <div class="figure-caption-en">Source: Urry et al., Campbell Biology, 13th ed., Ch. 23, Figure 23.2 (Evidence of selection by food source).</div>
+    </div>
+  </section>
+
+  <!-- Section 3 -->
+  <section id="sec-luca">
+    <h2><span class="sec-num">03</span> 真的可以追溯到共祖（LUCA）嗎？四大獨立證據與三個科學邊界</h2>
+    <p>我們憑什麼說地球上所有現生生物都能追溯到約 <strong>40 億至 37 億年前</strong>的最後共同祖先（<strong>LUCA</strong>，Last Universal Common Ancestor）？關鍵在於四條彼此獨立的證據線匯聚出高度一致的結果（Freeman 8e Ch. 22 稱為<strong>內在一致性，internal consistency</strong>）：</p>
+
+    <ul>
+      <li><strong>① 幾乎通用的遺傳密碼與「L-型胺基酸」歷史鎖定</strong>（Campbell 13e Ch. 22；Futuyma 5e Ch. 2 Box 2.3）：地球上所有細胞生物幾乎共用同一套密碼子表、皆以 DNA 儲存資訊、以核糖體轉譯並以 ATP 供能；更關鍵的是，所有生物的蛋白質都<strong>只用左旋（L-型）胺基酸</strong>，即使化學上右旋（D-型）同樣可行。這種「沒有化學必然性、卻全地球一致」的特徵，只能由共同繼承解釋。</li>
+      <li><strong>② 跨動物門的深層發育基因同源</strong>（Futuyma 5e Ch. 2 Fig. 2.1）：將小鼠控制眼睛發育的 <em>Pax6</em> 基因插入果蠅，竟然能誘導果蠅在腿部或觸角長出果蠅的複眼，證明昆蟲與哺乳類繼承了同一套古老的發育調控開關。</li>
+      <li><strong>③ 巢式同源與「不完美設計」</strong>（Campbell 13e Ch. 22；Futuyma 5e Ch. 2）：哺乳類前肢骨骼配置、脊椎動物胚胎咽弓、鯨的骨盆痕跡骨呈現層層包覆的巢式分布；生物體內充滿拿祖先舊構造改造的歷史遺留（如哺乳類中耳骨來自爬蟲類顎骨、人類咽部食物與氣管交叉、視網膜盲點）。</li>
+      <li><strong>④ 過渡化石序列與分子樹高度吻合</strong>（Freeman 8e Ch. 22）：魚類到四足類過渡化石（<em>Eusthenopteron</em> → <em>Tiktaalik</em> → <em>Acanthostega</em>）與鯨豚入海化石，其地層相對年代、放射性絕對年代、形態樹與現生 DNA 序列樹全部一致。</li>
+    </ul>
+
+    <div class="figure-card">
+      <div class="figure-title">圖二 · Futuyma Evolution 5e Fig. 2.1｜跨動物門的深層遺傳同源：小鼠 <em>Pax6</em> 基因可誘導果蠅長出眼睛</div>
+      <div class="figure-img-wrap" onclick="openLightbox('images/Futuyma5e_Fig2-1_eyeless_pax6_deep_homology.png','Futuyma Evolution 5e Fig 2.1 Deep genetic similarity fly eyeless and mouse Pax6 gene')">
+        <img src="images/Futuyma5e_Fig2-1_eyeless_pax6_deep_homology.png" alt="Futuyma Evolution 5e Figure 2.1 showing ectopic eyes induced in fruit flies by inserting fly eyeless gene or mouse Pax6 gene">
+        <span class="zoom-hint">🔍 點擊放大檢視原圖</span>
+      </div>
+      <div class="figure-caption"><strong>看圖重點</strong>：即使昆蟲複眼與哺乳類相機眼在解剖構造上差異極大，將小鼠的 <em>Pax6</em> 基因表現於果蠅腿部區域（右圖 B），仍可啟動果蠅的造眼基因網路並長出額外眼睛，呈現極深層的共同祖先基因調控同源。</div>
+      <div class="figure-caption-en">Source: Futuyma &amp; Kirkpatrick, Evolution, 5th ed., Ch. 2, Figure 2.1 (Evidence of deep genetic similarity between very distantly related species).</div>
+    </div>
+
+    <div class="figure-card">
+      <div class="figure-title">圖三 · Freeman 8e Fig. 22.4｜依地質年代排列的四足動物過渡化石序列（從肉鰭魚到登陸四足類）</div>
+      <div class="figure-img-wrap" onclick="openLightbox('images/Freeman8e_Fig22-4_tetrapod_transitional_fossils.png','Freeman 8e Fig 22.4 Transitional fossils from lobe-finned fish to tetrapods')">
+        <img src="images/Freeman8e_Fig22-4_tetrapod_transitional_fossils.png" alt="Freeman Biological Science 8e Figure 22.4 illustrating transitional fossils from Eusthenopteron through Tiktaalik to Acanthostega and Tulerpeton">
+        <span class="zoom-hint">🔍 點擊放大檢視原圖</span>
+      </div>
+      <div class="figure-caption"><strong>看圖重點</strong>：從 <em>Eusthenopteron</em>、<em>Tiktaalik</em> 到 <em>Acanthostega</em>，清楚呈現鰭骨逐步轉變為四足附肢與指骨的年代序列。但 Freeman 8e 也特別提醒：個別過渡化石不一定是後來物種的直系祖先，而是代表該演化階段的近親支系。</div>
+      <div class="figure-caption-en">Source: Freeman et al., Biological Science, 8th ed., Ch. 22, Figure 22.4 (Transitional features in the fossil record).</div>
+    </div>
+
+    <h3>但「追溯到共祖」必須說清楚的 3 個科學邊界</h3>
+    <div class="callout">
+      <div class="callout-title">🔬 邊界一：LUCA 是「祖先細胞族群」，不代表當時地球上只有一個細胞</div>
+      <p style="margin-bottom:0;"><strong>Campbell 13e Ch. 26（圖 26.23）</strong>在生命樹最左側基部標示的是複數的「<strong>祖先細胞族群（ancestral cell populations）</strong>」；<strong>Futuyma 5e Ch. 2</strong> 也精確界定 LUCA 是「所有<strong>現生已知生物</strong>」最後匯聚的共同祖先節點——當時地球上很可能還存在其他早期生命譜系，只是後來滅絕、並未留下現生後代。</p>
+    </div>
+    <div class="callout">
+      <div class="callout-title">🕸️ 邊界二：生命樹最根部不是一根乾淨的樹幹，而是「纏結的生命網（tangled web of life）」</div>
+      <p style="margin-bottom:0;"><strong>Campbell 13e Ch. 26</strong> 與 <strong>Futuyma 5e Ch. 2</strong> 皆指出，早期原核生物之間發生極頻繁的<strong>水平基因轉移（HGT）</strong>（研究估計 181 個原核基因體中平均高達 80% 基因曾水平移動），加上真核生物透過內共生併吞粒線體與葉綠體，因此生命史最根部更像一張交織的網，而非單純的二分岔樹幹。</p>
+    </div>
+    <div class="callout">
+      <div class="callout-title">🧪 邊界三：「追溯到共祖」≠「已經解開生命起源（abiogenesis）」</div>
+      <p style="margin-bottom:0;"><strong>Futuyma 5e Ch. 21</strong> 明確劃出這條界線：演化生物學研究的是「生命出現之後如何分支演變」。即使科學家仍在探索非生命物質如何形成第一個原始細胞，這並不影響我們以壓倒性證據確認所有現生生物共享共同祖先。</p>
+    </div>
+
+    <div class="figure-card">
+      <div class="figure-title">圖四 · Campbell 13e Fig. 26.23｜「纏結的生命網」：從祖先細胞族群、水平基因轉移到內共生</div>
+      <div class="figure-img-wrap" onclick="openLightbox('images/Campbell13e_Fig26-23_tangled_web_of_life.jpg','Campbell 13e Fig 26.23 A tangled web of life showing ancestral cell populations and horizontal gene transfer')">
+        <img src="images/Campbell13e_Fig26-23_tangled_web_of_life.jpg" alt="Campbell Biology 13e Figure 26.23 showing a tangled web of life starting from ancestral cell populations with horizontal gene transfer and endosymbiosis">
+        <span class="zoom-hint">🔍 點擊放大檢視原圖</span>
+      </div>
+      <div class="figure-caption"><strong>看圖重點</strong>：注意圖最左側的基部寫的是「<strong>祖先細胞族群（Ancestral cell populations）</strong>」，向右穿過頻繁水平基因轉移交織成的網，中段並有代表粒線體與葉綠體的內共生橫向箭頭指向真核域。它提醒我們：生命樹是極有用的核心模型，但早期演化基部更為交錯複雜。</div>
+      <div class="figure-caption-en">Source: Urry et al., Campbell Biology, 13th ed., Ch. 26, Figure 26.23 (A tangled web of life).</div>
+    </div>
+  </section>
+
+  <!-- Section 4: Primary Sources -->
+  <section id="sec-sources">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+      <h2 style="margin-bottom:0;border:none;padding:0;"><span class="sec-num">04</span> 經典教科書原文考證（中英對照）</h2>
+      <button class="toggle-en-btn" id="toggleEnBtn" type="button" onclick="toggleEnglish()">精簡：隱藏英文原文</button>
+    </div>
+    <p style="margin-top:12px;">以下段落直接回溯自本機知識庫（Vault）各部正式譯本，英文原文逐字保留，中文標亮關鍵概念。</p>
+
+    <div class="source-card">
+      <div class="source-head">
+        <span class="source-book">Campbell Biology 13e</span>
+        <span class="source-loc">Ch. 22, Ch. 23 &amp; Ch. 24 · 個體不演化、微演化定義與種化橋梁</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">One subtle but important point is that although natural selection occurs through interactions between individual organisms and their environment, individuals do not evolve. Rather, it is the population that evolves over time.</div>
+        <div class="quote-tw">有一個微妙但重要的點：雖然天擇通過個體與環境的互動發生，但<strong>演化的並不是個體，而是族群隨時間的改變</strong>。</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">Focusing on evolutionary change in populations, we can recognize one definition of evolution on its smallest scale, called microevolution, as a change in allele frequencies in a population over generations... Each of these mechanisms affects the genetic composition of populations, but only natural selection consistently improves the degree to which organisms are well suited for life in their environment (adaptation).</div>
+        <div class="quote-tw">把焦點放在「族群的演化變化」上，我們就能辨識出演化在最小尺度上的一個定義——<strong>微演化（microevolution），即族群中等位基因頻率隨世代的改變</strong>……只有天擇能持續提升「生物適應其環境的程度」（即適應）。</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">Speciation forms a conceptual bridge between microevolution, changes over time in allele frequencies in a population, and macroevolution, the broad pattern of evolution above the species level.</div>
+        <div class="quote-tw"><strong>種化在微演化——族群中等位基因頻率隨時間的改變——與巨演化——物種層級以上的廣泛演化型態——之間架起了概念橋梁。</strong></div>
+      </div>
+    </div>
+
+    <div class="source-card">
+      <div class="source-head">
+        <span class="source-book">Freeman Biological Science 8e</span>
+        <span class="source-loc">Ch. 22 · 內在一致性：多條獨立證據線匯聚</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">The general message here is that many independent lines of evidence converge on the same conclusion: Whales gradually evolved from a terrestrial ancestor about 50 million years ago.</div>
+        <div class="quote-tw">這裡的整體訊息是，<strong>許多獨立的證據線都匯聚到相同結論</strong>：鯨約在 5,000 萬年前由陸生祖先逐漸演化而來。</div>
+      </div>
+    </div>
+
+    <div class="source-card">
+      <div class="source-head">
+        <span class="source-book">Futuyma &amp; Kirkpatrick Evolution 5e</span>
+        <span class="source-loc">Ch. 2 &amp; Ch. 21 · L-型胺基酸鎖定、LUCA 與生命起源邊界</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">All proteins are composed of “left-handed” (l) amino acids, even though the “right-handed” (d) optical isomers would work just as well if proteins were composed only of those. But once the ancestors of all living things adopted l-amino acids, their descendants were committed to them... Likewise, the nearly universal, arbitrary genetic code makes sense only as a consequence of common ancestry.</div>
+        <div class="quote-tw">所有蛋白質都由「左手型」（L）胺基酸組成，即使如果蛋白質只由「右手型」（D）光學異構物組成，功能也同樣可能良好。但<strong>一旦所有現生生物的祖先採用 L-胺基酸，後代就被限定使用它們</strong>……同樣地，<strong>幾乎普遍存在且帶有任意性的遺傳密碼，只有作為共同祖源的結果才有意義</strong>。</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">Today, biologists agree that Darwin was right: all the organisms we know of have descended from a single ancestor that lived between 4 and 3.7 billion years ago.</div>
+        <div class="quote-tw">今天，生物學家同意達爾文是對的：<strong>我們所知的所有生物，都由一個在 40 億至 37 億年前存活的單一祖先傳衍而來。</strong></div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">Moreover, we do not need to know anything about the origin of life in order to understand and document the evolution of different life-forms from their common ancestor.</div>
+        <div class="quote-tw">再者，<strong>我們不需要知道任何生命起源的細節，也能理解並記錄不同生命形式如何從共同祖先演化而來。</strong></div>
+      </div>
+    </div>
+
+    <div class="source-card">
+      <div class="source-head">
+        <span class="source-book">Campbell Biology 13e</span>
+        <span class="source-loc">Ch. 26 · 水平基因轉移與「纏結的生命網」</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">Some biologists have argued that horizontal gene transfer was so common that the early history of life should be represented not as a dichotomously branching tree like those in Figure 26.21, but rather as a tangled network of connected branches (Figure 26.23).</div>
+        <div class="quote-tw">有些生物學家主張，水平基因轉移如此普遍，以致生命的早期歷史不該被表示成二分岔的樹，而應表示成「<strong>一張由相連分支構成、纏結的網</strong>」（圖 26.23）。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Related & Boundary -->
+  <section id="sec-related">
+    <h2><span class="sec-num">05</span> 延伸閱讀與查證邊界</h2>
+
+    <h3>延伸閱讀（本站演化與生物多樣性專題）</h3>
+    <ul>
+      <li>前篇科學史與理論定位：<a href="evolution-history-and-theory-status.html">演化論奠基科學史與理論定位：居維葉災變說與「事實 vs. 理論」之辨</a>。</li>
+      <li>真核細胞如何從古菌與細菌共生而來：<a href="endosymbiosis.html">內共生假說的宿主是原核還是真核？從古菌融合到褐藻</a>。</li>
+    </ul>
+
+    <div class="boundary">
+      <div class="callout-title">📌 本機資料庫（Vault）與外部常識查證邊界聲明</div>
+      <p style="margin-bottom:0;"><strong>本機 Vault 查有</strong>：微演化／巨演化與種化定義、個體不演化鐵律、中地雀／皂莓蟲／抗藥菌／婆羅門參／Big Bird／蘋果蛆蠅等當代實證、L-型胺基酸與通用遺傳密碼、<em>Pax6</em> 深層同源、四足類過渡化石、LUCA 年代與生命起源邊界，以及「纏結的生命網（tangled web of life）」均已於 Campbell 13e、Freeman 8e、Futuyma 5e 與高中必修跨版本整合逐字核對。<br>
+      <strong>用語邊界</strong>：本機 Campbell 13e Ch. 26 譯本以「纏結的生命網」與「祖先細胞族群」描述生命樹基部，未出現「生命之環（ring of life）」字眼，故本頁嚴格沿用正典原文術語。</p>
+    </div>
+  </section>
+
+  <footer>
+    Bio-Wiki 概念考證庫 · 繁體中文與審定名詞遵循臺灣教育部規範 · 原文書與圖片引自 Ze-Agent Vault 正式譯本
+  </footer>
+</main>
+
+<!-- Reading Outpost Bottom Bar & Script -->
+<button class="ro-bottom-toc" type="button" onclick="roOpenDrawer('roTocDrawer')">📑 本篇段落導覽</button>
+<a class="ro-up-btn" href="#top" aria-label="回到頂部" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑</a>
+
+<script>
+  function roToggleTheme() {
+    var root = document.documentElement;
+    var current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    var next = current === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('biowiki-theme', next); } catch (e) {}
+    roUpdateThemeBtn();
+  }
+  function roUpdateThemeBtn() {
+    var btn = document.getElementById('roThemeBtn');
+    if (!btn) return;
+    var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    btn.innerHTML = isLight ? '🌙 深色' : '☀️ 亮色';
+    btn.setAttribute('aria-label', isLight ? '切換為深色閱讀模式' : '切換為亮色閱讀模式');
+  }
+  roUpdateThemeBtn();
+  function roOpenDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.add('open');
+  }
+  function roCloseDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.remove('open');
+  }
+  function openLightbox(src, alt) {
+    var lb = document.getElementById('roLightbox');
+    var img = document.getElementById('roLightboxImg');
+    if (lb && img) {
+      img.src = src;
+      img.alt = alt || '';
+      lb.classList.add('open');
+    }
+  }
+  function toggleEnglish() {
+    document.body.classList.toggle('hide-en');
+    var btn = document.getElementById('toggleEnBtn');
+    if (btn) {
+      btn.textContent = document.body.classList.contains('hide-en')
+        ? '完整：顯示英文原文'
+        : '精簡：隱藏英文原文';
+    }
+  }
+  (function initReadingOutpostShell() {
+    var tocList = document.getElementById('roTocList');
+    var headings = document.querySelectorAll('h2');
+    if (tocList && headings.length) {
+      headings.forEach(function(h, idx) {
+        if (!h.id) h.id = 'ro-sec-' + (idx + 1);
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent.trim();
+        tocList.appendChild(a);
+      });
+    }
+    document.querySelectorAll('table').forEach(function(table) {
+      var headers = Array.from(table.querySelectorAll('thead th, tr:first-child th')).map(function(th) {
+        return th.innerText.trim().replace(/[\r\n\t ]+/g, ' ');
+      });
+      if (!headers.length) return;
+      table.classList.add('ro-resp-table');
+      table.querySelectorAll('tr').forEach(function(tr) {
+        if (tr.querySelector('th')) return;
+        Array.from(tr.children).forEach(function(td, idx) {
+          if (td.tagName === 'TD' && !td.getAttribute('data-label') && headers[idx]) {
+            td.setAttribute('data-label', headers[idx]);
+          }
+        });
+      });
+    });
+    document.querySelectorAll('main img').forEach(function(img) {
+      img.addEventListener('click', function() {
+        openLightbox(img.src, img.alt);
+      });
+    });
+  })();
+</script>
+<script src="site-nav.js"></script>
+</body>
+</html>
