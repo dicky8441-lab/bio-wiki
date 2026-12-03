@@ -255,8 +255,14 @@
       id: 'evolution',
       icon: '🦠',
       name: '細胞演化與生物多樣性',
-      shortName: '細胞演化',
+      shortName: '演化與多樣性',
       items: [
+        {
+          href: 'evolution-history-and-theory-status.html',
+          title: '演化論奠基科學史與理論定位：居維葉災變說與「事實 vs. 理論」之辨',
+          tag: '演化科學史',
+          keywords: '演化論 科學史 布豐 Buffon 居維葉 居維業 Cuvier 災變說 catastrophism 赫頓 Hutton 萊爾 Lyell 地質學原理 均變說 uniformitarianism 拉馬克 Lamarck 馬爾薩斯 Malthus 達爾文 Darwin 科學理論 scientific theory 事實 理論 fact theory 可否證性 falsifiability 重力理論 核心原理 研究前線 Campbell Freeman Sadava Starr Futuyma Bergstrom 高中必修'
+        },
         {
           href: 'endosymbiosis.html',
           title: '內共生假說的宿主是原核還是真核？從古菌融合到褐藻',

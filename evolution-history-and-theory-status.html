@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>演化論奠基科學史與理論定位：居維葉災變說與「事實 vs. 理論」之辨｜Bio-Wiki</title>
+<style>
+  :root {
+    --bg-primary: #181614;
+    --bg-pillbar: #24201c;
+    --bg-card: #211e1a;
+    --bg-quote: #26221e;
+    --bg-tag: #2d2823;
+    --text-primary: #f6f1ea;
+    --text-body: #ddd5ca;
+    --text-secondary: #bfb5a8;
+    --text-muted: #9a8e80;
+    --primary: #5bc0eb;
+    --primary-light: rgba(91, 192, 235, 0.12);
+    --primary-border: rgba(91, 192, 235, 0.32);
+    --accent: #f4c44e;
+    --accent-light: rgba(244, 196, 78, 0.12);
+    --border-color: rgba(246, 241, 234, 0.09);
+    --border-strong: rgba(246, 241, 234, 0.16);
+    --taupe-fab: rgba(104, 91, 78, 0.94);
+    --radius: 16px;
+    --radius-sm: 12px;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+  }
+
+  body {
+    font-family: "Noto Sans TC", "PingFang TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-body);
+    font-size: 18px;
+    line-height: 1.78;
+    padding: 0 0 96px 0;
+    -webkit-font-smoothing: antialiased;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .ro-header-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 12px 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(180deg, var(--bg-primary) 70%, rgba(24, 22, 20, 0));
+  }
+
+  .ro-pillbar {
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+
+  .ro-brand-group {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+
+  .ro-menu-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #181614;
+    border: none;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .ro-menu-circle span {
+    display: block;
+    width: 16px;
+    height: 2.2px;
+    background: #181614;
+    border-radius: 2px;
+  }
+
+  .ro-brand-link {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    min-width: 0;
+  }
+
+  .ro-brand-zh {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-brand-en {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+
+  .ro-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .ro-theme-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    transition: transform 0.15s ease;
+  }
+
+  .ro-theme-btn:active {
+    transform: scale(0.96);
+  }
+
+  .ro-cta-pill {
+    appearance: none;
+    background: var(--accent);
+    color: #1c1814;
+    border: none;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .container {
+    max-width: 700px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 22px 0;
+  }
+
+  header.hero {
+    text-align: left;
+    margin-bottom: 32px;
+    padding: 4px 0 20px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .badge-bar {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .badge {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--bg-tag);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+  }
+
+  .badge-primary {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: var(--primary-border);
+  }
+
+  .badge-accent {
+    background: var(--accent-light);
+    color: var(--accent);
+    border-color: rgba(244, 196, 78, 0.32);
+  }
+
+  h1 {
+    font-size: clamp(26px, 6.2vw, 34px);
+    line-height: 1.38;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.015em;
+    margin: 6px 0 14px;
+    text-align: left;
+  }
+
+  .subtitle {
+    font-size: 17px;
+    line-height: 1.68;
+    color: var(--text-muted);
+    margin: 0;
+    text-align: left;
+  }
+
+  section {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin-bottom: 42px;
+    scroll-margin-top: 84px;
+  }
+
+  h2 {
+    font-size: clamp(22px, 5.2vw, 27px);
+    line-height: 1.45;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 44px 0 18px;
+    padding: 0 0 10px 0;
+    border-bottom: 1px solid var(--border-color);
+    display: block;
+  }
+
+  h2 .sec-num {
+    color: var(--accent);
+    margin-right: 6px;
+    font-weight: 800;
+  }
+
+  h3 {
+    font-size: 20px;
+    line-height: 1.5;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 30px 0 12px;
+  }
+
+  p {
+    font-size: 18px;
+    line-height: 1.78;
+    color: var(--text-body);
+    margin-bottom: 18px;
+  }
+
+  ul, ol {
+    margin: 0 0 22px 24px;
+    color: var(--text-body);
+  }
+
+  li {
+    font-size: 18px;
+    line-height: 1.75;
+    margin-bottom: 10px;
+    color: var(--text-body);
+  }
+
+  strong, b {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.9em;
+    background: var(--bg-tag);
+    color: var(--accent);
+    padding: 2px 6px;
+    border-radius: 6px;
+  }
+
+  main a:not(.ro-cta-pill):not(.ro-brand-link) {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  .tldr-card, .source-card, .callout, .callout-warn, .boundary, .glossary-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 20px 20px;
+    margin: 20px 0;
+  }
+
+  .tldr-card {
+    border-left: 4px solid var(--accent);
+  }
+
+  .callout {
+    border-left: 4px solid var(--primary);
+  }
+
+  .callout-warn {
+    border-left: 4px solid var(--accent);
+  }
+
+  .boundary {
+    border-left: 4px solid var(--text-muted);
+  }
+
+  .tldr-label, .callout-title, .source-book {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .glossary-item {
+    padding-bottom: 14px;
+    margin-bottom: 14px;
+    border-bottom: 1px dashed var(--border-color);
+  }
+
+  .glossary-item:last-child {
+    padding-bottom: 0;
+    margin-bottom: 0;
+    border-bottom: none;
+  }
+
+  .glossary-term {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 6px;
+  }
+
+  .source-header {
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .source-loc {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  .quote-block {
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed var(--border-color);
+  }
+
+  .quote-block:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .quote-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .quote-en {
+    background: var(--bg-quote);
+    border-left: 3px solid var(--primary);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 15px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin: 10px 0 12px;
+    word-break: break-word;
+  }
+
+  body.hide-en .quote-en {
+    display: none;
+  }
+
+  .quote-tw {
+    font-size: 17.5px;
+    line-height: 1.78;
+    color: var(--text-body);
+  }
+
+  .quote-tw strong {
+    color: var(--accent);
+    background: rgba(244, 196, 78, 0.10);
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+
+  .toggle-en-btn {
+    appearance: none;
+    background: var(--bg-tag);
+    color: var(--accent);
+    border: 1px solid rgba(244, 196, 78, 0.35);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+
+  .figure-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 24px 0;
+  }
+
+  .figure-title {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    padding: 12px 16px 4px;
+  }
+
+  .figure-img-wrap {
+    padding: 14px;
+    background: #f8fafc;
+    cursor: zoom-in;
+  }
+
+  main img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    background: #ffffff;
+    padding: 8px;
+    margin: 0 auto;
+    cursor: zoom-in;
+  }
+
+  .zoom-hint {
+    display: block;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    padding: 6px 4px 0;
+  }
+
+  .figure-caption {
+    font-size: 15px;
+    line-height: 1.68;
+    color: var(--text-secondary);
+    padding: 10px 16px 8px;
+  }
+
+  .figure-caption ul {
+    margin: 8px 0 6px 20px;
+    color: var(--text-secondary);
+  }
+
+  .figure-caption li {
+    font-size: 15px;
+    line-height: 1.66;
+    margin-bottom: 6px;
+    color: var(--text-secondary);
+  }
+
+  .figure-caption-en {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    font-style: italic;
+    padding: 0 16px 14px;
+  }
+
+  .table-wrap {
+    width: 100%;
+    margin: 18px 0 26px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0 24px;
+    font-size: 16px;
+  }
+
+  th, td {
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+    vertical-align: top;
+    color: var(--text-body);
+  }
+
+  th {
+    background: var(--bg-pillbar);
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  tr.highlight-tr td {
+    background: rgba(244, 196, 78, 0.12);
+    color: var(--text-primary);
+  }
+
+  @media (max-width: 680px) {
+    table.ro-resp-table,
+    table.ro-resp-table thead,
+    table.ro-resp-table tbody,
+    table.ro-resp-table th,
+    table.ro-resp-table td,
+    table.ro-resp-table tr {
+      display: block;
+      width: 100%;
+    }
+
+    table.ro-resp-table thead {
+      display: none;
+    }
+
+    table.ro-resp-table tr {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    table.ro-resp-table td {
+      border: none;
+      border-bottom: 1px dashed var(--border-color);
+      padding: 8px 0;
+      text-align: left !important;
+    }
+
+    table.ro-resp-table td:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    table.ro-resp-table td:first-child {
+      padding-top: 0;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    table.ro-resp-table td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+  }
+
+  .ro-bottom-toc {
+    position: fixed;
+    left: 16px;
+    bottom: 20px;
+    z-index: 95;
+    background: var(--taupe-fab);
+    color: #f6f1ea;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 9px 15px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    max-width: calc(100vw - 88px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-up-btn {
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    z-index: 95;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--taupe-fab);
+    color: #f6f1ea;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    text-decoration: none !important;
+  }
+
+  .ro-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 200;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .ro-drawer-backdrop.open {
+    display: flex;
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-backdrop {
+      align-items: center;
+      padding: 24px;
+    }
+  }
+
+  .ro-drawer-panel {
+    width: 100%;
+    max-width: 500px;
+    max-height: 78vh;
+    overflow-y: auto;
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-strong);
+    border-radius: 20px 20px 0 0;
+    padding: 18px 18px 28px;
+    box-shadow: var(--shadow);
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-panel {
+      border-radius: 18px;
+    }
+  }
+
+  .ro-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .ro-drawer-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .ro-drawer-close {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+
+  .ro-drawer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ro-drawer-list a {
+    display: block;
+    text-decoration: none !important;
+    color: var(--text-body) !important;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .ro-drawer-list a.active {
+    color: #181614 !important;
+    background: var(--accent);
+    border-color: var(--accent);
+    font-weight: 800;
+  }
+
+  .ro-lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 300;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    cursor: zoom-out;
+  }
+
+  .ro-lightbox.open {
+    display: flex;
+  }
+
+  .ro-lightbox img {
+    max-width: 100%;
+    max-height: 92vh;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 8px;
+  }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+
+  html[data-theme="light"] {
+    --bg-primary: #fbf8f4;
+    --bg-pillbar: #f0ece3;
+    --bg-card: #ffffff;
+    --bg-quote: #f6f2ea;
+    --bg-tag: #eee8dd;
+    --text-primary: #2f2820;
+    --text-body: #4a3f35;
+    --text-secondary: #5e5043;
+    --text-muted: #756656;
+    --primary: #1b9dce;
+    --primary-light: rgba(27, 157, 206, 0.12);
+    --primary-border: rgba(27, 157, 206, 0.35);
+    --accent: #b86b11;
+    --accent-light: rgba(244, 196, 78, 0.22);
+    --border-color: rgba(74, 63, 53, 0.12);
+    --border-strong: rgba(74, 63, 53, 0.22);
+    --taupe-fab: rgba(105, 90, 74, 0.94);
+    --shadow: 0 4px 18px rgba(47, 40, 32, 0.08);
+    color-scheme: light;
+  }
+
+  html[data-theme="light"] .ro-header-wrap {
+    background: linear-gradient(180deg, #fbf8f4 70%, rgba(251, 248, 244, 0));
+  }
+
+  html[data-theme="light"] .ro-menu-circle {
+    background: #67c3eb;
+    color: #1f1a15;
+  }
+
+  html[data-theme="light"] .ro-cta-pill {
+    background: #f6c84c;
+    color: #2f2820;
+  }
+
+  html[data-theme="light"] .ro-bottom-toc,
+  html[data-theme="light"] .ro-up-btn {
+    color: #ffffff;
+  }
+
+  html[data-theme="light"] .ro-drawer-list a.active {
+    background: #f6c84c;
+    border-color: #e0b034;
+    color: #2f2820 !important;
+  }
+
+  html[data-theme="light"] .quote-tw strong {
+    color: #8c4d06;
+    background: rgba(246, 200, 76, 0.28);
+  }
+</style>
+<script>
+  (function() {
+    try {
+      var saved = localStorage.getItem('biowiki-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<!-- Reading Outpost Dark Style Shell -->
+<div class="ro-header-wrap" id="top">
+  <div class="ro-pillbar">
+    <div class="ro-brand-group">
+      <button class="ro-menu-circle" type="button" aria-label="開啟專題選單" onclick="roOpenDrawer('roSiteDrawer')">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="ro-brand-link" href="index.html">
+        <span class="ro-brand-zh">400X 的日常切片</span>
+        <span class="ro-brand-en">BIO-WIKI EVIDENCE</span>
+      </a>
+    </div>
+    <div class="ro-top-actions">
+      <button class="ro-theme-btn" id="roThemeBtn" type="button" onclick="roToggleTheme()">☀️ 亮色</button>
+      <button class="ro-cta-pill" type="button" onclick="roOpenDrawer('roSiteDrawer')">專題目錄</button>
+    </div>
+  </div>
+</div>
+
+<!-- Site-Wide Topics Drawer -->
+<div class="ro-drawer-backdrop" id="roSiteDrawer" onclick="if(event.target===this)roCloseDrawer('roSiteDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📚 Bio-Wiki 全站專題</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roSiteDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list">
+      <a href="index.html">🏠 首頁：主題分類總覽</a>
+      <a href="endosymbiosis.html">內共生假說的宿主是原核還是真核？</a>
+      <a href="evolution-history-and-theory-status.html" class="active">演化論奠基科學史與理論定位</a>
+    </div>
+  </div>
+</div>
+
+<!-- In-Page TOC Drawer -->
+<div class="ro-drawer-backdrop" id="roTocDrawer" onclick="if(event.target===this)roCloseDrawer('roTocDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📑 本篇段落導覽</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roTocDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list" id="roTocList" onclick="roCloseDrawer('roTocDrawer')"></div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="ro-lightbox" id="roLightbox" onclick="this.classList.remove('open')">
+  <img id="roLightboxImg" src="" alt="">
+</div>
+
+<main class="container">
+
+  <header class="hero">
+    <div class="badge-bar">
+      <span class="badge badge-accent">高中易讀版 · 演化科學史與科學本質</span>
+      <span class="badge badge-primary">演化與生物多樣性</span>
+      <span class="badge">6 部正典＋高中 6 版 · 4 張原書圖解</span>
+    </div>
+    <h1>演化論奠基科學史與理論定位：居維葉災變說與「事實 vs. 理論」之辨</h1>
+    <p class="subtitle">「演化論奠基於布豐、居維葉災變說、萊爾《地質學原理》的均變說」這個說法好嗎？普通生物學教科書有說「演化一定是對的」嗎？若要說明演化是「證據力極強的理論」，該怎麼論述才精準？一次對照 6 部普生與演化專書原句。</p>
+  </header>
+
+  <section class="tldr-card">
+    <div class="tldr-label">⚡ 一句話核心結論</div>
+    <p><strong>達爾文演化論並非奠基於居維葉的「災變說」（居維葉本人堅決反對演化，他提供的是「物種滅絕」的化石實證），而是承接赫頓與萊爾《地質學原理》的均變說（深時與微變累積）以及馬爾薩斯《人口論》的生存競爭；此外，科學從不宣稱任何理論「100% 絕對正確」，演化在生物學上的定位是「既是排除合理懷疑的科學事實（模式），也是證據力極強的科學理論（機制）」。</strong></p>
+  </section>
+
+  <!-- Section 1 -->
+  <section id="sec-history">
+    <h2><span class="sec-num">01</span> 檢視敘述：演化論真的是奠基於布豐、居維葉災變說、萊爾均變說嗎？</h2>
+    <p>先校對兩個常見的譯名細節：法國古生物學家 <code>Cuvier</code> 在臺灣通譯為「<strong>居維葉</strong>」（翰林版高中課本亦譯「居維業」，避免誤寫為「居為業」）；臺灣審定《生命科學名詞》將 <code>catastrophism</code> 與 <code>uniformitarianism</code> 分別譯為「<strong>災變說</strong>」與「<strong>均變說</strong>」。</p>
+    <p>把原本這句話拆成三塊來核對普通生物學與演化專書，會發現<strong>只有萊爾均變說最準確，居維葉「災變說」其實講反了，布豐的比重也略為失準</strong>：</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>人物與觀點</th>
+            <th>課本／專書實際定位</th>
+            <th>與達爾文演化論的真實關係</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>布豐<br>(Georges Buffon)</strong></td>
+            <td>18 世紀博物學家，著《自然史》，以物理冷卻速率估算地球遠比數千年古老，打破「完美造物主不容許滅絕」與「物種不變」成見，並指導拉馬克。</td>
+            <td><strong>早期先驅（間接啟發）</strong>：高中三民／全華／龍騰與 Bergstrom Ch. 2 有收錄，但 8 套普生中僅 Brooker 4e 簡短提及，不宜與萊爾並列為達爾文的直接奠基者。</td>
+          </tr>
+          <tr class="highlight-tr">
+            <td><strong>居維葉與災變說<br>(Georges Cuvier)</strong></td>
+            <td>奠基古生物學與比較解剖學，以猛瑪象、巨型樹懶等大型陸生動物化石壓倒性地確立<strong>物種滅絕的事實</strong>；但<strong>堅決反對物種演化</strong>，以災變說解釋地層化石更替。</td>
+            <td><strong>資料有貢獻，理論相衝突</strong>：達爾文演化論<strong>並非奠基於災變說</strong>，而是站在與災變說對立的均變陣營；居維葉真正提供的線索是他確立的「滅絕事實與地層化石更替」。</td>
+          </tr>
+          <tr class="highlight-tr">
+            <td><strong>赫頓與萊爾均變說<br>(Hutton &amp; Lyell)</strong></td>
+            <td>赫頓（1795）提出漸變機制，萊爾（1830《地質學原理》）闡述均變說：過去與今日相同的地質作用，在極漫長時間中緩慢累積即可塑造今日地貌。</td>
+            <td><strong>最核心的地質學基石</strong>：幾乎所有普生、演化專書與臺灣 6 版高中課本共同核心。達爾文航行時熟讀《地質學原理》，直接將「深時＋微變累積」類推至生物演化。</td>
+          </tr>
+          <tr>
+            <td><strong>拉馬克<br>(Jean-Baptiste de Lamarck)</strong></td>
+            <td>1809 年最早系統主張物種會隨環境改變並提出可檢驗機制（用進廢退、獲得性狀遺傳）；雖機制錯誤，卻開啟演化思考。</td>
+            <td><strong>演化論的直接前奏</strong>：普生幾乎全數收錄，肯定其「生物隨時間適應環境」的洞見，並與達爾文天擇機制做對照。</td>
+          </tr>
+          <tr>
+            <td><strong>馬爾薩斯<br>(Thomas Malthus)</strong></td>
+            <td>1798 年《人口論》指出人口呈指數成長而資源僅線性成長，必然引發生存競爭。</td>
+            <td><strong>天擇機制的直接觸媒</strong>：讓達爾文與華萊士領悟生物皆有過度繁殖潛能、僅部分個體能存活繁殖，是天擇論不可或缺的思想基石。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout-warn">
+      <div class="callout-title">⚠️ 常見寫作地雷：別把居維葉的「化石實證」和他的「災變說」混為一談</div>
+      <p style="margin-bottom:0;"><strong>Campbell 13e Ch. 22</strong> 明寫居維葉「堅決反對演化論的想法（<em>staunchly opposed the idea of evolution</em>）」，也曾猛烈批評拉馬克。居維葉之所以提出災變說，正是為了在<strong>不承認物種會演化</strong>的前提下，解釋為何不同年代的地層會出現不同化石（主張突發災難消滅當地物種，再由他處遷入補充）。因此不能寫「演化論奠基於居維葉災變說」，而應區分為：<strong>居維葉雖反對演化，但他確立了物種滅絕的事實</strong>。</p>
+    </div>
+
+    <div class="figure-card">
+      <div class="figure-title">圖一 · Campbell 13e Fig. 22.3｜含化石的沉積岩地層形成與年代排列</div>
+      <div class="figure-img-wrap" onclick="openLightbox('images/Campbell13e_Fig22-3_sedimentary_strata_fossils.jpg','Campbell 13e Fig 22.3 Formation of sedimentary strata with fossils')">
+        <img src="images/Campbell13e_Fig22-3_sedimentary_strata_fossils.jpg" alt="Campbell Biology 13e Figure 22.3 illustrating formation of sedimentary strata with fossils where older strata lie below younger strata">
+        <span class="zoom-hint">🔍 點擊放大檢視原圖</span>
+      </div>
+      <div class="figure-caption"><strong>看圖重點</strong>：沉積岩一層層疊置，使較古老的地層位於下方、較年輕的地層位於上方。居維葉在巴黎盆地觀察到地層越老，化石越不像現生生物，因而推斷滅絕是常態；但對於地層交界處的物種更替，他用「突發災變」而非「漸進演化」來解釋。</div>
+      <div class="figure-caption-en">Source: Urry et al., Campbell Biology, 13th ed., Ch. 22, Figure 22.3 (Formation of sedimentary strata with fossils).</div>
+    </div>
+
+    <div class="figure-card">
+      <div class="figure-title">圖二 · Freeman 8e Fig. 22.3｜居維葉 1812 年的關鍵貢獻：以巨型樹懶化石確立「滅絕的事實」</div>
+      <div class="figure-img-wrap" onclick="openLightbox('images/Freeman8e_Fig22-3_cuvier_extinction_sloth.png','Freeman 8e Fig 22.3 Cuvier fossil evidence of extinction giant sloth')">
+        <img src="images/Freeman8e_Fig22-3_cuvier_extinction_sloth.png" alt="Freeman Biological Science 8e Figure 22.3 showing Cuvier fossil evidence of extinction with giant ground sloth skeleton">
+        <span class="zoom-hint">🔍 點擊放大檢視原圖</span>
+      </div>
+      <div class="figure-caption"><strong>看圖重點</strong>：居維葉刻意聚焦於猛瑪象、乳齒象與巨型樹懶等龐大而獨特的陸生脊椎動物化石，推論這些動物若仍活著不可能還沒被發現，以此壓倒性證據讓科學界接受「物種真的會滅絕」。這項實證後來成為達爾文論證「物種並非靜止不變」的重要線索。</div>
+      <div class="figure-caption-en">Source: Freeman et al., Biological Science, 8th ed., Ch. 22, Figure 22.3 (Evidence of Extinction).</div>
+    </div>
+
+    <div class="figure-card">
+      <div class="figure-title">圖三 · Bergstrom Evolution Fig. 2.5｜查爾斯·萊爾與均變說：緩慢侵蝕在漫長時間累積成大峽谷</div>
+      <div class="figure-img-wrap" onclick="openLightbox('images/Bergstrom_Fig2-5_lyell_uniformitarianism.png','Bergstrom Evolution Fig 2.5 Charles Lyell and uniformitarianism')">
+        <img src="images/Bergstrom_Fig2-5_lyell_uniformitarianism.png" alt="Bergstrom and Dugatkin Evolution Figure 2.5 showing Charles Lyell and how slow erosion over vast time produces massive canyons">
+        <span class="zoom-hint">🔍 點擊放大檢視原圖</span>
+      </div>
+      <div class="figure-caption"><strong>看圖重點</strong>：與災變說截然不同，萊爾的均變說主張用「現今可觀察到的緩慢自然過程」加上「極漫長的時間（深時）」來解釋地表巨變。達爾文把這套思考轉譯進生物學：微小的可遺傳變異經由天擇長期累積，也能造就龐大的生物多樣性。</div>
+      <div class="figure-caption-en">Source: Bergstrom &amp; Dugatkin, Evolution, Ch. 2, Figure 2.5 (Charles Lyell and uniformitarianism).</div>
+    </div>
+
+    <div class="figure-card">
+      <div class="figure-title">圖四 · Futuyma Evolution 5e Fig. 1.5｜拉馬克（多次起源直線進步）vs. 達爾文（共同祖先分枝演化）</div>
+      <div class="figure-img-wrap" onclick="openLightbox('images/Futuyma5e_Fig1-5_lamarck_vs_darwin_history.png','Futuyma Evolution 5e Fig 1.5 Lamarck and Darwin hypotheses of evolutionary history')">
+        <img src="images/Futuyma5e_Fig1-5_lamarck_vs_darwin_history.png" alt="Futuyma Evolution 5e Figure 1.5 comparing Lamarck independent linear lineages with Darwin branching phylogenetic tree from a common ancestor">
+        <span class="zoom-hint">🔍 點擊放大檢視原圖</span>
+      </div>
+      <div class="figure-caption"><strong>看圖重點</strong>：在達爾文之前的演化先驅中，拉馬克雖正確主張物種會改變，卻假設生命多次獨立起源並沿線性方向趨向複雜（左圖 A）；達爾文則以單一或少數共同祖先「累世修飾」的分枝親緣樹（右圖 B）取而代之，強調分化而不必然等於變複雜。</div>
+      <div class="figure-caption-en">Source: Futuyma &amp; Kirkpatrick, Evolution, 5th ed., Ch. 1, Figure 1.5 (Lamarck's and Darwin's hypotheses of the history of evolution).</div>
+    </div>
+  </section>
+
+  <!-- Section 2 -->
+  <section id="sec-certainty">
+    <h2><span class="sec-num">02</span> 普生有說「演化一定是對的」嗎？為什麼科學從不說 100% 絕對證明？</h2>
+    <p><strong>沒有。所有普通生物學教科書與演化專書，都明確否認任何科學理論能被「100% 絕對證明（absolutely proven）」。</strong></p>
+    <p>原因來自科學方法本身的基本規則：</p>
+    <ul>
+      <li><strong>無法窮舉所有情境（Starr 14e Ch. 1）</strong>：要「絕對證明」一個理論，必須檢驗宇宙中過去、現在與未來的每一個案例——這在實務與邏輯上都不可能做到。</li>
+      <li><strong>必須保有可否證性（falsifiability）</strong>：正如 <strong>Futuyma《Evolution 5e》Ch. 21</strong> 所舉的假想反例——如果某天在無可爭議的前寒武紀岩層中，發現無可爭議的哺乳類化石，就會對演化造成重創。正因為可以想像出能推翻它的觀察，演化才屬於科學假說與理論，而非無法檢驗的信仰。</li>
+      <li><strong>保有暫定性，才不會淪為教條（Campbell 13e Ch. 1 &amp; Ch. 22）</strong>：現代演化生物學其實已經修正補充了達爾文當初的部分觀點（例如演化不一定永遠極度緩慢、天擇也不是造成族群遺傳改變的唯一機制，還有隨機遺傳漂變等）。持續檢驗與修正，正是科學自我糾錯的制衡機制。</li>
+    </ul>
+  </section>
+
+  <!-- Section 3 -->
+  <section id="sec-framework">
+    <h2><span class="sec-num">03</span> 怎麼論述「演化是證據力極強的理論」？教科書的三層拆解法</h2>
+    <p>既然科學不說「絕對正確」，那該怎麼說明演化的高可信度，才不會被誤解成「只是猜測」？各本普生與演化專書（Campbell 13e、Freeman 8e、Sadava 12e、Raven 13e、Futuyma 5e）一致採用以下<strong>三層拆解</strong>：</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>論述層次</th>
+            <th>核心區分</th>
+            <th>怎麼對學生說最清楚</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>第一層<br>語義釐清</strong></td>
+            <td>日常「理論」vs. 科學「理論（scientific theory）」</td>
+            <td>日常說「這只是理論」＝沒證據的猜測；科學上的「理論」是最高等級的統整解釋架構。就像物理學的<strong>重力理論（萬有引力）</strong>與<strong>原子論</strong>一樣，沒有人因為重力叫「理論」就懷疑物體會往下掉。</td>
+          </tr>
+          <tr class="highlight-tr">
+            <td><strong>第二層<br>事實 vs. 理論</strong></td>
+            <td>演化的<strong>模式（事實）</strong> vs. 演化的<strong>過程（理論）</strong></td>
+            <td><strong>演化是科學事實</strong>：「族群遺傳隨世代改變、物種源自共同祖先累世修飾」由化石、解剖、胚胎、地理分布與 DNA 序列等多條獨立證據線匯聚支持，已達「<strong>排除合理懷疑（beyond reasonable doubt）</strong>」的標準。<br><strong>演化理論</strong>：解釋演化「如何發生」的機制體系（天擇、突變、遺傳漂變、基因流、生殖隔離等）。</td>
+          </tr>
+          <tr>
+            <td><strong>第三層<br>核心 vs. 前線</strong></td>
+            <td><strong>核心原理（core）</strong> vs. <strong>研究前線（frontier）</strong></td>
+            <td>核心原理（共同祖先、族群會演化、天擇驅動適應）經百年嚴格檢驗，極不可能動搖；仍在積極爭論與修正的是研究前線（例如不同機制在特定物種分化中的比重），前線修正並不會推翻核心。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Section 4: Primary Sources -->
+  <section id="sec-sources">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+      <h2 style="margin-bottom:0;border:none;padding:0;"><span class="sec-num">04</span> 經典教科書與演化專書原文考證（中英對照）</h2>
+      <button class="toggle-en-btn" id="toggleEnBtn" type="button" onclick="toggleEnglish()">精簡：隱藏英文原文</button>
+    </div>
+    <p style="margin-top:12px;">以下段落全部直接回溯自本機知識庫（Vault）各部正式譯本，英文原文逐字保留，中文標亮關鍵判準。</p>
+
+    <div class="source-card">
+      <div class="source-head">
+        <span class="source-book">Campbell Biology 13e</span>
+        <span class="source-loc">Ch. 22 · 居維葉反對演化、災變說與赫頓／萊爾均變說</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">Paleontology, the study of fossils, was developed in large part by French scientist Georges Cuvier (1769–1832). In examining strata near Paris, Cuvier noted that the older the stratum, the more dissimilar its fossils were to current life-forms. He also observed that from one layer to the next, some new species appeared while others disappeared. He inferred that extinctions must have been a common occurrence, but he staunchly opposed the idea of evolution. Cuvier speculated that each boundary between strata represented a sudden catastrophic event, such as a flood, that had destroyed many of the species living in that area. Such regions, he reasoned, were later repopulated by different species immigrating from other areas.</div>
+        <div class="quote-tw">古生物學（化石研究）主要由法國科學家喬治·居維葉（1769–1832）奠基。他在巴黎附近研究地層時發現，地層越老，其中的化石就越不像現存的生命形式……他推斷滅絕必定是常有的事，但<strong>他堅決反對演化論的想法</strong>。居維葉推測，每個地層邊界代表一次突發的災難性事件（如洪水），摧毀了當時生活在該地區的許多物種，後來再由其他地區的物種遷入補充。</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">In contrast to Cuvier's emphasis on sudden events, other scientists suggested that profound change could take place through the cumulative effect of slow but continuous processes. In 1795, Scottish geologist James Hutton (1726–1797) proposed that Earth's geologic features could be explained by gradual mechanisms, such as valleys being formed by rivers. The leading geologist of Darwin's time, Charles Lyell (1797–1875), incorporated Hutton's thinking into his proposal that the same geologic processes are operating today as in the past, and at the same rate.</div>
+        <div class="quote-tw"><strong>與居維葉強調突發事件相反</strong>，其他科學家認為深刻的改變可以透過緩慢但持續的過程的累積效應而發生。1795 年，蘇格蘭地質學家詹姆斯·赫頓提出，地球的地質特徵可以用漸進的機制（如河流造谷）來解釋。達爾文時代最重要的地質學家查爾斯·萊爾在此基礎上進一步提出，過去和現今相同的地質作用以相同速率進行——即<strong>均變說（uniformitarianism）</strong>。</div>
+      </div>
+    </div>
+
+    <div class="source-card">
+      <div class="source-head">
+        <span class="source-book">Campbell Biology 13e</span>
+        <span class="source-loc">Ch. 1 · 科學中的理論與條件性「真理」</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">Finally, scientists will sometimes modify or even reject a previously supported theory if new research consistently produces results that don’t fit. For example, biologists once lumped bacteria and archaea together as a kingdom of prokaryotic species. When new methods for comparing cells and molecules could be used to test such relationships, the evidence led scientists to reject the theory that bacteria and archaea are members of the same kingdom. If there is “truth” in science, it is at best conditional, based on the weight of available evidence.</div>
+        <div class="quote-tw">最後，如果新研究持續產生與理論不符的結果，科學家有時會修改甚至拒絕之前獲得支持的理論……<strong>如果科學中存在「真理」，它充其量也是依據現有證據的分量而成立、帶有條件的結論。</strong></div>
+      </div>
+    </div>
+
+    <div class="source-card">
+      <div class="source-head">
+        <span class="source-book">Freeman Biological Science 8e</span>
+        <span class="source-loc">Ch. 22 · 居維葉確立滅絕的事實</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">The issue was finally settled in 1812 when Baron Georges Cuvier published a detailed analysis of several extinct species—that is, species that no longer exist. Cuvier intentionally focused on the fossils of large terrestrial animals such as mammoths, mastodons, giant armadillos, giant deer, and giant sloths. He reasoned that unlike many plants or marine animals, those large, distinctive terrestrial animals probably would have been discovered if they were still alive (Figure 22.3). Cuvier’s overwhelming evidence convinced scientists of the fact of extinction.</div>
+        <div class="quote-tw">爭議最終在 1812 年塵埃落定，當時居維葉發表了對數種滅絕物種的詳細分析。他刻意聚焦於猛瑪象、乳齒象、巨型犰狳、巨鹿與巨型樹懶等大型陸生動物化石，推論若牠們仍然活著，很可能早已被發現。<strong>居維葉壓倒性的證據說服科學家接受滅絕這項事實。</strong></div>
+      </div>
+    </div>
+
+    <div class="source-card">
+      <div class="source-head">
+        <span class="source-book">Bergstrom &amp; Dugatkin Evolution</span>
+        <span class="source-loc">Ch. 2 · 布豐與居維葉打破滅絕禁忌；達爾文是萊爾均變論的生物學詮釋</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">Indeed, until the work of French natural historians Georges-Louis Leclerc, comte de Buffon (1707–1788), and Georges Cuvier (1769–1832) in the eighteenth century, the idea that species had gone extinct was thought of as an absurd challenge to the notion of a flawless Creator.</div>
+        <div class="quote-tw">事實上，直到 18 世紀法國博物學家<strong>布豐伯爵</strong>以及<strong>居維葉</strong>展開研究之前，物種曾經滅絕的觀念一直被認為是對完美無缺之造物主觀念的荒謬挑戰。</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">And, as we will see later in this chapter, in many ways Darwin’s ideas on the gradual changes associated with evolution by natural selection are a sort of biological interpretation of Lyell’s uniformitarianist ideas on geological processes. The diversity of life on Earth, Darwin proposed, can be explained by mechanisms that are in operation today, acting over very long periods of time.</div>
+        <div class="quote-tw"><strong>達爾文對與天擇演化相關之漸進變化的觀念，在許多方面可說是萊爾地質過程均變論觀點的生物學詮釋。</strong>達爾文提出，地球生命的多樣性可以用現今正在運作的機制，經過很長時間的作用來解釋。</div>
+      </div>
+    </div>
+
+    <div class="source-card">
+      <div class="source-head">
+        <span class="source-book">Sadava Life: The Science of Biology 12e</span>
+        <span class="source-loc">Ch. 19 · 演化既是事實，也是更廣理論的基礎</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">In everyday speech, people tend to use the word “theory” to mean an untested hypothesis, or even a guess. But evolutionary theory does not refer to any single hypothesis, and it certainly is not guesswork. A vast and rich array of geological, morphological, behavioral, and molecular data supports the factual basis of evolution. Observations of fossils and natural populations are supported by experiments that demonstrate the basic operation of evolutionary processes.</div>
+        <div class="quote-tw">在日常談話中，人們常把「理論」用來指未經檢驗的假說，甚至只是猜測。但<strong>演化理論並不是任何單一假說，當然也不是臆測。</strong>大量且豐富的地質、形態、行為與分子資料，支持<strong>演化的事實基礎</strong>。</div>
+      </div>
+    </div>
+
+    <div class="source-card">
+      <div class="source-head">
+        <span class="source-book">Starr Biology: The Unity and Diversity of Life 14e</span>
+        <span class="source-loc">Ch. 1 · 科學理論無法絕對證明，但演化論不會出錯的機率極高</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">The potentially falsifiable nature of scientific theories means that science has a built-in system of checks and balances. A theory is revised until no one can prove it to be incorrect. For example, the theory of evolution, which states that change occurs in a line of descent over time, still holds after a century of observations and testing. As with all other scientific theories, no one can be absolutely sure that it will hold under all possible conditions, but it has a very high probability of not being wrong. Few other theories have withstood as much scrutiny.</div>
+        <div class="quote-tw">科學理論具有可能被證偽的性質，代表科學內建了一套制衡機制。舉例來說，演化理論經過一個世紀的觀察與檢驗後仍然成立。如同其他所有科學理論，<strong>沒有人能絕對確定它在每一種可能條件下都會成立，但它不會出錯的機率非常高。很少有其他理論經受過如此嚴格的檢驗。</strong></div>
+      </div>
+    </div>
+
+    <div class="source-card">
+      <div class="source-head">
+        <span class="source-book">Futuyma &amp; Kirkpatrick Evolution 5e</span>
+        <span class="source-loc">Ch. 1 &amp; Ch. 21 · 演化既是事實也是理論、排除合理懷疑與核心／研究前線</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">Is evolution a fact or a theory? Both. Remember from Chapter 1 that a theory, as the word is used in science, doesn’t mean an unsupported speculation or hypothesis (the popular use of the word). A theory is, instead, a big, well-supported idea that encompasses other ideas and hypotheses and weaves them into a coherent fabric. The word fact applies to hypotheses that have become so well supported by evidence that we feel safe in acting as if they were true. To use a courtroom analogy, they have been “proven” beyond reasonable doubt. By this criterion, evolution is a scientific fact. Modern physics treats gravity as a theory, but surely nobody doubts the reality of gravity.</div>
+        <div class="quote-tw"><strong>演化是事實還是理論？兩者都是。</strong>「事實」適用於已得到充分證據支持、使我們可放心視其為真的假說——用法庭比喻，它們已達到<strong>排除合理懷疑（beyond reasonable doubt）</strong>的程度。依照這項標準，演化是科學事實。現代物理學將重力視為一項理論，但肯定沒有人懷疑重力確實存在。</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">In evolutionary biology, as in every other scientific discipline, there are “core” principles that have withstood skeptical challenges and are highly unlikely to require revision, and there are “frontier” areas in which research actively continues. Some widely held ideas about frontier subjects may prove to be wrong, but the uncertainty at the frontier does not undermine the core.</div>
+        <div class="quote-tw">在演化生物學中，如同其他每個科學領域，都有經得起懷疑與挑戰、極不可能需要修正的「<strong>核心</strong>」原理，也有仍在積極研究的「<strong>研究前線</strong>」。研究前線的主題中，某些廣為接受的觀念日後可能證明是錯的；但<strong>研究前線的不確定性並不會動搖核心</strong>。</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">Nothing in science is ever absolutely proved. “Facts” are hypotheses in which we can have very high confidence because of massive evidence in their favor and the absence of contradictory evidence. Abundant evidence from every area of biology and paleontology supports evolution, and there exists no contradictory evidence.</div>
+        <div class="quote-tw"><strong>科學中的任何事物都無法獲得絕對證明。</strong>所謂「事實」，是指有大量證據支持、又沒有相反證據，因此我們可以對它抱持極高信心的假說。來自生物學與古生物學各領域的豐富證據都支持演化，而且不存在與之矛盾的證據。</div>
+      </div>
+    </div>
+
+    <div class="source-card">
+      <div class="source-head">
+        <span class="source-book">高中必修生物跨版本整合</span>
+        <span class="source-loc">演化與生物多樣性（三民／全華／南一／泰宇／翰林／龍騰）</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-tw">〔三民／翰林詳述；南一補充〕居維葉在不同地層發現不同化石，認為化石是已滅絕生物的遺骸，建立物種會滅絕的觀念，並對古生物學與比較解剖學奠基。然而，<strong>承認滅絕並不等於接受演化，他仍不認為物種會改變</strong>。〔翰林術語〕居維葉亦譯為「居維業」。<br><br>〔六版共同核心〕航行期間，達爾文閱讀萊爾的《地質學原理》。萊爾主張，自然運作的原理跨越不同時代仍然相同，地質的改變是長久而緩慢的過程；今日所見的地貌，是許多地質作用長期累積的結果。這使達爾文思考：若地球環境能在漫長歷史中逐漸改變，生命是否也能如此？〔翰林術語〕這種觀點稱為<strong>均變說（uniformitarianism）</strong>。（註：本來源為高中中文教材整合，無英文原文。）</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Teaching & Boundary -->
+  <section id="sec-teaching">
+    <h2><span class="sec-num">05</span> 講義改寫範本、課堂口述示範與查證邊界</h2>
+
+    <div class="callout">
+      <div class="callout-title">✍️ 科學史敘述的精準改寫範本（講義／板書可直接用）</div>
+      <p style="margin-bottom:0;">「達爾文演化論的形成，建立在多項前期思想與證據之上：<strong>布豐</strong>與<strong>拉馬克</strong>率先打破了物種固定不變的觀念；<strong>居維葉</strong>雖反對演化（主張災變說），卻透過化石研究確立了『物種滅絕』與地層生物更替的事實；<strong>赫頓</strong>與<strong>萊爾</strong>（《地質學原理》均變說）提供了地球古老且緩慢變動的時間尺度；再加上<strong>馬爾薩斯</strong>《人口論》對資源限制與生存競爭的洞見，共同促成達爾文提出以天擇為核心的演化理論。」</p>
+    </div>
+
+    <div class="callout">
+      <div class="callout-title">🎯 課堂回應學生「演化到底是不是真的？」示範口述</div>
+      <p style="margin-bottom:0;">「科學上從不說某個理論『100% 絕對正確』，因為所有科學知識都必須接受新證據的檢驗、保有被修正或否證的空間。但演化在科學界之所以有極高共識，是因為它<strong>同時是事實，也是理論</strong>：『生物會隨世代演化並共享祖先』這件事，已經由化石、解剖、胚胎、地理分布與 DNA 序列等多條互不相關的獨立證據交叉印證，達到排除合理懷疑的科學事實地位；而『演化理論』則是解釋這套現象背後運作機制（如天擇、突變、遺傳漂變）的完整架構——就像物理學的重力理論一樣，不是未經證實的猜測，而是目前解釋生命多樣性最強大、最經得起檢驗的科學理論。」</p>
+    </div>
+
+    <div class="boundary">
+      <div class="callout-title">📌 本機資料庫（Vault）與外部常識查證邊界聲明</div>
+      <p style="margin-bottom:0;"><strong>本機 Vault 查有</strong>：上述 6 部正典教科書（Campbell 13e、Freeman 8e、Sadava 12e、Starr 14e、Futuyma 5e、Bergstrom）與臺灣 6 版高中必修生物跨版本整合引文、4 張原書圖解，以及審定名詞「災變說」「均變說」（<code>200_Reference/學術名詞/生命科學名詞.tsv</code>），皆已完成逐字核對。<br>
+      <strong>本機 Vault 查無</strong>：本機教甄題庫目前無布豐／居維葉／萊爾相關原題；審定《生命科學名詞》亦未收錄人名譯法，中文人名係依臺灣普通生物學與高中教材通譯（居維葉；翰林版作居維業）。</p>
+    </div>
+  </section>
+
+  <footer>
+    Bio-Wiki 概念考證庫 · 繁體中文與審定名詞遵循臺灣教育部規範 · 原文書與圖片引自 Ze-Agent Vault 正式譯本
+  </footer>
+</main>
+
+<!-- Reading Outpost Bottom Bar & Script -->
+<button class="ro-bottom-toc" type="button" onclick="roOpenDrawer('roTocDrawer')">📑 本篇段落導覽</button>
+<a class="ro-up-btn" href="#top" aria-label="回到頂部" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑</a>
+
+<script>
+  function roToggleTheme() {
+    var root = document.documentElement;
+    var current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    var next = current === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('biowiki-theme', next); } catch (e) {}
+    roUpdateThemeBtn();
+  }
+  function roUpdateThemeBtn() {
+    var btn = document.getElementById('roThemeBtn');
+    if (!btn) return;
+    var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    btn.innerHTML = isLight ? '🌙 深色' : '☀️ 亮色';
+    btn.setAttribute('aria-label', isLight ? '切換為深色閱讀模式' : '切換為亮色閱讀模式');
+  }
+  roUpdateThemeBtn();
+  function roOpenDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.add('open');
+  }
+  function roCloseDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.remove('open');
+  }
+  function openLightbox(src, alt) {
+    var lb = document.getElementById('roLightbox');
+    var img = document.getElementById('roLightboxImg');
+    if (lb && img) {
+      img.src = src;
+      img.alt = alt || '';
+      lb.classList.add('open');
+    }
+  }
+  function toggleEnglish() {
+    document.body.classList.toggle('hide-en');
+    var btn = document.getElementById('toggleEnBtn');
+    if (btn) {
+      btn.textContent = document.body.classList.contains('hide-en')
+        ? '完整：顯示英文原文'
+        : '精簡：隱藏英文原文';
+    }
+  }
+  (function initReadingOutpostShell() {
+    var tocList = document.getElementById('roTocList');
+    var headings = document.querySelectorAll('h2');
+    if (tocList && headings.length) {
+      headings.forEach(function(h, idx) {
+        if (!h.id) h.id = 'ro-sec-' + (idx + 1);
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent.trim();
+        tocList.appendChild(a);
+      });
+    }
+    document.querySelectorAll('table').forEach(function(table) {
+      var headers = Array.from(table.querySelectorAll('thead th, tr:first-child th')).map(function(th) {
+        return th.innerText.trim().replace(/[\r\n\t ]+/g, ' ');
+      });
+      if (!headers.length) return;
+      table.classList.add('ro-resp-table');
+      table.querySelectorAll('tr').forEach(function(tr) {
+        if (tr.querySelector('th')) return;
+        Array.from(tr.children).forEach(function(td, idx) {
+          if (td.tagName === 'TD' && !td.getAttribute('data-label') && headers[idx]) {
+            td.setAttribute('data-label', headers[idx]);
+          }
+        });
+      });
+    });
+    document.querySelectorAll('main img').forEach(function(img) {
+      img.addEventListener('click', function() {
+        openLightbox(img.src, img.alt);
+      });
+    });
+  })();
+</script>
+<script src="site-nav.js"></script>
+</body>
+</html>
