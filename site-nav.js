@@ -190,6 +190,12 @@
       shortName: '動物生理',
       items: [
         {
+          href: 'liver-regeneration-g0-stem-cells.html',
+          title: '肝細胞與肝臟幹細胞：為何平時停在 G₀ 期、受傷時才分裂？',
+          tag: '細胞與再生',
+          keywords: '肝細胞 肝臟 幹細胞 卵圓細胞 oval cells 肝臟再生 補償性再生 compensatory regeneration hepatostat G0期 靜止期 G1檢查點 限制點 促分裂原 mitogen 抗分裂原 anti-mitogen Rb蛋白 Cdk 週期蛋白 HGF 肝細胞生長因子 ECM Wnt β-catenin IlK WNT5a Hering氏膽管 Campbell Alberts Lodish Becker Gilbert Junqueira'
+        },
+        {
           href: 'nasal-mucosa-cilia.html',
           title: '鼻腔黏膜纖毛：呼吸上皮、三區分界與往咽部擺動',
           tag: '呼吸生理',

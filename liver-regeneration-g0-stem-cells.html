@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>肝細胞與肝臟幹細胞：為何平時停在 G₀ 期、受傷時才分裂？｜Bio-Wiki</title>
+<style>
+  :root {
+    --bg-primary: #181614;
+    --bg-pillbar: #24201c;
+    --bg-card: #211e1a;
+    --bg-quote: #26221e;
+    --bg-tag: #2d2823;
+    --text-primary: #f6f1ea;
+    --text-body: #ddd5ca;
+    --text-secondary: #bfb5a8;
+    --text-muted: #9a8e80;
+    --primary: #5bc0eb;
+    --primary-light: rgba(91, 192, 235, 0.12);
+    --primary-border: rgba(91, 192, 235, 0.32);
+    --accent: #f4c44e;
+    --accent-light: rgba(244, 196, 78, 0.12);
+    --border-color: rgba(246, 241, 234, 0.09);
+    --border-strong: rgba(246, 241, 234, 0.16);
+    --taupe-fab: rgba(104, 91, 78, 0.94);
+    --radius: 16px;
+    --radius-sm: 12px;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+  }
+
+  body {
+    font-family: "Noto Sans TC", "PingFang TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-body);
+    font-size: 18px;
+    line-height: 1.78;
+    padding: 0 0 96px 0;
+    -webkit-font-smoothing: antialiased;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Reading Outpost Signature Top Pill Header */
+  .ro-header-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 12px 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(180deg, var(--bg-primary) 70%, rgba(24, 22, 20, 0));
+  }
+
+  .ro-pillbar {
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+
+  .ro-brand-group {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+
+  .ro-menu-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #181614;
+    border: none;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .ro-menu-circle span {
+    display: block;
+    width: 16px;
+    height: 2.2px;
+    background: #181614;
+    border-radius: 2px;
+  }
+
+  .ro-brand-link {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    min-width: 0;
+  }
+
+  .ro-brand-zh {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-brand-en {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+
+  .ro-cta-pill {
+    appearance: none;
+    background: var(--accent);
+    color: #1c1814;
+    border: none;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  /* Main Reading Column */
+  .container, .wrap, main.container, main.wrap {
+    max-width: 700px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 22px 0;
+  }
+
+  /* Hero / Article Header */
+  header, .hero {
+    text-align: left !important;
+    margin-bottom: 32px;
+    padding: 4px 0 20px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .badge-bar, .meta-line {
+    display: flex;
+    justify-content: flex-start !important;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .badge, .meta-pill, .meta-pill-muted, .eyebrow, .tag {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--bg-tag);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+  }
+
+  .badge-primary, .meta-pill, .eyebrow {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: var(--primary-border);
+  }
+
+  h1 {
+    font-size: clamp(26px, 6.2vw, 34px);
+    line-height: 1.38;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.015em;
+    margin: 6px 0 14px;
+    text-align: left;
+  }
+
+  .subtitle, .lead, .meta {
+    font-size: 17px;
+    line-height: 1.68;
+    color: var(--text-muted);
+    margin: 0;
+    max-width: none;
+    text-align: left;
+  }
+
+  /* Unboxed Article Flow */
+  section, section.card, .card {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    margin-bottom: 42px;
+    scroll-margin-top: 84px;
+  }
+
+  h2, .card-title {
+    font-size: clamp(22px, 5.2vw, 27px);
+    line-height: 1.45;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 44px 0 18px;
+    padding: 0 0 10px 0;
+    border-bottom: 1px solid var(--border-color);
+    display: block;
+  }
+
+  h2::before {
+    display: none !important;
+  }
+
+  h2 .sec-num {
+    color: var(--accent);
+    margin-right: 6px;
+    font-weight: 800;
+  }
+
+  h3 {
+    font-size: 20px;
+    line-height: 1.5;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 30px 0 12px;
+  }
+
+  p {
+    font-size: 18px;
+    line-height: 1.78;
+    color: var(--text-body);
+    margin-bottom: 18px;
+  }
+
+  ul, ol {
+    margin: 0 0 22px 24px;
+    color: var(--text-body);
+  }
+
+  li {
+    font-size: 18px;
+    line-height: 1.75;
+    margin-bottom: 10px;
+    color: var(--text-body);
+  }
+
+  strong, b {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.88em;
+    background: var(--bg-tag);
+    padding: 2px 6px;
+    border-radius: 6px;
+    color: var(--primary);
+  }
+
+  main a:not(.ro-cta-pill):not(.ro-brand-link),
+  .container a:not(.ro-cta-pill):not(.ro-brand-link) {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  /* Soft Warm Sub-cards */
+  .tldr-card, .source-card, .callout, .callout-warn, .boundary {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: var(--radius) !important;
+    padding: 20px 20px !important;
+    margin: 20px 0 !important;
+    box-shadow: none !important;
+  }
+
+  .tldr-card, .callout-warn {
+    border-left: 4px solid var(--accent) !important;
+  }
+
+  .callout, .boundary {
+    border-left: 4px solid var(--primary) !important;
+  }
+
+  .tldr-label, .source-book, .callout-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent) !important;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .timeline-step {
+    padding-left: 4px;
+    border-bottom: 1px dashed var(--border-color);
+    padding-bottom: 12px;
+  }
+
+  .timeline-step:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .timeline-step-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .timeline-step-title span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #181614;
+    font-size: 14px;
+    font-weight: 800;
+    margin-right: 8px;
+  }
+
+  /* Bilingual Textbook Quote Blocks */
+  .source-header {
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .source-loc {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  .quote-block {
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed var(--border-color);
+  }
+
+  .quote-block:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .quote-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .quote-en {
+    background: var(--bg-quote);
+    border-left: 3px solid var(--primary);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 15px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin: 10px 0 12px;
+    word-break: break-word;
+  }
+
+  body.hide-en .quote-en {
+    display: none;
+  }
+
+  .quote-tw {
+    font-size: 17.5px;
+    line-height: 1.78;
+    color: var(--text-body);
+  }
+
+  .quote-tw strong {
+    color: var(--accent);
+    background: rgba(244, 196, 78, 0.10);
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+
+  .toggle-en-btn {
+    appearance: none;
+    background: var(--bg-tag);
+    color: var(--accent);
+    border: 1px solid rgba(244, 196, 78, 0.35);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+
+  /* Figures & Images */
+  .figure-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 24px 0;
+  }
+
+  .figure-img-wrap, .figure-body {
+    padding: 14px;
+  }
+
+  .figure-img-wrap {
+    background: #f8fafc;
+    cursor: zoom-in;
+  }
+
+  main img, .container img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    background: #ffffff;
+    padding: 8px;
+    margin: 0 auto;
+    cursor: zoom-in;
+  }
+
+  .zoom-hint {
+    display: block;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    padding: 6px 4px 0;
+  }
+
+  .figure-title {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    padding: 6px 4px 4px;
+  }
+
+  .figure-caption {
+    font-size: 15px;
+    line-height: 1.68;
+    color: var(--text-secondary);
+    padding: 6px 4px 10px;
+    margin-bottom: 0;
+  }
+
+  .figure-caption-en {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    font-style: italic;
+    padding: 0 4px 6px;
+    margin-bottom: 0;
+  }
+
+  /* Layer List */
+  .layer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 16px 0 24px;
+  }
+
+  .layer-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    font-size: 17px;
+  }
+
+  .layer-badge {
+    font-size: 13px;
+    font-weight: 700;
+    color: #181614;
+    background: var(--accent);
+    padding: 2px 9px;
+    border-radius: 6px;
+    white-space: nowrap;
+    margin-top: 3px;
+  }
+
+  /* Responsive Tables -> Stacked Mobile Cards (< 680px) */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0 24px;
+    font-size: 16px;
+  }
+
+  th, td {
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+    vertical-align: top;
+    color: var(--text-body);
+  }
+
+  th {
+    background: var(--bg-pillbar);
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  @media (max-width: 680px) {
+    table.ro-resp-table,
+    table.ro-resp-table thead,
+    table.ro-resp-table tbody,
+    table.ro-resp-table th,
+    table.ro-resp-table td,
+    table.ro-resp-table tr {
+      display: block;
+      width: 100%;
+    }
+
+    table.ro-resp-table thead {
+      display: none;
+    }
+
+    table.ro-resp-table tr {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    table.ro-resp-table td {
+      border: none;
+      border-bottom: 1px dashed var(--border-color);
+      padding: 8px 0;
+      text-align: left !important;
+    }
+
+    table.ro-resp-table td:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    table.ro-resp-table td:first-child {
+      padding-top: 0;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    table.ro-resp-table td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+  }
+
+  /* Bottom TOC Pill & Up Button */
+  .ro-bottom-toc {
+    position: fixed;
+    left: 16px;
+    bottom: 20px;
+    z-index: 95;
+    background: var(--taupe-fab);
+    color: var(--text-primary);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 9px 15px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    max-width: calc(100vw - 88px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-up-btn {
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    z-index: 95;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--taupe-fab);
+    color: var(--text-primary);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    text-decoration: none !important;
+  }
+
+  /* Drawers & Lightbox */
+  .ro-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 200;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .ro-drawer-backdrop.open {
+    display: flex;
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-backdrop {
+      align-items: center;
+      padding: 24px;
+    }
+  }
+
+  .ro-drawer-panel {
+    width: 100%;
+    max-width: 500px;
+    max-height: 78vh;
+    overflow-y: auto;
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-strong);
+    border-radius: 20px 20px 0 0;
+    padding: 18px 18px 28px;
+    box-shadow: var(--shadow);
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-panel {
+      border-radius: 18px;
+    }
+  }
+
+  .ro-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .ro-drawer-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .ro-drawer-close {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+
+  .ro-drawer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ro-drawer-list a {
+    display: block;
+    text-decoration: none !important;
+    color: var(--text-body) !important;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .ro-drawer-list a.active {
+    color: #181614 !important;
+    background: var(--accent);
+    border-color: var(--accent);
+    font-weight: 800;
+  }
+
+  .ro-lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 300;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    cursor: zoom-out;
+  }
+
+  .ro-lightbox.open {
+    display: flex;
+  }
+
+  .ro-lightbox img {
+    max-width: 100%;
+    max-height: 92vh;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 8px;
+  }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+
+  html[data-theme="light"] {
+    --bg-primary: #fbf8f4;
+    --bg-pillbar: #f0ece3;
+    --bg-card: #ffffff;
+    --bg-quote: #f6f2ea;
+    --bg-tag: #eee8dd;
+    --text-primary: #2f2820;
+    --text-body: #4a3f35;
+    --text-secondary: #5e5043;
+    --text-muted: #756656;
+    --primary: #1b9dce;
+    --primary-light: rgba(27, 157, 206, 0.12);
+    --primary-border: rgba(27, 157, 206, 0.35);
+    --accent: #b86b11;
+    --accent-light: rgba(244, 196, 78, 0.22);
+    --border-color: rgba(74, 63, 53, 0.12);
+    --border-strong: rgba(74, 63, 53, 0.22);
+    --taupe-fab: rgba(105, 90, 74, 0.94);
+    --shadow: 0 4px 18px rgba(47, 40, 32, 0.08);
+    color-scheme: light;
+  }
+
+  html[data-theme="light"] .ro-header-wrap {
+    background: linear-gradient(180deg, #fbf8f4 70%, rgba(251, 248, 244, 0));
+  }
+
+  html[data-theme="light"] .ro-menu-circle {
+    background: #67c3eb;
+    color: #1f1a15;
+  }
+
+  html[data-theme="light"] .ro-cta-pill {
+    background: #f6c84c;
+    color: #2f2820;
+  }
+
+  html[data-theme="light"] .ro-bottom-toc,
+  html[data-theme="light"] .ro-up-btn {
+    color: #ffffff;
+  }
+
+  html[data-theme="light"] .ro-drawer-list a.active {
+    background: #f6c84c;
+    border-color: #e0b034;
+    color: #2f2820 !important;
+  }
+
+  html[data-theme="light"] .quote-tw strong {
+    color: #8c4d06;
+    background: rgba(246, 200, 76, 0.28);
+  }
+
+  .ro-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .ro-theme-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    transition: transform 0.15s ease;
+  }
+
+  .ro-theme-btn:active {
+    transform: scale(0.96);
+  }
+</style>
+<script>
+  (function() {
+    try {
+      var saved = localStorage.getItem('biowiki-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<!-- Reading Outpost Dark Style Shell -->
+<div class="ro-header-wrap">
+  <div class="ro-pillbar">
+    <div class="ro-brand-group">
+      <button class="ro-menu-circle" type="button" aria-label="開啟專題選單" onclick="roOpenDrawer('roSiteDrawer')">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="ro-brand-link" href="index.html">
+        <span class="ro-brand-zh">400X 的日常切片</span>
+        <span class="ro-brand-en">BIO-WIKI EVIDENCE</span>
+      </a>
+    </div>
+    <div class="ro-top-actions">
+      <button class="ro-theme-btn" id="roThemeBtn" type="button" onclick="roToggleTheme()">☀️ 亮色</button>
+      <button class="ro-cta-pill" type="button" onclick="roOpenDrawer('roSiteDrawer')">專題目錄</button>
+    </div>
+  </div>
+</div>
+
+<div class="ro-drawer-backdrop" id="roSiteDrawer" onclick="if(event.target===this)roCloseDrawer('roSiteDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📚 Bio-Wiki 全站專題</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roSiteDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list">
+            <a href="index.html">🏠 首頁：主題分類總覽</a>
+      <a href="chromatin.html">1. 染色質與染色體本質</a>
+      <a href="wheat-polygenic.html">2. 小麥多基因累加模型 (Campbell 14e)</a>
+      <a href="spermatogonia-hole.html" class="active">3. 精原細胞與生精歷程 (跨正典考證)</a>
+      <a href="griffith-transformation.html">4. Griffith 轉形作用</a>
+      <a href="promoter-tata-box.html">5. 啟動子、TATA 匣與甲基化</a>
+      <a href="sickle-cell-dominance.html">6. 鐮刀型貧血顯隱性層次分析</a>
+      <a href="endosymbiosis.html">7. 內共生假說與演化序列</a>
+      <a href="lactose-intolerance-lac-operon.html">8. 乳糖不耐症與大腸桿菌 lac 操縱組</a>
+      <a href="operon-inference-pierce.html">9. Pierce 操縱組推論過程</a>
+      <a href="gene-allele-dna-chromosome.html">10. 遺傳因子、基因、等位基因與染色體</a>
+      <a href="oogenesis-interphase-dyad.html">11. 初級卵母細胞、間期與二分體</a>
+      <a href="xy-synapsis-crossing-over.html">12. 人類 XY 染色體聯會、互換與四分體判定</a>
+      <a href="chromosome-breakage-cri-du-chat.html">13. 染色體斷裂成因與貓叫症（5p 缺失）</a>
+      <a href="operator-transcription-translation.html">14. 操作子會不會被轉錄與轉譯？（基因 vs. 子）</a>
+      <a href="lac-operon-sugar-sensing.html">15. 大腸桿菌如何感測葡萄糖與乳糖？</a>
+      <a href="why-eukaryotes-lack-operons.html">16. 為什麼原核有操縱組，真核卻幾乎沒有？</a>
+      <a href="plant-photoreceptor-photoperiodism.html">17. 沒有感官如何感知世界？（細菌乳糖 vs. 植物光週期）</a>
+      <a href="genbio-8books-lac-detection.html">18. 普生 8 套課本怎麼講大腸桿菌偵測乳糖？</a>
+      <a href="prokaryote-gene-regulation-types.html">19. 原核基因調控分類：正／負 vs. 持續／誘導／抑制</a>
+      <a href="lac-operon-vs-insulin-exocytosis.html">20. 按需供應的兩種速度：lac 操縱組 vs. 胰島素胞吐</a>
+      <a href="prokaryotic-eukaryotic-gene-regulation.html">26. 原核與真核的基因表現調控</a>
+    </div>
+  </div>
+</div>
+
+<div class="ro-drawer-backdrop" id="roTocDrawer" onclick="if(event.target===this)roCloseDrawer('roTocDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📑 本篇段落導覽</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roTocDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list" id="roTocList" onclick="roCloseDrawer('roTocDrawer')"></div>
+  </div>
+</div>
+
+<div class="ro-lightbox" id="roLightbox" onclick="this.classList.remove('open')">
+  <img id="roLightboxImg" alt="">
+</div>
+
+<main class="container">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="meta-line">
+      <span class="meta-pill">動物生理 × 細胞週期與再生</span>
+      <span class="meta-pill-muted">6 部大學正典考證</span>
+      <span class="meta-pill-muted">中英原典對照</span>
+      <span class="meta-pill-muted">3 張原書圖解</span>
+    </div>
+    <h1>肝細胞與肝臟幹細胞：為何平時停在 G₀ 期、受傷時才分裂？</h1>
+    <p class="subtitle">常聽說「肝臟中的幹細胞平時不分裂，受傷時才會分裂」——對照《Campbell 13e》、《Alberts ECB6》、《Lodish 9e》、《Becker 10e》、《Gilbert 13e》與《Junqueira 17e》六部經典教科書後，會發現肝臟再生其實分為「成熟肝細胞」與「靜止前驅細胞（卵圓細胞）」兩道防線，並由 G₁ 檢查點、Rb 蛋白煞車、HGF／Wnt 訊號與肝臟恆定控制系統（hepatostat）嚴密掌管。</p>
+  </div>
+
+  <!-- Section 1: TL;DR -->
+  <section id="sec-core">
+    <div class="tldr-card">
+      <div class="tldr-label">一句話核心結論與機制脈絡</div>
+      <div class="timeline">
+        <div class="timeline-step">
+          <div class="timeline-step-title"><span>①</span> 觀念釐清｜肝臟再生有兩道防線：平常上陣的是「成熟肝細胞」，不是幹細胞</div>
+          <p>一般急性損傷或部分肝切除時，主力是已分化的<strong>成熟肝細胞（hepatocytes）</strong>——它們平時暫時退出細胞週期、停在 <strong>G₀ 期</strong>（每 1～2 年才分裂一次），受傷時直接對稱分裂進行<strong>補償性再生（compensatory regeneration）</strong>。真正的肝臟幹細胞／前驅細胞——位於門管區 Hering 氏膽管的<strong>卵圓細胞（oval cells）</strong>——平時處於靜止狀態，只有在嚴重或慢性肝損傷導致成熟肝細胞無法再生時，才會啟動第二道防線。</p>
+        </div>
+        <div class="timeline-step">
+          <div class="timeline-step-title"><span>②</span> 為何平時不分裂｜維持器官比例恆定（Hepatostat），靠 Rb 蛋白踩住煞車</div>
+          <p>多細胞生物體內養分充足，不能靠養分決定是否分裂，必須由外部<strong>促分裂原（mitogens）</strong>與<strong>抗分裂原（anti-mitogens）</strong>調控。平時細胞外基質（ECM）完整，關鍵的<strong>肝細胞生長因子（HGF）</strong>處於沉睡狀態；細胞核內的 <strong>Rb 蛋白</strong>維持去磷酸化並鎖住轉錄調控蛋白，使肝細胞在 G₁ 檢查點退出並專心執行解毒、代謝與膽汁合成，避免無止盡增生或癌化。</p>
+        </div>
+        <div class="timeline-step">
+          <div class="timeline-step-title"><span>③</span> 為何受傷時才分裂｜ECM 重塑釋放 HGF＋血流剪力 Wnt 解除煞車，長回比例就停</div>
+          <p>肝臟受損後，金屬蛋白酶重塑 ECM 並切割活化沉睡的 <strong>HGF</strong>；同時門靜脈血流剪力促使內皮細胞分泌 <strong>Wnt2／Wnt9b</strong> 活化 β-catenin，配合血液中的 <strong>EGF、胰島素與膽酸（Fxr）</strong>，誘發 G₁／S 週期蛋白合成與 <strong>G₁/S-Cdk</strong> 活化，將 <strong>Rb 磷酸化</strong>解除煞車，使肝細胞從 G₀ 重返細胞週期。當肝臟恢復適當體重比例時，ECM 重建（<strong>IlK</strong>）與 <strong>WNT5a</strong> 會再度終止再生。</p>
+        </div>
+      </div>
+    </div>
+
+    <h2><span class="sec-num">01</span> 先釐清關鍵觀念：肝臟再生的「兩道防線」</h2>
+
+    <p>在高中課堂或一般科普中，大家常把「肝細胞平時不分裂、受傷時才分裂」直接統稱為「肝臟幹細胞」。但發育生物學與組織學明確指出，哺乳類肝臟的再生其實由兩類截然不同的細胞分工合作：</p>
+
+    <table class="resp-table">
+      <thead>
+        <tr>
+          <th>比較項目</th>
+          <th>第一道防線：成熟肝細胞（Hepatocytes）</th>
+          <th>第二道防線：肝臟前驅細胞／卵圓細胞（Oval cells）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>細胞身分</strong></td>
+          <td>已分化的成熟實質細胞（非幹細胞）</td>
+          <td>成體幹細胞／雙潛能祖細胞（可分化為肝細胞與膽管細胞）</td>
+        </tr>
+        <tr>
+          <td><strong>所在位置</strong></td>
+          <td>構成肝小葉肝細胞板的主體</td>
+          <td>門管區附近 Hering 氏膽管的膽管細胞之間</td>
+        </tr>
+        <tr>
+          <td><strong>平時狀態</strong></td>
+          <td>暫時退出細胞週期，停留在 <strong>G₀ 期</strong>（平均每 1～2 年僅分裂一次）</td>
+          <td>受局部<strong>幹細胞微環境（stem cell niche）</strong>訊號維持在靜止狀態</td>
+        </tr>
+        <tr>
+          <td><strong>啟動時機</strong></td>
+          <td>一般外傷、毒性物質破壞或部分肝切除時立即啟動</td>
+          <td>傷害極為嚴重、成熟肝細胞因老化、酗酒或疾病無法良好再生時才被活化</td>
+        </tr>
+        <tr>
+          <td><strong>再生方式</strong></td>
+          <td><strong>補償性再生</strong>（直接對稱分裂，不完全去分化，且分裂期間仍維持解毒與代謝功能）</td>
+          <td>活化增殖並分化補充流失的肝細胞與膽管細胞</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout callout-warn">
+      <div class="callout-title">常見誤解：器官再生不一定都靠未分化幹細胞或「再生芽基」</div>
+      <p style="margin-bottom:0;">蠑螈斷肢再生需要先讓傷口細胞去分化形成芽基（blastema），但<strong>哺乳類肝臟並不會形成再生芽基，也不會重新長出被切除肝葉的原本形狀</strong>。它是靠剩餘肝葉中已分化的成熟肝細胞（連同膽管細胞、儲脂細胞、內皮細胞與 Kupffer 細胞）各自增生擴大，補足身體所需的肝臟總質量。</p>
+    </div>
+  </section>
+
+  <!-- Section 2: Why quiescent normally -->
+  <section id="sec-quiescent">
+    <h2><span class="sec-num">02</span> 為什麼平時不分裂？（生理目的與分子煞車）</h2>
+
+    <p>單細胞生物（例如酵母菌）只要環境養分夠多、細胞長到臨界大小就會分裂；但多細胞動物體內的細胞長期被豐富養分包圍，如果「吃飽就分裂」，器官將失控膨大。因此肝細胞與幹細胞平時不分裂，背後有清楚的生理目的與分子機制：</p>
+
+    <div class="card">
+      <div class="card-title">1. 生理意義：維持器官比例恆定與專注分化工作</div>
+      <ul>
+        <li><strong>維持「肝臟恆定控制系統（Hepatostat）」</strong>：成人肝臟約佔體重 2%，無論體重增減、懷孕或受傷，肝臟都會精準調整自身大小以配合全身代謝恆定。平時若無組織流失，就不需要額外分裂。</li>
+        <li><strong>專心執行高度複雜的生理功能</strong>：成熟肝細胞在 G₀ 期能把蛋白質合成與能量資源全力投入解毒、血糖調節、膽汁製造與合成血漿蛋白，不必分心進行 DNA 複製與有絲分裂。</li>
+        <li><strong>降低突變累積風險（一般生物學常識補充）</strong>：每次細胞分裂都要複製整套基因體，減少不必要的分裂有助於降低 DNA 複製錯誤與突變累積的機率，對長期留存的成體幹細胞尤為關鍵。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">2. 分子煞車：G₁ 檢查點、Rb 蛋白與「暫時退出」G₀ 期</div>
+      <ul>
+        <li><strong>外部缺少促分裂原（Mitogens）</strong>：正常完整肝臟中，關鍵的肝細胞生長因子（HGF）被鎖在細胞外基質（ECM）中保持沉睡；同時周遭的抗分裂原（例如 TGF-β）會抑制 G₁ 週期蛋白並誘導 Cdk 抑制蛋白（CKI，如 p15INK4b），阻止細胞啟動週期。</li>
+        <li><strong>Rb 蛋白踩住進入 S 期的煞車</strong>：缺少促分裂原時，細胞核內的 <strong>Rb 蛋白</strong>維持去磷酸化狀態，緊密結合並抑制啟動 DNA 複製所需的轉錄調控蛋白，讓細胞在 G₁ 檢查點（限制點）退出週期、進入 <strong>G₀ 期</strong>。</li>
+        <li><strong>肝細胞 vs. 神經與肌肉細胞的差別</strong>：成熟神經元與肌肉細胞屬於<strong>永久退出</strong>（徹底拆除細胞週期控制系統、不可逆關閉週期蛋白與 Cdk 基因）；肝細胞則是<strong>暫時退出</strong>，仍完整保留隨時重新組裝控制系統並恢復分裂的能力。</li>
+        <li><strong>幹細胞微環境（Stem cell niche）的約束</strong>：位於 Hering 氏膽管的肝臟前驅細胞／成體幹細胞，則由局部微環境的細胞間通訊與黏附訊號維持在靜止狀態。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Section 3: Why divide upon injury -->
+  <section id="sec-injury">
+    <h2><span class="sec-num">03</span> 為什麼受傷時才會分裂？（喚醒訊號與自動停機）</h2>
+
+    <p>當肝臟因外傷、毒素或部分肝切除而流失細胞時，體內會同時啟動多條彼此冗餘的「前進訊號」將肝細胞從 G₀ 期喚醒，並在長回適當大小後自動煞車：</p>
+
+    <table class="resp-table">
+      <thead>
+        <tr>
+          <th>階段</th>
+          <th>關鍵訊號與分子事件</th>
+          <th>生理效應</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>① 損傷偵測與 ECM 重塑</strong></td>
+          <td>金屬蛋白酶活性立刻上升，重塑細胞外基質（ECM）並切割活化原本沉睡在 ECM 中的<strong>肝細胞生長因子（HGF）</strong>。</td>
+          <td>釋放啟動肝細胞大規模增生最核心的促分裂原。</td>
+        </tr>
+        <tr>
+          <td><strong>② 血流剪力與血液訊號</strong></td>
+          <td>門靜脈所有血流湧入較窄的剩餘血管，內皮細胞承受較大剪力並分泌 <strong>Wnt2、Wnt9b</strong>（活化 β-catenin）；同時血液中的 <strong>EGF、胰島素</strong>與升高的<strong>膽酸</strong>（活化 Fxr 轉錄因子）同步刺激肝細胞。</td>
+          <td>多條路徑共同確認「肝臟質量不足」，啟動再生基因表現。</td>
+        </tr>
+        <tr>
+          <td><strong>③ 解除 Rb 煞車、重返週期</strong></td>
+          <td>促分裂原誘發早期反應轉錄因子（如 Myc）與 G₁／G₁/S 週期蛋白合成，活化 <strong>G₁-Cdk 與 G₁/S-Cdk</strong>，將 <strong>Rb 蛋白磷酸化</strong>並釋放轉錄調控蛋白；肝細胞並分泌 TGFα、FGF1/2、VEGF 帶動其他 4 種肝臟細胞同步增生。</td>
+          <td>細胞跨越 G₁ 檢查點，依序進入 S → G₂ → M 期進行對稱分裂，且保留分化功能基因表現。</td>
+        </tr>
+        <tr>
+          <td><strong>④ 達標後自動終止再生</strong></td>
+          <td>當肝臟質量恢復至符合體重比例，<strong>整合素連結激酶（IlK）</strong>協助恢復 ECM 並讓 HGF 重回沉睡；<strong>WNT5a</strong> 拮抗 β-catenin 訊息傳遞。</td>
+          <td>終止有絲分裂，肝細胞再度退出細胞週期回到 G₀ 期（若失去 IlK 或 WNT5a，再生肝臟會過度長大至原大小的 1.5 倍）。</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 4: Textbook Figures -->
+  <section id="sec-figures">
+    <h2><span class="sec-num">04</span> 教科書原圖精選（點擊圖片可放大）</h2>
+
+    <article class="figure-card">
+      <div class="figure-img-wrap" onclick="openLightbox('images/Campbell13e_Fig12-17_G1_checkpoint_G0.jpg', this.querySelector('img').alt)">
+        <img src="images/Campbell13e_Fig12-17_G1_checkpoint_G0.jpg" alt="Campbell 13e Figure 12.17 Two important checkpoints including G1 checkpoint and G0 phase" loading="lazy">
+        <span class="zoom-hint">點擊放大</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖證 1｜Campbell 13e 圖 12.17：G₁ 檢查點與退出進入 G₀ 期</div>
+        <p class="figure-caption">上半部（a）清楚呈現 G₁ 檢查點的二分決策：若缺乏外部前進訊號（紅燈），細胞便退出細胞週期、進入非分裂的 <strong>G₀ 期</strong>；若收到生長因子等前進訊號（綠燈），則通過 G₁ 檢查點繼續進行 DNA 複製與分裂。</p>
+        <p class="figure-caption-en">Figure 12.17 Two important checkpoints. (a) G1 checkpoint: In the absence of a go-ahead signal, a cell exits the cell cycle and enters G0, a non-dividing state (Campbell Biology, 13th ed., Ch. 12).</p>
+      </div>
+    </article>
+
+    <article class="figure-card">
+      <div class="figure-img-wrap" onclick="openLightbox('images/AlbertsECB6_Fig18-15_mitogens_inhibit_Rb.png', this.querySelector('img').alt)">
+        <img src="images/AlbertsECB6_Fig18-15_mitogens_inhibit_Rb.png" alt="Alberts ECB6 Figure 18-15 Mitogens stimulate cell proliferation by inhibiting the Rb protein" loading="lazy">
+        <span class="zoom-hint">點擊放大</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖證 2｜Alberts ECB6 圖 18–15：促分裂原藉由磷酸化抑制 Rb 蛋白解除煞車</div>
+        <p class="figure-caption">缺少促分裂原時，去磷酸化的 <strong>Rb 蛋白</strong>把轉錄調控蛋白鎖在非活化狀態；當促分裂原結合細胞表面受體後，活化 G₁-Cdk 與 G₁/S-Cdk 將 Rb 磷酸化使其失活，釋放轉錄調控蛋白以開啟進入 S 期所需的基因轉錄。</p>
+        <p class="figure-caption-en">Figure 18–15 One way in which mitogens stimulate cell proliferation is by inhibiting the Rb protein (Essential Cell Biology, 6th ed., Ch. 18).</p>
+      </div>
+    </article>
+
+    <article class="figure-card">
+      <div class="figure-img-wrap" onclick="openLightbox('images/Gilbert13e_Fig24-36_liver_regeneration_genes.png', this.querySelector('img').alt)">
+        <img src="images/Gilbert13e_Fig24-36_liver_regeneration_genes.png" alt="Gilbert 13e Figure 24.36 Changes in gene expression correlate with increases in liver mass following partial hepatectomy" loading="lazy">
+        <span class="zoom-hint">點擊放大</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖證 3｜Gilbert 13e 圖 24.36：部分肝切除後基因表現變化與肝臟質量恢復</div>
+        <p class="figure-caption">部分肝切除後，DNA 合成高峰先出現在<strong>肝細胞（H DNA）</strong>，接著出現在非實質細胞（NP DNA），並伴隨生長調節基因（B）與細胞週期調節基因（C）表現上升；當肝臟質量（陰影區）恢復至正常體積時，增殖基因表現便逐漸回降，而整體肝臟功能性基因表現（D）始終維持高水平。</p>
+        <p class="figure-caption-en">Figure 24.36 Changes in gene expression correlate with increases in liver mass following partial hepatectomy (Gilbert Developmental Biology, 13th ed., Ch. 24).</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- Section 5: Primary Sources -->
+  <section id="sec-sources">
+    <div class="section-head-row">
+      <h2><span class="sec-num">05</span> 經典教科書原始文獻段落考證（6 部正典）</h2>
+      <button id="toggleEnBtn" class="toggle-en-btn" type="button" onclick="toggleEnglish()">精簡：隱藏英文原文</button>
+    </div>
+
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">1. 《Campbell Biology》13e</span>
+        <span class="source-loc">Ch. 12: The Cell Cycle（12.3）</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">"For many cells, the G1 checkpoint (also called the restriction point) seems to be the most important. If a cell does not receive a go-ahead signal at the G1 checkpoint, it may exit the cycle, switching into a nondividing state called the G0 phase (Figure 12.17a)."</div>
+        <div class="quote-tw">「對許多細胞而言，<strong>G₁ 檢查點</strong>（又稱限制點）似乎是最重要的檢查點。若細胞在 G₁ 檢查點沒有收到前進訊號，便可能退出細胞週期，進入稱為 <strong>G₀ 期</strong>（靜止期）的非分裂狀態（圖 12.17a）。」</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">"Most cells of the human body are actually in the G0 phase. As mentioned earlier, mature nerve cells and muscle cells never divide. Other cells, such as liver cells, can be “called back” from the G0 phase to the cell cycle by external cues, such as growth factors released during injury."</div>
+        <div class="quote-tw">「人體大多數細胞實際上處於 G₀ 期。成熟神經細胞和肌肉細胞永遠不再分裂。<strong>其他細胞如肝臟細胞則可在損傷釋放的生長因子等外部訊號的召喚下，從 G₀ 期重新進入細胞週期。</strong>」</div>
+      </div>
+    </div>
+
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">2. 《Alberts Essential Cell Biology》6e</span>
+        <span class="source-loc">Ch. 18: The Cell Cycle</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">"As a general rule, mammalian cells will multiply only if they are stimulated to do so by extracellular signals, called mitogens, produced by other cells. If deprived of such signals, the cell cycle arrests in G1; if the cell is deprived of mitogens for long enough, it will withdraw from the cell cycle and enter G0, a nonproliferating state in which the cell can remain for days or weeks, months, or even for the lifetime of the organism, as we discuss shortly."</div>
+        <div class="quote-tw">「一般而言，哺乳類細胞只有受到其他細胞製造、稱為<strong>促分裂原</strong>的細胞外訊號刺激時才會增殖。缺少這類訊號時，細胞週期會停在 G1 期；若細胞長時間缺少促分裂原，則會退出細胞週期並進入 <strong>G0</strong>。」</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">"Rb is abundant in the nuclei of all vertebrate cells, where it binds to particular transcription regulators and prevents them from turning on the genes required for cell proliferation. Mitogens release the Rb brake by triggering the activation of G1-Cdks and G1/S-Cdks. These complexes phosphorylate the Rb protein, altering its conformation so that it releases its bound transcription regulators, which are then free to activate the genes required for entry into S phase (Figure 18–15)."</div>
+        <div class="quote-tw">「所有脊椎動物細胞的細胞核都含有大量 <strong>Rb</strong>；Rb 會與特定轉錄調控蛋白結合，阻止它們開啟細胞增殖所需的基因。<strong>促分裂原會引發 G1-Cdk 與 G1/S-Cdk 活化，解除 Rb 這道煞車。</strong>這些複合體會磷酸化 Rb 蛋白質，改變其構形，使其釋放所結合的轉錄調控蛋白，活化進入 S 期所需的基因。」</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">"In the absence of appropriate signals, other cell types withdraw from the cell cycle only temporarily, entering an arrested state called G0. They retain the ability to reassemble the cell-cycle control system and divide again. Most liver cells, for example, are in G0, but they can be stimulated to proliferate if the liver is damaged."</div>
+        <div class="quote-tw">「其他細胞類型在缺少適當訊號時只會<strong>暫時退出細胞週期</strong>，進入稱為 G0 的停滯狀態。它們仍保有重新組裝細胞週期控制系統並再次分裂的能力。例如，<strong>多數肝細胞都處於 G0，但肝臟受損時可受到刺激而增殖。</strong>」</div>
+      </div>
+    </div>
+
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">3. 《Lodish Molecular Cell Biology》9e</span>
+        <span class="source-loc">Ch. 19: The Eukaryotic Cell Cycle</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">"In multicellular organisms, cells are surrounded by nutrients, and as such, nutrients do not usually limit the rate of cell proliferation. Rather, cell proliferation is controlled by the presence of growth-promoting factors (mitogens) and growth-inhibiting factors (anti-mitogens) in the cell surroundings. As discussed in Chapter 16, addition of mitogens to G0-arrested mammalian cells induces receptor tyrosine kinase–linked signal transduction pathways that initiate signal transduction cascades."</div>
+        <div class="quote-tw">「在多細胞生物中，細胞被營養所包圍，因此營養通常不會限制細胞增殖的速率。相反地，<strong>細胞增殖是由細胞周遭促進生長的因子（分裂原，mitogens）與抑制生長的因子（抗分裂原，anti-mitogens）的存在所控制。</strong>把分裂原加到停滯於 G0 期的哺乳動物細胞上，會誘發受體酪胺酸激酶連結的訊號傳導路徑。」</div>
+      </div>
+    </div>
+
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">4. 《Becker's World of the Cell》10e</span>
+        <span class="source-loc">Ch. 24: The Cell Cycle and Mitosis</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">"Still other cell types do not divide under normal conditions but can be induced to start dividing again by an appropriate stimulus. Liver cells are in this category; they do not normally proliferate but can be induced to do so if a portion of the liver is removed surgically. Lymphocytes (white blood cells) are another example; when exposed to a foreign protein, they begin dividing as part of the immune response."</div>
+        <div class="quote-tw">「另一些細胞類型在正常狀況下不分裂，卻可受到適當刺激而重新開始分裂。<strong>肝細胞即屬此類：正常情況下不會增殖，但若以手術移除部分肝臟，就會受到誘導而增殖。</strong>淋巴球（白血球）也是一例；接觸外來蛋白質時，它們會開始分裂，成為免疫反應的一部分。」</div>
+      </div>
+    </div>
+
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">5. 《Gilbert Developmental Biology》13e</span>
+        <span class="source-loc">Ch. 24: Regeneration ＆ Ch. 5: Stem Cells</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">"Rather, the mammalian liver appears to have two lines of regenerative defense, the first of which consists of normal, mature, adult hepatocytes. These mature cells, which typically are not dividing, can rejoin the cell cycle and proliferate until they have compensated for the overall size of the missing part. The second source of regeneration is a population of hepatic progenitor cells that are normally quiescent but become activated when the injury is severe and adult hepatocytes cannot regenerate well due to senescence, alcohol abuse, or disease (see FURTHER DEVELOPMENT 24.9, Oval Cells and Liver Regeneration, online)."</div>
+        <div class="quote-tw">「<strong>哺乳類肝臟似乎有兩道再生防線。</strong>第一道由正常、成熟的成體肝細胞構成；這些細胞通常不分裂，但能重新進入細胞週期並增生，直到補足缺失部位的整體大小。<strong>第二個再生來源是肝臟前驅細胞族群；這些細胞平常處於靜止狀態，但當傷害嚴重，而成體肝細胞因細胞老化、酗酒或疾病而無法良好再生時，就會被活化。</strong>」</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">"One of the early mechanisms to stimulate significant and widespread proliferation of hepatocytes is the immediate increase in the activity of metalloproteinases that function to remodel the extracellular matrix (ECM). This remodeling leads to the peptide cleavage event necessary to activate hepatocyte growth factor (HGF), which normally sits dormant in the ECM. HGF is one of the principal regulators of hepatocyte cell proliferation and is essential for mammalian liver regeneration."</div>
+        <div class="quote-tw">「刺激肝細胞大規模且廣泛增生的早期機制之一，是會重塑細胞外基質（ECM）的金屬蛋白酶活性立即增加。這種重塑會造成必要的胜肽切割事件，<strong>活化通常沉睡在 ECM 中的肝細胞生長因子（HGF）</strong>。HGF 是肝細胞增生的主要調節因子之一，對哺乳類肝臟再生不可或缺。」</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">"For one, the restoration of the ECM (and the return of dormant HGF) is critical in terminating the hepatocyte regeneration process. ECM restoration appears to require integrin-linked kinase (IlK), a protein that regulates hepatocyte differentiation. ... A similar extension in the length of liver regeneration follows a loss of function of WNT5a, which normally antagonizes β-catenin signaling. These two results suggest that an organized regulatory system is in place to terminate regeneration."</div>
+        <div class="quote-tw">「細胞外基質的恢復（以及沉睡的 HGF 回復）對終止肝細胞再生十分重要。ECM 的恢復似乎需要<strong>整合素連結激酶（IlK）</strong>……如果失去 <strong>WNT5a</strong> 的功能，也會使肝臟再生延長；WNT5a 平常會拮抗 β-catenin 訊息傳遞。這兩項結果顯示，體內有一套有組織的調節系統，可終止再生。」</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">"The niche employs a variety of mechanisms of cell-to-cell communication to regulate the quiescent, proliferative, and differentiative states of the resident stem cell."</div>
+        <div class="quote-tw">「<strong>幹細胞微環境</strong>運用多種細胞間通訊機制，調控其中幹細胞的<strong>靜止、增殖與分化狀態</strong>。」（Ch. 5 Summary）</div>
+      </div>
+    </div>
+
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">6. 《Junqueira's Basic Histology》17e</span>
+        <span class="source-loc">Ch. 16: Organs Associated with the Digestive Tract</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">"Besides proliferation of existing hepatocytes, a role for liver stem cells in regeneration has been shown in some experimental models. Such cells, often called oval cells, are present among cholangiocytes of the bile canals near portal areas and produce progenitor cells for both hepatocytes and cholangiocytes."</div>
+        <div class="quote-tw">「除了既有肝細胞增殖，部分實驗模型也顯示肝臟幹細胞參與再生。這類細胞常稱為<strong>卵圓細胞（oval cells）</strong>，存在於門區附近膽管的膽管細胞之間，並為肝細胞與膽管細胞產生祖細胞。」</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 6: Teaching & Boundary -->
+  <section id="sec-teaching">
+    <h2><span class="sec-num">06</span> 高中教學切入點、常見陷阱與考證邊界</h2>
+
+    <div class="callout">
+      <div class="callout-title">高中教學與教甄雙軌切入</div>
+      <p style="margin-bottom:0;"><strong>高中課堂切入</strong>：先反問學生「人體內養分充足，為什麼肝臟不會越長越大？」帶出<strong>多細胞生物的細胞週期受外部訊號（促分裂原）控制</strong>，並以「腸道上皮（持續分裂）vs. 肝細胞（暫時退出 G₀，受傷可喚醒）vs. 成熟神經元（永久退出 G₀）」三類對照建立記憶。<strong>教甄深化</strong>：可進一步點出「成熟肝細胞補償性再生（第一道防線）vs. 門管區 Hering 氏膽管卵圓細胞（第二道防線）」，以及 <strong>ECM 重塑活化 HGF、血流剪力 Wnt、Rb 磷酸化與 IlK／WNT5a 停止機制</strong>。</p>
+    </div>
+
+    <div class="callout callout-warn">
+      <div class="callout-title">常見命題陷阱</div>
+      <ul style="margin-bottom:0;">
+        <li><strong>陷阱 1</strong>：「細胞只要進入 G₀ 期，就永遠失去分裂能力」→ <strong>錯</strong>。神經元與肌肉細胞才是永久拆除細胞週期控制系統；肝細胞與淋巴球僅暫時停留在 G₀ 期，收到生長因子或抗原刺激仍可重新進入細胞週期。</li>
+        <li><strong>陷阱 2</strong>：「部分肝切除後，被切掉的那一葉會重新長回原本的形狀」→ <strong>錯</strong>。哺乳類肝臟採補償性再生，是剩餘肝葉增生擴大以補足總質量，不會重塑缺失肝葉的原先解剖形狀。</li>
+        <li><strong>陷阱 3</strong>：「肝臟再生完全依賴未分化幹細胞分化補位」→ <strong>不精確</strong>。一般急性損傷主要由已分化的成熟肝細胞直接對稱分裂完成；靜止的肝臟前驅細胞（卵圓細胞）是在嚴重或慢性損傷時的第二道防線。</li>
+      </ul>
+    </div>
+
+    <div class="callout boundary">
+      <div class="callout-title">考證邊界說明（Vault 原典支持 vs. 外部常識補充）</div>
+      <p><strong>Vault 原典直接支持</strong>：上述 6 部經典教科書（Campbell 13e、Alberts ECB6、Lodish 9e、Becker 10e、Gilbert 13e、Junqueira 17e）之原文、譯文與 3 張原書圖解皆已完成本機知識庫比對並建立 <code>^anchor</code> 區塊錨點（概念問答庫筆記：<code>肝細胞與肝臟幹細胞_G0靜止期與受傷再生機制.md</code>）。</p>
+      <p style="margin-bottom:0;"><strong>外部學術常識補充（Vault 內未直接逐字論述）</strong>：「減少不必要的細胞分裂以降低 DNA 複製錯誤與突變累積，保護成體幹細胞基因體穩定性」此一演化／保護層次解釋，在本次檢索之 9 份核心章節中未於肝細胞段落直接並列提及，故於此誠實標明屬成體幹細胞生物學通用常識。</p>
+    </div>
+  </section>
+
+  <footer>
+    400X 的日常切片 Bio-Wiki • 遵循臺灣教育部生物審定名詞規範 • 依據 Vault 6 部正典教科書考證製作
+  </footer>
+
+</main>
+
+<!-- Reading Outpost Bottom Bar & Script -->
+<button class="ro-bottom-toc" type="button" onclick="roOpenDrawer('roTocDrawer')">📑 本篇段落導覽</button>
+<a class="ro-up-btn" href="#top" aria-label="回到頂部" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑</a>
+
+<script>
+  function roToggleTheme() {
+    var root = document.documentElement;
+    var current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    var next = current === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('biowiki-theme', next); } catch (e) {}
+    roUpdateThemeBtn();
+  }
+  function roUpdateThemeBtn() {
+    var btn = document.getElementById('roThemeBtn');
+    if (!btn) return;
+    var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    btn.innerHTML = isLight ? '🌙 深色' : '☀️ 亮色';
+    btn.setAttribute('aria-label', isLight ? '切換為深色閱讀模式' : '切換為亮色閱讀模式');
+  }
+  roUpdateThemeBtn();
+  function roOpenDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.add('open');
+  }
+  function roCloseDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.remove('open');
+  }
+  function openLightbox(src, alt) {
+    var lb = document.getElementById('roLightbox');
+    var img = document.getElementById('roLightboxImg');
+    if (lb && img) {
+      img.src = src;
+      img.alt = alt || '';
+      lb.classList.add('open');
+    }
+  }
+  function toggleEnglish() {
+    document.body.classList.toggle('hide-en');
+    var btn = document.getElementById('toggleEnBtn');
+    if (btn) {
+      btn.textContent = document.body.classList.contains('hide-en')
+        ? '完整：顯示英文原文'
+        : '精簡：隱藏英文原文';
+    }
+  }
+  (function initReadingOutpostShell() {
+    var tocList = document.getElementById('roTocList');
+    var headings = document.querySelectorAll('h2, .card-title');
+    if (tocList && headings.length) {
+      headings.forEach(function(h, idx) {
+        if (!h.id) h.id = 'ro-sec-' + (idx + 1);
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent.trim();
+        tocList.appendChild(a);
+      });
+    }
+    document.querySelectorAll('table').forEach(function(table) {
+      var headers = Array.from(table.querySelectorAll('thead th, tr:first-child th')).map(function(th) {
+        return th.innerText.trim().replace(/[\r\n\t ]+/g, ' ');
+      });
+      if (!headers.length) return;
+      table.classList.add('ro-resp-table');
+      table.querySelectorAll('tr').forEach(function(tr) {
+        if (tr.querySelector('th')) return;
+        Array.from(tr.children).forEach(function(td, idx) {
+          if (td.tagName === 'TD' && !td.getAttribute('data-label') && headers[idx]) {
+            td.setAttribute('data-label', headers[idx]);
+          }
+        });
+      });
+    });
+    document.querySelectorAll('main img, .container img').forEach(function(img) {
+      img.addEventListener('click', function() {
+        openLightbox(img.src, img.alt);
+      });
+    });
+  })();
+</script>
+<script src="site-nav.js"></script>
+</body>
+</html>
