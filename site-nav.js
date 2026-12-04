@@ -235,6 +235,12 @@
       shortName: '植物生理',
       items: [
         {
+          href: 'plant-hormone-timelines-sources.html',
+          title: '植物激素時程圖出處與判讀：全株生長曲線與番茄果實發育',
+          tag: '圖表考證',
+          keywords: '植物激素 時程圖 課本圖 4-1 4-10 Stoller 模型 鐘形曲線 番茄 果實發育 著果 單性結果 更年性 呼吸躍變 生長素 IAA 吉貝素 GA 細胞分裂素 CK 乙烯 ABA 離層酸 休眠 萌發 交互對話 cross-talk McAtee Kumar Quinet Gillaspy Srivastava Taiz Hopkins Raven Campbell'
+        },
+        {
           href: 'plant-photoreceptor-photoperiodism.html',
           title: '沒有感官怎麼感知世界？（細菌乳糖 vs. 植物光週期）',
           tag: '跨單元',

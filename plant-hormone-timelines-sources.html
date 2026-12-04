@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>植物激素時程圖出處與判讀：全株生長曲線與番茄果實發育｜Bio-Wiki</title>
+<style>
+  :root {
+    --bg-primary: #181614;
+    --bg-pillbar: #24201c;
+    --bg-card: #211e1a;
+    --bg-quote: #26221e;
+    --bg-tag: #2d2823;
+    --text-primary: #f6f1ea;
+    --text-body: #ddd5ca;
+    --text-secondary: #bfb5a8;
+    --text-muted: #9a8e80;
+    --primary: #5bc0eb;
+    --primary-light: rgba(91, 192, 235, 0.12);
+    --primary-border: rgba(91, 192, 235, 0.32);
+    --accent: #f4c44e;
+    --accent-light: rgba(244, 196, 78, 0.12);
+    --border-color: rgba(246, 241, 234, 0.09);
+    --border-strong: rgba(246, 241, 234, 0.16);
+    --taupe-fab: rgba(104, 91, 78, 0.94);
+    --radius: 16px;
+    --radius-sm: 12px;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+  }
+
+  body {
+    font-family: "Noto Sans TC", "PingFang TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-body);
+    font-size: 18px;
+    line-height: 1.78;
+    padding: 0 0 96px 0;
+    -webkit-font-smoothing: antialiased;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Reading Outpost Signature Top Pill Header */
+  .ro-header-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 12px 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(180deg, var(--bg-primary) 70%, rgba(24, 22, 20, 0));
+  }
+
+  .ro-pillbar {
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+
+  .ro-brand-group {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+
+  .ro-menu-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #181614;
+    border: none;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .ro-menu-circle span {
+    display: block;
+    width: 16px;
+    height: 2.2px;
+    background: #181614;
+    border-radius: 2px;
+  }
+
+  .ro-brand-link {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    min-width: 0;
+  }
+
+  .ro-brand-zh {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-brand-en {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+
+  .ro-cta-pill {
+    appearance: none;
+    background: var(--accent);
+    color: #1c1814;
+    border: none;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  /* Main Reading Column */
+  .container, .wrap, main.container, main.wrap {
+    max-width: 700px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 22px 0;
+  }
+
+  /* Hero / Article Header */
+  header, .hero {
+    text-align: left !important;
+    margin-bottom: 32px;
+    padding: 4px 0 20px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .badge-bar, .meta-line {
+    display: flex;
+    justify-content: flex-start !important;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .badge, .meta-pill, .meta-pill-muted, .eyebrow, .tag {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--bg-tag);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+  }
+
+  .badge-primary, .meta-pill, .eyebrow {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: var(--primary-border);
+  }
+
+  h1 {
+    font-size: clamp(26px, 6.2vw, 34px);
+    line-height: 1.38;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.015em;
+    margin: 6px 0 14px;
+    text-align: left;
+  }
+
+  .subtitle, .lead, .meta {
+    font-size: 17px;
+    line-height: 1.68;
+    color: var(--text-muted);
+    margin: 0;
+    max-width: none;
+    text-align: left;
+  }
+
+  /* Unboxed Article Flow */
+  section, section.card, .card {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    margin-bottom: 42px;
+    scroll-margin-top: 84px;
+  }
+
+  h2, .card-title {
+    font-size: clamp(22px, 5.2vw, 27px);
+    line-height: 1.45;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 44px 0 18px;
+    padding: 0 0 10px 0;
+    border-bottom: 1px solid var(--border-color);
+    display: block;
+  }
+
+  h2::before {
+    display: none !important;
+  }
+
+  h2 .sec-num {
+    color: var(--accent);
+    margin-right: 6px;
+    font-weight: 800;
+  }
+
+  h3 {
+    font-size: 20px;
+    line-height: 1.5;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 30px 0 12px;
+  }
+
+  p {
+    font-size: 18px;
+    line-height: 1.78;
+    color: var(--text-body);
+    margin-bottom: 18px;
+  }
+
+  ul, ol {
+    margin: 0 0 22px 24px;
+    color: var(--text-body);
+  }
+
+  li {
+    font-size: 18px;
+    line-height: 1.75;
+    margin-bottom: 10px;
+    color: var(--text-body);
+  }
+
+  strong, b {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.88em;
+    background: var(--bg-tag);
+    padding: 2px 6px;
+    border-radius: 6px;
+    color: var(--primary);
+  }
+
+  main a:not(.ro-cta-pill):not(.ro-brand-link),
+  .container a:not(.ro-cta-pill):not(.ro-brand-link) {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  /* Soft Warm Sub-cards */
+  .tldr-card, .source-card, .callout, .callout-warn, .boundary {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: var(--radius) !important;
+    padding: 20px 20px !important;
+    margin: 20px 0 !important;
+    box-shadow: none !important;
+  }
+
+  .tldr-card, .callout-warn {
+    border-left: 4px solid var(--accent) !important;
+  }
+
+  .callout, .boundary {
+    border-left: 4px solid var(--primary) !important;
+  }
+
+  .tldr-label, .source-book, .callout-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent) !important;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .timeline-step {
+    padding-left: 4px;
+    border-bottom: 1px dashed var(--border-color);
+    padding-bottom: 12px;
+  }
+
+  .timeline-step:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .timeline-step-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .timeline-step-title span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #181614;
+    font-size: 14px;
+    font-weight: 800;
+    margin-right: 8px;
+  }
+
+  /* Bilingual Textbook Quote Blocks */
+  .source-header {
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .source-loc {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  .quote-block {
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed var(--border-color);
+  }
+
+  .quote-block:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .quote-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .quote-en {
+    background: var(--bg-quote);
+    border-left: 3px solid var(--primary);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 15px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin: 10px 0 12px;
+    word-break: break-word;
+  }
+
+  body.hide-en .quote-en {
+    display: none;
+  }
+
+  .quote-tw {
+    font-size: 17.5px;
+    line-height: 1.78;
+    color: var(--text-body);
+  }
+
+  .quote-tw strong {
+    color: var(--accent);
+    background: rgba(244, 196, 78, 0.10);
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+
+  .toggle-en-btn {
+    appearance: none;
+    background: var(--bg-tag);
+    color: var(--accent);
+    border: 1px solid rgba(244, 196, 78, 0.35);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+
+  /* Figures & Images */
+  .figure-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 24px 0;
+  }
+
+  .figure-img-wrap, .figure-body {
+    padding: 14px;
+  }
+
+  .figure-img-wrap {
+    background: #f8fafc;
+    cursor: zoom-in;
+  }
+
+  main img, .container img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    background: #ffffff;
+    padding: 8px;
+    margin: 0 auto;
+    cursor: zoom-in;
+  }
+
+  .zoom-hint {
+    display: block;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    padding: 6px 4px 0;
+  }
+
+  .figure-title {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    padding: 6px 4px 4px;
+  }
+
+  .figure-caption {
+    font-size: 15px;
+    line-height: 1.68;
+    color: var(--text-secondary);
+    padding: 6px 4px 10px;
+    margin-bottom: 0;
+  }
+
+  .figure-caption-en {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    font-style: italic;
+    padding: 0 4px 6px;
+    margin-bottom: 0;
+  }
+
+  /* Layer List */
+  .layer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 16px 0 24px;
+  }
+
+  .layer-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    font-size: 17px;
+  }
+
+  .layer-badge {
+    font-size: 13px;
+    font-weight: 700;
+    color: #181614;
+    background: var(--accent);
+    padding: 2px 9px;
+    border-radius: 6px;
+    white-space: nowrap;
+    margin-top: 3px;
+  }
+
+  /* Responsive Tables -> Stacked Mobile Cards (< 680px) */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0 24px;
+    font-size: 16px;
+  }
+
+  th, td {
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+    vertical-align: top;
+    color: var(--text-body);
+  }
+
+  th {
+    background: var(--bg-pillbar);
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  @media (max-width: 680px) {
+    table.ro-resp-table,
+    table.ro-resp-table thead,
+    table.ro-resp-table tbody,
+    table.ro-resp-table th,
+    table.ro-resp-table td,
+    table.ro-resp-table tr {
+      display: block;
+      width: 100%;
+    }
+
+    table.ro-resp-table thead {
+      display: none;
+    }
+
+    table.ro-resp-table tr {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    table.ro-resp-table td {
+      border: none;
+      border-bottom: 1px dashed var(--border-color);
+      padding: 8px 0;
+      text-align: left !important;
+    }
+
+    table.ro-resp-table td:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    table.ro-resp-table td:first-child {
+      padding-top: 0;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    table.ro-resp-table td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+  }
+
+  /* Bottom TOC Pill & Up Button */
+  .ro-bottom-toc {
+    position: fixed;
+    left: 16px;
+    bottom: 20px;
+    z-index: 95;
+    background: var(--taupe-fab);
+    color: var(--text-primary);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 9px 15px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    max-width: calc(100vw - 88px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-up-btn {
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    z-index: 95;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--taupe-fab);
+    color: var(--text-primary);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    text-decoration: none !important;
+  }
+
+  /* Drawers & Lightbox */
+  .ro-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 200;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .ro-drawer-backdrop.open {
+    display: flex;
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-backdrop {
+      align-items: center;
+      padding: 24px;
+    }
+  }
+
+  .ro-drawer-panel {
+    width: 100%;
+    max-width: 500px;
+    max-height: 78vh;
+    overflow-y: auto;
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-strong);
+    border-radius: 20px 20px 0 0;
+    padding: 18px 18px 28px;
+    box-shadow: var(--shadow);
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-panel {
+      border-radius: 18px;
+    }
+  }
+
+  .ro-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .ro-drawer-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .ro-drawer-close {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+
+  .ro-drawer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ro-drawer-list a {
+    display: block;
+    text-decoration: none !important;
+    color: var(--text-body) !important;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .ro-drawer-list a.active {
+    color: #181614 !important;
+    background: var(--accent);
+    border-color: var(--accent);
+    font-weight: 800;
+  }
+
+  .ro-lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 300;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    cursor: zoom-out;
+  }
+
+  .ro-lightbox.open {
+    display: flex;
+  }
+
+  .ro-lightbox img {
+    max-width: 100%;
+    max-height: 92vh;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 8px;
+  }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+
+  html[data-theme="light"] {
+    --bg-primary: #fbf8f4;
+    --bg-pillbar: #f0ece3;
+    --bg-card: #ffffff;
+    --bg-quote: #f6f2ea;
+    --bg-tag: #eee8dd;
+    --text-primary: #2f2820;
+    --text-body: #4a3f35;
+    --text-secondary: #5e5043;
+    --text-muted: #756656;
+    --primary: #1b9dce;
+    --primary-light: rgba(27, 157, 206, 0.12);
+    --primary-border: rgba(27, 157, 206, 0.35);
+    --accent: #b86b11;
+    --accent-light: rgba(244, 196, 78, 0.22);
+    --border-color: rgba(74, 63, 53, 0.12);
+    --border-strong: rgba(74, 63, 53, 0.22);
+    --taupe-fab: rgba(105, 90, 74, 0.94);
+    --shadow: 0 4px 18px rgba(47, 40, 32, 0.08);
+    color-scheme: light;
+  }
+
+  html[data-theme="light"] .ro-header-wrap {
+    background: linear-gradient(180deg, #fbf8f4 70%, rgba(251, 248, 244, 0));
+  }
+
+  html[data-theme="light"] .ro-menu-circle {
+    background: #67c3eb;
+    color: #1f1a15;
+  }
+
+  html[data-theme="light"] .ro-cta-pill {
+    background: #f6c84c;
+    color: #2f2820;
+  }
+
+  html[data-theme="light"] .ro-bottom-toc,
+  html[data-theme="light"] .ro-up-btn {
+    color: #ffffff;
+  }
+
+  html[data-theme="light"] .ro-drawer-list a.active {
+    background: #f6c84c;
+    border-color: #e0b034;
+    color: #2f2820 !important;
+  }
+
+  html[data-theme="light"] .quote-tw strong {
+    color: #8c4d06;
+    background: rgba(246, 200, 76, 0.28);
+  }
+
+  .ro-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .ro-theme-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    transition: transform 0.15s ease;
+  }
+
+  .ro-theme-btn:active {
+    transform: scale(0.96);
+  }
+</style>
+<script>
+  (function() {
+    try {
+      var saved = localStorage.getItem('biowiki-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<!-- Reading Outpost Dark Style Shell -->
+<div class="ro-header-wrap">
+  <div class="ro-pillbar">
+    <div class="ro-brand-group">
+      <button class="ro-menu-circle" type="button" aria-label="開啟專題選單" onclick="roOpenDrawer('roSiteDrawer')">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="ro-brand-link" href="index.html">
+        <span class="ro-brand-zh">400X 的日常切片</span>
+        <span class="ro-brand-en">BIO-WIKI EVIDENCE</span>
+      </a>
+    </div>
+    <div class="ro-top-actions">
+      <button class="ro-theme-btn" id="roThemeBtn" type="button" onclick="roToggleTheme()">☀️ 亮色</button>
+      <button class="ro-cta-pill" type="button" onclick="roOpenDrawer('roSiteDrawer')">專題目錄</button>
+    </div>
+  </div>
+</div>
+
+<div class="ro-drawer-backdrop" id="roSiteDrawer" onclick="if(event.target===this)roCloseDrawer('roSiteDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📚 Bio-Wiki 全站專題</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roSiteDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list">
+            <a href="index.html">🏠 首頁：主題分類總覽</a>
+      <a href="chromatin.html">1. 染色質與染色體本質</a>
+      <a href="wheat-polygenic.html">2. 小麥多基因累加模型 (Campbell 14e)</a>
+      <a href="spermatogonia-hole.html" class="active">3. 精原細胞與生精歷程 (跨正典考證)</a>
+      <a href="griffith-transformation.html">4. Griffith 轉形作用</a>
+      <a href="promoter-tata-box.html">5. 啟動子、TATA 匣與甲基化</a>
+      <a href="sickle-cell-dominance.html">6. 鐮刀型貧血顯隱性層次分析</a>
+      <a href="endosymbiosis.html">7. 內共生假說與演化序列</a>
+      <a href="lactose-intolerance-lac-operon.html">8. 乳糖不耐症與大腸桿菌 lac 操縱組</a>
+      <a href="operon-inference-pierce.html">9. Pierce 操縱組推論過程</a>
+      <a href="gene-allele-dna-chromosome.html">10. 遺傳因子、基因、等位基因與染色體</a>
+      <a href="oogenesis-interphase-dyad.html">11. 初級卵母細胞、間期與二分體</a>
+      <a href="xy-synapsis-crossing-over.html">12. 人類 XY 染色體聯會、互換與四分體判定</a>
+      <a href="chromosome-breakage-cri-du-chat.html">13. 染色體斷裂成因與貓叫症（5p 缺失）</a>
+      <a href="operator-transcription-translation.html">14. 操作子會不會被轉錄與轉譯？（基因 vs. 子）</a>
+      <a href="lac-operon-sugar-sensing.html">15. 大腸桿菌如何感測葡萄糖與乳糖？</a>
+      <a href="why-eukaryotes-lack-operons.html">16. 為什麼原核有操縱組，真核卻幾乎沒有？</a>
+      <a href="plant-photoreceptor-photoperiodism.html">17. 沒有感官如何感知世界？（細菌乳糖 vs. 植物光週期）</a>
+      <a href="genbio-8books-lac-detection.html">18. 普生 8 套課本怎麼講大腸桿菌偵測乳糖？</a>
+      <a href="prokaryote-gene-regulation-types.html">19. 原核基因調控分類：正／負 vs. 持續／誘導／抑制</a>
+      <a href="lac-operon-vs-insulin-exocytosis.html">20. 按需供應的兩種速度：lac 操縱組 vs. 胰島素胞吐</a>
+      <a href="prokaryotic-eukaryotic-gene-regulation.html">26. 原核與真核的基因表現調控</a>
+    </div>
+  </div>
+</div>
+
+<div class="ro-drawer-backdrop" id="roTocDrawer" onclick="if(event.target===this)roCloseDrawer('roTocDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📑 本篇段落導覽</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roTocDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list" id="roTocList" onclick="roCloseDrawer('roTocDrawer')"></div>
+  </div>
+</div>
+
+<div class="ro-lightbox" id="roLightbox" onclick="this.classList.remove('open')">
+  <img id="roLightboxImg" alt="">
+</div>
+
+<main class="container">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="meta-line">
+      <span class="meta-pill">植物生理 × 課本圖表考證</span>
+      <span class="meta-pill-muted">4 部大學正典考證</span>
+      <span class="meta-pill-muted">中英原典對照</span>
+      <span class="meta-pill-muted">6 張課本與原書圖解</span>
+    </div>
+    <h1>植物激素時程圖出處與判讀：全株生長曲線（圖 4-1）與番茄果實發育（圖 4-10）</h1>
+    <p class="subtitle">高中選修生物課本裡的「植物激素濃度變化圖」與「果實發育激素時程圖」，分別改繪自哪裡？對照《Taiz 7e》、《Hopkins Plant Physiology》、《Raven Biology of Plants 8e》與《Campbell 13e》四部經典教科書及外部文獻後，可以清楚看出兩張圖的來源血統與科學嚴謹度差異。</p>
+  </div>
+
+  <!-- Section 1: TL;DR & Overview -->
+  <section id="sec-core">
+    <div class="tldr-card">
+      <div class="tldr-label">一句話核心結論與圖表溯源脈絡</div>
+      <div class="timeline">
+        <div class="timeline-step">
+          <div class="timeline-step-title"><span>①</span> 圖 4-1 血統｜高度吻合農資公司 Stoller 商業農藝模型，非正統植物生理教科書原圖</div>
+          <p>「大豆生活史＋四大階段＋五座依序排隊的鐘形曲線（細胞分裂素→生長素→吉貝素→乙烯→離層酸）＋四個交點紅圈」是美國農資公司 <strong>Stoller Group（Jerry Stoller）</strong> 的經典農藝概念圖（<em>Stoller Plant Hormone Model</em>，亦見於美國專利 <strong>US8207091B2</strong>）。它適合幫助初學者建立印象，但過度簡化了植物激素的<strong>組織特異性</strong>與<strong>跨時期重複作用</strong>。</p>
+        </div>
+        <div class="timeline-step">
+          <div class="timeline-step-title"><span>②</span> 圖 4-10 血統｜改繪自 2013–2019 年番茄果實發育綜述論文，科學嚴謹度高出許多</div>
+          <p>「7 張番茄實拍階段圖＋綠到紅漸層色條」是植物發育生物學綜述的標準視覺模板，對應 <strong>McAtee et al. (2013)</strong>、<strong>Kumar et al. (2014)</strong>、<strong>Quinet et al. (2019)</strong> 等高引用綜述（奠基原型為 <strong>Gillaspy et al., 1993</strong> 與 <strong>Srivastava &amp; Handa, 2005</strong>）。</p>
+        </div>
+        <div class="timeline-step">
+          <div class="timeline-step-title"><span>③</span> 隱藏的分子生理細節｜圖 4-10 保留了「未授粉期高乙烯／ABA」與「後熟期 ABA 先於乙烯上升」</div>
+          <p>圖 4-10 把乙烯與離層酸都畫成<strong>前後兩段色條</strong>：開花／未授粉期先高、著果後中斷歸低，進入成熟綠果／轉色期後再由 <strong>ABA 先行上升</strong>並協同<strong>更年性乙烯（C₂H₄）</strong>爆發。這些細節都直接對應真實的番茄分子研究結果。</p>
+        </div>
+      </div>
+    </div>
+
+    <h2><span class="sec-num">01</span> 兩張高中課本圖的來源血統與嚴謹度對照</h2>
+
+    <p>這兩張常見於臺灣 108 課綱選修生物課本第四章的示意圖，雖然出現在同一章節，但背後的資料來源與科學精確度卻截然不同：</p>
+
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Textbook_Fig4-1_plant_hormone_stages.jpg" alt="高中課本圖 4-1：植物的主要激素在不同生長階段的濃度變化">
+      </div>
+      <div class="figure-caption">
+        <strong>考證對象 A｜高中課本圖 4-1〈植物的主要激素在不同生長階段的濃度變化〉</strong><br>
+        上方為大豆生活史插圖（萌發→定著→成長→開花→結果→成熟→衰老／休眠），下方為五座依序交疊的鐘形曲線與四個交點紅圈（細胞分裂、細胞分化、細胞成熟、細胞衰老），高度吻合農資公司 Stoller 的商業農藝示意模型。
+      </div>
+    </div>
+
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Textbook_Fig4-10_tomato_fruit_hormones.jpg" alt="高中課本圖 4-10：果實的發育過程與參與的植物激素">
+      </div>
+      <div class="figure-caption">
+        <strong>考證對象 B｜高中課本圖 4-10〈果實的發育過程與參與的植物激素〉</strong><br>
+        上方為 7 張番茄從開花、幼綠果、成熟綠果、轉色期（breaker）到紅熟期（red ripe）的階段實拍，下方以綠→紅漸層色條標示五種激素相對濃度；注意乙烯與離層酸皆呈現「開花期一段＋後熟期一段」的雙段特徵。
+      </div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>比較項目</th>
+          <th>圖 4-1（全株生長階段濃度變化）</th>
+          <th>圖 4-10（番茄果實發育與植物激素）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>最可能原出處</td>
+          <td>美國農資公司 <strong>Stoller Group</strong> 的農藝概念圖（<em>Stoller Plant Hormone Model</em>；見美國專利 US8207091B2 與農藝推廣手冊）</td>
+          <td><strong>2013–2019 年番茄果實發育綜述論文</strong>（McAtee 2013、Kumar 2014、Quinet 2019；奠基原型為 Gillaspy 1993 與 Srivastava &amp; Handa 2005）</td>
+        </tr>
+        <tr>
+          <td>視覺辨識特徵</td>
+          <td>大豆生活史＋四大階段＋五座排隊鐘形曲線（CK → IAA → GA → 乙烯 → ABA）＋四個交點紅圈</td>
+          <td>7 階段番茄實拍＋五條綠到紅漸層色條（濃度低→高），乙烯與 ABA 均分成前後兩段</td>
+        </tr>
+        <tr>
+          <td>來源性質</td>
+          <td>農藝推廣與作物管理的<strong>高度簡化示意模型</strong>（非正統植物生理教科書原圖）</td>
+          <td>同儕審查植物發育生物學期刊之<strong>綜述圖改繪</strong></td>
+        </tr>
+        <tr>
+          <td>科學嚴謹度</td>
+          <td><strong>偏低</strong>——將全株簡化為「五種激素依序輪流出現單一高峰」，多處與實測生理不符</td>
+          <td><strong>較高</strong>——忠實呈現早期成長組與後期促熟組切換，連未授粉子房與 ABA 上游細節皆保留</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 2: Fig 4-1 Critique -->
+  <section id="sec-fig4-1">
+    <h2><span class="sec-num">02</span> 圖 4-1 的三大科學簡化陷阱（以正統教科書反證）</h2>
+
+    <p>翻遍《Taiz 7e》、《Raven Biology of Plants 8e》與《Campbell 13e》，都找不到「把五種激素畫成五座依序排隊鐘形曲線」的圖。原因在於這種畫法會製造三個與真實植物生理相牴觸的誤解：</p>
+
+    <ul>
+      <li><strong>誤解 1：種子萌發期的主角是細胞分裂素，吉貝素要到開花才輪到它？</strong><br>
+        圖 4-1 把細胞分裂素畫成最左側第一峰、把吉貝素（GA）擺在中間第三峰。但實際上，種子休眠與萌發的核心調控是<strong>激素平衡理論（hormone balance theory）</strong>——取決於 <strong>ABA:GA 比值</strong>（《Taiz 7e》Ch17）。休眠期 ABA 佔優勢、GA 被去活化；轉入萌發時 ABA 下降、GA 上升並誘導糊粉層合成 α-澱粉酶等水解酵素。</li>
+      <li><strong>誤解 2：離層酸（ABA）要等到最後衰老期才出現？</strong><br>
+        圖 4-1 把離層酸擺在最右側第四階段才達峰；但實際上 ABA 在<strong>種子發育後期與休眠期</strong>（萌發之前）濃度就非常高，用來防止胚在母株上提早胎萌（vivipary），並在整個生活史面對乾旱逆境時調控氣孔關閉。</li>
+      <li><strong>誤解 3：每種激素只在一個時期登場，用完就歸零？</strong><br>
+        《Raven 8e》Ch27 明確指出：同一種激素在不同組織或同一組織的不同發育時期可引發不同反應，且激素幾乎不會單獨作用，而是透過<strong>交互對話（cross-talk）</strong>與<strong>相對比例</strong>共同運作。例如細胞分裂素與生長素在幼苗建立、癒傷組織根芽分化、頂芽優勢與果實早期細胞分裂都反覆合作（《Campbell 13e》Ch39），絕非只在早期出現單一高峰。</li>
+    </ul>
+
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Taiz7e_Fig17-5_aba_ga_dormancy_germination.png" alt="Taiz 7e 圖 17.5：ABA 與吉貝素調控種子休眠與萌發的模型">
+      </div>
+      <div class="figure-caption">
+        <strong>《Taiz 7e》Ch17 圖 17.5｜ABA 與吉貝素（GA）調控休眠與萌發的模型</strong><br>
+        休眠狀態下 GA 被去活化、ABA 生合成與訊息傳遞佔優勢；轉入萌發時則是 ABA 被去活化、GA 生合成與訊息傳遞佔優勢。這直接說明為何不能把萌發期簡化成「細胞分裂素獨占第一峰、ABA 等到衰老期才出現」。（原圖改繪自 Finch-Savage &amp; Leubner-Metzger, 2006, <em>New Phytol.</em> 171: 501–523）
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Fig 4-10 Analysis -->
+  <section id="sec-fig4-10">
+    <h2><span class="sec-num">03</span> 圖 4-10 的正確判讀：番茄果實發育的激素接力與隱藏細節</h2>
+
+    <p>以番茄（<em>Solanum lycopersicum</em>，舊學名 <em>Lycopersicon esculentum</em>）為模式，肉質果發育可依《Hopkins Plant Physiology》Ch25 分為五階段：<strong>Phase I 著果（fruit set）→ Phase II 細胞分裂 → Phase III 細胞膨大 → Phase IV 熟化（ripening）→ Phase V 衰老</strong>。對照圖 4-10 可以讀出三個專業層次：</p>
+
+    <ol>
+      <li><strong>前期成長組（生長素、吉貝素、細胞分裂素）驅動著果、分裂與膨大</strong>：<br>
+        授粉與受精後，發育中的種子合成<strong>生長素（IAA）</strong>與<strong>吉貝素（GA）</strong>（經典證據見 Nitsch 1950 草莓去瘦果與外施生長素實驗，《Taiz 7e》Ch21），配合<strong>細胞分裂素（CK）</strong>推動子房壁細胞快速分裂（Phase II）。隨後細胞分裂趨緩，由生長素與吉貝素維持細胞膨大（Phase III），因此圖 4-10 中生長素的色條延續得比吉貝素與細胞分裂素更長，直到接近成熟綠果與轉色期才下降。</li>
+      <li><strong>為什麼「乙烯」與「離層酸」都畫成前後兩段色條？</strong><br>
+        <strong>第一段（開花／未授粉期高 → 著果後歸低）</strong>：未授粉子房中較高的乙烯與 ABA 訊號能抑制提早著果；一旦授粉受精，上升的生長素與吉貝素會壓低乙烯與 ABA，啟動果實發育（外部文獻見 Shinozaki et al., 2015/2018）。<br>
+        <strong>第二段（成熟綠果／轉色期起再度上升）</strong>：番茄屬典型的<strong>更年性果實（呼吸躍變型果實，climacteric fruit）</strong>，進入熟化期後透過 ACC 合成酶（ACS）與 ACC 氧化酶（ACO）的正回饋自催化產生大量<strong>乙烯（C₂H₄）</strong>，伴隨 CO₂ 呼吸激增，驅動葉綠素降解、類胡蘿蔔素（茄紅素）累積與果膠酶分解軟化。</li>
+      <li><strong>後熟階段 ABA 的第二段色條比乙烯更早啟動並達峰</strong>：<br>
+        現代番茄分子生理研究顯示，在更年性乙烯大幅爆發前，<strong>ABA 會先於轉色期前後累積</strong>，並在上游促進乙烯生合成與熟化轉錄因子表現（外部文獻見 Mou et al., 2016）。圖 4-10 如實畫出 ABA 色條比乙烯提早出現，正是它改繪自 2013–2019 年現代綜述論文的關鍵證據。</li>
+    </ol>
+
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Hopkins_Fig25-8_tomato_fruit_hormone_phases.png" alt="Hopkins Ch25 圖 25.8：番茄果實發育前四階段的激素變化">
+      </div>
+      <div class="figure-caption">
+        <strong>《Hopkins Plant Physiology》Ch25 圖 25.8｜番茄果實發育前四階段的激素變化</strong><br>
+        正統植物生理教科書呈現番茄從著果（fruit set）、成熟綠果（MG）、轉色期（BR）到紅熟期（RR）的激素高峰時序：細胞分裂素（CK）在細胞分裂期達峰、生長素（auxin）在細胞膨大初期達峰並於熟化前下降、乙烯（ethylene）於轉色與熟化期劇烈上升。
+      </div>
+    </div>
+
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Hopkins_Fig25-10_tomato_climacteric_ethylene.png" alt="Hopkins Ch25 圖 25.10：番茄熟化期間的呼吸與乙烯生成">
+      </div>
+      <div class="figure-caption">
+        <strong>《Hopkins Plant Physiology》Ch25 圖 25.10｜番茄熟化期間的 CO₂ 呼吸躍變與乙烯（C₂H₄）生成</strong><br>
+        細胞分裂期呼吸速率高，在膨大與成熟綠果期持續下降；進入轉色期（breaker）時，乙烯生成先顯著上升，緊接著帶動特徵性的 CO₂ 呼吸激增（climacteric burst）。
+      </div>
+    </div>
+
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Taiz7e_Fig21-31_nitsch_strawberry_auxin.png" alt="Taiz 7e Ch21 圖 21.31：Nitsch 1950 年草莓果實發育實驗">
+      </div>
+      <div class="figure-caption">
+        <strong>《Taiz 7e》Ch21 圖 21.31｜Nitsch (1950) 草莓去瘦果與外施生長素實驗</strong><br>
+        移除全部瘦果（含種子的真正果實）會使花托完全停止發育，但外源施用生長素可取代瘦果使花托重新膨大，直接證明發育中種子產生的生長素與吉貝素是著果與果實膨大的關鍵訊號。
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Original Textbook Quotes -->
+  <section id="sec-sources">
+    <div class="sec-head-row">
+      <h2><span class="sec-num">04</span> 經典教科書原始文獻段落考證</h2>
+      <button class="toggle-en-btn" id="toggleEnBtn" type="button" onclick="toggleEnglish()">精簡：隱藏英文原文</button>
+    </div>
+
+    <p>以下完整回溯本機知識庫（Vault）中 4 部植物生理與普通生物學正典的英文原句與臺灣審定術語繁中對照，支持前述兩張課本圖的科學判讀：</p>
+
+    <!-- Source 1: Taiz 7e Ch17 & Ch21 -->
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">Taiz et al., Plant Physiology and Development (7th ed.)</span>
+        <span class="source-ch">Ch17 種子休眠與萌發 · Ch21 有性生殖與果實</span>
+      </div>
+
+      <div class="quote-block">
+        <div class="quote-en">It has long been known that ABA exerts an inhibitory effect on seed germination, whereas GA exerts a positive effect. According to the hormone balance theory, the ratio of these two hormones serves as the primary determinant of seed dormancy and germination. The relative hormonal activities of ABA and GA in the seed depend on two main factors: the amounts of each hormone present in the target tissues, and the ability of the target tissues to detect and respond to each of the hormones. Hormonal sensitivity, in turn, is determined by the hormonal signaling pathways in the target tissues (Figure 17.5).</div>
+        <div class="quote-tw">長久以來已知 ABA 對種子萌發發揮抑制作用，而 GA 則發揮正向作用。根據<strong>激素平衡理論（hormone balance theory）</strong>，這兩種激素的<strong>比值是種子休眠與萌發的主要決定因子</strong>。種子中 ABA 與 GA 的相對激素活性取決於兩個主要因素：每種激素在標的組織中的存在量，以及標的組織偵測並回應各激素的能力。而激素敏感度又由標的組織中的激素訊息傳遞途徑決定（圖 17.5）。</div>
+      </div>
+
+      <div class="quote-block">
+        <div class="quote-en">In 1950, Nitsch showed that removal of the achenes prevented development of the receptacle into a fruit. However, application of auxin to the receptacle could substitute for the achenes and stimulate receptacle enlargement (Figure 21.31). This simple experiment suggested that achenes were the source of auxin that stimulated the development of the receptacle. This and later experiments showed that the phytohormones auxin and GA are produced by the seed upon successful fertilization and that the production or exogenous application of these phytohormones is required to promote fruit set and subsequent fruit enlargement.</div>
+        <div class="quote-tw">1950 年，Nitsch 證明移除瘦果會阻止花托發育成果實。然而，對花托施用生長素可以取代瘦果的作用、刺激花托膨大（圖 21.31）。……此實驗及後續實驗都顯示，植物激素<strong>生長素與 GA 是在成功受精後由種子產生</strong>，而促進著果及後續果實膨大，需要這些植物激素的產生或外源施用。</div>
+      </div>
+
+      <div class="quote-block">
+        <div class="quote-en">Further demonstration of the requirement for ethylene in fruit ripening came from analysis of the Never-ripe mutation in tomato. As the name implies, this mutation completely blocks the ripening of tomato fruit. Molecular analysis has revealed that the Never-ripe phenotype is caused by a mutation in an ethylene receptor that renders the receptor unable to bind ethylene. These results, together with the demonstration that inhibiting ethylene biosynthesis blocks ripening, provided unequivocal proof of the role of ethylene in fruit ripening. The role of plant hormones other than ethylene in controlling ripening is much less well understood, although auxin, ABA, and gibberellins are known to have an effect on this important developmental process.</div>
+        <div class="quote-tw">乙烯為果實成熟後熟所必需的進一步證明，來自對番茄 <strong>Never-ripe 突變</strong>的分析。分子分析揭示，Never-ripe 表現型是由一個<strong>乙烯受體的突變</strong>所造成，該突變使受體無法結合乙烯。……除了乙烯之外，其他植物激素在控制成熟後熟中的角色所知較少，儘管已知<strong>生長素、離層酸（ABA）與吉貝素</strong>對這個重要的發育過程都有影響。</div>
+      </div>
+    </div>
+
+    <!-- Source 2: Hopkins Ch25 -->
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">Hopkins &amp; Hüner, Introduction to Plant Physiology</span>
+        <span class="source-ch">Ch25 開花與果實發育</span>
+      </div>
+
+      <div class="quote-block">
+        <div class="quote-en">As might be expected, all of the plant hormones are active at various stages during fruit development (Figure 25.8). During seed development and first and second phases of fruit development, auxins, cytokinins, and gibberellins are all present and active. Cytokinin level peaks during phase II, the period of most active cell division. Auxin level peaks in early phase III, coinciding with the initiation of cell enlargement, and then declines as the fruit reaches mature size. A second surge in auxin level occurs in the early stages of ripening, along with the appearance of significant levels of ethylene. The role of gibberellins is not well understood, but they are probably involved with cytokinins in initiating cell division and with auxin in maintaining cell enlargement.</div>
+        <div class="quote-tw">如可預期，各類植物激素在果實發育不同階段都發揮作用（圖 25.8）。種子發育及果實發育第一、二階段，<strong>生長素、細胞分裂素與吉貝素</strong>均存在且活躍。<strong>細胞分裂素濃度在細胞分裂最活躍的第二階段達高峰</strong>；<strong>生長素在第三階段初期達高峰</strong>，與細胞開始膨大同時，隨後果實接近成熟大小時下降。熟化初期生長素再次上升，同時出現相當濃度的<strong>乙烯</strong>。吉貝素可能與細胞分裂素共同啟動細胞分裂，並與生長素共同維持細胞膨大。</div>
+      </div>
+
+      <div class="quote-block">
+        <div class="quote-en">In many, but not all, fleshy fruits the metabolic and visual changes that occur during the ripening process are accompanied by a significant burst in respiratory activity or CO2 evolution, called the climacteric (Figure 25.10). Examples of climacteric fruits include tomato, cucurbits (cucumber and related fruits), banana, apple, peaches, and plums. Nonclimacteric fleshy fruits, which do not show the CO2 burst, include strawberry, grape, citrus, and all nonfleshy, or dry fruits such as Arabidopsis or maize. ... Moreover, ethylene synthesis is also auto-catalytic. Once ethylene production begins in one fruit, its production is stimulated in surrounding fruit—hence the old axiom that one rotten apple spoils the barrel.</div>
+        <div class="quote-tw">許多但非所有肉質果，熟化期間的代謝與外觀變化伴隨呼吸活性或 CO₂ 釋放顯著激增，稱為<strong>呼吸躍變（climacteric）</strong>（圖 25.10）。呼吸躍變型果實例子包括番茄、香蕉、蘋果、桃與李；非呼吸躍變型肉質果包括草莓、葡萄及柑橘。此外，<strong>乙烯合成也具自我催化性（auto-catalytic）</strong>：一個果實開始產生乙烯，便刺激周圍果實產生乙烯，因此有「一顆爛蘋果壞一桶」的舊諺。</div>
+      </div>
+    </div>
+
+    <!-- Source 3: Raven Plants 8e Ch27 -->
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">Raven Biology of Plants (8th ed.)</span>
+        <span class="source-ch">Ch27 調節生長與發育：植物激素</span>
+      </div>
+
+      <div class="quote-block">
+        <div class="quote-en">Moreover, the response to a particular hormone depends not only on its chemical structure but also on how it is “read” by the target tissue. The same hormone can elicit different responses in different tissues or at different times of development in the same tissue. Some phytohormones are able to influence the biosynthesis of another hormone, or even to interfere in the signal transduction of another hormone. ... It is important to note that plant hormones rarely, if ever, act alone. Rather, the large array of responses mediated by these compounds is achieved by a combination of interactions—or “cross-talk”—between or among the hormones and other signals.</div>
+        <div class="quote-tw">組織對某種激素的反應，不只取決於激素的化學結構，也取決於標的組織如何「解讀」它。<strong>同一種激素可在不同組織中引起不同反應，也可在同一組織的不同發育時期引起不同反應</strong>。……必須注意的是，<strong>植物激素幾乎不會單獨作用</strong>。這些化合物之所以能引起種類繁多的反應，是因為激素彼此之間，以及激素與其他訊號之間，會發生多種交互作用，也就是所謂的<strong>「交互對話」（cross-talk）</strong>。</div>
+      </div>
+    </div>
+
+    <!-- Source 4: Campbell 13e Ch39 -->
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">Campbell Biology (13th ed.)</span>
+        <span class="source-ch">Ch39 植物對內部與外部訊號的反應</span>
+      </div>
+
+      <div class="quote-block">
+        <div class="quote-en">Cytokinins are produced in actively growing tissues, particularly in roots, embryos, and fruits. Cytokinins produced in roots reach their target tissues by moving up the plant in the xylem sap. Acting in concert with auxin, cytokinins stimulate cell division and influence the pathway of differentiation. ... The ratio of cytokinins to auxin controls cell differentiation. When the concentrations of these two hormones are at certain levels, the mass of cells continues to grow, but it remains a cluster of undifferentiated cells called a callus (see Figure 38.15). If cytokinin levels increase, shoot buds develop from the callus. If auxin levels increase, roots form.</div>
+        <div class="quote-tw">細胞分裂素在主動生長的組織（特別是<strong>根、胚和果實</strong>）中產生。由根產生的細胞分裂素透過木質液向上移動到達標靶組織。<strong>細胞分裂素與生長素協同作用</strong>，刺激細胞分裂並影響分化的路徑。……<strong>細胞分裂素與生長素的比率控制細胞分化</strong>：若細胞分裂素水準提升，莖芽從癒傷組織發育；若生長素水準提升，則根形成。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Teaching & Boundary -->
+  <section id="sec-teaching">
+    <h2><span class="sec-num">05</span> 高中教學切入點、命題陷阱與考證邊界</h2>
+
+    <div class="callout">
+      <div class="callout-title">高中課堂與備課雙軌切入</div>
+      <p style="margin-bottom:0;"><strong>教圖 4-1 時</strong>：先肯定它能幫助學生快速建立「五種經典激素從促進生長到促熟老化」的宏觀印象，接著立刻帶學生用「種子休眠與萌發（ABA 降、GA 升）」去檢驗這張圖的簡化處，讓學生理解<strong>植物激素靠組織敏感度與比例交互對話，而不是排隊輪流出場</strong>。<strong>教圖 4-10 時</strong>：聚焦「前期成長組（IAA、GA、CK）vs. 後期促熟組（ABA、乙烯）」的切換，進階班可加碼討論開花期第一段乙烯／ABA 的防早熟著果意義。</p>
+    </div>
+
+    <div class="callout callout-warn">
+      <div class="callout-title">常見命題陷阱</div>
+      <ul style="margin-bottom:0;">
+        <li><strong>陷阱 1</strong>：「由圖 4-1 可知，種子萌發期主要是細胞分裂素達高峰、尚未出現吉貝素」→ <strong>錯</strong>。實測生理上，打破種子休眠與誘導糊粉層合成 α-澱粉酶的關鍵是 <strong>ABA 下降、吉貝素（GA）上升</strong>。</li>
+        <li><strong>陷阱 2</strong>：「離層酸（ABA）只在植物老化與落葉階段才會上升」→ <strong>錯</strong>。ABA 在種子發育後期、休眠維持（防胎萌）與乾旱逆境氣孔關閉時皆扮演核心角色。</li>
+        <li><strong>陷阱 3</strong>：「乙烯促進果實發育膨大，生長素促進果實成熟軟化」→ <strong>顛倒</strong>。促進著果與果實膨大（含單性結果）的主角是<strong>生長素、吉貝素與細胞分裂素</strong>；驅動更年性果實轉色、軟化與呼吸躍變的才是<strong>乙烯</strong>（且後熟前常伴隨 ABA 上升）。</li>
+      </ul>
+    </div>
+
+    <div class="callout boundary">
+      <div class="callout-title">考證邊界說明（Vault 原典支持 vs. 外部文獻溯源）</div>
+      <p><strong>Vault 原典直接支持</strong>：上述 4 部經典教科書（《Taiz 7e》Ch17/Ch21、《Hopkins Plant Physiology》Ch25、《Raven Biology of Plants 8e》Ch27、《Campbell 13e》Ch39）之原文、譯文與 4 張原書圖解皆已完成本機知識庫比對並建立 <code>^anchor</code> 區塊錨點（概念問答庫筆記：<code>植物激素時程圖出處與判讀_全株生長曲線與番茄果實發育.md</code>）。其中《Hopkins》Ch25 延伸閱讀書目（第 577 行）亦直接收錄奠基文獻 <strong>Gillaspy et al. (1993, <em>The Plant Cell</em>)</strong>。</p>
+      <p style="margin-bottom:0;"><strong>外部文獻與農藝模型溯源（本機知識庫查無正文）</strong>：圖 4-1 之商業農藝原型 <strong>Stoller Group（US8207091B2 / Stoller Plant Hormone Model）</strong>，以及圖 4-10 之 2013–2019 年綜述候選論文（<strong>McAtee et al., 2013, <em>Front. Plant Sci.</em></strong>；<strong>Kumar et al., 2014, <em>J. Exp. Bot.</em></strong>；<strong>Quinet et al., 2019, <em>Front. Plant Sci.</em></strong>；<strong>Srivastava &amp; Handa, 2005</strong>；<strong>Shinozaki et al., 2015/2018</strong>；<strong>Mou et al., 2016</strong>），均屬本機 Vault 外之網路與期刊文獻查核結果，特此誠實標明邊界。</p>
+    </div>
+  </section>
+
+  <footer>
+    400X 的日常切片 Bio-Wiki • 遵循臺灣教育部生物審定名詞規範 • 依據 Vault 4 部植物與普生正典及外部文獻考證製作
+  </footer>
+
+</main>
+
+<!-- Reading Outpost Bottom Bar & Script -->
+<button class="ro-bottom-toc" type="button" onclick="roOpenDrawer('roTocDrawer')">📑 本篇段落導覽</button>
+<a class="ro-up-btn" href="#top" aria-label="回到頂部" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑</a>
+
+<script>
+  function roToggleTheme() {
+    var root = document.documentElement;
+    var current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    var next = current === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('biowiki-theme', next); } catch (e) {}
+    roUpdateThemeBtn();
+  }
+  function roUpdateThemeBtn() {
+    var btn = document.getElementById('roThemeBtn');
+    if (!btn) return;
+    var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    btn.innerHTML = isLight ? '🌙 深色' : '☀️ 亮色';
+    btn.setAttribute('aria-label', isLight ? '切換為深色閱讀模式' : '切換為亮色閱讀模式');
+  }
+  roUpdateThemeBtn();
+  function roOpenDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.add('open');
+  }
+  function roCloseDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.remove('open');
+  }
+  function openLightbox(src, alt) {
+    var lb = document.getElementById('roLightbox');
+    var img = document.getElementById('roLightboxImg');
+    if (lb && img) {
+      img.src = src;
+      img.alt = alt || '';
+      lb.classList.add('open');
+    }
+  }
+  function toggleEnglish() {
+    document.body.classList.toggle('hide-en');
+    var btn = document.getElementById('toggleEnBtn');
+    if (btn) {
+      btn.textContent = document.body.classList.contains('hide-en')
+        ? '完整：顯示英文原文'
+        : '精簡：隱藏英文原文';
+    }
+  }
+  (function initReadingOutpostShell() {
+    var tocList = document.getElementById('roTocList');
+    var headings = document.querySelectorAll('h2, .card-title');
+    if (tocList && headings.length) {
+      headings.forEach(function(h, idx) {
+        if (!h.id) h.id = 'ro-sec-' + (idx + 1);
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent.trim();
+        tocList.appendChild(a);
+      });
+    }
+    document.querySelectorAll('table').forEach(function(table) {
+      var headers = Array.from(table.querySelectorAll('thead th, tr:first-child th')).map(function(th) {
+        return th.innerText.trim().replace(/[\r\n\t ]+/g, ' ');
+      });
+      if (!headers.length) return;
+      table.classList.add('ro-resp-table');
+      table.querySelectorAll('tr').forEach(function(tr) {
+        if (tr.querySelector('th')) return;
+        Array.from(tr.children).forEach(function(td, idx) {
+          if (td.tagName === 'TD' && !td.getAttribute('data-label') && headers[idx]) {
+            td.setAttribute('data-label', headers[idx]);
+          }
+        });
+      });
+    });
+    document.querySelectorAll('main img, .container img').forEach(function(img) {
+      img.addEventListener('click', function() {
+        openLightbox(img.src, img.alt);
+      });
+    });
+  })();
+</script>
+<script src="site-nav.js"></script>
+</body>
+</html>
