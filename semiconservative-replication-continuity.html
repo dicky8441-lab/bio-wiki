@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>DNA 半保留複製與概念延續：從「模板不等於半保留」到四大教學主線｜Bio-Wiki</title>
+<script>
+  (function() {
+    try {
+      var saved = localStorage.getItem('biowiki-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root {
+    --bg-primary: #181614;
+    --bg-pillbar: #24201c;
+    --bg-card: #211e1a;
+    --bg-quote: #26221e;
+    --bg-tag: #2d2823;
+    --text-primary: #f6f1ea;
+    --text-body: #ddd5ca;
+    --text-secondary: #bfb5a8;
+    --text-muted: #9a8e80;
+    --primary: #5bc0eb;
+    --primary-light: rgba(91, 192, 235, 0.12);
+    --primary-border: rgba(91, 192, 235, 0.32);
+    --accent: #f4c44e;
+    --accent-light: rgba(244, 196, 78, 0.12);
+    --warn: #f87171;
+    --warn-bg: rgba(248, 113, 113, 0.10);
+    --border-color: rgba(246, 241, 234, 0.09);
+    --border-strong: rgba(246, 241, 234, 0.16);
+    --taupe-fab: rgba(104, 91, 78, 0.94);
+    --radius: 16px;
+    --radius-sm: 12px;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  html[data-theme="light"] {
+    --bg-primary: #fbf8f4;
+    --bg-pillbar: #f0ece3;
+    --bg-card: #ffffff;
+    --bg-quote: #f6f2ea;
+    --bg-tag: #eee8dd;
+    --text-primary: #2f2820;
+    --text-body: #4a3f35;
+    --text-secondary: #5e5043;
+    --text-muted: #756656;
+    --primary: #1b9dce;
+    --primary-light: rgba(27, 157, 206, 0.12);
+    --primary-border: rgba(27, 157, 206, 0.35);
+    --accent: #b86b11;
+    --accent-light: rgba(244, 196, 78, 0.22);
+    --warn: #dc2626;
+    --warn-bg: rgba(220, 38, 38, 0.08);
+    --border-color: rgba(74, 63, 53, 0.12);
+    --border-strong: rgba(74, 63, 53, 0.22);
+    --taupe-fab: rgba(105, 90, 74, 0.94);
+    --shadow: 0 4px 18px rgba(47, 40, 32, 0.08);
+    color-scheme: light;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+  }
+
+  body {
+    font-family: "Noto Sans TC", "PingFang TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-body);
+    font-size: 18px;
+    line-height: 1.78;
+    padding: 0 0 96px 0;
+    -webkit-font-smoothing: antialiased;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Reading Outpost Top Pill Header */
+  .ro-header-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 12px 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(180deg, var(--bg-primary) 70%, rgba(24, 22, 20, 0));
+  }
+
+  html[data-theme="light"] .ro-header-wrap {
+    background: linear-gradient(180deg, #fbf8f4 70%, rgba(251, 248, 244, 0));
+  }
+
+  .ro-pillbar {
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+
+  .ro-brand-group {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+
+  .ro-menu-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #5bc0eb;
+    color: #181614;
+    border: none;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  html[data-theme="light"] .ro-menu-circle {
+    background: #67c3eb;
+    color: #1f1a15;
+  }
+
+  .ro-menu-circle span {
+    display: block;
+    width: 16px;
+    height: 2.2px;
+    background: #181614;
+    border-radius: 2px;
+  }
+
+  .ro-brand-link {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    min-width: 0;
+  }
+
+  .ro-brand-zh {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-brand-en {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+
+  .ro-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .ro-theme-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .ro-cta-pill {
+    appearance: none;
+    background: #f4c44e;
+    color: #1c1814;
+    border: none;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  html[data-theme="light"] .ro-cta-pill {
+    background: #f6c84c;
+    color: #2f2820;
+  }
+
+  /* Main Reading Column */
+  main.container {
+    max-width: 700px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 22px 0;
+  }
+
+  /* Hero */
+  .hero {
+    text-align: left;
+    margin-bottom: 32px;
+    padding: 4px 0 20px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .meta-line {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .meta-pill, .meta-pill-muted {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--bg-tag);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+  }
+
+  .meta-pill {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: var(--primary-border);
+  }
+
+  h1 {
+    font-size: clamp(26px, 6.2vw, 34px);
+    line-height: 1.38;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.015em;
+    margin: 6px 0 14px;
+    text-align: left;
+  }
+
+  .subtitle {
+    font-size: 17px;
+    line-height: 1.68;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  /* Sections */
+  section {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin-bottom: 42px;
+    scroll-margin-top: 84px;
+  }
+
+  h2 {
+    font-size: clamp(22px, 5.2vw, 27px);
+    line-height: 1.45;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 44px 0 18px;
+    padding: 0 0 10px 0;
+    border-bottom: 1px solid var(--border-color);
+    display: block;
+  }
+
+  h2 .sec-num {
+    color: var(--accent);
+    margin-right: 6px;
+    font-weight: 800;
+  }
+
+  h3 {
+    font-size: 20px;
+    line-height: 1.5;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 28px 0 12px;
+  }
+
+  p {
+    font-size: 18px;
+    line-height: 1.78;
+    color: var(--text-body);
+    margin-bottom: 18px;
+  }
+
+  ul, ol {
+    margin: 0 0 22px 24px;
+    color: var(--text-body);
+  }
+
+  li {
+    font-size: 18px;
+    line-height: 1.75;
+    margin-bottom: 10px;
+  }
+
+  strong {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.9em;
+    background: var(--bg-tag);
+    color: var(--accent);
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+
+  main a:not(.ro-cta-pill):not(.ro-brand-link) {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  /* Sub-cards */
+  .tldr-card, .source-card, .callout, .callout-warn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin: 20px 0;
+  }
+
+  .tldr-card {
+    border-left: 4px solid var(--accent);
+  }
+
+  .callout {
+    border-left: 4px solid var(--primary);
+  }
+
+  .callout-warn {
+    border-left: 4px solid var(--warn);
+    background: var(--warn-bg);
+  }
+
+  .tldr-label, .callout-title, .source-book {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .callout-warn .callout-title {
+    color: var(--warn);
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .timeline-step {
+    padding-left: 4px;
+    border-bottom: 1px dashed var(--border-color);
+    padding-bottom: 12px;
+  }
+
+  .timeline-step:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .timeline-step-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .timeline-step-title span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #181614;
+    font-size: 14px;
+    font-weight: 800;
+    margin-right: 8px;
+  }
+
+  /* Figures */
+  .figure-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 24px 0;
+  }
+
+  .figure-img-wrap {
+    padding: 14px;
+    background: #f8fafc;
+    cursor: zoom-in;
+  }
+
+  main img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    background: #ffffff;
+    padding: 8px;
+    margin: 0 auto;
+    cursor: zoom-in;
+  }
+
+  .zoom-hint {
+    display: block;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    padding: 6px 4px 0;
+  }
+
+  .figure-body {
+    padding: 14px 16px 16px;
+  }
+
+  .figure-title {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .figure-caption {
+    font-size: 15.5px;
+    line-height: 1.68;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+
+  .figure-caption-en {
+    font-size: 13.5px;
+    line-height: 1.58;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 10px;
+  }
+
+  .figure-guide {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--bg-quote);
+    border-left: 3px solid var(--accent);
+    font-size: 15px;
+    line-height: 1.68;
+    color: var(--text-body);
+  }
+
+  .figure-guide strong {
+    color: var(--accent);
+  }
+
+  /* Bilingual Textbook Quote Blocks */
+  .source-header {
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .source-loc {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  .quote-block {
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed var(--border-color);
+  }
+
+  .quote-block:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .quote-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .quote-en {
+    background: var(--bg-quote);
+    border-left: 3px solid var(--primary);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 15px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin: 10px 0 12px;
+    word-break: break-word;
+  }
+
+  body.hide-en .quote-en {
+    display: none;
+  }
+
+  .quote-tw {
+    font-size: 17.5px;
+    line-height: 1.78;
+    color: var(--text-body);
+  }
+
+  .quote-tw strong {
+    color: var(--accent);
+    background: rgba(244, 196, 78, 0.10);
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+
+  html[data-theme="light"] .quote-tw strong {
+    color: #8c4d06;
+    background: rgba(246, 200, 76, 0.28);
+  }
+
+  .toggle-en-btn {
+    appearance: none;
+    background: var(--bg-tag);
+    color: var(--accent);
+    border: 1px solid rgba(244, 196, 78, 0.35);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+
+  /* Responsive Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0 26px;
+    font-size: 16px;
+  }
+
+  th, td {
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+    vertical-align: top;
+    color: var(--text-body);
+  }
+
+  th {
+    background: var(--bg-pillbar);
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  @media (max-width: 680px) {
+    table.ro-resp-table,
+    table.ro-resp-table thead,
+    table.ro-resp-table tbody,
+    table.ro-resp-table th,
+    table.ro-resp-table td,
+    table.ro-resp-table tr {
+      display: block;
+      width: 100%;
+    }
+
+    table.ro-resp-table thead {
+      display: none;
+    }
+
+    table.ro-resp-table tr {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    table.ro-resp-table td {
+      border: none;
+      border-bottom: 1px dashed var(--border-color);
+      padding: 8px 0;
+      text-align: left !important;
+    }
+
+    table.ro-resp-table td:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    table.ro-resp-table td:first-child {
+      padding-top: 0;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    table.ro-resp-table td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+  }
+
+  /* Bottom Floating Controls */
+  .ro-bottom-toc {
+    position: fixed;
+    left: 16px;
+    bottom: 20px;
+    z-index: 95;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 9px 15px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    max-width: calc(100vw - 88px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-up-btn {
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    z-index: 95;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    text-decoration: none !important;
+  }
+
+  /* Drawers & Lightbox */
+  .ro-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 200;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .ro-drawer-backdrop.open {
+    display: flex;
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-backdrop {
+      align-items: center;
+      padding: 24px;
+    }
+  }
+
+  .ro-drawer-panel {
+    width: 100%;
+    max-width: 500px;
+    max-height: 78vh;
+    overflow-y: auto;
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-strong);
+    border-radius: 20px 20px 0 0;
+    padding: 18px 18px 28px;
+    box-shadow: var(--shadow);
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-panel {
+      border-radius: 18px;
+    }
+  }
+
+  .ro-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .ro-drawer-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .ro-drawer-close {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+
+  .ro-drawer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ro-drawer-list a {
+    display: block;
+    text-decoration: none !important;
+    color: var(--text-body) !important;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .ro-drawer-list a.active {
+    color: #181614 !important;
+    background: var(--accent);
+    border-color: var(--accent);
+    font-weight: 800;
+  }
+
+  .ro-lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 300;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    cursor: zoom-out;
+  }
+
+  .ro-lightbox.open {
+    display: flex;
+  }
+
+  .ro-lightbox img {
+    max-width: 100%;
+    max-height: 92vh;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 8px;
+  }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+</style>
+</head>
+<body>
+
+<div class="ro-header-wrap">
+  <div class="ro-pillbar">
+    <div class="ro-brand-group">
+      <button class="ro-menu-circle" type="button" aria-label="開啟專題選單" onclick="roOpenDrawer('roSiteDrawer')">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="ro-brand-link" href="index.html">
+        <span class="ro-brand-zh">400X 的日常切片</span>
+        <span class="ro-brand-en">BIO-WIKI EVIDENCE</span>
+      </a>
+    </div>
+    <div class="ro-top-actions">
+      <button class="ro-theme-btn" id="roThemeBtn" type="button" onclick="roToggleTheme()">☀️ 亮色</button>
+      <button class="ro-cta-pill" type="button" onclick="roOpenDrawer('roSiteDrawer')">專題目錄</button>
+    </div>
+  </div>
+</div>
+
+<!-- Site-Wide Topics Drawer (dynamically populated by site-nav.js) -->
+<div class="ro-drawer-backdrop" id="roSiteDrawer" onclick="if(event.target===this)roCloseDrawer('roSiteDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📚 Bio-Wiki 全站專題</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roSiteDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list">
+      <a href="index.html">🏠 首頁：主題分類總覽</a>
+      <a href="semiconservative-replication-continuity.html" class="active">DNA 半保留複製與概念延續</a>
+    </div>
+  </div>
+</div>
+
+<!-- In-Page TOC Drawer -->
+<div class="ro-drawer-backdrop" id="roTocDrawer" onclick="if(event.target===this)roCloseDrawer('roTocDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📑 本篇段落導覽</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roTocDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list" id="roTocList" onclick="roCloseDrawer('roTocDrawer')"></div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="ro-lightbox" id="roLightbox" onclick="this.classList.remove('open')">
+  <img id="roLightboxImg" alt="">
+</div>
+
+<main class="container" id="top">
+
+  <div class="hero">
+    <div class="meta-line">
+      <span class="meta-pill">染色體、DNA 與真核轉錄調控</span>
+      <span class="meta-pill-muted">7 部正典＋高中必修選修與教甄</span>
+      <span class="meta-pill-muted">實驗推論與教學脈絡</span>
+      <span class="meta-pill-muted">5 張原書圖解</span>
+    </div>
+    <h1>用舊股當模板就一定是半保留複製嗎？梅舍生—史塔爾實驗與 DNA 複製後的四大教學延續</h1>
+    <p class="subtitle">高中課本先畫出「雙股分開、各作模板、一舊一新」，後面再講梅舍生—史塔爾實驗，常讓師生覺得邏輯有些割裂。本文從 7 部英文原文正典釐清為何「模板原則不等於半保留複製」，並整理介紹完 DNA 複製後可銜接的四條核心概念主線。</p>
+  </div>
+
+  <!-- TL;DR -->
+  <div class="tldr-card">
+    <div class="tldr-label">⚡ 一句話結論與四大重點拆解</div>
+    <div class="timeline">
+      <div class="timeline-step">
+        <div class="timeline-step-title"><span>1</span>模板原則 ≠ 半保留複製：三種假說都能精確抄寫序列</div>
+        <p style="margin-bottom:0;">互補鹼基配對只說明資訊如何依舊股抄寫，並未決定複製完成後「親代舊股的去向」。保留式（舊股合成完再重新配對）與分散式（為避開解纏打結而切段複製重接）同樣以舊股作模板，因此必須靠實驗區分。</p>
+      </div>
+      <div class="timeline-step">
+        <div class="timeline-step-title"><span>2</span>梅舍生—史塔爾實驗的三道排除關卡</div>
+        <p style="margin-bottom:0;">第 1 代原態 CsCl 單一中間帶（¹⁵N/¹⁴N）只能排除<strong>保留式</strong>；第 2 代分裂為 1：1 的中間帶與純輕帶（¹⁴N/¹⁴N），以及第 1 代混合 DNA 經加熱或鹼性變性拆成純重與純輕兩條單股帶，才正式排除<strong>分散式</strong>。</p>
+      </div>
+      <div class="timeline-step">
+        <div class="timeline-step-title"><span>3</span>真核染色體層級補完：兩條一舊一新 DNA 就是姊妹染色分體</div>
+        <p style="margin-bottom:0;">Taylor–Woods–Hughes（1957）以蠶豆根尖 ³H-胸腺嘧啶核苷放射自顯影證明，真核細胞半保留複製後的兩條一舊一新 DNA 分子，濃縮後正對應同一條複製染色體的兩條<strong>姊妹染色分體</strong>。</p>
+      </div>
+      <div class="timeline-step">
+        <div class="timeline-step-title"><span>4</span>消弭教學割裂感：介紹完 DNA 複製後展開四大延續主線</div>
+        <p style="margin-bottom:0;">以半保留複製為樞紐，往後依序推進：① <strong>分子機制三難題</strong>（拓樸解纏、5′→3′ 岡崎片段、線型末端與端粒）、② <strong>細胞分裂與起點半甲基化調控</strong>、③ <strong>校對修復（10⁻⁵ → 10⁻¹⁰）與演化變異平衡</strong>、④ <strong>中心法則（檔案 vs. 暫時副本）與試管 PCR</strong>。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 1 -->
+  <section id="sec-template-vs-mode">
+    <h2><span class="sec-num">01</span> 破除邏輯割裂：為何「以舊股當模板」不自動等於半保留複製？</h2>
+    <p>讀高中生物課本時，很多人會有一個很敏銳的困惑：課文在講 DNA 複製一開始就寫「雙股分開，各自以舊股為模板合成互補新股，形成兩個一舊一新的子代 DNA」，接著才介紹梅舍生（Matthew Meselson）與史塔爾（Franklin Stahl）的同位素離心實驗。如果前面已經知道用舊股當模板，為什麼還需要做這個實驗？</p>
+
+    <p>這個割裂感其實源自<strong>編排上倒果為因</strong>。回到 1953 年 Watson 與 Crick 剛提出雙螺旋模型的時候，<strong>Freeman 普通生物學 8e</strong> 直接點破關鍵：「互補鹼基配對為複製 DNA 提供了基礎，卻沒有揭示其機制。」（<em>Complementary base pairing provided a basis for copying DNA, but it did not reveal a mechanism.</em>）</p>
+
+    <p><strong>Klug 遺傳學</strong>與 <strong>Campbell 13e</strong> 也都明確指出：除了半保留模型之外，當時提出的<strong>保留式（conservative）</strong>與<strong>分散式（dispersive）</strong>模型，<strong>同樣是以親代舊股作為模板</strong>來確保鹼基序列準確無誤，差別在於「複製完成後，親代那兩條長股究竟保持完整分居、重新聚首，還是被切段重組」：</p>
+
+    <ul>
+      <li><strong>保留式複製（conservative replication）</strong>：兩條親代舊股同樣提供模板（例如鹼基暫時翻出螺旋外或短暫解開）合成兩條新股，但合成結束後，<strong>兩條親代舊股重新配對回原本的雙螺旋，兩條新股則彼此結合成全新的子代雙螺旋</strong>。</li>
+      <li><strong>分散式複製（dispersive replication）</strong>：由物理學出身的遺傳學家 Max Delbrück 提出。他非常擔心長達數百萬鹼基對的雙螺旋整條像拉鍊般拉開，會產生嚴重的「解纏打結問題（untwiddling problem）」（Alberts ECB6 Ch. 6），因此主張親代 DNA 每隔一小段（約 10 個核苷酸）就切斷、複製再重接，免去整條解旋，結果四條子代股都變成新舊交錯的嵌合股。</li>
+      <li><strong>半保留複製（semiconservative replication）</strong>：兩條親代長股完整分開、不斷裂，各自穩定配對一條新合成的互補股，產生兩個「一舊一新」的子代雙螺旋。</li>
+    </ul>
+
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/AlbertsECB6_Fig6-5_three_replication_models.png" alt="Alberts ECB6 Fig. 6-5：三種 DNA 複製模型（半保留、分散、保留）之第一代結果預測">
+        <span class="zoom-hint">點擊放大查看原圖</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 1｜三種競爭複製模型對親代舊股（橘）與子代新股（紅）的歸屬預測</div>
+        <div class="figure-caption">出處：Alberts et al., <em>Essential Cell Biology</em>, 6e, Fig. 6–5。三種模型都能完整保留正確鹼基序列，差別只在於親代舊股複製後的分配方式。</div>
+        <div class="figure-caption-en">Figure 6–5 Three models for DNA replication make different predictions. (A) Semiconservative, (B) Dispersive, (C) Conservative. Parent DNA molecules are shown in orange; newly replicated DNA is red.</div>
+        <div class="figure-guide"><strong>閱讀重點：</strong>觀察 (A) 與 (B) 第一代的總組成——兩者每個子代雙螺旋都是「50% 橘色舊 DNA＋50% 紅色新 DNA」，這正是為何第 1 代原態密度梯度離心<strong>無法區分半保留與分散式</strong>的根本原因。</div>
+      </div>
+    </div>
+
+    <table class="ro-resp-table">
+      <thead>
+        <tr>
+          <th>複製模型</th>
+          <th>是否以舊股作模板？</th>
+          <th>第 1 代原態 CsCl 帶型（雙股）</th>
+          <th>第 1 代加熱／鹼性變性帶型（單股）</th>
+          <th>第 2 代原態 CsCl 帶型（雙股）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>保留式複製</td>
+          <td>是（複製後兩舊股重新配對）</td>
+          <td><strong>2 條帶</strong>：純重（¹⁵N/¹⁵N）＋純輕（¹⁴N/¹⁴N）</td>
+          <td>2 條帶：純重單股＋純輕單股</td>
+          <td><strong>2 條帶</strong>：純重（1/4）＋純輕（3/4），無中間帶</td>
+        </tr>
+        <tr>
+          <td>半保留複製</td>
+          <td>是（兩舊股完整分開各配新股）</td>
+          <td><strong>1 條中間帶</strong>（¹⁵N/¹⁴N）</td>
+          <td><strong>2 條帶</strong>：純重單股（¹⁵N）＋純輕單股（¹⁴N）</td>
+          <td><strong>2 條帶</strong>：中間帶（1/2）＋純輕帶（1/2）</td>
+        </tr>
+        <tr>
+          <td>分散式複製</td>
+          <td>是（切段複製重接成新舊嵌合）</td>
+          <td><strong>1 條中間帶</strong>（新舊交錯）</td>
+          <td><strong>1 條中間帶</strong>（每股皆 50% 重、50% 輕）</td>
+          <td><strong>1 條帶</strong>：整體往輕端移動（25% 重、75% 輕）</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Campbell13e_Fig16-12_meselson_stahl_predictions.jpg" alt="Campbell 13e Fig. 16.12：三種模型於第一次與第二次複製之密度梯度離心預測對照與排除">
+        <span class="zoom-hint">點擊放大查看原圖</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 2｜第一代打掉保留式、第二代打掉分散式的兩階段排除邏輯</div>
+        <div class="figure-caption">出處：Campbell Biology, 13e, Fig. 16.12。先在含重氮 ¹⁵N 培養基標記大腸桿菌 DNA，再轉入輕氮 ¹⁴N 培養基，比較第一輪與第二輪複製後的 CsCl 離心帶型。</div>
+        <div class="figure-caption-en">Figure 16.12 Inquiry: Does DNA replication follow the conservative, semiconservative, or dispersive model? Meselson and Stahl compared their results to those predicted by each of the three models.</div>
+        <div class="figure-guide"><strong>教甄必考判準：</strong>注意分散模型（最下排）在第一輪複製並沒有紅叉！因為它和半保留一樣預測「單一中間帶」，直到第二輪出現清晰的純輕帶才被正式排除。</div>
+      </div>
+    </div>
+
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Cox2e_Fig11-1_meselson_stahl_native_alkaline.png" alt="Cox 2e Fig. 11-1：Meselson–Stahl 實驗完整圖解，含原態與鹼性單股 CsCl 梯度與 1958 原論文紫外光吸收照">
+        <span class="zoom-hint">點擊放大查看原圖</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 3｜補齊課本常省略的關鍵一步：鹼性／加熱變性拆成單股的直接證據</div>
+        <div class="figure-caption">出處：Cox et al., <em>Molecular Biology: Principles and Practice</em>, 2e, Fig. 11-1（含 Meselson &amp; Stahl, <em>PNAS</em> 1958 原論文紫外光吸收離心照片）。</div>
+        <div class="figure-caption-en">Figure 11-1 Semiconservative DNA replication. (a) Three proposed models, (b) Control UV absorption bands, (c) First generation native gradient, (d) First generation alkaline gradient, (e) Second generation native gradient.</div>
+        <div class="figure-guide"><strong>消弭割裂感的神來之筆：</strong>看 (d) 列！如果把第 1 代混合雙股以高溫或強鹼破壞氫鍵拆成單股，半保留複製會立刻分出「純重單股」與「純輕單股」兩條帶，直接證明親代長股在複製過程從頭到尾都保持完整，絕非分散切段拼湊。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2 -->
+  <section id="sec-eukaryote-chromatid">
+    <h2><span class="sec-num">02</span> 從細菌分子走向真核染色體：Taylor 蠶豆實驗縫合細胞分裂</h2>
+    <p>Meselson 與 Stahl（1958）用的是原核生物大腸桿菌，且觀察的是抽取後的 DNA 片段（Alberts ECB6 與 Karp 9e 甚至揭露一個科學史巧合：他們用皮下注射器裝載樣本時無意間把環狀染色體剪切成小片段，才避開複製中半成品造成的模糊條帶）。那麼，<strong>真核生物的染色體</strong>在細胞分裂時也是半保留複製嗎？</p>
+
+    <p>事實上就在前一年（1957 年），<strong>J. Herbert Taylor、Philip Woods 與 Walter Hughes</strong> 已經用真核植物<strong>蠶豆（<em>Vicia faba</em>）根尖</strong>完成了極具視覺震撼力的放射自顯影實驗（Klug Ch. 11、Becker 10e Ch. 17、Karp 9e Ch. 13）：</p>
+
+    <ol>
+      <li><strong>第 1 輪複製（含放射性 ³H-胸腺嘧啶核苷）</strong>：讓未標記的根尖細胞在放射性培養基中通過一個 S 期，再加入秋水仙素阻斷紡錘絲，讓細胞停在有絲分裂中期進行放射自顯影。結果每條複製染色體的<strong>兩條姊妹染色分體都布滿黑色銀粒</strong>——表示每一條姊妹染色分體都含有 1 條舊的未標記 DNA 股與 1 條新的放射性 DNA 股。</li>
+      <li><strong>第 2 輪複製（轉入不含標記的培養基）</strong>：讓細胞進入下一輪細胞週期並再次停在中期觀察。結果每條染色體的兩條姊妹染色分體中，<strong>只有其中 1 條帶有放射性銀粒，另一條完全沒有標記</strong>（除了少數發生姊妹染色分體交換的對等區段）。</li>
+    </ol>
+
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Klug_Fig11-5_taylor_vicia_faba_autoradiography.png" alt="Klug 遺傳學 Fig. 11.5：Taylor–Woods–Hughes 蠶豆根尖放射自顯影實驗，顯示真核姊妹染色分體之半保留複製">
+        <span class="zoom-hint">點擊放大查看原圖</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 4｜Taylor–Woods–Hughes（1957）實驗：一眼看懂「一舊一新 DNA ＝ 兩條姊妹染色分體」</div>
+        <div class="figure-caption">出處：Klug et al., <em>Concepts of Genetics</em>, Fig. 11.5（含實際顯微放射自顯影照片）。(a) 第 1 輪標記後兩條姊妹染色分體皆帶銀粒；(b) 第 2 輪無標記後僅 1 條姊妹染色分體帶銀粒；(c) 姊妹染色分體交換例外。</div>
+        <div class="figure-caption-en">Figure 11.5 The Taylor–Woods–Hughes experiment, demonstrating the semiconservative mode of replication of DNA in root tips of Vicia faba.</div>
+        <div class="figure-guide"><strong>跨章節橋樑：</strong>這張圖直接把「S 期微觀 DNA 半保留複製」和「M 期顯微鏡下的姊妹染色分體分離」合而為一，學生再也不會把分子生物學與細胞分裂看成兩個平行世界。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3 -->
+  <section id="sec-continuity">
+    <h2><span class="sec-num">03</span> 介紹完 DNA 複製後，如何鋪陳概念的延續性？（四大教學主線）</h2>
+    <p>如果課堂在講完「發生於間期 S 期、細胞核內、半保留複製」就畫下句點，這個概念就會顯得孤立。對照 Campbell、Stryer、Freeman、Alberts、Brooker 與臺灣 108 課綱必修／選修架構，可以把 DNA 複製定位成遺傳學的<strong>中繼樞紐</strong>，往後自然開展出四條彼此咬合的延續主線：</p>
+
+    <table class="ro-resp-table">
+      <thead>
+        <tr>
+          <th>延續主線</th>
+          <th>課堂銜接核心提問</th>
+          <th>對應後續單元</th>
+          <th>關鍵機制與概念轉折</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1. 分子機制難題</td>
+          <td>既然實驗證明不能切段（排除分散式），親代雙螺旋要完整拉開複製，會撞上哪些物理與化學困難？</td>
+          <td>選修生物一第 2 冊（複製酵素、岡崎片段、端粒）</td>
+          <td>解旋超螺旋 → 拓樸異構酶；反平行＋5′→3′ 單向性 → 領先股／延遲股與岡崎片段；線型末端無 3′-OH → 端粒縮短與端粒酶</td>
+        </tr>
+        <tr>
+          <td>2. 細胞分裂與巨觀遺傳</td>
+          <td>分子層次「一舊一新」的兩條 DNA，在細胞分裂裡變成什麼？細胞怎麼確保一個週期只複製一次？</td>
+          <td>必修生物細胞分裂、選修生物一第 1 冊染色體遺傳</td>
+          <td>兩條一舊一新 DNA 纏繞組蛋白即為<strong>兩條姊妹染色分體</strong>；細菌 <em>oriC</em> 更利用半保留複製產生的「半甲基化」訊號防止重複複製</td>
+        </tr>
+        <tr>
+          <td>3. 保真度、突變與演化</td>
+          <td>數十億鹼基對複製時萬一抄錯怎麼辦？為何生物不演化出 100% 零失誤的複製系統？</td>
+          <td>選修生物一第 4 冊（突變與修復）、必修生物演化</td>
+          <td>初始錯誤率 10⁻⁵ → 經聚合酶校對與錯配修復壓低至 10⁻¹⁰；極少數漏網錯誤形成自發突變與新等位基因，提供天擇演化原料</td>
+        </tr>
+        <tr>
+          <td>4. 中心法則與生物科技</td>
+          <td>遺傳訊息「存檔複製」完了，細胞日常怎麼「讀取使用」？人類又怎麼在試管裡模仿複製？</td>
+          <td>必修 §15、選修生物一第 3 冊（基因表現）與第 5 冊（PCR）</td>
+          <td>DNA 為需保護的「原始檔案」（複製兩股全作模板）；mRNA 為可回收的「暫時副本」（轉錄單股作模板）；PCR 把半保留複製搬進試管</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>主線 1｜往分子機制深挖：把 Delbrück 的擔憂變成酵素登場的理由</h3>
+    <p>既然實驗否定了 Delbrück 避開解纏的分散模型，確認細胞真的要把親代雙股完整解開，那麼 <strong>Stryer 10e Ch. 28</strong> 歸納的三道雙螺旋結構難題就會依序引爆：</p>
+    <ul>
+      <li><strong>鹼基藏在螺旋內側</strong>：兩股必須先由<strong>解旋酶</strong>打斷氫鍵拉開，再由單股結合蛋白質防止重新配對，模板才露得出來。</li>
+      <li><strong>雙股纏繞解旋產生超螺旋</strong>：拉開雙螺旋會讓前方過度纏繞，因此需要 <strong>DNA 拓樸異構酶（原核常稱 DNA 迴旋酶）</strong>暫時切斷、釋放張力再接合，直接解決了 Delbrück 當初的物理難題。</li>
+      <li><strong>兩股反向平行，但聚合酶只走 5′→3′ 且不能從零起始</strong>：這一個化學限制同時導出 <strong>RNA 引子</strong>、<strong>領先股連續合成 vs. 延遲股不連續合成（岡崎片段）</strong>（詳見 <a href="okazaki-fragments-discovery.html">岡崎片段發現科學史</a>），以及真核線型染色體最末端引子移除後缺乏既有 3′-OH 所造成的<strong>末端複製問題、端粒縮短與端粒酶補償</strong>。此外，人類體細胞高達約 60 億鹼基對，也順理成章帶出真核染色體必須靠<strong>多複製起點與多個複製泡</strong>同時開工的演化適應。</li>
+    </ul>
+
+    <h3>主線 2｜拉回細胞分裂與調控：把半保留複製接上「姊妹染色分體」與計時鎖</h3>
+    <p>臺灣高中必修跨版本整合特別強調：<strong>DNA 複製維持的是鹼基排列序列，不只是 DNA 總量加倍</strong>。將分子層次的一舊一新雙股直接對接 Taylor 實驗的兩條<strong>姊妹染色分體</strong>（參見 <a href="chromatin.html">染色質與染色體本質</a>），就能讓學生明白為何有絲分裂與減數分裂都必須先經過間期 S 期。</p>
+    <p>更令人驚豔的是 <strong>Brooker 遺傳學 8e Ch. 11</strong> 指出的一項實質生理功能：大腸桿菌複製起點 <em>oriC</em> 的 GATC 序列平時雙股皆已甲基化；<strong>正因為採用半保留複製</strong>，剛複製完的新起點會短暫進入「舊股有甲基化、新股尚未甲基化」的<strong>半甲基化（hemimethylated）狀態</strong>，成為標記「剛剛才複製過、暫時鎖住別再啟動」的分子計時器。如果 DNA 採用保留式複製，親代雙股會維持全甲基化、子代雙股則全未甲基化，這套防重複複製的調控機制反而會失效。</p>
+
+    <h3>主線 3｜往保真度、修復與演化延伸：高精準與低突變率的動態平衡</h3>
+    <p>教完鹼基互補配對，順勢追問「抄寫 60 億個字不會抄錯嗎？」就能自然切進 <strong>Campbell 13e Ch. 16</strong> 的兩大收束主題：單靠鹼基配對特異性的初始錯誤率高達約 10⁻⁵，必須靠 DNA 聚合酶即時的 <strong>3′→5′ 校對活性（proofreading）</strong>與複製後的<strong>錯配修復（mismatch repair）</strong>，才把最終錯誤率壓低 10 萬倍至約 10⁻¹⁰。而 DNA 的雙股互補結構不只用於複製，更是各種 DNA 損傷修復（例如切除紫外線誘發之胸腺嘧啶二聚體）能以未受損對股當模板重補的根本條件。</p>
+
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Campbell13e_Fig16-20_nucleotide_excision_repair.jpg" alt="Campbell 13e Fig. 16.20：核苷酸切除修復機制，利用雙股互補冗餘性修補紫外線造成的胸腺嘧啶二聚體">
+        <span class="zoom-hint">點擊放大查看原圖</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 5｜雙股互補結構的第二個紅利：核苷酸切除修復（NER）與著色性乾皮症</div>
+        <div class="figure-caption">出處：Campbell Biology, 13e, Fig. 16.20。核酸酶切掉含胸腺嘧啶二聚體的受損區段後，DNA 聚合酶即以未受損的互補股作模板填補，最後由 DNA 連接酶封口。</div>
+        <div class="figure-caption-en">Figure 16.20 Nucleotide excision repair of DNA damage. A team of enzymes detect and repair damage, such as a thymine dimer caused by ultraviolet radiation.</div>
+        <div class="figure-guide"><strong>銜接演化觀：</strong>就算有重重防線，仍有極低比例錯誤漏網成為永久序列改變（突變）。Campbell 特別以 <em>EVOLUTION</em> 專欄收束：完全保真與低突變率之間的平衡，正是新等位基因、不同表現型與天擇演化的根本來源。</div>
+      </div>
+    </div>
+
+    <h3>主線 4｜往基因表現（中心法則）與生物科技（PCR）轉場</h3>
+    <p>最後把視角從「跨代傳遞」切到「當下使用」：<strong>DNA 複製回答的是遺傳訊息如何保存，中心法則的轉錄與轉譯回答的則是保存下來的訊息如何被執行。</strong><strong>Stryer 10e Ch. 8</strong> 提出一個非常貼切的功能定位：DNA 如同必須嚴密保護以減少突變的<strong>原始檔案（archival information）</strong>，而轉錄出的 mRNA 則是可依需求大量製作、用畢即回收清除的<strong>暫時影印本（temporary photocopy）</strong>。</p>
+    <p>在這裡順手做兩組必考對照，概念立刻貫通：</p>
+    <ul>
+      <li><strong>DNA 複製 vs. 轉錄</strong>：兩者都依賴互補配對原則，但 DNA 複製是針對整個基因體<strong>兩股同時各自作模板</strong>（僅發生於 S 期）；轉錄則是針對特定基因（由<a href="promoter-tata-box.html">啟動子</a>定位）<strong>只讀取其中一股模板股</strong>，產物為單股 RNA。</li>
+      <li><strong>細胞內 DNA 複製 vs. 試管 PCR</strong>：PCR 本質上就是人工簡化版的半保留複製——以高溫變性取代解旋酶、以人工合成 DNA 引子取代 RNA 引子酶，且兩條引子分居兩端朝內連續延伸，因此不產生岡崎片段、不需移除引子，也不需要 DNA 連接酶。</li>
+    </ul>
+  </section>
+
+  <!-- Section 4: Original Textbook Sources -->
+  <section id="sec-sources">
+    <h2>
+      <span class="sec-num">04</span> 7 部經典教科書與臺灣高中教材原始文獻考證
+      <div><button class="toggle-en-btn" id="toggleEnBtn" type="button" onclick="toggleEnglish()">精簡：隱藏英文原文</button></div>
+    </h2>
+
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">1. 《Biological Science》8e (Freeman) ＆ 《Campbell Biology》13e</span>
+        <span class="source-loc">Freeman Ch. 15 ＆ Campbell Ch. 16</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-label">Freeman 8e：互補鹼基配對未揭示機制；保留式亦以舊股為模板</div>
+        <div class="quote-en">"Complementary base pairing provided a basis for copying DNA, but it did not reveal a mechanism. How was DNA replicated? ... Conservative replication: If the bases of both strands temporarily turned out from the helix, they could serve as a template for the synthesis of an entirely new double helix all at once. This hypothesis is called conservative replication because both strands of the initial DNA molecule would be kept, or conserved."</div>
+        <div class="quote-tw">「<strong>互補鹼基配對為複製 DNA 提供了基礎，卻沒有揭示其機制。</strong>DNA 究竟如何被複製？……<strong>保留複製</strong>：如果兩股的鹼基暫時翻出螺旋外，它們就能作為模板，一次合成一個全新的雙螺旋。這個假說稱為保留複製，因為原始 DNA 分子的兩股都會被保留。」</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-label">Campbell 13e：三種替代模型之定義</div>
+        <div class="quote-en">"Watson and Crick's model predicts that when a double helix replicates, each of the two daughter molecules will have one old strand, from the parental molecule, and one newly made strand. This semiconservative model can be distinguished from a conservative model of replication, in which the two parental strands somehow come back together after the process (that is, the parental molecule is conserved). In yet a third model, called the dispersive model, all four strands of DNA following replication have a mixture of old and new DNA (Figure 16.11)."</div>
+        <div class="quote-tw">「這個<strong>半保留模型</strong>可與<strong>保留模型</strong>區分開來——後者認為<strong>兩條親代股在複製過程後會以某種方式重新結合</strong>（即親代分子被保留）。此外還有第三種模型，稱為<strong>分散模型</strong>，認為複製後全部四條 DNA 股都含有新舊混合的 DNA（圖 16.11）。」</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-label">Campbell 13e：複製校對降錯（10⁻⁵ → 10⁻¹⁰）與突變／演化的保真平衡</div>
+        <div class="quote-en">"Initial pairing errors between incoming nucleotides and those in the template strand occur at a rate of one in 10⁵ nucleotides. However, errors in the completed DNA molecule amount to only one in 10¹⁰ (10 billion) nucleotides, an error rate that is 100,000 times lower. ... The balance between complete fidelity of DNA replication or repair and a low mutation rate has resulted in new proteins that contribute to different phenotypes. Ultimately, over long periods of time, this process leads to new species and thus to the rich diversity of life on Earth today."</div>
+        <div class="quote-tw">「進入的核苷酸與模板股核苷酸之間的初始配對錯誤率約為每 <strong>10⁵</strong> 個核苷酸出現一個。然而，完成的 DNA 分子中錯誤只有約每 <strong>10¹⁰</strong>（100 億）個核苷酸一個——錯誤率低了 10 萬倍。……<strong>DNA 複製或修復的完全保真與低突變率之間的平衡</strong>，產生了促成不同表現型的新蛋白質。最終，在漫長的歲月中，這個過程帶來了新物種，從而造就了今日地球上豐富的生命多樣性。」</div>
+      </div>
+    </div>
+
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">2. 《Concepts of Genetics》(Klug et al.)</span>
+        <span class="source-loc">Ch. 11 DNA Replication and Recombination</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-label">保留式與分散式亦以親代鏈為模板；加熱變性拆股排除分散式</div>
+        <div class="quote-en">"Two other theoretical modes of replication are possible that also rely on the parental strands as a template (Figure 11.2). In conservative replication, complementary polynucleotide chains are synthesized as described earlier. Following synthesis, however, the two newly created strands then come together and the parental strands reassociate. The original helix is thus “conserved.” ... First, after the first generation of replication in a 14N-containing medium, they isolated the hybrid molecule and heat denatured it. ... When the densities of the single strands of the hybrid were determined, they exhibited either a 15N profile or a 14N profile, but not an intermediate density. This observation is consistent with the semiconservative mode but inconsistent with the dispersive mode."</div>
+        <div class="quote-tw">「另外還有 2 種理論上可能、<strong>也以親代鏈作為模板</strong>的複製模式（圖 11.2）。在保留式複製中，互補多核苷酸鏈會依前述方式合成；但合成後，兩條新鏈彼此結合，親代鏈也重新貼合，因此原始螺旋被完整『保留』。……第一，他們分離出混合分子並<strong>加熱變性</strong>。測定混合分子的單股密度後，發現各單股不是呈現 ¹⁵N 的密度，就是呈現 ¹⁴N 的密度，<strong>沒有任何一股具有中間密度</strong>。這項觀察符合半保留複製，卻不符合分散式複製。」</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-label">Taylor–Woods–Hughes（1957）真核生物姊妹染色分體半保留複製證據</div>
+        <div class="quote-en">"After the first replication cycle in the presence of the isotope, both sister chromatids show radioactivity, indicating that each chromatid contains one new radioactive DNA strand and one old unlabeled strand. After the second replication cycle, which takes place in unlabeled medium, only one of the two sister chromatids of each chromosome should be radioactive because half of the parent strands are unlabeled."</div>
+        <div class="quote-tw">「第一輪複製在有同位素的環境中進行後，<strong>2 條姊妹染色分體都具有放射性</strong>，表示每條染色分體都含 1 條新的放射性 DNA 鏈與 1 條舊的未標記鏈。第二輪複製在未標記培養基中進行；由於親代鏈有一半未受標記，每條染色體的 2 條姊妹染色分體中，應該<strong>只有 1 條具有放射性</strong>。」</div>
+      </div>
+    </div>
+
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">3. 《Essential Cell Biology》6e (Alberts et al.)</span>
+        <span class="source-loc">Ch. 6 DNA Replication and Repair</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-label">Max Delbrück 的「解纏問題」與分散複製假說、以及高溫拆股驗證</div>
+        <div class="quote-en">"Respected physicist-turned-geneticist Max Delbrück, for one, got hung up on what he termed “the untwiddling problem” ... Instead, Delbrück proposed that DNA replication proceeds through a series of breaks and reunions, in which the DNA backbone is broken and the strands are copied in short segments—perhaps only 10 nucleotides at a time—before being rejoined. In this model, which was later dubbed dispersive, the resulting copies would be patchwork collections of old and new DNA, each strand containing a mixture of both (Figure 6–5B). No unwinding was necessary. ... When the researchers heated the hybrid molecules before centrifuging, they discovered that one strand of the DNA was heavy, whereas the other was light. This observation ruled out the dispersive model."</div>
+        <div class="quote-tw">「備受敬重、由物理學轉入遺傳學的 <strong>Max Delbrück</strong>，就一直糾結於他所謂的<strong>『解纏問題』</strong>……Delbrück 反而提出，DNA 複製會經過一連串斷裂與重接：DNA 骨架先斷開，兩股以短區段為單位進行複製——也許每次只複製 10 個核苷酸——之後再重新接合。……研究者在離心前<strong>加熱混合分子</strong>，發現其中一股 DNA 是重的，另一股則是輕的。這項觀察排除了分散模型。」</div>
+      </div>
+    </div>
+
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">4. 《Molecular Biology: Principles and Practice》2e (Cox et al.)</span>
+        <span class="source-loc">Ch. 11 DNA Replication</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-label">鹼性 CsCl 密度梯度拆解單股，與第二代原態梯度雙重排除分散式</div>
+        <div class="quote-en">"The experiment using the alkaline CsCl gradient, in which the two strands of duplex DNA separate, distinguishes between the semiconservative and dispersive models of replication. Following semiconservative replication, the two strands of DNA in a duplex will be very different—one completely heavy [15N]DNA, the other completely light [14N]DNA—and therefore two bands should be observed. In contrast, the two strands of a DNA duplex produced by dispersive replication would both be composed of 50% heavy and 50% light DNA, and thus only one band would be observed and would migrate at the heavy/light position in the alkaline CsCl gradient."</div>
+        <div class="quote-tw">「使用<strong>鹼性 CsCl 梯度</strong>的實驗，其中雙股 DNA 的兩條股會分離，就能區分半保留與分散式複製模型。經過半保留複製後，一個雙股中的兩條 DNA 股會非常不同——<strong>一條完全是重的 [¹⁵N]DNA，另一條完全是輕的 [¹⁴N]DNA</strong>——因此應該會看到兩條帶。相對地，分散式複製產生的 DNA 雙股中，兩條股都會由 50% 的重 DNA 和 50% 的輕 DNA 組成，所以只會看到一條帶。」</div>
+      </div>
+    </div>
+
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">5. 《Genetics: Analysis &amp; Principles》8e (Brooker) ＆ 《Biochemistry》10e (Stryer)</span>
+        <span class="source-loc">Brooker Ch. 11 ＆ Stryer Ch. 8 &amp; Ch. 28</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-label">Brooker 8e Ch. 11 概念題 C5：細菌 oriC 半甲基化調控仰賴半保留複製</div>
+        <div class="quote-en">"One way that bacterial cells regulate DNA replication is through GATC methylation sites within the origin of replication. Would this mechanism work if the DNA was conservatively (rather than semiconservatively) replicated?"</div>
+        <div class="quote-tw">「細菌利用複製起點內 GATC 甲基化位點調控 DNA 複製；若複製是保留式而非半保留式，此機制是否仍可運作？——<strong>無法正常運作。半保留複製會產生暫時的半甲基化起點，提供『剛完成複製』的訊號</strong>；若採保留式複製，親代雙股仍完全甲基化，新雙股則完全未甲基化，便失去這個可延遲再次起始的半甲基化狀態。」</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-label">Stryer 10e Ch. 8：由 DNA 複製過渡至基因表現的「檔案資訊 vs. 暫時影印本」</div>
+        <div class="quote-en">"DNA can be thought of as archival information, stored and manipulated in ways that minimize damage (mutations). It is expressed in two steps. First, an RNA copy is made that encodes directions for protein synthesis. This messenger RNA can be thought of as a temporary photocopy of the original information; it can be made in multiple copies, used, and then disposed of."</div>
+        <div class="quote-tw">「<strong>DNA 可視為檔案資訊</strong>，以能盡量減少損傷，也就是突變的方式儲存與處理。DNA 的資訊分兩個步驟表現。第一，細胞會製作一份 RNA 複本，編碼蛋白質合成所需的指示。這種<strong>傳訊 RNA 可視為原始資訊的暫時影印本</strong>；細胞可製作多份複本，加以使用，之後再清除。」</div>
+      </div>
+    </div>
+
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">6. 臺灣高中 108 課綱 7 版整合與教甄真題對照</span>
+        <span class="source-loc">必修＆選修生物一跨版本整合 · 115 陽交附中第 5 題 · 114 新港藝高第 25 題</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-label">高中必修與選修共同核心、及教甄高頻命題焦點</div>
+        <div class="quote-tw">
+          <strong>〔選修生物一 Ch. 2 跨版本整合〕</strong>第一代只有一條中間密度帶，表示每個 DNA 分子都同時含重、輕成分，排除應同時產生重帶與輕帶的保留式。然而，半保留與分散式在第一代都可能形成單一中間帶，尚不能二選一。第二代出現中間帶與輕帶，比例約 1：1；分散式應仍只有一條逐代變輕的中間帶，因此被排除。<br><br>
+          <strong>〔高中必修生物跨版本整合〕</strong>半保留複製把結構與遺傳功能連在一起……<strong>複製維持的是鹼基排列，不只是 DNA 的總量</strong>；因此判讀複製題時，必須同時追蹤舊股、新股與序列，而不能只看分子數增加。<br><br>
+          <strong>〔115 陽交附中 第 5 題（複選）〕</strong>正確選項為 (C) 第一代結果可刪去保留式、(D) 第二代結果可刪去分散式、(E) 第一代僅見一種比重分布；錯誤誘答點為 (A) 混淆 Hershey–Chase 噬菌體實驗與 (B) 誤以為第一代即可確診半保留複製。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Teaching & Exam Tips -->
+  <section id="sec-teaching">
+    <h2><span class="sec-num">05</span> 課堂翻轉策略、教甄防雷與考證邊界</h2>
+
+    <div class="callout">
+      <div class="callout-title">課堂如何教才不割裂？（三步驟翻轉編排）</div>
+      <p style="margin-bottom:10px;"><strong>1. 先停在結構，別急著畫「一舊一新」：</strong>講完雙股互補後，直接拋問學生：<em>「假設你已經知道能以舊股當模板抄出正確序列，抄完之後兩條舊股會怎麼處置？重新牽手（保留）、各自帶新股（半保留），還是怕打結切段重接（分散）？」</em></p>
+      <p style="margin-bottom:10px;"><strong>2. 用實驗「逐代刪去」而非「背結論」：</strong>讓學生自己畫出三模型在第 1 代、第 2 代 CsCl 離心管的帶型，再對照真實結果，自然會發現為何第 1 代只能淘汰保留式，必須做第 2 代（或拆成單股）才能淘汰分散式。</p>
+      <p style="margin-bottom:0;"><strong>3. 立刻打開四個銜接出口：</strong>視年級決定往哪一條線延伸——高一必修順勢接「細胞分裂姊妹染色分體」與「中心法則（檔案 vs. 暫時副本）」；高二／三選修則直接把 Delbrück 的解纏擔憂轉化成「拓樸異構酶、領先／延遲股、岡崎片段與端粒」的進場動機。</p>
+    </div>
+
+    <div class="callout-warn">
+      <div class="callout-title">⚠️ 教甄常見陷阱與本機考證邊界</div>
+      <ul style="margin-bottom:0;">
+        <li><strong>¹⁵N 不是放射性同位素</strong>：¹⁵N 是穩定重同位素，不具放射性；實驗靠氯化銫（CsCl）平衡密度梯度依浮力密度分層，再以 260 nm 紫外光吸收攝影偵測條帶，切勿與 Hershey–Chase 的放射性 ³²P／³⁵S 噬菌體實驗混淆。</li>
+        <li><strong>世代比例定量公式</strong>：¹⁵N/¹⁵N 親代轉入 ¹⁴N 培養基複製 <em>n</em> 代（<em>n</em> ≥ 1）後，總共 2ⁿ 個雙股 DNA 中，永遠只有 <strong>2 個</strong>分子保留原始重股為雜合型（¹⁵N/¹⁴N，占比 1 / 2ⁿ⁻¹），其餘皆為純輕型（純輕：雜合 ＝ (2ⁿ⁻¹ − 1)：1）。</li>
+        <li><strong>考證邊界聲明</strong>：本頁「四大教學延續主線」為綜合上述 7 部英文正典章節編排與臺灣 108 課綱所整理的教學架構，並非單一教科書內建之專有術語；另本機譯本中 <em>Lodish 9e</em> 未詳述 Meselson–Stahl 實驗細節，<em>Cooper 8e</em> 僅寫至第一代排除保留式，<em>Stryer 10e Ch. 28</em> 部分數值在原始 PDF 擷取有缺漏，故具體數據均以 Campbell 13e、Klug、Alberts ECB6 與 Cox 2e 完整原文為準。</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    400X 的日常切片 Bio-Wiki · 依 Campbell 13e、Freeman 8e、Klug、Alberts ECB6、Cox 2e、Brooker 8e、Stryer 10e 與臺灣審定名詞編整
+  </footer>
+
+</main>
+
+<button class="ro-bottom-toc" type="button" onclick="roOpenDrawer('roTocDrawer')">📑 本篇段落導覽</button>
+<a class="ro-up-btn" href="#top" aria-label="回到頂部" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑</a>
+
+<script>
+  function roToggleTheme() {
+    var root = document.documentElement;
+    var current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    var next = current === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('biowiki-theme', next); } catch (e) {}
+    roUpdateThemeBtn();
+  }
+  function roUpdateThemeBtn() {
+    var btn = document.getElementById('roThemeBtn');
+    if (!btn) return;
+    var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    btn.innerHTML = isLight ? '🌙 深色' : '☀️ 亮色';
+    btn.setAttribute('aria-label', isLight ? '切換為深色閱讀模式' : '切換為亮色閱讀模式');
+  }
+  roUpdateThemeBtn();
+
+  function roOpenDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.add('open');
+  }
+  function roCloseDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.remove('open');
+  }
+  function openLightbox(src, alt) {
+    var lb = document.getElementById('roLightbox');
+    var img = document.getElementById('roLightboxImg');
+    if (lb && img) {
+      img.src = src;
+      img.alt = alt || '';
+      lb.classList.add('open');
+    }
+  }
+  function toggleEnglish() {
+    document.body.classList.toggle('hide-en');
+    var btn = document.getElementById('toggleEnBtn');
+    if (btn) {
+      btn.textContent = document.body.classList.contains('hide-en')
+        ? '完整：顯示英文原文'
+        : '精簡：隱藏英文原文';
+    }
+  }
+  (function initReadingOutpostShell() {
+    var tocList = document.getElementById('roTocList');
+    var headings = document.querySelectorAll('h2');
+    if (tocList && headings.length) {
+      headings.forEach(function(h, idx) {
+        if (!h.id) h.id = 'ro-sec-' + (idx + 1);
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent.trim();
+        tocList.appendChild(a);
+      });
+    }
+    document.querySelectorAll('table').forEach(function(table) {
+      var headers = Array.from(table.querySelectorAll('thead th, tr:first-child th')).map(function(th) {
+        return th.innerText.trim().replace(/[\r\n\t ]+/g, ' ');
+      });
+      if (!headers.length) return;
+      table.classList.add('ro-resp-table');
+      table.querySelectorAll('tr').forEach(function(tr) {
+        if (tr.querySelector('th')) return;
+        Array.from(tr.children).forEach(function(td, idx) {
+          if (td.tagName === 'TD' && !td.getAttribute('data-label') && headers[idx]) {
+            td.setAttribute('data-label', headers[idx]);
+          }
+        });
+      });
+    });
+    document.querySelectorAll('main img').forEach(function(img) {
+      img.addEventListener('click', function() {
+        openLightbox(img.src, img.alt);
+      });
+    });
+  })();
+</script>
+<script src="site-nav.js"></script>
+</body>
+</html>

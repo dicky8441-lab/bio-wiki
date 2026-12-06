@@ -96,6 +96,12 @@
           keywords: 'Griffith 轉形作用 transformation 肺炎鏈球菌 R型菌 S型菌 莢膜 EndA ComEC RecA 同源重組 Pierce Prescott Klug Cox Weaver'
         },
         {
+          href: 'semiconservative-replication-continuity.html',
+          title: 'DNA 半保留複製與概念延續：模板不等於半保留與四大教學主線',
+          tag: '經典實驗',
+          keywords: '半保留複製 semiconservative 保留式 conservative 分散式 dispersive 梅舍生 史塔爾 Meselson Stahl 15N 14N 氯化銫 CsCl 密度梯度離心 加熱變性 鹼性梯度 Taylor 蠶豆 姊妹染色分體 Delbruck 解纏 校對 突變 演化 中心法則 PCR Campbell Freeman Klug Alberts Cox Brooker Stryer'
+        },
+        {
           href: 'okazaki-fragments-discovery.html',
           title: '岡崎片段發現科學史：半不連續複製與脈衝追蹤實驗',
           tag: '經典實驗',
