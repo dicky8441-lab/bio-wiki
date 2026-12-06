@@ -97,9 +97,9 @@
         },
         {
           href: 'semiconservative-replication-continuity.html',
-          title: 'DNA 半保留複製與概念延續：模板不等於半保留與四大教學主線',
+          title: 'DNA 半保留複製與概念延續：模板不等於半保留、四大主線與高一氫鍵教學',
           tag: '經典實驗',
-          keywords: '半保留複製 semiconservative 保留式 conservative 分散式 dispersive 梅舍生 史塔爾 Meselson Stahl 15N 14N 氯化銫 CsCl 密度梯度離心 加熱變性 鹼性梯度 Taylor 蠶豆 姊妹染色分體 Delbruck 解纏 校對 突變 演化 中心法則 PCR Campbell Freeman Klug Alberts Cox Brooker Stryer'
+          keywords: '半保留複製 semiconservative 保留式 conservative 分散式 dispersive 梅舍生 史塔爾 Meselson Stahl 15N 14N 氯化銫 CsCl 密度梯度離心 加熱變性 鹼性梯度 Taylor 蠶豆 姊妹染色分體 Delbruck 解纏 校對 突變 演化 中心法則 PCR 氫鍵 共價鍵 鹼基堆疊 base stacking 高一必修 Campbell Freeman Klug Alberts Cox Brooker Stryer Lehninger'
         },
         {
           href: 'okazaki-fragments-discovery.html',
