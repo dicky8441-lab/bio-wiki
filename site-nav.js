@@ -102,6 +102,12 @@
           keywords: '半保留複製 semiconservative 保留式 conservative 分散式 dispersive 梅舍生 史塔爾 Meselson Stahl 15N 14N 氯化銫 CsCl 密度梯度離心 加熱變性 鹼性梯度 Taylor 蠶豆 姊妹染色分體 Delbruck 解纏 校對 突變 演化 中心法則 PCR 氫鍵 共價鍵 鹼基堆疊 base stacking 高一必修 Campbell Freeman Klug Alberts Cox Brooker Stryer Lehninger'
         },
         {
+          href: 'cscl-density-gradient-centrifugation.html',
+          title: '為什麼 DNA 分離要使用氯化銫（CsCl）進行密度梯度離心？',
+          tag: '實驗原理',
+          keywords: '氯化銫 CsCl 密度梯度離心 平衡密度梯度離心 等密度離心 浮力密度 1.7 蔗糖 sucrose NaCl 氯化鈉 沉降 擴散 260nm 紫外光 UV GC含量 衛星DNA 質體 Becker Karp Stryer Brooker Solomon Weaver Wilson Walker Lodish Klug 梅舍生 史塔爾'
+        },
+        {
           href: 'hydrogen-bonds-weak-interactions-analogies.html',
           title: '氫鍵與弱交互作用：磁鐵、魔鬼氈與拉鍊比喻的高一教學與物理邊界',
           tag: '細胞化學',

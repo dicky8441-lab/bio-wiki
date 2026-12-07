@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>為什麼 DNA 分離要使用氯化銫（CsCl）密度梯度離心？｜Bio-Wiki</title>
+<script>
+  (function() {
+    try {
+      var saved = localStorage.getItem('biowiki-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root {
+    --bg-primary: #181614;
+    --bg-pillbar: #24201c;
+    --bg-card: #211e1a;
+    --bg-quote: #26221e;
+    --bg-tag: #2d2823;
+    --text-primary: #f6f1ea;
+    --text-body: #ddd5ca;
+    --text-secondary: #bfb5a8;
+    --text-muted: #9a8e80;
+    --primary: #5bc0eb;
+    --primary-light: rgba(91, 192, 235, 0.12);
+    --primary-border: rgba(91, 192, 235, 0.32);
+    --accent: #f4c44e;
+    --accent-light: rgba(244, 196, 78, 0.12);
+    --warn: #f87171;
+    --warn-bg: rgba(248, 113, 113, 0.10);
+    --border-color: rgba(246, 241, 234, 0.09);
+    --border-strong: rgba(246, 241, 234, 0.16);
+    --taupe-fab: rgba(104, 91, 78, 0.94);
+    --radius: 16px;
+    --radius-sm: 12px;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  html[data-theme="light"] {
+    --bg-primary: #fbf8f4;
+    --bg-pillbar: #f0ece3;
+    --bg-card: #ffffff;
+    --bg-quote: #f6f2ea;
+    --bg-tag: #eee8dd;
+    --text-primary: #2f2820;
+    --text-body: #4a3f35;
+    --text-secondary: #5e5043;
+    --text-muted: #756656;
+    --primary: #1b9dce;
+    --primary-light: rgba(27, 157, 206, 0.12);
+    --primary-border: rgba(27, 157, 206, 0.35);
+    --accent: #b86b11;
+    --accent-light: rgba(244, 196, 78, 0.22);
+    --warn: #dc2626;
+    --warn-bg: rgba(220, 38, 38, 0.08);
+    --border-color: rgba(74, 63, 53, 0.12);
+    --border-strong: rgba(74, 63, 53, 0.22);
+    --taupe-fab: rgba(105, 90, 74, 0.94);
+    --shadow: 0 4px 18px rgba(47, 40, 32, 0.08);
+    color-scheme: light;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+  }
+
+  body {
+    font-family: "Noto Sans TC", "PingFang TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-body);
+    font-size: 18px;
+    line-height: 1.78;
+    padding: 0 0 96px 0;
+    -webkit-font-smoothing: antialiased;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Reading Outpost Top Pill Header */
+  .ro-header-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 12px 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(180deg, var(--bg-primary) 70%, rgba(24, 22, 20, 0));
+  }
+
+  html[data-theme="light"] .ro-header-wrap {
+    background: linear-gradient(180deg, #fbf8f4 70%, rgba(251, 248, 244, 0));
+  }
+
+  .ro-pillbar {
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+
+  .ro-brand-group {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+
+  .ro-menu-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #5bc0eb;
+    color: #181614;
+    border: none;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  html[data-theme="light"] .ro-menu-circle {
+    background: #67c3eb;
+    color: #1f1a15;
+  }
+
+  .ro-menu-circle span {
+    display: block;
+    width: 16px;
+    height: 2.2px;
+    background: #181614;
+    border-radius: 2px;
+  }
+
+  .ro-brand-link {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    min-width: 0;
+  }
+
+  .ro-brand-zh {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-brand-en {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+
+  .ro-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .ro-theme-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .ro-cta-pill {
+    appearance: none;
+    background: #f4c44e;
+    color: #1c1814;
+    border: none;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  html[data-theme="light"] .ro-cta-pill {
+    background: #f6c84c;
+    color: #2f2820;
+  }
+
+  /* Main Reading Column */
+  main.container {
+    max-width: 700px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 22px 0;
+  }
+
+  /* Hero */
+  .hero {
+    text-align: left;
+    margin-bottom: 32px;
+    padding: 4px 0 20px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .meta-line {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .meta-pill, .meta-pill-muted {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--bg-tag);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+  }
+
+  .meta-pill {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: var(--primary-border);
+  }
+
+  h1 {
+    font-size: clamp(26px, 6.2vw, 34px);
+    line-height: 1.38;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.015em;
+    margin: 6px 0 14px;
+    text-align: left;
+  }
+
+  .subtitle {
+    font-size: 17px;
+    line-height: 1.68;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  /* Sections */
+  section {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin-bottom: 42px;
+    scroll-margin-top: 84px;
+  }
+
+  h2 {
+    font-size: clamp(22px, 5.2vw, 27px);
+    line-height: 1.45;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 44px 0 18px;
+    padding: 0 0 10px 0;
+    border-bottom: 1px solid var(--border-color);
+    display: block;
+  }
+
+  h2 .sec-num {
+    color: var(--accent);
+    margin-right: 6px;
+    font-weight: 800;
+  }
+
+  h3 {
+    font-size: 20px;
+    line-height: 1.5;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 28px 0 12px;
+  }
+
+  p {
+    font-size: 18px;
+    line-height: 1.78;
+    color: var(--text-body);
+    margin-bottom: 18px;
+  }
+
+  ul, ol {
+    margin: 0 0 22px 24px;
+    color: var(--text-body);
+  }
+
+  li {
+    font-size: 18px;
+    line-height: 1.75;
+    margin-bottom: 10px;
+  }
+
+  strong {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.9em;
+    background: var(--bg-tag);
+    color: var(--accent);
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+
+  main a:not(.ro-cta-pill):not(.ro-brand-link) {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  /* Sub-cards */
+  .tldr-card, .source-card, .callout, .callout-warn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin: 20px 0;
+  }
+
+  .tldr-card {
+    border-left: 4px solid var(--accent);
+  }
+
+  .callout {
+    border-left: 4px solid var(--primary);
+  }
+
+  .callout-warn {
+    border-left: 4px solid var(--warn);
+    background: var(--warn-bg);
+  }
+
+  .tldr-label, .callout-title, .source-book {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .callout-warn .callout-title {
+    color: var(--warn);
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .timeline-step {
+    padding-left: 4px;
+    border-bottom: 1px dashed var(--border-color);
+    padding-bottom: 12px;
+  }
+
+  .timeline-step:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .timeline-step-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .timeline-step-title span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #181614;
+    font-size: 14px;
+    font-weight: 800;
+    margin-right: 8px;
+  }
+
+  /* Figures */
+  .figure-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 24px 0;
+  }
+
+  .figure-img-wrap {
+    padding: 14px;
+    background: #f8fafc;
+    cursor: zoom-in;
+  }
+
+  main img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    background: #ffffff;
+    padding: 8px;
+    margin: 0 auto;
+    cursor: zoom-in;
+  }
+
+  .zoom-hint {
+    display: block;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    padding: 6px 4px 0;
+  }
+
+  .figure-body {
+    padding: 14px 16px 16px;
+  }
+
+  .figure-title {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .figure-caption {
+    font-size: 15.5px;
+    line-height: 1.68;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+
+  .figure-caption-en {
+    font-size: 13.5px;
+    line-height: 1.58;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 10px;
+  }
+
+  .figure-guide {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--bg-quote);
+    border-left: 3px solid var(--accent);
+    font-size: 15px;
+    line-height: 1.68;
+    color: var(--text-body);
+  }
+
+  .figure-guide strong {
+    color: var(--accent);
+  }
+
+  /* Bilingual Textbook Quote Blocks */
+  .source-header {
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .source-loc {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  .quote-block {
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed var(--border-color);
+  }
+
+  .quote-block:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .quote-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .quote-en {
+    background: var(--bg-quote);
+    border-left: 3px solid var(--primary);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 15px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin: 10px 0 12px;
+    word-break: break-word;
+  }
+
+  body.hide-en .quote-en {
+    display: none;
+  }
+
+  .quote-tw {
+    font-size: 17.5px;
+    line-height: 1.78;
+    color: var(--text-body);
+  }
+
+  .quote-tw strong {
+    color: var(--accent);
+    background: rgba(244, 196, 78, 0.10);
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+
+  html[data-theme="light"] .quote-tw strong {
+    color: #8c4d06;
+    background: rgba(246, 200, 76, 0.28);
+  }
+
+  .toggle-en-btn {
+    appearance: none;
+    background: var(--bg-tag);
+    color: var(--accent);
+    border: 1px solid rgba(244, 196, 78, 0.35);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+
+  /* Responsive Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0 26px;
+    font-size: 16px;
+  }
+
+  th, td {
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+    vertical-align: top;
+    color: var(--text-body);
+  }
+
+  th {
+    background: var(--bg-pillbar);
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  @media (max-width: 680px) {
+    table.ro-resp-table,
+    table.ro-resp-table thead,
+    table.ro-resp-table tbody,
+    table.ro-resp-table th,
+    table.ro-resp-table td,
+    table.ro-resp-table tr {
+      display: block;
+      width: 100%;
+    }
+
+    table.ro-resp-table thead {
+      display: none;
+    }
+
+    table.ro-resp-table tr {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    table.ro-resp-table td {
+      border: none;
+      border-bottom: 1px dashed var(--border-color);
+      padding: 8px 0;
+      text-align: left !important;
+    }
+
+    table.ro-resp-table td:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    table.ro-resp-table td:first-child {
+      padding-top: 0;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    table.ro-resp-table td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+  }
+
+  /* Bottom Floating Controls */
+  .ro-bottom-toc {
+    position: fixed;
+    left: 16px;
+    bottom: 20px;
+    z-index: 95;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 9px 15px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    max-width: calc(100vw - 88px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-up-btn {
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    z-index: 95;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    text-decoration: none !important;
+  }
+
+  /* Drawers & Lightbox */
+  .ro-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 200;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .ro-drawer-backdrop.open {
+    display: flex;
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-backdrop {
+      align-items: center;
+      padding: 24px;
+    }
+  }
+
+  .ro-drawer-panel {
+    width: 100%;
+    max-width: 500px;
+    max-height: 78vh;
+    overflow-y: auto;
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-strong);
+    border-radius: 20px 20px 0 0;
+    padding: 18px 18px 28px;
+    box-shadow: var(--shadow);
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-panel {
+      border-radius: 18px;
+    }
+  }
+
+  .ro-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .ro-drawer-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .ro-drawer-close {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+
+  .ro-drawer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ro-drawer-list a {
+    display: block;
+    text-decoration: none !important;
+    color: var(--text-body) !important;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .ro-drawer-list a.active {
+    color: #181614 !important;
+    background: var(--accent);
+    border-color: var(--accent);
+    font-weight: 800;
+  }
+
+  .ro-lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 300;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    cursor: zoom-out;
+  }
+
+  .ro-lightbox.open {
+    display: flex;
+  }
+
+  .ro-lightbox img {
+    max-width: 100%;
+    max-height: 92vh;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 8px;
+  }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+</style>
+</head>
+<body>
+
+<div class="ro-header-wrap">
+  <div class="ro-pillbar">
+    <div class="ro-brand-group">
+      <button class="ro-menu-circle" type="button" aria-label="開啟專題選單" onclick="roOpenDrawer('roSiteDrawer')">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="ro-brand-link" href="index.html">
+        <span class="ro-brand-zh">400X 的日常切片</span>
+        <span class="ro-brand-en">BIO-WIKI EVIDENCE</span>
+      </a>
+    </div>
+    <div class="ro-top-actions">
+      <button class="ro-theme-btn" id="roThemeBtn" type="button" onclick="roToggleTheme()">☀️ 亮色</button>
+      <button class="ro-cta-pill" type="button" onclick="roOpenDrawer('roSiteDrawer')">專題目錄</button>
+    </div>
+  </div>
+</div>
+
+<!-- Site-Wide Topics Drawer (dynamically populated by site-nav.js) -->
+<div class="ro-drawer-backdrop" id="roSiteDrawer" onclick="if(event.target===this)roCloseDrawer('roSiteDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📚 Bio-Wiki 全站專題</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roSiteDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list">
+      <a href="index.html">🏠 首頁：主題分類總覽</a>
+      <a href="cscl-density-gradient-centrifugation.html" class="active">為什麼 DNA 分離要使用氯化銫（CsCl）密度梯度離心？</a>
+    </div>
+  </div>
+</div>
+
+<!-- In-Page TOC Drawer -->
+<div class="ro-drawer-backdrop" id="roTocDrawer" onclick="if(event.target===this)roCloseDrawer('roTocDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📑 本篇段落導覽</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roTocDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list" id="roTocList" onclick="roCloseDrawer('roTocDrawer')"></div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="ro-lightbox" id="roLightbox" onclick="this.classList.remove('open')">
+  <img id="roLightboxImg" alt="">
+</div>
+
+<main class="container" id="top">
+
+  <div class="hero">
+    <div class="meta-line">
+      <span class="meta-pill">染色體、DNA 與真核轉錄調控</span>
+      <span class="meta-pill-muted">9 部正典＋高中三民與龍騰教師手冊</span>
+      <span class="meta-pill-muted">實驗技術原理</span>
+      <span class="meta-pill-muted">5 張原書圖解</span>
+    </div>
+    <h1>為什麼 DNA 分離要使用氯化銫（CsCl）進行密度梯度離心？</h1>
+    <p class="subtitle">在梅舍生—史塔爾實驗與分子生物學純化中，為什麼分離 DNA 要特別選用重金屬鹽「氯化銫（CsCl）」，而不是實驗室更常見、更便宜的蔗糖或食鹽（NaCl）？本文從 9 部英文原文教科書與高中教師手冊，一次拆解高密度匹配、自發梯度、260 nm UV 偵測與溶質分工原理。</p>
+  </div>
+
+  <!-- TL;DR -->
+  <div class="tldr-card">
+    <div class="tldr-label">⚡ 一句話結論與四大核心理由</div>
+    <div class="timeline">
+      <div class="timeline-step">
+        <div class="timeline-step-title"><span>1</span>夠重：溶液密度必須覆蓋 DNA 的 ~1.7 g/cm³</div>
+        <p style="margin-bottom:0;">DNA 的浮力密度平均約 <strong>1.7 g/cm³</strong>，遠高於蛋白質與膜狀胞器（1.12–1.23 g/cm³）。氯化銫是可配出極高密度溶液的重金屬鹽，能讓 DNA 懸浮在「與自身等密度」的位置；蔗糖（上限 ~1.3 g/cm³）與 NaCl（上限 ~1.2 g/cm³）都遠不夠重。</p>
+      </div>
+      <div class="timeline-step">
+        <div class="timeline-step-title"><span>2</span>能自發建立梯度：Cs⁺ 原子質量夠大，沉降與擴散達成平衡</div>
+        <p style="margin-bottom:0;">在數十萬倍重力的超高速離心下，較重的銫離子受離心力向管底沉降，同時熱運動擴散往回推，兩股相反作用力達成平衡，會<strong>自動建立平滑連續的密度梯度</strong>，連 ¹⁴N 與 ¹⁵N 之間僅約 1% 的微小密度差都能分開。</p>
+      </div>
+      <div class="timeline-step">
+        <div class="timeline-step-title"><span>3</span>維持雙股原態且利於 260 nm 紫外光攝影</div>
+        <p style="margin-bottom:0;">中性原態（native）CsCl 溶液不會破壞 DNA 雙股氫鍵；DNA 強烈吸收 <strong>260 nm 紫外光</strong>，超高速離心機甚至能在轉子旋轉時直接透過窗口拍出 DNA 暗帶（不靠放射性偵測）。</p>
+      </div>
+      <div class="timeline-step">
+        <div class="timeline-step-title"><span>4</span>延伸價值：不只分同位素，還能分 GC 含量與質體 DNA</div>
+        <p style="margin-bottom:0;">G–C 鹼基對比 A–T 更傾向結合 CsCl，使高 GC 區段密度更高，因此 CsCl 梯度亦用於分離真核<strong>衛星 DNA</strong> 與高度純化<strong>質體 DNA</strong>。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 1 -->
+  <section id="sec-terms">
+    <h2><span class="sec-num">01</span> 核心名詞先釐清：等密度離心與自發梯度</h2>
+    <ul>
+      <li><strong>平衡密度梯度離心（equilibrium density-gradient centrifugation；又稱等密度離心 isopycnic centrifugation）</strong>：讓分子在由上而下密度遞增的溶液中超高速離心，直到分子停在「周圍液體密度恰好等於自身浮力密度」的位置形成窄帶。分離依據純粹是<strong>密度</strong>，與分子大小或達平衡後的離心時間無關。</li>
+      <li><strong>浮力密度（buoyant density）</strong>：分子在特定溶液介質中達到沉降平衡時，所對應的等密度液層密度。DNA 在 CsCl 水溶液中平均約 1.7 g/cm³；納入較重的 ¹⁵N 或具較高 G–C 比例時，浮力密度會略為上升。</li>
+      <li><strong>自發建立密度梯度（self-establishing density gradient）</strong>：把均勻的濃 CsCl 溶液直接高速離心，重金屬離子 Cs⁺ 會因離心沉降與熱擴散平衡，自動排成上輕下重的連續階梯，不必事先手動分層鋪設。</li>
+    </ul>
+  </section>
+
+  <!-- Section 2 -->
+  <section id="sec-four-reasons">
+    <h2><span class="sec-num">02</span> 為何非用氯化銫（CsCl）不可？四大科學理由</h2>
+
+    <h3>1. 溶液夠重，才托得住密度高達 ~1.7 g/cm³ 的 DNA</h3>
+    <p>要讓分子在等密度離心中停在離心管半路、而不是一路砸到管底，<strong>梯度底部的最高溶液密度必須大於樣本本身的密度</strong>（<strong>Wilson &amp; Walker 8e Ch. 12</strong>）。</p>
+    <p><strong>Brooker 遺傳學 8e Ch. 11</strong> 明確標註 DNA 的平均密度約 <strong>1.7 g/cm³</strong>（高中三民選修生物 I 章末習題座標軸標出 ¹⁴N、雜合、¹⁵N 三帶為 <strong>1.710、1.717、1.724</strong>），遠高於細胞內的膜狀胞器（溶體 1.12、粒線體 1.18、過氧化體 1.23 g/cm³，見 <strong>Lodish 9e Ch. 4</strong>）。<strong>Becker 10e Ch. 17</strong> 因此直接點出選用原因：氯化銫是一種「<strong>可形成極高密度溶液的重金屬鹽</strong>」；高中<strong>龍騰選修生物 I 教師手冊</strong>也指出，梅舍生與史塔爾正是「找到比重較大的氯化銫溶液進行離心才能測出 DNA 比重」。</p>
+
+    <h3>2. 銫離子質量夠大，超高速離心能「自發形成」平滑連續梯度</h3>
+    <p>並不是隨便一種鹽水放進離心機都會自動分出清楚的密度層。<strong>Karp 9e Ch. 13</strong> 解釋：「<strong>銫離子的原子質量夠大，會受到離心力作用，離心時形成密度梯度</strong>；離心管頂端的銫濃度最低、密度最低，管底濃度最高、密度最高。」</p>
+    <p><strong>Stryer 10e Ch. 8</strong> 進一步補上物理平衡機制：超高速離心時，<strong>離心沉降（把 Cs⁺ 往管底拉）與熱運動擴散（把 Cs⁺ 往低濃度處推）兩個方向相反的過程達成動態平衡</strong>，建立出極為平滑且穩定的密度梯度。正因這條梯度極為細緻，即使 ¹⁴N-DNA 與 ¹⁵N-DNA 的密度只相差約 <strong>1%</strong>，仍能乾淨分出窄帶。</p>
+
+    <h3>3. 維持 DNA 雙股原態，並能以 260 nm 紫外光即時攝影定位</h3>
+    <p>原態（native）中性 CsCl 溶液溫和不破壞雙股氫鍵（若實驗需要拆成單股排除分散式複製，才改用<strong>鹼性 CsCl 梯度</strong>，見 <strong>Cox 2e Ch. 11</strong>）。偵測方式也完全不仰賴放射性：<strong>Solomon 11e Ch. 12</strong> 與三民／龍騰教師手冊皆強調，DNA 會強烈吸收 <strong>260 nm 紫外光</strong>；<strong>Weaver 5e Ch. 20</strong> 更展示了超高速離心機的轉子觀測窗口，讓實驗者在<strong>不停機旋轉的狀態下</strong>直接以 UV 拍出兩條清晰的 DNA 暗帶。</p>
+
+    <h3>4. 延伸應用：分離 GC 含量、衛星 DNA 與高純度質體 DNA</h3>
+    <p><strong>Weaver 5e Ch. 2</strong> 指出，DNA 的 GC 含量與 CsCl 密度呈線性正相關——一方面因為 A–T 鹼基對莫耳體積較大，另一方面因為 <strong>G–C 鹼基對比 A–T 更傾向結合 CsCl</strong>，使高 GC 區段的浮力密度更高。這項性質讓科學家得以用 CsCl 梯度分離真核基因體中重複度高、鹼基比例不同的<strong>衛星 DNA（satellite DNA）</strong>（<strong>Klug 遺傳學 Ch. 12</strong>）；<strong>Wilson &amp; Walker 8e Ch. 4 &amp; Ch. 12</strong> 亦指出 CsCl 密度梯度特別適合高度純化<strong>質體 DNA</strong>、核蛋白與病毒。</p>
+  </section>
+
+  <!-- Section 3 -->
+  <section id="sec-compare-media">
+    <h2><span class="sec-num">03</span> 為何不用蔗糖或食鹽（NaCl）？離心介質對照表</h2>
+    <p>下表將分子與細胞生物學最常見的三種離心介質並列比較（註：蔗糖與 NaCl 水溶液密度上限數值屬物理化學常識補充，見文末檢索邊界說明；胞器密度與應用分工源自 Vault 原文書）：</p>
+
+    <table class="ro-resp-table">
+      <thead>
+        <tr>
+          <th>離心介質</th>
+          <th>水溶液密度上限</th>
+          <th>梯度建立方式</th>
+          <th>能否讓 DNA（~1.7 g/cm³）達等密度平衡？</th>
+          <th>生物學主要用途</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>氯化銫（CsCl）</td>
+          <td><strong>高</strong>（飽和約 1.9 g/cm³）</td>
+          <td>離心時藉沉降與擴散平衡<strong>自發建立</strong></td>
+          <td><strong>可以</strong>（輕鬆涵蓋 1.7 g/cm³ 區間）</td>
+          <td>DNA 等密度分帶（¹⁴N／¹⁵N 同位素、GC 含量／衛星 DNA、質體純化）</td>
+        </tr>
+        <tr>
+          <td>蔗糖（Sucrose）</td>
+          <td><strong>低</strong>（飽和約 1.3 g/cm³，且高濃度黏度極高）</td>
+          <td>須事先以移液管或梯度製備器<strong>手動／機械鋪設</strong></td>
+          <td><strong>不行</strong>（DNA 會直接沉至管底）</td>
+          <td><strong>胞器等密度離心</strong>（溶體 1.12、粒線體 1.18、過氧化體 1.23 g/cm³）；或依片段大小分離 DNA 的<strong>速率沉降離心</strong>（如岡崎片段）</td>
+        </tr>
+        <tr>
+          <td>氯化鈉（NaCl）</td>
+          <td><strong>低</strong>（飽和約 1.2 g/cm³）</td>
+          <td>離子太輕且溶解度受限，難建立高密度梯度</td>
+          <td><strong>不行</strong>（遠低於 DNA 密度）</td>
+          <td>無法用於 DNA 平衡密度梯度分離</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout callout-warn">
+      <div class="callout-title">⚠️ 兩大高頻迷思辨析</div>
+      <p style="margin-bottom:8px;"><strong>1. 誤以為 CsCl 離心是靠「分子大小」分層</strong>：錯！在 CsCl 平衡密度梯度裡，不同長度的同種 DNA 最終都會停在相同浮力密度位置，分離靠的是<strong>密度</strong>；真正靠片段大小分離 DNA（例如分離短小的岡崎片段）的是限時停機的<strong>蔗糖速率沉降離心</strong>（參見 <a href="okazaki-fragments-discovery.html">岡崎片段發現科學史</a>）。</p>
+      <p style="margin-bottom:0;"><strong>2. 誤以為梅舍生—史塔爾實驗靠「放射線」找 ¹⁵N</strong>：錯！¹⁵N 是穩定重同位素，不具放射性；實驗是用 CsCl 依浮力密度分帶後，再以 <strong>260 nm 紫外光吸收</strong>定位 DNA（詳見 <a href="semiconservative-replication-continuity.html">DNA 半保留複製與概念延續</a>）。</p>
+    </div>
+  </section>
+
+  <!-- Section 4: Textbook Figures -->
+  <section id="sec-figures">
+    <h2><span class="sec-num">04</span> 教科書原圖實證（5 張原書圖解）</h2>
+
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Becker10e_Fig17-4_cscl_semiconservative.png" alt="Becker 10e Fig. 17-4：氯化銫平衡密度梯度離心驗證 DNA 半保留複製">
+        <span class="zoom-hint">點擊放大查看原圖</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 1｜氯化銫平衡密度離心與 Meselson–Stahl 兩代分帶</div>
+        <div class="figure-caption">出處：Becker's World of the Cell, 10e, Fig. 17-4。細菌先在 ¹⁵N 培養多代再轉至 ¹⁴N 培養基，抽取 DNA 溶於高密度重金屬鹽氯化銫（CsCl）中離心至平衡，呈現重帶 → 單一中間帶 → 中間與輕雙帶。</div>
+        <div class="figure-caption-en">Figure 17-4 Semiconservative Replication of Density-Labeled DNA. In each case, DNA was extracted from the cells and centrifuged to equilibrium in cesium chloride (CsCl).</div>
+      </div>
+    </div>
+
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Weaver5e_Fig20-2_cscl_uv_bands.png" alt="Weaver 5e Fig. 20.2：超高速離心旋轉轉子窗口 UV 實拍與吸光度描記圖">
+        <span class="zoom-hint">點擊放大查看原圖</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 2｜如何看到離心管裡的 DNA？轉子窗口 260 nm 紫外光實拍</div>
+        <div class="figure-caption">出處：Weaver Molecular Biology, 5e, Fig. 20.2。(a) 透過旋轉轉子上的觀測窗口，在不停機狀態下以紫外光照射拍出 ¹⁴N 與 ¹⁵N 兩條吸收 UV 的 DNA 暗帶；(b) 對應的暗度定量描記圖。</div>
+        <div class="figure-caption-en">Figure 20.2 Separation of DNAs by cesium chloride density gradient centrifugation. (a) A photograph of the spinning rotor under ultraviolet illumination. The two dark bands correspond to the two different DNAs that absorb ultraviolet light. (b) A graph of the darkness of each band.</div>
+      </div>
+    </div>
+
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Weaver5e_Fig2-19_gc_content_cscl_density.png" alt="Weaver 5e Fig. 2.19：各種來源 DNA 的 GC 含量與 CsCl 浮力密度線性關係">
+        <span class="zoom-hint">點擊放大查看原圖</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 3｜延伸物理性質：GC 含量與 CsCl 浮力密度呈線性正相關</div>
+        <div class="figure-caption">出處：Weaver Molecular Biology, 5e, Fig. 2.19。不同物種 DNA 的 GC 百分比越高，在 CsCl 密度梯度中測得的浮力密度就越高（約 1.66–1.74 g/cm³），與 A–T 莫耳體積較大及 G–C 更傾向結合 CsCl 有關。</div>
+        <div class="figure-caption-en">Figure 2.19 Relationship between the GC contents and densities of DNAs from various sources. AT-DNA is a synthetic DNA that is pure A + T; its GC content is therefore zero.</div>
+      </div>
+    </div>
+
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Klug_Fig12-15_cscl_satellite_dna.png" alt="Klug Fig. 12.15：CsCl 梯度超高速離心分離小鼠主帶 DNA 與衛星 DNA">
+        <span class="zoom-hint">點擊放大查看原圖</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 4｜CsCl 實戰應用：分離小鼠主帶（MB）DNA 與衛星（S）DNA</div>
+        <div class="figure-caption">出處：Klug Concepts of Genetics, Fig. 12.15。以 OD₂₆₀ 吸光值量測 CsCl 密度梯度（刻度 1.68–1.71），可見鹼基組成不同的衛星 DNA（S）與主帶 DNA（MB）清楚分成兩個吸收峰。</div>
+        <div class="figure-caption-en">Figure 12.15 Separation of main-band (MB) and satellite (S) DNA from the mouse by using ultracentrifugation in a CsCl gradient.</div>
+      </div>
+    </div>
+
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Lodish9e_Fig4-37_sucrose_organelles.jpg" alt="Lodish 9e Fig. 4-37：蔗糖等密度梯度離心分離大鼠肝臟胞器">
+        <span class="zoom-hint">點擊放大查看原圖</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 5｜對照組：為何分離胞器用蔗糖梯度就夠，分離 DNA 卻不行？</div>
+        <div class="figure-caption">出處：Lodish Molecular Cell Biology, 9e, Fig. 4-37。溶體（1.12 g/cm³）、粒線體（1.18 g/cm³）與過氧化體（1.23 g/cm³）的密度都在 1.25 g/cm³ 以下，因此在預先鋪設的蔗糖梯度裡即可達成等密度分離；但密度 ~1.7 g/cm³ 的 DNA 遠超蔗糖上限，必須改用 CsCl。</div>
+        <div class="figure-caption-en">Figure 4-37 A mixed-organelle fraction can be further separated by equilibrium density-gradient centrifugation... layered on a gradient of increasingly dense sucrose solutions in a centrifuge tube.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Primary Sources -->
+  <section id="sec-sources">
+    <h2><span class="sec-num">05</span> 經典教科書原始文獻段落考證</h2>
+    <p>以下完整收錄本機知識庫 9 部英文原文教科書與高中教師手冊白紙黑字的原始引文：</p>
+    <button class="toggle-en-btn" id="toggleEnBtn" type="button" onclick="toggleEnglish()">精簡：隱藏英文原文</button>
+
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">1. 《Becker's World of the Cell》10e ＆ 《Karp's Cell and Molecular Biology》9e</span>
+        <span class="source-loc">Becker Ch. 17 ＆ Karp Ch. 13</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-label">Becker 10e Ch. 17：CsCl 是可形成極高密度溶液的重金屬鹽</div>
+        <div class="quote-en">"For DNA analysis, equilibrium density centrifugation often uses cesium chloride (CsCl), a heavy-metal salt that forms solutions of very high density. The DNA to be analyzed is simply mixed with a solution of cesium chloride and then centrifuged at high speed (generating a centrifugal force of several hundred thousand times gravity for 8 hours, for example). The difference in density between heavy (¹⁵N-containing) DNA and light (¹⁴N-containing) DNA causes each to come to rest at a different position in the gradient."</div>
+        <div class="quote-tw">「DNA 分析所用的平衡密度離心通常使用<strong>氯化銫（CsCl），這是一種可形成極高密度溶液的重金屬鹽</strong>。只需將待分析 DNA 與氯化銫溶液混合，再以高速離心（例如離心 8 小時，產生數十萬倍重力的離心力）。含 ¹⁵N 的重 DNA 與含 ¹⁴N 的輕 DNA 密度不同，因此兩者會停留在梯度中的不同位置。」</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-label">Karp 9e Ch. 13 圖 13.3 圖說：銫離子原子質量夠大，受離心力作用形成梯度</div>
+        <div class="quote-en">"Cesium ions have sufficient atomic mass to be affected by the centrifugal force, and they form a density gradient during the centrifugation period with the lowest concentration (lowest density) of Cs at the top of the tube and the greatest concentration (highest density) at the bottom of the tube. During centrifugation, DNA fragments within the tube become localized at a position having a density equal to their own density..."</div>
+        <div class="quote-tw">「<strong>銫離子的原子質量夠大，會受到離心力作用，離心時形成密度梯度</strong>。離心管頂端的銫濃度最低，密度也最低。管底的銫濃度最高，密度也最高。離心時，管內的 DNA 片段會集中到溶液密度與自身相等的位置。」</div>
+      </div>
+    </div>
+
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">2. 《Biochemistry》10e (Stryer) ＆ 《Principles and Techniques of Biochemistry and Molecular Biology》8e (Wilson &amp; Walker)</span>
+        <span class="source-loc">Stryer Ch. 8 ＆ Wilson &amp; Walker Ch. 12</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-label">Stryer 10e Ch. 8：沉降與擴散相反過程建立穩定梯度，分離僅差 1% 密度的 DNA</div>
+        <div class="quote-en">"A small amount of the E. coli DNA was dissolved in a concentrated solution of cesium chloride. This solution was centrifuged until it was nearly at equilibrium. At that point, the opposing processes of sedimentation and diffusion created a stable density gradient in the concentration of cesium chloride across the sample. The DNA molecules in this density gradient were driven by centrifugal force into the region where the solution's density was equal to their own. The DNA yielded a narrow band or bands that were detected by absorption of ultraviolet light by the DNA. A mixture of DNA molecules gave clearly separate bands because they differ in density by about 1% (Figure 8.19)."</div>
+        <div class="quote-tw">「此時，<strong>沉降與擴散兩個方向相反的過程，會在樣品中的氯化銫濃度形成穩定密度梯度</strong>。DNA 分子受到離心力作用，會移到溶液密度與自身密度相等的區域。DNA 形成一條或數條窄帶，可透過 DNA 對紫外光的吸收偵測。由兩種同位素標記的 DNA 分子混合物，會形成清楚分開的條帶，因為兩者的<strong>密度相差約 1%</strong>。」</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-label">Wilson &amp; Walker 8e Ch. 12：自發建立梯度與介質分工（CsCl vs. 蔗糖）</div>
+        <div class="quote-en">"To further separate biological particles of similar size but differing densities, ultracentrifugation with pre-formed or self-establishing density gradients is the method of choice... Caesium chloride is widely used for the banding of DNA and the isolation of plasmids, nucleoproteins and viruses... For the separation of membrane vesicles derived from tissue homogenates, ultra-pure DNase-, RNase and protease-free sucrose represents a suitable and widely employed medium for the preparation of stable gradients. If one wants to separate all membrane species spanning the whole range of particle densities, the maximum density of the gradient must exceed the density of the most dense vesicle species."</div>
+        <div class="quote-tw">「使用<strong>預先形成或自行建立的密度梯度</strong>進行超高速離心，是首選方法。……<strong>氯化銫廣泛用於 DNA 分帶，以及分離質體、核蛋白與病毒</strong>。……若要分離組織均質液衍生的膜囊泡，超純蔗糖是合適且廣泛使用的介質。若希望分離涵蓋完整粒子密度範圍的所有膜類別，<strong>梯度的最高密度就必須高於密度最大的囊泡類別</strong>。」</div>
+      </div>
+    </div>
+
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">3. 《Genetics: Analysis &amp; Principles》8e (Brooker) ＆ 《Biology》11e (Solomon)</span>
+        <span class="source-loc">Brooker Ch. 11 ＆ Solomon Ch. 12</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-label">Brooker 8e Ch. 11 圖 11.3 原文圖說：DNA 平均密度約 1.7 g/cm³</div>
+        <div class="quote-en">"4. Load a sample of the lysate onto a CsCl gradient. Note: The average density of DNA is around 1.7 g/cm3, which is sufficiently different from other cellular macromolecules. 5. Centrifuge the gradients until the DNA molecules reach their equilibrium densities. 6. DNA within the gradient can be observed under a UV light."</div>
+        <div class="quote-tw">「將裂解液樣本上樣至 CsCl 梯度。註：<strong>DNA 的平均密度約為 1.7 g/cm³</strong>，與其他細胞大分子有顯著差異。離心至 DNA 分子到達平衡密度，最後可在紫外光下觀察梯度中的 DNA。」</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-label">Solomon 11e Ch. 12 圖 12-11 圖說：260 nm 紫外光光學系統偵測</div>
+        <div class="quote-en">"In density gradient centrifugation, the concentration of CsCl is highest at the bottom of the tube and lowest at the top. DNA molecules move to positions where their density equals that of the CsCl solution in which they are centrifuged. The location of DNA molecules within the centrifuge tube can be determined by UV optics. DNA solutions absorb strongly at 260 nm."</div>
+        <div class="quote-tw">「在密度梯度離心中，CsCl 的濃度在管底最高、管頂最低。DNA 分子會移動至其密度與所在 CsCl 溶液密度相同的位置。可利用紫外線光學系統判定 DNA 分子在離心管中的位置；<strong>DNA 溶液會強烈吸收 260 nm 的光</strong>。」</div>
+      </div>
+    </div>
+
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">4. 《Molecular Biology》5e (Weaver) ＆ 《Concepts of Genetics》(Klug)</span>
+        <span class="source-loc">Weaver Ch. 2 &amp; Ch. 20 ＆ Klug Ch. 12</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-label">Weaver 5e Ch. 2：G–C 鹼基對比 A–T 更傾向結合 CsCl，使密度隨 GC 含量線性上升</div>
+        <div class="quote-en">"The GC content of a DNA also affects its density. Figure 2.19 shows a direct, linear relationship between GC content and density, as measured by density gradient centrifugation in a CsCl solution (see Chapter 20). Part of the reason for this dependence of density on base composition seems to be real: the larger molar volume of an A–T base pair, compared with a G–C base pair. But part may be an artifact of the method of measuring density using CsCl: A G–C base pair seems to have a greater tendency to bind to CsCl than does an A–T base pair. This makes its density seem even higher than it actually is."</div>
+        <div class="quote-tw">「一個 DNA 的 GC 含量也影響它的密度。……相較於 G–C 鹼基對，A–T 鹼基對有較大的莫耳體積。但部分原因可能是用 CsCl 測量密度這個方法的假象：<strong>G–C 鹼基對似乎比 A–T 鹼基對更傾向於結合 CsCl</strong>，這使它的密度看起來比實際更高。」</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-label">高中三民／龍騰選修生物 I 教師手冊對照</div>
+        <div class="quote-tw">
+          <strong>〔三民／龍騰教師手冊 G07-63〕</strong>不是偵測放射性（¹⁵N 無放射性）。以氯化銫（CsCl）溶液離心形成密度梯度，DNA 停在與自身密度相同的位置；再以紫外光照射離心管（DNA 主要吸收 260 nm），並以感光底片記錄 DNA 帶的位置。<br><br>
+          <strong>〔龍騰教師手冊 G07-64，深度探索 4-1〕</strong>噬菌體複製速度太快，看不出 DNA 複製方式，後來轉用大腸桿菌才解決；並找到<strong>比重較大的氯化銫溶液</strong>進行離心才能測出 DNA 比重。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 6: Teaching & Boundaries -->
+  <section id="sec-boundaries">
+    <h2><span class="sec-num">06</span> 課堂教學切入點與檢索邊界說明</h2>
+    <div class="callout">
+      <div class="callout-title">🎓 給高中課堂的一句話直覺切入</div>
+      <p style="margin-bottom:0;">上課時可直接問學生一個浮力問題：「如果把密度 1.7 的 DNA 丟進密度最多只有 1.2 的食鹽水或 1.3 的濃糖水裡，不管離心機轉多快，DNA 會浮在半路還是直接沉到底？」學生馬上能體會為什麼必須改用比 DNA 更重的重金屬鹽「氯化銫（CsCl）」，並順勢串起「胞器分離用蔗糖（1.1–1.25 g/cm³）vs. DNA 分離用氯化銫（~1.7 g/cm³）」的統一物理邏輯。</p>
+    </div>
+
+    <div class="callout callout-warn">
+      <div class="callout-title">📌 誠實標示：本機知識庫查無、屬外部物理化學常識補充的邊界</div>
+      <ul style="margin-bottom:0;">
+        <li><strong>蔗糖（飽和約 1.3 g/cm³、高黏度）、NaCl（飽和約 1.2 g/cm³）與 CsCl（飽和約 1.9 g/cm³）飽和密度上限的顯式對比數值</strong>：Vault 內僅個別記載蔗糖用於 1.10–1.24 g/cm³ 胞器與 CsCl 為可形成極高密度溶液的重金屬鹽，尚未譯入並列三者上限的技術專章（如 Karp 9e Ch. 18 與 Brooker 8e Appendix A）。</li>
+        <li><strong>CsCl 溶液對 260 nm 紫外光透明之光學性質</strong>：Vault 僅明述 DNA 吸收 260 nm UV，未顯式說明 CsCl 溶劑本身不吸收 260 nm 紫外光。</li>
+        <li><strong>¹⁴N-DNA（1.710 g/cm³）與 ¹⁵N-DNA（1.724 g/cm³）精確數值</strong>：本機僅於三民選修生物 I 章末習題圖軸見無單位刻度 `1.710、1.717、1.724`，原文書僅標出平均約 1.7 g/cm³ 與兩者相差約 1%。</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    400X 的日常切片 Bio-Wiki · 依 Becker 10e、Karp 9e、Stryer 10e、Brooker 8e、Solomon 11e、Weaver 5e、Wilson &amp; Walker 8e、Lodish 9e、Klug 與臺灣審定名詞編整
+  </footer>
+
+</main>
+
+<button class="ro-bottom-toc" type="button" onclick="roOpenDrawer('roTocDrawer')">📑 本篇段落導覽</button>
+<a class="ro-up-btn" href="#top" aria-label="回到頂部" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑</a>
+
+<script>
+  function roToggleTheme() {
+    var root = document.documentElement;
+    var current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    var next = current === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('biowiki-theme', next); } catch (e) {}
+    roUpdateThemeBtn();
+  }
+  function roUpdateThemeBtn() {
+    var btn = document.getElementById('roThemeBtn');
+    if (!btn) return;
+    var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    btn.innerHTML = isLight ? '🌙 深色' : '☀️ 亮色';
+    btn.setAttribute('aria-label', isLight ? '切換為深色閱讀模式' : '切換為亮色閱讀模式');
+  }
+  roUpdateThemeBtn();
+
+  function roOpenDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.add('open');
+  }
+  function roCloseDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.remove('open');
+  }
+  function openLightbox(src, alt) {
+    var lb = document.getElementById('roLightbox');
+    var img = document.getElementById('roLightboxImg');
+    if (lb && img) {
+      img.src = src;
+      img.alt = alt || '';
+      lb.classList.add('open');
+    }
+  }
+  function toggleEnglish() {
+    document.body.classList.toggle('hide-en');
+    var btn = document.getElementById('toggleEnBtn');
+    if (btn) {
+      btn.textContent = document.body.classList.contains('hide-en')
+        ? '完整：顯示英文原文'
+        : '精簡：隱藏英文原文';
+    }
+  }
+  (function initReadingOutpostShell() {
+    var tocList = document.getElementById('roTocList');
+    var headings = document.querySelectorAll('h2');
+    if (tocList && headings.length) {
+      headings.forEach(function(h, idx) {
+        if (!h.id) h.id = 'ro-sec-' + (idx + 1);
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent.trim();
+        tocList.appendChild(a);
+      });
+    }
+    document.querySelectorAll('table').forEach(function(table) {
+      var headers = Array.from(table.querySelectorAll('thead th, tr:first-child th')).map(function(th) {
+        return th.innerText.trim().replace(/[\r\n\t ]+/g, ' ');
+      });
+      if (!headers.length) return;
+      table.classList.add('ro-resp-table');
+      table.querySelectorAll('tr').forEach(function(tr) {
+        if (tr.querySelector('th')) return;
+        Array.from(tr.children).forEach(function(td, idx) {
+          if (td.tagName === 'TD' && !td.getAttribute('data-label') && headers[idx]) {
+            td.setAttribute('data-label', headers[idx]);
+          }
+        });
+      });
+    });
+    document.querySelectorAll('main img').forEach(function(img) {
+      img.addEventListener('click', function() {
+        openLightbox(img.src, img.alt);
+      });
+    });
+  })();
+</script>
+<script src="site-nav.js"></script>
+</body>
+</html>
