@@ -102,6 +102,12 @@
           keywords: '半保留複製 semiconservative 保留式 conservative 分散式 dispersive 梅舍生 史塔爾 Meselson Stahl 15N 14N 氯化銫 CsCl 密度梯度離心 加熱變性 鹼性梯度 Taylor 蠶豆 姊妹染色分體 Delbruck 解纏 校對 突變 演化 中心法則 PCR 氫鍵 共價鍵 鹼基堆疊 base stacking 高一必修 Campbell Freeman Klug Alberts Cox Brooker Stryer Lehninger'
         },
         {
+          href: 'hydrogen-bonds-weak-interactions-analogies.html',
+          title: '氫鍵與弱交互作用：磁鐵、魔鬼氈與拉鍊比喻的高一教學與物理邊界',
+          tag: '細胞化學',
+          keywords: '氫鍵 hydrogen bond 弱交互作用 noncovalent 共價鍵 covalent 磁鐵 磁吸扣 魔鬼氈 Velcro 拉鍊 zipper 靜電吸引 部分電荷 方向性 directionality 累積效應 蛋白質變性 肽鍵 水解 DNA 複製 PCR Campbell Alberts Lehninger Becker 高一必修'
+        },
+        {
           href: 'okazaki-fragments-discovery.html',
           title: '岡崎片段發現科學史：半不連續複製與脈衝追蹤實驗',
           tag: '經典實驗',
