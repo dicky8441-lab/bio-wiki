@@ -674,7 +674,7 @@
       <a href="#cat-metabolism">⚡ 細胞與能量代謝（1 篇）</a>
       <a href="#cat-evolution">🦠 細胞演化與生物多樣性（3 篇）</a>
       <a href="#cat-physiology">🫀 動物構造與生理調控（5 篇）</a>
-      <a href="#cat-plant">🌻 植物構造與生理調控（2 篇）</a>
+      <a href="#cat-plant">🌻 植物構造與生理調控（4 篇）</a>
     </div>
   </div>
 </div>
@@ -695,14 +695,14 @@
         <input class="search-input" id="searchInput" type="search" placeholder="搜尋概念、關鍵字或教科書（例：內共生、Campbell、RecA、鐮刀）" oninput="filterPosts()">
       </div>
       <div class="filter-pills">
-        <button class="filter-pill active" type="button" data-cat="all" onclick="selectCat('all', this)">全部專題 (42)</button>
+        <button class="filter-pill active" type="button" data-cat="all" onclick="selectCat('all', this)">全部專題 (44)</button>
         <button class="filter-pill" type="button" data-cat="operon" onclick="selectCat('operon', this)">操縱組與原核調控 (10)</button>
         <button class="filter-pill" type="button" data-cat="molbio" onclick="selectCat('molbio', this)">DNA 與真核轉錄 (9)</button>
         <button class="filter-pill" type="button" data-cat="genetics" onclick="selectCat('genetics', this)">遺傳與數量性狀 (11)</button>
         <button class="filter-pill" type="button" data-cat="metabolism" onclick="selectCat('metabolism', this)">細胞與能量代謝 (1)</button>
         <button class="filter-pill" type="button" data-cat="evolution" onclick="selectCat('evolution', this)">演化與生物多樣性 (3)</button>
         <button class="filter-pill" type="button" data-cat="physiology" onclick="selectCat('physiology', this)">動物生理與免疫 (6)</button>
-        <button class="filter-pill" type="button" data-cat="plant" onclick="selectCat('plant', this)">植物生理與激素 (2)</button>
+        <button class="filter-pill" type="button" data-cat="plant" onclick="selectCat('plant', this)">植物生理與激素 (4)</button>
       </div>
     </div>
   </section>
@@ -1348,11 +1348,41 @@
   <section class="category-section" id="cat-plant" data-cat-section="plant">
     <div class="category-header">
       <h2 class="category-title">植物構造與生理調控</h2>
-      <p class="category-subtitle">植物激素時程圖考證、果實發育調控、光敏素與藍光受體、近日時鐘與光週期</p>
+      <p class="category-subtitle">乙烯光氧化與三重反應、離層酸合成與受體考證、植物激素時程圖、光敏素與光週期</p>
       <div class="category-divider"></div>
     </div>
 
     <div class="post-list">
+      <a class="post-card" href="ethylene-photooxidation-triple-response.html" data-keywords="乙烯 ethylene 光氧化損傷 photooxidative damage 三重反應 triple response 黃化 etiolation 去黃化 de-etiolation 原葉綠素酸酯 protochlorophyllide Pchlide POR EIN3 EIL1 PIF 單線態氧 單態氧 活性含氧物 ROS 過度還原 相伴蛋白 accompanying proteins 伴護蛋白 chaperone 三民 Campbell Brooker Taiz Hopkins Zhong 2009">
+        <div class="post-thumb">
+          <span class="post-thumb-icon">🌱</span>
+          <span class="post-thumb-tag">課文考證</span>
+        </div>
+        <div class="post-content">
+          <h3 class="post-title">乙烯避免幼苗光氧化損傷與三重反應：課文正確性考證與相伴蛋白之辨</h3>
+          <p class="post-excerpt">逐段體檢三民版選修生物Ⅱ「乙烯與光氧化損傷」：還原圖 4-9 為適應性<strong>三重反應</strong>（非單純過量毒害），拆清成熟葉片「電子傳遞鏈過度還原」vs. 暗萌發幼苗「游離原葉綠素酸酯致單線態氧」兩套機制，並澄清<strong>相伴蛋白非伴護蛋白</strong>。</p>
+          <div class="post-meta">
+            <span class="post-badge accent">4 部正典＋Zhong 2009 · 6 張圖解</span>
+            <span class="post-badge">Campbell 13e · Brooker 4e · Taiz 7e · Hopkins</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="post-card" href="aba-biosynthesis-receptors-h2o2-no.html" data-keywords="離層酸 ABA abscisic acid 葉綠體 質體 plastid 澱粉體 amyloplast 細胞質液 NCED 黃氧素 xanthoxin 受體 PYR PYL RCAR PP2C SnRK2 OST1 細胞膜受體 GCR2 GTG1 GTG2 CHLH ABAR 過氧化氫 H2O2 一氧化氮 NO 自由基 氣孔關閉 保衛細胞 RBOH 葉片衰老 根冠比 LEA蛋白 三民 Taiz Hopkins Raven">
+        <div class="post-thumb">
+          <span class="post-thumb-icon">💧</span>
+          <span class="post-thumb-tag">課文考證</span>
+        </div>
+        <div class="post-content">
+          <h3 class="post-title">離層酸（ABA）的合成部位、受體位置與 H₂O₂／NO 訊號辨析</h3>
+          <p class="post-excerpt">逐句考證三民版選修生物Ⅱ離層酸四行課文：拆解<strong>質體（葉綠體／澱粉體）→ 細胞質液</strong>雙區室生合成、胞內 <strong>PYR/PYL/RCAR</strong> vs. 膜受體爭議、保衛細胞 H₂O₂／NO 關氣孔 vs. NO 延緩葉片老化，並抓包同頁誤稱 H₂O₂ 為自由基。</p>
+          <div class="post-meta">
+            <span class="post-badge accent">3 部植物學正典＋高中對照 · 5 張圖解</span>
+            <span class="post-badge">Taiz 7e · Hopkins · Raven 8e</span>
+          </div>
+        </div>
+      </a>
+
       <a class="post-card" href="plant-hormone-timelines-sources.html" data-keywords="植物激素 時程圖 課本圖 4-1 4-10 Stoller 模型 鐘形曲線 番茄 果實發育 著果 單性結果 更年性 呼吸躍變 生長素 IAA 吉貝素 GA 細胞分裂素 CK 乙烯 ABA 離層酸 休眠 萌發 交互對話 cross-talk McAtee Kumar Quinet Gillaspy Srivastava Taiz Hopkins Raven Campbell">
         <div class="post-thumb">
           <span class="post-thumb-icon">🍅</span>

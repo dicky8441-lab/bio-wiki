@@ -259,6 +259,18 @@
       shortName: '植物生理',
       items: [
         {
+          href: 'ethylene-photooxidation-triple-response.html',
+          title: '乙烯避免幼苗光氧化損傷與三重反應：課文正確性考證與相伴蛋白之辨',
+          tag: '課文考證',
+          keywords: '乙烯 ethylene 光氧化損傷 photooxidative damage 三重反應 triple response 黃化 etiolation 去黃化 de-etiolation 原葉綠素酸酯 protochlorophyllide Pchlide POR EIN3 EIL1 PIF 單線態氧 單態氧 活性含氧物 ROS 過度還原 相伴蛋白 accompanying proteins 伴護蛋白 chaperone 三民 Campbell Brooker Taiz Hopkins Zhong 2009'
+        },
+        {
+          href: 'aba-biosynthesis-receptors-h2o2-no.html',
+          title: '離層酸（ABA）的合成部位、受體位置與 H₂O₂／NO 訊號辨析',
+          tag: '課文考證',
+          keywords: '離層酸 ABA abscisic acid 葉綠體 質體 plastid 澱粉體 amyloplast 細胞質液 NCED 黃氧素 xanthoxin 受體 PYR PYL RCAR PP2C SnRK2 OST1 細胞膜受體 GCR2 GTG1 GTG2 CHLH ABAR 過氧化氫 H2O2 一氧化氮 NO 自由基 氣孔關閉 保衛細胞 RBOH 葉片衰老 根冠比 LEA蛋白 三民 Taiz Hopkins Raven'
+        },
+        {
           href: 'plant-hormone-timelines-sources.html',
           title: '植物激素時程圖出處與判讀：全株生長曲線與番茄果實發育',
           tag: '圖表考證',
