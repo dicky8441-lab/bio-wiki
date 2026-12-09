@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>tRNA 的三種示意圖：三葉草平面圖、L 形立體結構與簡化符號｜Bio-Wiki</title>
+<script>
+  (function() {
+    try {
+      var saved = localStorage.getItem('biowiki-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root {
+    --bg-primary: #181614;
+    --bg-pillbar: #24201c;
+    --bg-card: #211e1a;
+    --bg-quote: #26221e;
+    --bg-tag: #2d2823;
+    --text-primary: #f6f1ea;
+    --text-body: #ddd5ca;
+    --text-secondary: #bfb5a8;
+    --text-muted: #9a8e80;
+    --primary: #5bc0eb;
+    --primary-light: rgba(91, 192, 235, 0.12);
+    --primary-border: rgba(91, 192, 235, 0.32);
+    --accent: #f4c44e;
+    --accent-light: rgba(244, 196, 78, 0.12);
+    --warn: #f87171;
+    --warn-bg: rgba(248, 113, 113, 0.10);
+    --border-color: rgba(246, 241, 234, 0.09);
+    --border-strong: rgba(246, 241, 234, 0.16);
+    --taupe-fab: rgba(104, 91, 78, 0.94);
+    --radius: 16px;
+    --radius-sm: 12px;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  html[data-theme="light"] {
+    --bg-primary: #fbf8f4;
+    --bg-pillbar: #f0ece3;
+    --bg-card: #ffffff;
+    --bg-quote: #f6f2ea;
+    --bg-tag: #eee8dd;
+    --text-primary: #2f2820;
+    --text-body: #4a3f35;
+    --text-secondary: #5e5043;
+    --text-muted: #756656;
+    --primary: #1b9dce;
+    --primary-light: rgba(27, 157, 206, 0.12);
+    --primary-border: rgba(27, 157, 206, 0.35);
+    --accent: #b86b11;
+    --accent-light: rgba(244, 196, 78, 0.22);
+    --warn: #dc2626;
+    --warn-bg: rgba(220, 38, 38, 0.08);
+    --border-color: rgba(74, 63, 53, 0.12);
+    --border-strong: rgba(74, 63, 53, 0.22);
+    --taupe-fab: rgba(105, 90, 74, 0.94);
+    --shadow: 0 4px 18px rgba(47, 40, 32, 0.08);
+    color-scheme: light;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+  }
+
+  body {
+    font-family: "Noto Sans TC", "PingFang TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-body);
+    font-size: 18px;
+    line-height: 1.78;
+    padding: 0 0 96px 0;
+    -webkit-font-smoothing: antialiased;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Reading Outpost Top Pill Header */
+  .ro-header-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 12px 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(180deg, var(--bg-primary) 70%, rgba(24, 22, 20, 0));
+  }
+
+  html[data-theme="light"] .ro-header-wrap {
+    background: linear-gradient(180deg, #fbf8f4 70%, rgba(251, 248, 244, 0));
+  }
+
+  .ro-pillbar {
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+
+  .ro-brand-group {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+
+  .ro-menu-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #5bc0eb;
+    color: #181614;
+    border: none;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  html[data-theme="light"] .ro-menu-circle {
+    background: #67c3eb;
+    color: #1f1a15;
+  }
+
+  .ro-menu-circle span {
+    display: block;
+    width: 16px;
+    height: 2.2px;
+    background: #181614;
+    border-radius: 2px;
+  }
+
+  .ro-brand-link {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    min-width: 0;
+  }
+
+  .ro-brand-zh {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-brand-en {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+
+  .ro-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .ro-theme-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .ro-cta-pill {
+    appearance: none;
+    background: #f4c44e;
+    color: #1c1814;
+    border: none;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  html[data-theme="light"] .ro-cta-pill {
+    background: #f6c84c;
+    color: #2f2820;
+  }
+
+  /* Main Reading Column */
+  main.container {
+    max-width: 700px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 22px 0;
+  }
+
+  /* Hero */
+  .hero {
+    text-align: left;
+    margin-bottom: 32px;
+    padding: 4px 0 20px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .meta-line {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .meta-pill, .meta-pill-muted {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--bg-tag);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+  }
+
+  .meta-pill {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: var(--primary-border);
+  }
+
+  h1 {
+    font-size: clamp(26px, 6.2vw, 34px);
+    line-height: 1.38;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.015em;
+    margin: 6px 0 14px;
+    text-align: left;
+  }
+
+  .subtitle {
+    font-size: 17px;
+    line-height: 1.68;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  /* Sections */
+  section {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin-bottom: 42px;
+    scroll-margin-top: 84px;
+  }
+
+  h2 {
+    font-size: clamp(22px, 5.2vw, 27px);
+    line-height: 1.45;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 44px 0 18px;
+    padding: 0 0 10px 0;
+    border-bottom: 1px solid var(--border-color);
+    display: block;
+  }
+
+  h2 .sec-num {
+    color: var(--accent);
+    margin-right: 6px;
+    font-weight: 800;
+  }
+
+  h3 {
+    font-size: 20px;
+    line-height: 1.5;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 28px 0 12px;
+  }
+
+  p {
+    font-size: 18px;
+    line-height: 1.78;
+    color: var(--text-body);
+    margin-bottom: 18px;
+  }
+
+  ul, ol {
+    margin: 0 0 22px 24px;
+    color: var(--text-body);
+  }
+
+  li {
+    font-size: 18px;
+    line-height: 1.75;
+    margin-bottom: 10px;
+  }
+
+  strong {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.9em;
+    background: var(--bg-tag);
+    color: var(--accent);
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+
+  main a:not(.ro-cta-pill):not(.ro-brand-link) {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  /* Sub-cards */
+  .tldr-card, .source-card, .callout, .callout-warn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin: 20px 0;
+  }
+
+  .tldr-card {
+    border-left: 4px solid var(--accent);
+  }
+
+  .callout {
+    border-left: 4px solid var(--primary);
+  }
+
+  .callout-warn {
+    border-left: 4px solid var(--warn);
+    background: var(--warn-bg);
+  }
+
+  .tldr-label, .callout-title, .source-book {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .callout-warn .callout-title {
+    color: var(--warn);
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .timeline-step {
+    padding-left: 4px;
+    border-bottom: 1px dashed var(--border-color);
+    padding-bottom: 12px;
+  }
+
+  .timeline-step:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .timeline-step-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .timeline-step-title span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #181614;
+    font-size: 14px;
+    font-weight: 800;
+    margin-right: 8px;
+  }
+
+  /* Figures */
+  .figure-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 24px 0;
+  }
+
+  .figure-img-wrap {
+    padding: 14px;
+    background: #f8fafc;
+    cursor: zoom-in;
+  }
+
+  main img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    background: #ffffff;
+    padding: 8px;
+    margin: 0 auto;
+    cursor: zoom-in;
+  }
+
+  .zoom-hint {
+    display: block;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    padding: 6px 4px 0;
+  }
+
+  .figure-body {
+    padding: 14px 16px 16px;
+  }
+
+  .figure-title {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .figure-caption {
+    font-size: 15.5px;
+    line-height: 1.68;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+
+  .figure-caption-en {
+    font-size: 13.5px;
+    line-height: 1.58;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 10px;
+  }
+
+  .figure-guide {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--bg-quote);
+    border-left: 3px solid var(--accent);
+    font-size: 15px;
+    line-height: 1.68;
+    color: var(--text-body);
+  }
+
+  .figure-guide strong {
+    color: var(--accent);
+  }
+
+  /* Bilingual Textbook Quote Blocks */
+  .source-header {
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .source-loc {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  .quote-block {
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed var(--border-color);
+  }
+
+  .quote-block:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .quote-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .quote-en {
+    background: var(--bg-quote);
+    border-left: 3px solid var(--primary);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 15px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin: 10px 0 12px;
+    word-break: break-word;
+  }
+
+  body.hide-en .quote-en {
+    display: none;
+  }
+
+  .quote-tw {
+    font-size: 17.5px;
+    line-height: 1.78;
+    color: var(--text-body);
+  }
+
+  .quote-tw strong {
+    color: var(--accent);
+    background: rgba(244, 196, 78, 0.10);
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+
+  html[data-theme="light"] .quote-tw strong {
+    color: #8c4d06;
+    background: rgba(246, 200, 76, 0.28);
+  }
+
+  .toggle-en-btn {
+    appearance: none;
+    background: var(--bg-tag);
+    color: var(--accent);
+    border: 1px solid rgba(244, 196, 78, 0.35);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+
+  /* Responsive Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0 26px;
+    font-size: 16px;
+  }
+
+  th, td {
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+    vertical-align: top;
+    color: var(--text-body);
+  }
+
+  th {
+    background: var(--bg-pillbar);
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  @media (max-width: 680px) {
+    table.ro-resp-table,
+    table.ro-resp-table thead,
+    table.ro-resp-table tbody,
+    table.ro-resp-table th,
+    table.ro-resp-table td,
+    table.ro-resp-table tr {
+      display: block;
+      width: 100%;
+    }
+
+    table.ro-resp-table thead {
+      display: none;
+    }
+
+    table.ro-resp-table tr {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    table.ro-resp-table td {
+      border: none;
+      border-bottom: 1px dashed var(--border-color);
+      padding: 8px 0;
+      text-align: left !important;
+    }
+
+    table.ro-resp-table td:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    table.ro-resp-table td:first-child {
+      padding-top: 0;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    table.ro-resp-table td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+  }
+
+  /* Bottom Floating Controls */
+  .ro-bottom-toc {
+    position: fixed;
+    left: 16px;
+    bottom: 20px;
+    z-index: 95;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 9px 15px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    max-width: calc(100vw - 88px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-up-btn {
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    z-index: 95;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    text-decoration: none !important;
+  }
+
+  /* Drawers & Lightbox */
+  .ro-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 200;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .ro-drawer-backdrop.open {
+    display: flex;
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-backdrop {
+      align-items: center;
+      padding: 24px;
+    }
+  }
+
+  .ro-drawer-panel {
+    width: 100%;
+    max-width: 500px;
+    max-height: 78vh;
+    overflow-y: auto;
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-strong);
+    border-radius: 20px 20px 0 0;
+    padding: 18px 18px 28px;
+    box-shadow: var(--shadow);
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-panel {
+      border-radius: 18px;
+    }
+  }
+
+  .ro-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .ro-drawer-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .ro-drawer-close {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+
+  .ro-drawer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ro-drawer-list a {
+    display: block;
+    text-decoration: none !important;
+    color: var(--text-body) !important;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .ro-drawer-list a.active {
+    color: #181614 !important;
+    background: var(--accent);
+    border-color: var(--accent);
+    font-weight: 800;
+  }
+
+  .ro-lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 300;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    cursor: zoom-out;
+  }
+
+  .ro-lightbox.open {
+    display: flex;
+  }
+
+  .ro-lightbox img {
+    max-width: 100%;
+    max-height: 92vh;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 8px;
+  }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+</style>
+</head>
+<body>
+
+<div class="ro-header-wrap">
+  <div class="ro-pillbar">
+    <div class="ro-brand-group">
+      <button class="ro-menu-circle" type="button" aria-label="開啟專題選單" onclick="roOpenDrawer('roSiteDrawer')">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="ro-brand-link" href="index.html">
+        <span class="ro-brand-zh">400X 的日常切片</span>
+        <span class="ro-brand-en">BIO-WIKI EVIDENCE</span>
+      </a>
+    </div>
+    <div class="ro-top-actions">
+      <button class="ro-theme-btn" id="roThemeBtn" type="button" onclick="roToggleTheme()">☀️ 亮色</button>
+      <button class="ro-cta-pill" type="button" onclick="roOpenDrawer('roSiteDrawer')">專題目錄</button>
+    </div>
+  </div>
+</div>
+
+<!-- Site-Wide Topics Drawer (dynamically populated by site-nav.js) -->
+<div class="ro-drawer-backdrop" id="roSiteDrawer" onclick="if(event.target===this)roCloseDrawer('roSiteDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📚 Bio-Wiki 全站專題</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roSiteDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list">
+      <a href="index.html">🏠 首頁：主題分類總覽</a>
+      <a href="trna-three-representations.html" class="active">tRNA 的三種示意圖：三葉草平面圖、L 形立體結構與簡化符號</a>
+    </div>
+  </div>
+</div>
+
+<!-- In-Page TOC Drawer -->
+<div class="ro-drawer-backdrop" id="roTocDrawer" onclick="if(event.target===this)roCloseDrawer('roTocDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📑 本篇段落導覽</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roTocDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list" id="roTocList" onclick="roCloseDrawer('roTocDrawer')"></div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="ro-lightbox" id="roLightbox" onclick="this.classList.remove('open')">
+  <img id="roLightboxImg" alt="">
+</div>
+
+<main class="container" id="top">
+
+  <div class="hero">
+    <div class="meta-line">
+      <span class="meta-pill">染色體、DNA 與真核轉錄調控</span>
+      <span class="meta-pill-muted">8 部原文正典＋高中 7 版跨版本整合</span>
+      <span class="meta-pill-muted">RNA 構造與轉譯</span>
+      <span class="meta-pill-muted">6 張原書圖解</span>
+    </div>
+    <h1>tRNA 的三種示意圖：三葉草平面圖、L 形立體結構與簡化符號</h1>
+    <p class="subtitle">課本講轉譯時，同一個轉送 RNA（tRNA）一會兒畫成「三葉草／苜蓿葉」、一會兒畫成「L 形立體螺旋」，到了核糖體圖裡又變成一根帶三顆齒狀突起的簡化符號。這三種畫法各自在強調什麼？哪一個才是細胞內真實的模樣？本文對照 8 部英文原文教科書與高中 7 版教材，一次把 2D 鹼基配對、3D 同軸堆疊與符號設計講清楚。</p>
+  </div>
+
+  <!-- TL;DR -->
+  <div class="tldr-card">
+    <div class="tldr-label">⚡ 一句話結論與三種視圖的分工</div>
+    <div class="timeline">
+      <div class="timeline-step">
+        <div class="timeline-step-title"><span>1</span>二維平面「三葉草／苜蓿葉」圖（2D Cloverleaf）— 看分子內鹼基配對</div>
+        <p style="margin-bottom:0;">把一條約 73–95 個核苷酸的單股 RNA 壓平展開在紙上，用來清楚呈現 <strong>4 段雙股螺旋區（莖）</strong>、<strong>3 個主要環</strong>、3′ 端固定的 <code>5′-CCA-3′</code> 序列、反密碼子三聯體，以及轉錄後的化學修飾鹼基（如 ψ、D、T、I）。<strong>它不是細胞內的真實形狀</strong>。</p>
+      </div>
+      <div class="timeline-step">
+        <div class="timeline-step-title"><span>2</span>三維原生「L 形」立體圖（3D L-shaped）— 細胞內真正的摺疊構形</div>
+        <p style="margin-bottom:0;">經 X 光繞射證實，tRNA 在細胞中會進一步把四段雙螺旋「兩兩同軸堆疊」成近似直角的 <strong>L 形（或倒 L 形）</strong>。3′ 端胺基酸附著位與反密碼子環被撐到分子最遠的兩端（相隔約 7–7.6 nm），正好跨接核糖體小次單元與大次單元。</p>
+      </div>
+      <div class="timeline-step">
+        <div class="timeline-step-title"><span>3</span>課本簡化符號（Stylized Symbol / Icon）— 供轉譯流程圖快速閱讀</div>
+        <p style="margin-bottom:0;">抽離繁雜的原子與內部氫鍵細節，只保留「頂端接胺基酸、底端露出三個反密碼子鹼基」的輪廓，方便學生在後續核糖體 A／P／E 位點移動的流程圖中一眼追蹤動態。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 1 -->
+  <section id="sec-terms">
+    <h2><span class="sec-num">01</span> 先掌握六個核心結構名詞</h2>
+    <ul>
+      <li><strong>轉送 RNA（transfer RNA，tRNA；部分教材亦稱轉運 RNA）</strong>：長度約 73–95 個核苷酸的單股非編碼 RNA，在轉譯中擔任「分子轉接器（molecular adaptor）」，把核酸語言（mRNA 密碼子）對應到蛋白質語言（特定胺基酸）。</li>
+      <li><strong>接受莖（acceptor stem）與 3′-CCA 序列</strong>：單股 tRNA 的 5′ 端與 3′ 端折回來後彼此配對形成的雙股區段，其中 3′ 端固定伸出一段未配對的 <code>5′-CCA-3′</code>。胺基酸以自身的<strong>羧基（-COOH）</strong>與末端腺苷（A）的 2′ 或 3′ 羥基（-OH）形成酯鍵，讓胺基（-NH₂）保持外露以利形成肽鍵。</li>
+      <li><strong>反密碼子環（anticodon loop）與反密碼子（anticodon）</strong>：位於分子另一端、固定由 7 個未配對核苷酸組成的環，正中央 3 個核苷酸即為反密碼子，以<strong>反向平行</strong>（<code>3′→5′</code> 對應 mRNA 的 <code>5′→3′</code>）方式與 mRNA 密碼子配對。</li>
+      <li><strong>D 環（D loop）與 TΨC 環（T loop）</strong>：位在二維三葉草左右兩側的環區；D 環含二氫尿苷（D），TΨC 環含核糖胸苷（T）與假尿苷（ψ）。兩者在立體摺疊時會靠攏並以三級氫鍵扣合，形成 L 形的轉角，其中 TΨC 臂亦與核糖體大次單元 rRNA 互動。</li>
+      <li><strong>可變環／額外臂（variable loop / extra arm）</strong>：介於反密碼子環與 TΨC 環之間的區段，長度可由 4 至 21 個核苷酸不等，是各種 tRNA 彼此差異最大的部位。</li>
+      <li><strong>化學修飾鹼基（modified bases / nucleosides）</strong>：tRNA 先由標準 A、U、G、C 轉錄而成，再由多種酵素進行轉錄後修飾（已發現逾 80 種，如 ψ 假尿苷、D 二氫尿苷、I 肌苷等），有助於防止環區亂配對、穩定 L 形構形，並參與胺醯-tRNA 合成酶辨識與搖擺配對。</li>
+    </ul>
+  </section>
+
+  <!-- Section 2 -->
+  <section id="sec-compare">
+    <h2><span class="sec-num">02</span> 三種示意圖對照：為何同一分子要畫三種樣子？</h2>
+    <p>以普通生物學經典代表 <strong>Campbell 13e Ch. 17（圖 17.16）</strong> 與 <strong>Solomon 11e Ch. 13（圖 13-6）</strong> 為核心，三種表示法承擔的教學功能完全不同：</p>
+
+    <table class="ro-resp-table">
+      <thead>
+        <tr>
+          <th>比較面向</th>
+          <th>① 二維平面圖（三葉草／苜蓿葉，2D）</th>
+          <th>② 三維立體圖（L 形／倒 L 形，3D）</th>
+          <th>③ 課本簡化符號（Symbol / Icon）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>視覺外觀</td>
+          <td>展開在單一平面上，呈十字或三葉草輪廓，逐一標出 4 段雙股莖、3 個主要環與鹼基字母</td>
+          <td>緊密摺疊成 L 形（常見雙螺旋緞帶圖、透明分子表面或電腦空間填充模型）</td>
+          <td>保留大致 L 形、柱狀或三葉輪廓，頂端接胺基酸、底端畫出 3 個齒狀鹼基</td>
+        </tr>
+        <tr>
+          <td>核心教學任務</td>
+          <td>看清<strong>分子內互補鹼基配對</strong>（A–U、G–C 與非標準氫鍵）、5′／3′ 端位置、3′-CCA 與修飾鹼基</td>
+          <td>看清<strong>空間幾何與功能契合</strong>：兩段同軸雙螺旋臂互呈直角，讓兩個功能端相隔約 7–7.6 nm</td>
+          <td>抽離細節，供後續<strong>核糖體 A／P／E 位點轉譯流程圖</strong>重複繪製與動態追蹤</td>
+        </tr>
+        <tr>
+          <td>是否為細胞內真實形狀</td>
+          <td><strong>否</strong>（為清楚呈現鹼基配對才壓平的二級結構圖）</td>
+          <td><strong>是</strong>（經 X 光繞射結晶學驗證的原生三級構形）</td>
+          <td><strong>否</strong>（高度抽象化的流程圖示）</td>
+        </tr>
+        <tr>
+          <td>代表課本圖號</td>
+          <td>Campbell 圖 17.16a、Solomon 圖 13-6b、Alberts 圖 7-33A、Becker 圖 19-8a</td>
+          <td>Campbell 圖 17.16b、Solomon 圖 13-6a、Alberts 圖 7-33B/C、Karp 圖 11.41b</td>
+          <td>Campbell 圖 17.16c、Solomon 圖 13-6c、Alberts 圖 7-33D、Sadava 圖 14.12</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>從三葉草摺成 L 形的關鍵機制：同軸堆疊（Coaxial Stacking）</h3>
+    <p>許多學生看完三葉草圖後，很難想像它怎麼變成一個 L 形。<strong>Karp 9e Ch. 11（圖 11.41）</strong>、<strong>Weaver 5e Ch. 19（圖 19.29）</strong> 與 <strong>Lehninger 8e Ch. 27</strong> 透過 X 光結晶學把摺疊規則講得極為清楚：</p>
+    <ol>
+      <li><strong>四段短雙螺旋「兩兩頭尾堆疊」成兩條長螺旋臂</strong>：<strong>接受莖（AA）＋ TΨC 莖（T）</strong>對齊堆疊成一條連續的 A 型 RNA 雙螺旋（構成 L 形水平臂）；<strong>反密碼子莖（AC）＋ D 莖（D）</strong>對齊堆疊成另一條略帶微彎的雙螺旋（構成 L 形垂直臂）。這種同軸堆疊最大化了鹼基對之間的堆疊穩定性。</li>
+      <li><strong>左右兩環靠攏鎖定 90° 轉角</strong>：二維圖裡原本分居左右兩側的 <strong>D 環</strong>與 <strong>TΨC 環</strong>，在三維空間中會彎折靠在一起，靠許多不變鹼基（invariant bases）與半不變鹼基之間的非標準三級氫鍵緊密扣合，形成 L 形的轉角。</li>
+      <li><strong>兩大功能端被撐到最遠兩端</strong>：經過這樣摺疊，帶有 <code>5′-CCA-3′</code> 的胺基酸附著位與含有 3 個反密碼子鹼基的反密碼子環分居 L 形的兩個頂端（相距約 7–7.6 nm）。這讓 tRNA 在進入核糖體時，垂直臂底端能在<strong>小次單元</strong>讀 mRNA 密碼子，水平臂頂端則同時把胺基酸送進<strong>大次單元</strong>的肽基轉移酶中心。</li>
+    </ol>
+
+    <div class="callout callout-warn">
+      <div class="callout-title">⚠️ 三大常見學生迷思一次破除</div>
+      <p style="margin-bottom:8px;"><strong>1. 以為細胞裡的 tRNA 長得像一片平面的三葉草</strong>：錯！<strong>Weaver 5e Ch. 19</strong> 明言：「tRNA 的真實三維結構根本不是三葉草形的；三葉草僅描述了分子中的鹼基配對模式。」</p>
+      <p style="margin-bottom:8px;"><strong>2. 以為單股 RNA 的 5′ 端與 3′ 端分居分子兩頭</strong>：錯！線性鏈折疊回頭配對後，<strong>5′ 端與 3′ 端其實都在同一側（接受莖）</strong>，只是 3′ 端伸出一小段單股 <code>CCA</code> 接胺基酸；另一端則是單股中段折出的<strong>反密碼子環</strong>。</p>
+      <p style="margin-bottom:0;"><strong>3. 忽略反密碼子的反向平行方向</strong>：與 <code>5′→3′</code> 的 mRNA 密碼子互補配對時，tRNA 反密碼子須採反平行對齊（<code>3′→5′</code>）。例如 mRNA 密碼子 <code>5′-GGC-3′</code> 對應的反密碼子應寫為 <code>3′-CCG-5′</code>（若寫成 <code>5′→3′</code> 則是 <code>5′-GCC-3′</code>）。</p>
+    </div>
+  </section>
+
+  <!-- Section 3 -->
+  <section id="sec-spectrum">
+    <h2><span class="sec-num">03</span> 各部教科書的視圖光譜（從 3 種到 5 種表示法）</h2>
+    <p>不同教科書會依課程深淺，在同一張圖組中並列 3 種至 5 種視圖；高中 7 版教材則集中於「平面三葉草／苜蓿葉＋立體構形概念」：</p>
+
+    <table class="ro-resp-table">
+      <thead>
+        <tr>
+          <th>教科書與圖號</th>
+          <th>視圖數</th>
+          <th>同圖組包含的表示法</th>
+          <th>獨到教學亮點</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Campbell 13e / 12e</strong><br>Ch. 17 圖 17.16</td>
+          <td><strong>3 種</strong></td>
+          <td>(a) 2D 平面三葉草<br>(b) 3D 原生 L 形<br>(c) 本書簡化符號</td>
+          <td>最經典的三圖標準組合；以星號 <code>*</code> 標出修飾鹼基，並附 3′-AAG-5′ 讀圖推演練習</td>
+        </tr>
+        <tr>
+          <td><strong>Solomon 11e</strong><br>Ch. 13 圖 13-6</td>
+          <td><strong>3 種</strong></td>
+          <td>(a) 3D 立體形狀<br>(b) 2D 環狀鹼基配對<br>(c) 胺醯-tRNA 示意圖</td>
+          <td>圖題直接命名 <em>Three representations of a tRNA molecule</em>；(c) 圖刻意畫出羧基接 3′ 端、胺基外露</td>
+        </tr>
+        <tr>
+          <td><strong>Becker 10e</strong><br>Ch. 19 圖 19-8</td>
+          <td><strong>3 種</strong></td>
+          <td>(a) 2D 胺醯化前後三葉草<br>(b) L 形三級結構＋章節符號<br>(c) 3D 表面與骨架模型</td>
+          <td>在圖中特別標明 <code>3′→5′</code> 畫法以便與 mRNA 對齊，並列出 I、mI、D、T、ψ、Gm 六種修飾核苷</td>
+        </tr>
+        <tr>
+          <td><strong>Sadava 12e</strong><br>Ch. 14 圖 14.12</td>
+          <td><strong>4 種</strong></td>
+          <td>2D 三葉草 / 3D 內部配對 / 後續 Icon / 電腦空間填充 3D（PDB 1EHZ）</td>
+          <td>同時呈現 3D 內部氫鍵線框與真實原子空間填充輪廓，標明附著位固定為 CCA</td>
+        </tr>
+        <tr>
+          <td><strong>Alberts ECB6</strong><br>Ch. 7 圖 7-33</td>
+          <td><strong>5 種</strong></td>
+          <td>(A) 三葉草 / (B, C) 互轉 90° 的 X 光 3D / (D) 簡化圖 / (E) 配色線性序列</td>
+          <td>額外加入<strong>同色編碼的線性一級序列</strong>，讓學生從頭到尾追蹤一級 → 二級 → 三級摺疊</td>
+        </tr>
+        <tr>
+          <td><strong>臺灣高中 7 版教材</strong><br>選修生物一 Ch. 2</td>
+          <td>平面＋立體並提</td>
+          <td>七版均涵蓋分子內互補配對、平面三葉草／苜蓿葉與實際立體構形</td>
+          <td>南一課文稱「<strong>苜蓿葉</strong>」，跨版本整合與多數原文譯本稱「<strong>三葉草</strong>」，英文皆為 <em>cloverleaf</em></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 4: Textbook Figures -->
+  <section id="sec-figures">
+    <h2><span class="sec-num">04</span> 教科書原圖實證（6 張原書圖解）</h2>
+
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Campbell13e_Fig17-16_trna_three_views.jpg" alt="Campbell 13e Fig. 17.16：tRNA 的二維三葉草、三維 L 形與本書簡化符號三種視圖">
+        <span class="zoom-hint">點擊放大查看原圖</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 1｜最經典的「tRNA 三種示意圖」標準版</div>
+        <div class="figure-caption">出處：Campbell Biology, 13e, Fig. 17.16。(a) 展開為單一平面的 2D 三葉草，標出 4 個鹼基配對區、3 個環、星號 <code>*</code> 修飾鹼基與 3′ 端 CCA 附著位；(b) 原生 3D L 形結構；(c) 本書後續轉譯圖統一使用的簡化 L 形符號（反密碼子 3′-AAG-5′）。</div>
+        <div class="figure-caption-en">Figure 17.16 The structure of transfer RNA (tRNA). Flattened into one plane (a) and in its native three-dimensional form (b), and as a symbol used in this text (c).</div>
+      </div>
+    </div>
+
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Solomon11e_Fig13-6_trna_three_representations.png" alt="Solomon 11e Fig. 13-6：tRNA 分子的三種表示方式與胺醯-tRNA 羧基連接示意">
+        <span class="zoom-hint">點擊放大查看原圖</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 2｜直題「tRNA 的三種表示方式」並揭示羧基鍵結方向</div>
+        <div class="figure-caption">出處：Solomon Biology, 11e, Fig. 13-6。(a) 互補鹼基氫鍵決定的 3D 立體形狀；(b) 2D 環狀鹼基配對圖（標出 Loop 1、2、3 與修飾核苷酸）；(c) 胺醯-tRNA 簡化示意圖，清楚顯示胺基酸以<strong>羧基</strong>連接 3′-OH 端，讓<strong>胺基</strong>外露以利形成肽鍵。</div>
+        <div class="figure-caption-en">Figure 13-6 Three representations of a tRNA molecule. (a) The 3-D shape of a tRNA molecule is determined by hydrogen bonds formed between complementary bases. (b) One loop contains the anticodon; these unpaired bases pair with a complementary mRNA codon. The amino acid attaches to the terminal nucleotide at the hydroxyl (OH) 3′ end. (c) This stylized diagram of an aminoacyl–tRNA shows that the amino acid attaches to tRNA by its carboxyl group, leaving its amino group exposed for peptide bond formation.</div>
+      </div>
+    </div>
+
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/AlbertsECB6_Fig7-33_trna_five_views.png" alt="Alberts ECB6 Fig. 7-33：同一苯丙胺酸 tRNA 的五種表示法與配色線性序列">
+        <span class="zoom-hint">點擊放大查看原圖</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 3｜最完整 5 視圖對照：從一級線性序列一路追蹤到 3D L 形</div>
+        <div class="figure-caption">出處：Alberts Essential Cell Biology, 6e, Fig. 7-33。(A) 傳統三葉草結構（旁邊還畫了一片真三葉草對照）並標出 ψ 與 D 修飾鹼基；(B、C) 根據 X 光繞射繪製、互轉 90° 的實際 L 形立體視圖；(D) 凸顯反密碼子的簡化圖示；(E) 同色編碼的一級線性序列。</div>
+        <div class="figure-caption-en">Figure 7–33 tRNA molecules are molecular adaptors, linking amino acids to codons. (A) The conventional “cloverleaf” structure... (B and C) Views of the actual L-shaped molecule, based on x-ray diffraction analysis. These two images are rotated 90° with respect to each other. (D) The schematic representation of tRNA that will be used in subsequent figures emphasizes the anticodon. (E) The linear nucleotide sequence of the tRNA molecule, color-coded to match (A), (B), and (C).</div>
+      </div>
+    </div>
+
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Becker10e_Fig19-8_trna_structure_aminoacylation.png" alt="Becker 10e Fig. 19-8：酵母 tRNA 二維胺醯化、L 形三級結構、簡化符號與三維分子表面模型">
+        <span class="zoom-hint">點擊放大查看原圖</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 4｜胺醯化酯鍵、搖擺位與 3D 分子表面骨架模型</div>
+        <div class="figure-caption">出處：Becker's World of the Cell, 10e, Fig. 19-8。(a) 酵母 tRNAᴬˡᵃ 結合丙胺酸前後的 2D 三葉草，明確標註酯鍵、搖擺位（I）與六種修飾核苷（I、mI、D、T、ψ、Gm），並提醒採 3′→5′ 排列以對齊 mRNA；(b) L 形三級結構與章節簡化符號；(c) 酵母 tRNAᴾʰᵉ 透明灰色表面與藍色骨架 3D 模型。</div>
+        <div class="figure-caption-en">Figure 19-8 Structure and Aminoacylation of a tRNA. (a) Yeast alanine tRNA... contains three major loops, four base-paired regions, an anticodon triplet, and a 3′ terminal sequence of CCA, to which the appropriate amino acid can be attached by an ester bond... (b) In the L-shaped tertiary structure of a tRNA, the amino acid attachment site is at one end and the anticodon at the other. (c) This image shows a three-dimensional model of the yeast phenylalanine tRNA, with the molecular surface in transparent gray and the RNA backbone in blue.</div>
+      </div>
+    </div>
+
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Sadava12e_Fig14-12_trna_four_views.png" alt="Sadava 12e Fig. 14.12：tRNA 的四種視圖（三葉草、3D 內部鹼基配對、空間填充模型與簡化 Icon）">
+        <span class="zoom-hint">點擊放大查看原圖</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 5｜四視圖並陳：補上真實原子空間填充模型（PDB 1EHZ）</div>
+        <div class="figure-caption">出處：Sadava Life: The Science of Biology, 12e, Fig. 14.12。由左而右依序呈現攤平三葉草模型、凸顯內部鹼基配對的 3D 模型、依據 PDB 1EHZ 產生的電腦空間填充模型，以及後續章節使用的 tRNA Icon。</div>
+        <div class="figure-caption-en">Figure 14.12 Transfer RNA. The stem and loop structure of a tRNA molecule is well suited to its functions: binding to amino acids, binding to mRNA molecules, and interacting with ribosomes.</div>
+      </div>
+    </div>
+
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Karp9e_Fig11-41_trna_2d_to_3d_helices.png" alt="Karp 9e Fig. 11.41：酵母苯丙胺酸 tRNA 二維配色與 X 光結晶學三維 L 形雙螺旋柱對照">
+        <span class="zoom-hint">點擊放大查看原圖</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 6｜破解「三葉草怎麼折成 L 形」的配色密碼</div>
+        <div class="figure-caption">出處：Karp's Cell and Molecular Biology, 9e, Fig. 11.41。透過 2D（a）與 3D X 光結晶模型（b）的同色對應，一眼看出<strong>黃色接受臂（AA）＋藍色 TψC 臂（T）</strong>串成水平連續雙股螺旋，<strong>綠色反密碼子臂（AC）＋淺藍 D 臂</strong>串成垂直雙股螺旋，兩柱交會即成 L 形。</div>
+        <div class="figure-caption-en">Figure 11.41 The structure of a tRNA. (a) Two-dimensional structure of a yeast phenylalanyl-tRNA with the various regions of the molecule color-coded to match part b. (b) Three-dimensional structure of tRNAPhe derived from X-ray crystallography. The amino acceptor (AA) arm and the TψC (T) arm form a continuous double helix, and the anticodon (AC) arm and the D arm form a partially continuous double helix. These two helical columns meet to form an L-shaped molecule.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Primary Sources -->
+  <section id="sec-sources">
+    <h2><span class="sec-num">05</span> 經典教科書原始文獻段落考證</h2>
+    <p>以下完整收錄本機知識庫 8 部英文原文教科書與高中 7 版跨版本整合白紙黑字的原始依據：</p>
+    <button class="toggle-en-btn" id="toggleEnBtn" type="button" onclick="toggleEnglish()">精簡：隱藏英文原文</button>
+
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">1. 《Campbell Biology》13e ＆ 《Biology》11e (Solomon)</span>
+        <span class="source-loc">Campbell Ch. 17 ＆ Solomon Ch. 13</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-label">Campbell 13e Ch. 17：攤平呈三葉草、原生呈 L 形，5′ 與 3′ 端位於同一側</div>
+        <div class="quote-en">"A tRNA molecule consists of a single RNA strand that is only about 80 nucleotides long (compared to hundreds of nucleotides for most mRNA molecules). The presence of complementary stretches of nucleotide bases that can hydrogen-bond to each other allows this single strand to fold back on itself and form a molecule with a particular 3-D structure. Flattened into one plane to clarify this base pairing, a tRNA molecule looks like a cloverleaf (Figure 17.16a). The tRNA actually twists and folds into a compact 3-D structure that is roughly L-shaped (Figure 17.16b), with the 5′ and 3′ ends of the linear tRNA both located near one end of the structure. The protruding 3′ end acts as the attachment site for an amino acid. The loop extending from the other end of the L includes the anticodon, the particular nucleotide triplet that base-pairs to a specific mRNA codon. Thus, the structure of a tRNA molecule fits its function."</div>
+        <div class="quote-tw">「展開成平面以釐清鹼基配對時，tRNA 分子看起來像一個<strong>三葉草（圖 17.16a）</strong>。tRNA 實際上扭曲和折疊成一個粗略呈 <strong>L 形的緊湊三維結構（圖 17.16b）</strong>，tRNA 線性鏈的 <strong>5′ 和 3′ 端都位於該結構的一端附近</strong>。伸出的 3′ 端充當胺基酸的附著位點；從 L 的另一端延伸出的環包括<strong>反密碼子</strong>。」</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-label">Solomon 11e Ch. 13 圖 13-6：tRNA 分子的三種表示方式與羧基連結</div>
+        <div class="quote-en">"Figure 13-6 Three representations of a tRNA molecule. (a) The 3-D shape of a tRNA molecule is determined by hydrogen bonds formed between complementary bases. (b) One loop contains the anticodon; these unpaired bases pair with a complementary mRNA codon. The amino acid attaches to the terminal nucleotide at the hydroxyl (OH) 3′ end. (c) This stylized diagram of an aminoacyl–tRNA shows that the amino acid attaches to tRNA by its carboxyl group, leaving its amino group exposed for peptide bond formation."</div>
+        <div class="quote-tw">「圖 13-6　<strong>tRNA 分子的三種表示方式</strong>。（a）tRNA 分子的三維形狀，由互補鹼基之間形成的氫鍵決定。（b）其中一個環含有反密碼子……胺基酸會連接至末端核苷酸的 3′ 羥基（OH）端。（c）這張胺醯-tRNA 的示意圖顯示，<strong>胺基酸以羧基連接 tRNA，使胺基保持外露，以供肽鍵形成</strong>。」</div>
+      </div>
+    </div>
+
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">2. 《Essential Cell Biology》6e (Alberts) ＆ 《Becker's World of the Cell》10e</span>
+        <span class="source-loc">Alberts ECB6 Ch. 7 ＆ Becker Ch. 19</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-label">Alberts ECB6 Ch. 7：四段短雙螺旋形成三葉草，再藉額外氫鍵摺成緊密 L 形</div>
+        <div class="quote-en">"Four short segments of a folded tRNA are double-helical, producing a distinctive structure that looks like a cloverleaf when drawn schematically (Figure 7–33A). As shown in the figure, for example, a 5′-GCUC-3′ sequence in one part of a polynucleotide chain can base-pair with a 5′-GAGC-3′ sequence in another region of the same molecule. The cloverleaf undergoes further folding to form a compact, L-shaped structure that is held together by additional hydrogen bonds between different regions of the molecule (Figure 7–33B, C, and D)."</div>
+        <div class="quote-tw">「摺疊後的 tRNA 有<strong>四段短區域呈雙螺旋狀</strong>；以示意圖表示時，會形成特殊的三葉草形結構（圖 7–33A）。……<strong>三葉草形結構還會進一步摺疊，形成緊密的 L 形結構</strong>；分子不同區域間的其他氫鍵會共同維持此構形（圖 7–33B、C、D）。」</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-label">Becker 10e Ch. 19 圖 19-8：3′-CCA 酯鍵與六種修飾核苷</div>
+        <div class="quote-en">"Figure 19-8 Structure and Aminoacylation of a tRNA. (a) Yeast alanine tRNA, like all tRNA molecules, contains three major loops, four base-paired regions, an anticodon triplet, and a 3′ terminal sequence of CCA, to which the appropriate amino acid can be attached by an ester bond. Modified bases are darker colored, and their names (as nucleosides) are abbreviated I for inosine, mI for methylinosine, D for dihydrouridine, T for ribothymidine, ψ for pseudouridine, and Gm for methylguanosine. (b) In the L-shaped tertiary structure of a tRNA, the amino acid attachment site is at one end and the anticodon at the other. (c) This image shows a three-dimensional model of the yeast phenylalanine tRNA, with the molecular surface in transparent gray and the RNA backbone in blue."</div>
+        <div class="quote-tw">「（a）酵母丙胺酸 tRNA 與所有 tRNA 分子一樣，含<strong>三個主要環、四個鹼基配對區、一組反密碼子三聯體，以及 3′ 端 CCA 序列</strong>；適當的胺基酸可藉<strong>酯鍵</strong>接到 CCA 上。……（b）在 tRNA 的 L 形三級構造中，胺基酸接合位與反密碼子分處兩端。」</div>
+      </div>
+    </div>
+
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">3. 《Karp's Cell and Molecular Biology》9e ＆ 《Molecular Biology》5e (Weaver)</span>
+        <span class="source-loc">Karp Ch. 11 ＆ Weaver Ch. 19</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-label">Karp 9e Ch. 11 圖 11.41：AA＋TψC 與 AC＋D 兩段雙螺旋柱交會形成 L 形</div>
+        <div class="quote-en">"The amino acceptor (AA) arm and the TψC (T) arm form a continuous double helix, and the anticodon (AC) arm and the D arm form a partially continuous double helix. These two helical columns meet to form an L-shaped molecule."</div>
+        <div class="quote-tw">「<strong>胺基酸接受臂（AA）與 TψC 臂（T）形成一段連續的雙股螺旋，反密碼子臂（AC）與 D 臂形成一段部分連續的雙股螺旋。兩段螺旋柱接合，形成 L 形分子。</strong>」</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-label">Weaver 5e Ch. 19：真實三維結構絕非三葉草形；同軸堆疊成 A 型雙螺旋</div>
+        <div class="quote-en">"As we study this structure we should bear in mind that the real three-dimensional structure of a tRNA is not cloverleaf-shaped at all; the cloverleaf merely describes the base-pairing pattern in the molecule... Perhaps the most important aspect of this structure is that it maximizes the lengths of its base-paired stems by stacking them in sets of two to form relatively long extended base-paired regions. One of these regions lies horizontally at the top of the molecule and encompasses the acceptor stem and the T stem; the other forms the vertical axis of the molecule and includes the D stem and the anticodon stem... such RNA helices should assume an A-helix form with about 11 bp per helical turn, and the x-ray diffraction studies verified this prediction."</div>
+        <div class="quote-tw">「應該記住，<strong>tRNA 的真實三維結構根本不是三葉草形的；三葉草僅描述了分子中的鹼基配對模式</strong>。……它透過將鹼基配對莖部<strong>兩兩堆疊</strong>，形成相對較長且延伸的鹼基配對區域。其中一個水平區域包含接納莖和 T 莖；另一個垂直軸包含 D 莖和反密碼子莖。……此類 RNA 螺旋呈 <strong>A 型螺旋（A-helix）</strong>，每圈約 11 個鹼基對。」</div>
+      </div>
+    </div>
+
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">4. 《Lehninger Principles of Biochemistry》8e ＆ 臺灣高中 7 版跨版本整合</span>
+        <span class="source-loc">Lehninger Ch. 27 ＆ 選修生物一 Ch. 2</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-label">Lehninger 8e Ch. 27：Holley 定序、Keller 三葉草模型，以及 D 臂與 TψC 臂功能</div>
+        <div class="quote-en">"Yeast alanine tRNA (tRNAAla) was the first nucleic acid to be completely sequenced, by Robert Holley in 1965. It contains 76 nucleotide residues, 10 of which have modified bases... When drawn in two dimensions, all tRNAs have a hydrogen-bonding pattern that forms a cloverleaf structure with four arms, as first proposed by Elizabeth Keller. The longer tRNAs have a short fifth arm, or extra arm. In three dimensions, a tRNA has the form of a twisted L (Fig. 27-18b)... The amino acid arm can carry a specific amino acid esterified by its carboxyl group to the 2′- or 3′-hydroxyl group of the A residue at the 3′ end of the tRNA... The D and TψC arms contribute important interactions for the overall folding of tRNA molecules, and the TψC arm interacts with the large-subunit rRNA."</div>
+        <div class="quote-tw">「酵母菌丙胺酸 tRNA 是第一個完成全序列定序的核酸，由 Robert Holley 於 1965 年完成。……在二維圖中，所有 tRNA 都有形成四臂三葉草構造的氫鍵模式（最早由 Elizabeth Keller 提出）……<strong>三維構造則像扭轉的 L</strong>。胺基酸的羧基會與 3′ 端 A 殘基的 2′ 或 3′ 羥基形成酯鍵；<strong>D 臂與 TψC 臂提供整體摺疊所需的重要交互作用，TψC 臂也會與大次單元 rRNA 互動</strong>。」</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-label">臺灣高中選修生物一 Ch. 2 跨版本整合（三民、全華、南一、康熹、泰宇、龍騰、翰林）</div>
+        <div class="quote-tw">
+          <strong>〔高中七版共同核心〕</strong>tRNA 是核苷酸序列與胺基酸之間的轉接器。單股 tRNA 內部互補配對後，<strong>在平面圖常畫成三葉草狀（南一課文稱「苜蓿葉」），實際則摺疊成立體構形</strong>。其 3′ 端是胺基酸結合處，另一環上的三個核苷酸形成<strong>反密碼子</strong>，可與 mRNA 上方向相反、序列互補的密碼子配對。反密碼子本身不決定胺基酸種類；tRNA 必須先被接上正確胺基酸，配對才有意義。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 6: Teaching & Boundaries -->
+  <section id="sec-boundaries">
+    <h2><span class="sec-num">06</span> 課堂教學切入點與檢索邊界說明</h2>
+    <div class="callout">
+      <div class="callout-title">🎓 給高中課堂與教甄複習的教學提醒</div>
+      <ul style="margin-bottom:0;">
+        <li><strong>兩張圖切換法</strong>：先用 2D 三葉草圖帶學生數出「同一條單股 RNA 也能形成四段雙股氫鍵」，馬上切到 3D L 形圖說明「細胞裡是折成 L 形工作，把 3′ 胺基酸端和反密碼子拉到最遠兩端，剛好同時對接核糖體大、小次單元」。</li>
+        <li><strong>跨版本詞彙對齊</strong>：提醒學生臺灣審定名詞為「轉送 RNA（tRNA）」，部分教材作「轉運 RNA」；<em>cloverleaf</em> 譯為「三葉草」或「苜蓿葉」（南一），指的都是同一張二維平面展開圖。</li>
+        <li><strong>考題高頻陷阱</strong>：考卷常故意把 5′ 端與 3′ 端寫成「分居兩端」，或省略反密碼子 <code>3′→5′</code> 的反平行方向；讀任何簡化符號（Icon）時，只要先抓「3′ 端接胺基酸、另一端 3 鹼基配 mRNA」兩個錨點就不會被各版本畫風干擾。</li>
+      </ul>
+    </div>
+
+    <div class="callout callout-warn">
+      <div class="callout-title">📌 誠實標示：本機知識庫查證邊界</div>
+      <ul style="margin-bottom:0;">
+        <li><strong>各版高中課本 tRNA 專圖</strong>：本機跨版本整合資料夾僅收錄南一轉譯流程圖，尚未單獨截入各版高中課本的 tRNA 苜蓿葉專圖（如南一圖 2-18）。</li>
+        <li><strong>教甄歷屆試題覆蓋度</strong>：本機教甄題庫目前多考轉譯方向、核糖體 A／P／E 位點與搖擺假說，尚無專門測驗 tRNA 同軸堆疊或 D 環／TΨC 環構造之獨立專題考題。</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    400X 的日常切片 Bio-Wiki · 依 Campbell 13e、Solomon 11e、Sadava 12e、Alberts ECB6、Becker 10e、Karp 9e、Weaver 5e、Lehninger 8e 與高中 7 版跨版本整合編整
+  </footer>
+
+</main>
+
+<button class="ro-bottom-toc" type="button" onclick="roOpenDrawer('roTocDrawer')">📑 本篇段落導覽</button>
+<a class="ro-up-btn" href="#top" aria-label="回到頂部" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑</a>
+
+<script>
+  function roToggleTheme() {
+    var root = document.documentElement;
+    var current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    var next = current === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('biowiki-theme', next); } catch (e) {}
+    roUpdateThemeBtn();
+  }
+  function roUpdateThemeBtn() {
+    var btn = document.getElementById('roThemeBtn');
+    if (!btn) return;
+    var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    btn.innerHTML = isLight ? '🌙 深色' : '☀️ 亮色';
+    btn.setAttribute('aria-label', isLight ? '切換為深色閱讀模式' : '切換為亮色閱讀模式');
+  }
+  roUpdateThemeBtn();
+
+  function roOpenDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.add('open');
+  }
+  function roCloseDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.remove('open');
+  }
+  function openLightbox(src, alt) {
+    var lb = document.getElementById('roLightbox');
+    var img = document.getElementById('roLightboxImg');
+    if (lb && img) {
+      img.src = src;
+      img.alt = alt || '';
+      lb.classList.add('open');
+    }
+  }
+  function toggleEnglish() {
+    document.body.classList.toggle('hide-en');
+    var btn = document.getElementById('toggleEnBtn');
+    if (btn) {
+      btn.textContent = document.body.classList.contains('hide-en')
+        ? '完整：顯示英文原文'
+        : '精簡：隱藏英文原文';
+    }
+  }
+  (function initReadingOutpostShell() {
+    var tocList = document.getElementById('roTocList');
+    var headings = document.querySelectorAll('h2');
+    if (tocList && headings.length) {
+      headings.forEach(function(h, idx) {
+        if (!h.id) h.id = 'ro-sec-' + (idx + 1);
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent.trim();
+        tocList.appendChild(a);
+      });
+    }
+    document.querySelectorAll('table').forEach(function(table) {
+      var headers = Array.from(table.querySelectorAll('thead th, tr:first-child th')).map(function(th) {
+        return th.innerText.trim().replace(/[\r\n\t ]+/g, ' ');
+      });
+      if (!headers.length) return;
+      table.classList.add('ro-resp-table');
+      table.querySelectorAll('tr').forEach(function(tr) {
+        if (tr.querySelector('th')) return;
+        Array.from(tr.children).forEach(function(td, idx) {
+          if (td.tagName === 'TD' && !td.getAttribute('data-label') && headers[idx]) {
+            td.setAttribute('data-label', headers[idx]);
+          }
+        });
+      });
+    });
+    document.querySelectorAll('main img').forEach(function(img) {
+      img.addEventListener('click', function() {
+        openLightbox(img.src, img.alt);
+      });
+    });
+  })();
+</script>
+<script src="site-nav.js"></script>
+</body>
+</html>

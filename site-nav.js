@@ -124,6 +124,12 @@
           title: '啟動子、TATA 匣與 DNA 甲基化怎麼調控轉錄？',
           tag: '轉錄調控',
           keywords: '啟動子 promoter TATA box TATA匣 DNA甲基化 methylation 轉錄因子 RNA聚合酶 高中7版 Alberts Lodish Weaver Campbell'
+        },
+        {
+          href: 'trna-three-representations.html',
+          title: 'tRNA 的三種示意圖：三葉草平面圖、L 形立體結構與簡化符號',
+          tag: 'RNA 構造',
+          keywords: 'tRNA 轉送RNA 轉運RNA 三種示意圖 三葉草 苜蓿葉 cloverleaf L形 倒L形 簡化符號 Icon 反密碼子 anticodon 3\' CCA 接受莖 D環 TΨC環 修飾鹼基 假尿苷 二氫尿苷 同軸堆疊 Campbell Solomon Sadava Alberts Becker Karp Weaver Lehninger 高中7版'
         }
       ]
     },
