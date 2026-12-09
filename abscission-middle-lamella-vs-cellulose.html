@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>離層形成機制：是纖維素分解，還是中膠層脫落？｜Bio-Wiki</title>
+<style>
+  :root {
+    --bg-primary: #181614;
+    --bg-pillbar: #24201c;
+    --bg-card: #211e1a;
+    --bg-quote: #26221e;
+    --bg-tag: #2d2823;
+    --text-primary: #f6f1ea;
+    --text-body: #ddd5ca;
+    --text-secondary: #bfb5a8;
+    --text-muted: #9a8e80;
+    --primary: #5bc0eb;
+    --primary-light: rgba(91, 192, 235, 0.12);
+    --primary-border: rgba(91, 192, 235, 0.32);
+    --accent: #f4c44e;
+    --accent-light: rgba(244, 196, 78, 0.12);
+    --border-color: rgba(246, 241, 234, 0.09);
+    --border-strong: rgba(246, 241, 234, 0.16);
+    --taupe-fab: rgba(104, 91, 78, 0.94);
+    --radius: 16px;
+    --radius-sm: 12px;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+  }
+
+  body {
+    font-family: "Noto Sans TC", "PingFang TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-body);
+    font-size: 18px;
+    line-height: 1.78;
+    padding: 0 0 96px 0;
+    -webkit-font-smoothing: antialiased;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Reading Outpost Signature Top Pill Header */
+  .ro-header-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 12px 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(180deg, var(--bg-primary) 70%, rgba(24, 22, 20, 0));
+  }
+
+  .ro-pillbar {
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+
+  .ro-brand-group {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+
+  .ro-menu-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #181614;
+    border: none;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .ro-menu-circle span {
+    display: block;
+    width: 16px;
+    height: 2.2px;
+    background: #181614;
+    border-radius: 2px;
+  }
+
+  .ro-brand-link {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    min-width: 0;
+  }
+
+  .ro-brand-zh {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-brand-en {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+
+  .ro-cta-pill {
+    appearance: none;
+    background: var(--accent);
+    color: #1c1814;
+    border: none;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  /* Main Reading Column */
+  .container, .wrap, main.container, main.wrap {
+    max-width: 700px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 22px 0;
+  }
+
+  /* Hero / Article Header */
+  header, .hero {
+    text-align: left !important;
+    margin-bottom: 32px;
+    padding: 4px 0 20px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .badge-bar, .meta-line {
+    display: flex;
+    justify-content: flex-start !important;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .badge, .meta-pill, .meta-pill-muted, .eyebrow, .tag {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--bg-tag);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+  }
+
+  .badge-primary, .meta-pill, .eyebrow {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: var(--primary-border);
+  }
+
+  h1 {
+    font-size: clamp(26px, 6.2vw, 34px);
+    line-height: 1.38;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.015em;
+    margin: 6px 0 14px;
+    text-align: left;
+  }
+
+  .subtitle, .lead, .meta {
+    font-size: 17px;
+    line-height: 1.68;
+    color: var(--text-muted);
+    margin: 0;
+    max-width: none;
+    text-align: left;
+  }
+
+  /* Unboxed Article Flow */
+  section, section.card, .card {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    margin-bottom: 42px;
+    scroll-margin-top: 84px;
+  }
+
+  h2, .card-title {
+    font-size: clamp(22px, 5.2vw, 27px);
+    line-height: 1.45;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 44px 0 18px;
+    padding: 0 0 10px 0;
+    border-bottom: 1px solid var(--border-color);
+    display: block;
+  }
+
+  h2::before {
+    display: none !important;
+  }
+
+  h2 .sec-num {
+    color: var(--accent);
+    margin-right: 6px;
+    font-weight: 800;
+  }
+
+  h3 {
+    font-size: 20px;
+    line-height: 1.5;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 30px 0 12px;
+  }
+
+  p {
+    font-size: 18px;
+    line-height: 1.78;
+    color: var(--text-body);
+    margin-bottom: 18px;
+  }
+
+  ul, ol {
+    margin: 0 0 22px 24px;
+    color: var(--text-body);
+  }
+
+  li {
+    font-size: 18px;
+    line-height: 1.75;
+    margin-bottom: 10px;
+    color: var(--text-body);
+  }
+
+  strong, b {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.88em;
+    background: var(--bg-tag);
+    padding: 2px 6px;
+    border-radius: 6px;
+    color: var(--primary);
+  }
+
+  main a:not(.ro-cta-pill):not(.ro-brand-link),
+  .container a:not(.ro-cta-pill):not(.ro-brand-link) {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  /* Soft Warm Sub-cards */
+  .tldr-card, .source-card, .callout, .callout-warn, .boundary {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: var(--radius) !important;
+    padding: 20px 20px !important;
+    margin: 20px 0 !important;
+    box-shadow: none !important;
+  }
+
+  .tldr-card, .callout-warn {
+    border-left: 4px solid var(--accent) !important;
+  }
+
+  .callout, .boundary {
+    border-left: 4px solid var(--primary) !important;
+  }
+
+  .tldr-label, .source-book, .callout-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent) !important;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .timeline-step {
+    padding-left: 4px;
+    border-bottom: 1px dashed var(--border-color);
+    padding-bottom: 12px;
+  }
+
+  .timeline-step:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .timeline-step-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .timeline-step-title span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #181614;
+    font-size: 14px;
+    font-weight: 800;
+    margin-right: 8px;
+  }
+
+  /* Bilingual Textbook Quote Blocks */
+  .source-header {
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .source-loc {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  .quote-block {
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed var(--border-color);
+  }
+
+  .quote-block:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .quote-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .quote-en {
+    background: var(--bg-quote);
+    border-left: 3px solid var(--primary);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 15px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin: 10px 0 12px;
+    word-break: break-word;
+  }
+
+  body.hide-en .quote-en {
+    display: none;
+  }
+
+  .quote-tw {
+    font-size: 17.5px;
+    line-height: 1.78;
+    color: var(--text-body);
+  }
+
+  .quote-tw strong {
+    color: var(--accent);
+    background: rgba(244, 196, 78, 0.10);
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+
+  .toggle-en-btn {
+    appearance: none;
+    background: var(--bg-tag);
+    color: var(--accent);
+    border: 1px solid rgba(244, 196, 78, 0.35);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+
+  /* Figures & Images */
+  .figure-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 24px 0;
+  }
+
+  .figure-img-wrap, .figure-body {
+    padding: 14px;
+  }
+
+  .figure-img-wrap {
+    background: #f8fafc;
+    cursor: zoom-in;
+  }
+
+  main img, .container img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    background: #ffffff;
+    padding: 8px;
+    margin: 0 auto;
+    cursor: zoom-in;
+  }
+
+  .zoom-hint {
+    display: block;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    padding: 6px 4px 0;
+  }
+
+  .figure-title {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    padding: 6px 4px 4px;
+  }
+
+  .figure-caption {
+    font-size: 15px;
+    line-height: 1.68;
+    color: var(--text-secondary);
+    padding: 6px 4px 10px;
+    margin-bottom: 0;
+  }
+
+  .figure-caption-en {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    font-style: italic;
+    padding: 0 4px 6px;
+    margin-bottom: 0;
+  }
+
+  /* Layer List */
+  .layer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 16px 0 24px;
+  }
+
+  .layer-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    font-size: 17px;
+  }
+
+  .layer-badge {
+    font-size: 13px;
+    font-weight: 700;
+    color: #181614;
+    background: var(--accent);
+    padding: 2px 9px;
+    border-radius: 6px;
+    white-space: nowrap;
+    margin-top: 3px;
+  }
+
+  /* Responsive Tables -> Stacked Mobile Cards (< 680px) */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0 24px;
+    font-size: 16px;
+  }
+
+  th, td {
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+    vertical-align: top;
+    color: var(--text-body);
+  }
+
+  th {
+    background: var(--bg-pillbar);
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  @media (max-width: 680px) {
+    table.ro-resp-table,
+    table.ro-resp-table thead,
+    table.ro-resp-table tbody,
+    table.ro-resp-table th,
+    table.ro-resp-table td,
+    table.ro-resp-table tr {
+      display: block;
+      width: 100%;
+    }
+
+    table.ro-resp-table thead {
+      display: none;
+    }
+
+    table.ro-resp-table tr {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    table.ro-resp-table td {
+      border: none;
+      border-bottom: 1px dashed var(--border-color);
+      padding: 8px 0;
+      text-align: left !important;
+    }
+
+    table.ro-resp-table td:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    table.ro-resp-table td:first-child {
+      padding-top: 0;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    table.ro-resp-table td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+  }
+
+  /* Bottom TOC Pill & Up Button */
+  .ro-bottom-toc {
+    position: fixed;
+    left: 16px;
+    bottom: 20px;
+    z-index: 95;
+    background: var(--taupe-fab);
+    color: var(--text-primary);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 9px 15px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    max-width: calc(100vw - 88px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-up-btn {
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    z-index: 95;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--taupe-fab);
+    color: var(--text-primary);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    text-decoration: none !important;
+  }
+
+  /* Drawers & Lightbox */
+  .ro-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 200;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .ro-drawer-backdrop.open {
+    display: flex;
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-backdrop {
+      align-items: center;
+      padding: 24px;
+    }
+  }
+
+  .ro-drawer-panel {
+    width: 100%;
+    max-width: 500px;
+    max-height: 78vh;
+    overflow-y: auto;
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-strong);
+    border-radius: 20px 20px 0 0;
+    padding: 18px 18px 28px;
+    box-shadow: var(--shadow);
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-panel {
+      border-radius: 18px;
+    }
+  }
+
+  .ro-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .ro-drawer-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .ro-drawer-close {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+
+  .ro-drawer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ro-drawer-list a {
+    display: block;
+    text-decoration: none !important;
+    color: var(--text-body) !important;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .ro-drawer-list a.active {
+    color: #181614 !important;
+    background: var(--accent);
+    border-color: var(--accent);
+    font-weight: 800;
+  }
+
+  .ro-lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 300;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    cursor: zoom-out;
+  }
+
+  .ro-lightbox.open {
+    display: flex;
+  }
+
+  .ro-lightbox img {
+    max-width: 100%;
+    max-height: 92vh;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 8px;
+  }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+
+  html[data-theme="light"] {
+    --bg-primary: #fbf8f4;
+    --bg-pillbar: #f0ece3;
+    --bg-card: #ffffff;
+    --bg-quote: #f6f2ea;
+    --bg-tag: #eee8dd;
+    --text-primary: #2f2820;
+    --text-body: #4a3f35;
+    --text-secondary: #5e5043;
+    --text-muted: #756656;
+    --primary: #1b9dce;
+    --primary-light: rgba(27, 157, 206, 0.12);
+    --primary-border: rgba(27, 157, 206, 0.35);
+    --accent: #b86b11;
+    --accent-light: rgba(244, 196, 78, 0.22);
+    --border-color: rgba(74, 63, 53, 0.12);
+    --border-strong: rgba(74, 63, 53, 0.22);
+    --taupe-fab: rgba(105, 90, 74, 0.94);
+    --shadow: 0 4px 18px rgba(47, 40, 32, 0.08);
+    color-scheme: light;
+  }
+
+  html[data-theme="light"] .ro-header-wrap {
+    background: linear-gradient(180deg, #fbf8f4 70%, rgba(251, 248, 244, 0));
+  }
+
+  html[data-theme="light"] .ro-menu-circle {
+    background: #67c3eb;
+    color: #1f1a15;
+  }
+
+  html[data-theme="light"] .ro-cta-pill {
+    background: #f6c84c;
+    color: #2f2820;
+  }
+
+  html[data-theme="light"] .ro-bottom-toc,
+  html[data-theme="light"] .ro-up-btn {
+    color: #ffffff;
+  }
+
+  html[data-theme="light"] .ro-drawer-list a.active {
+    background: #f6c84c;
+    border-color: #e0b034;
+    color: #2f2820 !important;
+  }
+
+  html[data-theme="light"] .quote-tw strong {
+    color: #8c4d06;
+    background: rgba(246, 200, 76, 0.28);
+  }
+
+  .ro-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .ro-theme-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    transition: transform 0.15s ease;
+  }
+
+  .ro-theme-btn:active {
+    transform: scale(0.96);
+  }
+</style>
+<script>
+  (function() {
+    try {
+      var saved = localStorage.getItem('biowiki-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<!-- Reading Outpost Dark Style Shell -->
+<div class="ro-header-wrap">
+  <div class="ro-pillbar">
+    <div class="ro-brand-group">
+      <button class="ro-menu-circle" type="button" aria-label="開啟專題選單" onclick="roOpenDrawer('roSiteDrawer')">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="ro-brand-link" href="index.html">
+        <span class="ro-brand-zh">400X 的日常切片</span>
+        <span class="ro-brand-en">BIO-WIKI EVIDENCE</span>
+      </a>
+    </div>
+    <div class="ro-top-actions">
+      <button class="ro-theme-btn" id="roThemeBtn" type="button" onclick="roToggleTheme()">☀️ 亮色</button>
+      <button class="ro-cta-pill" type="button" onclick="roOpenDrawer('roSiteDrawer')">專題目錄</button>
+    </div>
+  </div>
+</div>
+
+<div class="ro-drawer-backdrop" id="roSiteDrawer" onclick="if(event.target===this)roCloseDrawer('roSiteDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📚 Bio-Wiki 全站專題</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roSiteDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list">
+            <a href="index.html">🏠 首頁：主題分類總覽</a>
+      <a href="chromatin.html">1. 染色質與染色體本質</a>
+      <a href="wheat-polygenic.html">2. 小麥多基因累加模型 (Campbell 14e)</a>
+      <a href="spermatogonia-hole.html">3. 精原細胞與生精歷程 (跨正典考證)</a>
+      <a href="griffith-transformation.html">4. Griffith 轉形作用</a>
+      <a href="promoter-tata-box.html">5. 啟動子、TATA 匣與甲基化</a>
+      <a href="sickle-cell-dominance.html">6. 鐮刀型貧血顯隱性層次分析</a>
+      <a href="endosymbiosis.html">7. 內共生假說與演化序列</a>
+      <a href="lactose-intolerance-lac-operon.html">8. 乳糖不耐症與大腸桿菌 lac 操縱組</a>
+      <a href="operon-inference-pierce.html">9. Pierce 操縱組推論過程</a>
+      <a href="gene-allele-dna-chromosome.html">10. 遺傳因子、基因、等位基因與染色體</a>
+      <a href="oogenesis-interphase-dyad.html">11. 初級卵母細胞、間期與二分體</a>
+      <a href="xy-synapsis-crossing-over.html">12. 人類 XY 染色體聯會、互換與四分體判定</a>
+      <a href="chromosome-breakage-cri-du-chat.html">13. 染色體斷裂成因與貓叫症（5p 缺失）</a>
+      <a href="operator-transcription-translation.html">14. 操作子會不會被轉錄與轉譯？（基因 vs. 子）</a>
+      <a href="lac-operon-sugar-sensing.html">15. 大腸桿菌如何感測葡萄糖與乳糖？</a>
+      <a href="why-eukaryotes-lack-operons.html">16. 為什麼原核有操縱組，真核卻幾乎沒有？</a>
+      <a href="plant-photoreceptor-photoperiodism.html">17. 沒有感官如何感知世界？（細菌乳糖 vs. 植物光週期）</a>
+      <a href="genbio-8books-lac-detection.html">18. 普生 8 套課本怎麼講大腸桿菌偵測乳糖？</a>
+      <a href="prokaryote-gene-regulation-types.html">19. 原核基因調控分類：正／負 vs. 持續／誘導／抑制</a>
+      <a href="lac-operon-vs-insulin-exocytosis.html">20. 按需供應的兩種速度：lac 操縱組 vs. 胰島素胞吐</a>
+      <a href="prokaryotic-eukaryotic-gene-regulation.html">26. 原核與真核的基因表現調控</a>
+    </div>
+  </div>
+</div>
+
+<div class="ro-drawer-backdrop" id="roTocDrawer" onclick="if(event.target===this)roCloseDrawer('roTocDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📑 本篇段落導覽</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roTocDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list" id="roTocList" onclick="roCloseDrawer('roTocDrawer')"></div>
+  </div>
+</div>
+
+<div class="ro-lightbox" id="roLightbox" onclick="this.classList.remove('open')">
+  <img id="roLightboxImg" alt="">
+</div>
+
+<main class="container">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="meta-line">
+      <span class="meta-pill">植物生理 × 課本跨版對照</span>
+      <span class="meta-pill-muted">6 部大學正典考證</span>
+      <span class="meta-pill-muted">中英原典對照</span>
+      <span class="meta-pill-muted">5 張原書解剖與機制圖</span>
+    </div>
+    <h1>離層形成機制：是纖維素分解，還是中膠層脫落？</h1>
+    <p class="subtitle">高中課本講植物落葉與落果時，有的寫「分解中膠層」、有的寫「纖維素酶分解細胞壁纖維素」，甚至有版本寫「離層細胞凋亡瓦解」——對照《Taiz 7e》、《Raven Biology of Plants 8e》與四套普通生物學正典，一次拆清離層分離層的真實生化與細胞機制。</p>
+  </div>
+
+  <!-- Section 1: TL;DR -->
+  <section id="sec-core">
+    <div class="tldr-card">
+      <div class="tldr-label">一句話核心結論與三大破題重點</div>
+      <div class="timeline">
+        <div class="timeline-step">
+          <div class="timeline-step-title"><span>①</span> 兩者皆有參與，絕非二選一：「拆開中膠層果膠」＋「弱化初生壁纖維素」</div>
+          <p>當生長素梯度下降、離層區對乙烯致敏後，分離層細胞同時分泌<strong>聚半乳糖醛酸酶（果膠酶）</strong>、<strong>β-1,4-葡聚糖酶（纖維素酶）</strong>、<strong>木葡聚糖內轉葡糖基酶／水解酶（XTH）</strong>與<strong>胞壁擴張蛋白（expansin）</strong>。降解黏合相鄰細胞的<strong>中膠層果膠</strong>是「細胞分家」的核心靶點，<strong>初生細胞壁的纖維素與半纖維素</strong>也會同步局部水解與鬆弛。</p>
+        </div>
+        <div class="timeline-step">
+          <div class="timeline-step-title"><span>②</span> 為什麼課本各寫一半？因為普生原典就各有側重</div>
+          <p>《Taiz 7e》與《Raven 普植 8e》完整寫出兩者並存；《Solomon 11e》與《Raven 普生 13e》側重「溶解中膠層果膠」；《Campbell 13e》則寫「消化纖維素和細胞壁其他成分的酵素」，成為多數高中課文正文只寫纖維素酶的藍本（連三民版也在同一章裡，果實寫中膠層、葉片寫纖維素）。</p>
+        </div>
+        <div class="timeline-step">
+          <div class="timeline-step-title"><span>③</span> 隱藏迷思抓包｜離層是活細胞執行的「細胞分離」，不是細胞凋亡或瓦解死亡</div>
+          <p>部分高中教材把離層寫成「細胞逐漸凋亡」或「瓦解死亡」，並無原文書支持。實際上，脫落後植株側的<strong>殘留細胞（residuum cells）</strong>活著直接<strong>轉分化成表皮細胞並長出角質層</strong>，器官側的<strong>脫離細胞（secession cells）</strong>築起<strong>木質素蜂窩支架</strong>防酵素亂擴散，且脫落前活細胞甚至會吸水膨大拉斷僅存維管束。</p>
+        </div>
+      </div>
+    </div>
+
+    <h2><span class="sec-num">01</span> 四類酵素聯手「拆膠＋鬆壁」的分子機制</h2>
+
+    <p>離層區（abscission zone）早在葉片、花朵或果實發育早期就已預先分化完成。葉片年輕時持續輸出<strong>生長素（auxin）</strong>，使離層區對<strong>乙烯（ethylene）</strong>保持不敏感；當葉片衰老、生長素梯度下降或逆轉時，離層區隨即對乙烯致敏，並由分離層活細胞主動分泌四類細胞壁水解與重塑蛋白（《Taiz 7e》Ch23）：</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>酵素／蛋白質</th>
+          <th>主要受質與部位</th>
+          <th>在離層脫落中的角色</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>聚半乳糖醛酸酶（Polygalacturonase, PG／果膠酶）</strong></td>
+          <td><strong>中膠層（middle lamella）</strong>與初生壁中的<strong>果膠（pectin）</strong></td>
+          <td><strong>細胞分離的頭號主角</strong>——溶掉黏合相鄰兩個初生細胞壁的「水泥層」，讓相鄰細胞彼此脫膠分開。</td>
+        </tr>
+        <tr>
+          <td><strong>β-1,4-葡聚糖酶（Cellulase／纖維素酶）</strong></td>
+          <td><strong>初生細胞壁</strong>中的<strong>纖維素</strong></td>
+          <td><strong>局部水解纖維素骨架</strong>——使分離層細胞壁變薄、機械強度下降。</td>
+        </tr>
+        <tr>
+          <td><strong>木葡聚糖內轉葡糖基酶／水解酶（XTH）</strong></td>
+          <td>初生細胞壁中的<strong>半纖維素（木葡聚糖）</strong></td>
+          <td>切斷與重塑連結纖維素微纖絲的半纖維素交聯網。</td>
+        </tr>
+        <tr>
+          <td><strong>胞壁擴張蛋白（Expansin）</strong></td>
+          <td>纖維素與半纖維素之間的氫鍵</td>
+          <td>鬆弛細胞壁結構，打開空間讓水解酵素順利進入作用。</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Taiz7e_Fig23-21_auxin_ethylene_abscission.png" alt="Taiz 7e 圖 23.21：葉片脫落過程中生長素與乙烯角色的四階段示意圖">
+      </div>
+      <div class="figure-caption">
+        <strong>《Taiz 7e》Ch23 圖 23.21｜葉片脫落四階段中生長素與乙烯的角色</strong><br>
+        關鍵不是單一激素的絕對量，而是「生長素下降 → 離層區對乙烯致敏 → 分泌 β-1,4-葡聚糖酶、聚半乳糖醛酸酶、XTH 與擴張蛋白降解中膠層與弱化壁」的比例翻轉。注意：主導葉片離層的是乙烯與生長素，不是離層酸（ABA）。
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Living Cell Separation vs Lysis -->
+  <section id="sec-living">
+    <h2><span class="sec-num">02</span> 解剖構造與隱藏迷思：是「活細胞分離」，不是「細胞死亡瓦解」</h2>
+
+    <p>離層區（abscission zone）在木本被子植物中可明顯分為兩層：靠脫落器官一側的<strong>分離層（separation layer／離層）</strong>由小型薄壁細胞構成、少纖維；靠植株一側則在脫落前預先形成高度木栓化的<strong>保護層（protective layer）</strong>，脫落後形成封口防感染的<strong>葉痕（leaf scar）</strong>。</p>
+
+    <p>更重要的是，分離層發生的是精密受控的<strong>細胞分離（cell separation）</strong>，而不是某些高中課本誤寫的「細胞凋亡」或「瓦解死亡」：</p>
+    <ul>
+      <li><strong>植株側的殘留細胞（residuum cells）活著轉分化</strong>：器官脫落後，留在植株表面的殘留細胞直接轉分化為表皮細胞並合成新的<strong>角質層</strong>，立刻保護裸露傷口（《Taiz 7e》Ch23）。</li>
+      <li><strong>器官側的脫離細胞（secession cells）先築起「木質素蜂窩支架」</strong>：為了避免分泌出去的細胞壁水解酵素亂擴散、把不該斷開的地方也溶壞，脫離細胞會構築木質素蜂窩狀結構，像圍欄一樣把酵素精準鎖在狹窄的分離帶內（《Taiz 7e》圖 23.19）。</li>
+      <li><strong>靠活細胞膨壓拉斷最後維管束</strong>：當細胞壁與中膠層都已軟化、葉片只剩少數維管束連著莖時，分離層內的薄壁活細胞會<strong>吸水膨大（enlargement）</strong>，搭配葉重與風力把最後的維管束拉斷（《Raven 普植 8e》Ch25）。</li>
+    </ul>
+
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Taiz7e_Fig23-19_abscission_zone_cells.png" alt="Taiz 7e 圖 23.19：銀杏離層區光學顯微圖與阿拉伯芥木質化脫離細胞、角質化殘留細胞電顯圖">
+      </div>
+      <div class="figure-caption">
+        <strong>《Taiz 7e》Ch23 圖 23.19｜離層區解剖構造、木質化脫離細胞與角質化殘留細胞</strong><br>
+        （A–C）銀杏葉柄離層區與分離層細胞分離示意；（D–E）阿拉伯芥花托掃描式電顯圖顯示：分離面兩側細胞都保持完整活態——粉紅色的脫離細胞形成木質素蜂窩架限制酵素擴散，紅色的殘留細胞則角質化形成保護表皮（改繪自 Lee et al., 2018, <em>Cell</em>）。
+      </div>
+    </div>
+
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/RavenPlants8e_Fig25-35_maple_abscission_zone.png" alt="Raven Biology of Plants 8e 圖 25.35：楓屬葉柄基部離區縱切面">
+      </div>
+      <div class="figure-caption">
+        <strong>《Raven Biology of Plants 8e》Ch25 圖 25.35｜楓屬（<em>Acer</em>）葉柄基部的離區縱切面</strong><br>
+        清楚區分靠葉柄側的分離層（separation layer）與靠莖側木栓化的保護層（protective layer）。正文明確寫道：「細胞壁的變化可能包括中膠層變弱，以及纖維素細胞壁本身水解。」
+      </div>
+    </div>
+
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Campbell13e_Fig39-14_maple_leaf_abscission.jpg" alt="Campbell 13e 圖 39.14：槭葉葉柄基部離層與保護層光學顯微縱切">
+      </div>
+      <div class="figure-caption">
+        <strong>《Campbell 13e》Ch39 圖 39.14｜槭葉的脫落（LM 縱切面）</strong><br>
+        展示離層（Abscission layer）與保護層（Protective layer）的相對位置。《Campbell》內文強調酵素消化「纖維素和細胞壁其他成分」，成為臺灣多數高中課文正文只提纖維素酶的來源。
+      </div>
+    </div>
+
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Raven13e_Fig39-15_leaf_abscission.png" alt="Raven 13e 圖 39.15：葉片脫落示意與離層區組織圖">
+      </div>
+      <div class="figure-caption">
+        <strong>《Raven 13e》Ch39 圖 39.15｜葉片脫落示意與離層區保護層／分離層</strong><br>
+        與《Campbell》偏重纖維素不同，《Raven 普生 13e》與《Solomon 11e》皆直接點名「酵素分解分離層細胞中膠層的果膠」。
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Cross-Textbook Comparison -->
+  <section id="sec-compare">
+    <h2><span class="sec-num">03</span> 原文書 6 套 × 臺灣高中 5 版寫法總對照</h2>
+
+    <p>把大學原文書與臺灣現行選修生物Ⅱ五家版本攤開比對，立刻就能看懂「為什麼有時看到中膠層、有時看到纖維素酶」：</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>教材來源</th>
+          <th>描述的分解對象與酵素</th>
+          <th>備註與易混點</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Taiz 7e</strong>（Ch23）<br><strong>Raven 普植 8e</strong>（Ch25）</td>
+          <td><strong>兩者皆有</strong>：聚半乳糖醛酸酶（果膠酶）＋ β-1,4-葡聚糖酶（纖維素酶）＋ XTH ＋ 擴張蛋白，降解<strong>中膠層</strong>並水解<strong>纖維素細胞壁</strong></td>
+          <td>最完整的植物學標準答案，並明載活細胞分離、木質素蜂窩架與角質化保護。</td>
+        </tr>
+        <tr>
+          <td><strong>Solomon 11e</strong>（Ch34）<br><strong>Raven 普生 13e</strong>（Ch39）</td>
+          <td><strong>側重中膠層／果膠</strong>：「溶解離層區的中膠層（黏合初生壁的水泥）」、「分解中膠層的果膠」</td>
+          <td>突出讓相鄰細胞分家的核心界面。</td>
+        </tr>
+        <tr>
+          <td><strong>Campbell 13e</strong>（Ch39）</td>
+          <td><strong>側重纖維素</strong>：「產生消化纖維素和細胞壁其他成分的酵素」</td>
+          <td>未點名中膠層；為臺灣高中課文正文的主要藍本。</td>
+        </tr>
+        <tr>
+          <td><strong>三民</strong>（113 選修生物Ⅱ Ch4）</td>
+          <td><strong>同章前後各寫一半</strong>：果實脫落寫「分解果柄基部的<strong>中膠層</strong>」；葉片老化寫「<strong>細胞壁纖維素</strong>被切斷」</td>
+          <td>實為同一過程的不同側寫，非果實與葉片機制不同。</td>
+        </tr>
+        <tr>
+          <td><strong>全華、龍騰</strong>（選修生物Ⅱ）</td>
+          <td>正文寫「纖維素酶／纖維素等成分」；圖說或教師手冊皆補齊「<strong>分解細胞壁及中膠層（果膠酶＋纖維素酶）</strong>」</td>
+          <td>兩版皆正確提及保護層（木栓層／蠟質物）且未誤稱細胞死亡。</td>
+        </tr>
+        <tr>
+          <td><strong>泰宇</strong>（選修生物Ⅱ Ch4）</td>
+          <td>正文寫「纖維素等成分」；補充說明補齊「<strong>水解纖維素和中膠層的果膠</strong>」與木栓質</td>
+          <td><strong>瑕疵</strong>：正文誤寫使相接處「細胞逐漸<strong>凋亡</strong>，形成離層」。</td>
+        </tr>
+        <tr>
+          <td><strong>翰林</strong>（選修生物Ⅱ Ch5）</td>
+          <td>泛稱「細胞壁分解酵素使細胞壁逐漸鬆散」（未點名中膠層或纖維素酶）</td>
+          <td><strong>瑕疵</strong>：補充說明誤寫「離層細胞發生<strong>瓦解死亡</strong>」。</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 4: Original Textbook Quotes -->
+  <section id="sec-sources">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+      <h2 style="margin:0;"><span class="sec-num">04</span> 經典教科書原始文獻考證（中英對照）</h2>
+      <button id="toggleEnBtn" class="ro-theme-btn" type="button" onclick="toggleEnglish()">精簡：隱藏英文原文</button>
+    </div>
+
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">Taiz et al., Plant Physiology and Development (7th ed.)</span>
+        <span class="source-ch">Ch23 植物衰老與發育性細胞死亡</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">During abscission, the middle lamella binding the cell walls of the two neighboring cell types in the abscission zone is degraded. The dissolution of the walls between the cells of the separation layer subsequently results in the organ being shed from the plant.</div>
+        <div class="quote-tw">脫落作用期間，離層區內結合兩種相鄰細胞細胞壁的<strong>中膠層會被降解</strong>。分離層各細胞之間細胞壁的溶解，隨後導致器官自植株脫落。</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">Once sensitized, cells of the abscission zone respond to low concentrations of endogenous ethylene by synthesizing and secreting cell wall–degrading enzymes and cell wall–remodeling proteins, including β-1,4-glucanase (cellulase), polygalacturonase, xyloglucan endotransglucosylase/hydrolase, and expansin, resulting in degradation of the middle lamella. ... Clean abscission is aided by a honeycomb structure of lignin that is formed by the secession cells in the abscising organ and that acts as a brace that isolates abscising cells and restricts diffusion of the wall-degrading enzymes and expansin proteins they secrete.</div>
+        <div class="quote-tw">一旦被致敏，離層區的細胞便對低濃度的內源乙烯做出反應，合成並分泌降解與重塑細胞壁的蛋白質，包括 <strong>β-1,4-葡聚糖酶（纖維素酶）、聚半乳糖醛酸酶、木葡聚糖內轉葡糖基酶／水解酶，以及胞壁擴張蛋白</strong>，導致中膠層被降解。……脫落器官中脫離細胞形成的<strong>木質素蜂窩狀構造</strong>有如支撐架，限制所分泌之壁降解酵素與胞壁擴張蛋白的擴散。</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">After the completion of floral organ abscission, the residuum cells in the receptacle transdifferentiate (i.e., convert directly from one cell type to another) into epidermal cells that form a cuticle, a defining feature of epidermis.</div>
+        <div class="quote-tw">花器官脫落完成後，花托中的<strong>殘留細胞會轉分化成表皮細胞，形成角質層</strong>，保護裸露的表面免於感染或其他傷害。</div>
+      </div>
+    </div>
+
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">Raven Biology of Plants (8th ed.)</span>
+        <span class="source-ch">Ch25 莖葉系初級構造與發育</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">Enzymes then break down the cell walls in the separation layer. The cell wall changes may include weakening of the middle lamella and hydrolysis of the cellulosic walls themselves. ... Beneath the separation layer, a protective layer composed of heavily suberized cells is formed, further isolating the leaf from the main body of the plant before the leaf drops. ... Eventually, the leaf is held to the plant by only a few strands of vascular tissue, which may be broken by the enlargement of parenchyma cells in the separation layer.</div>
+        <div class="quote-tw">接著，酵素會分解分離層中的細胞壁。細胞壁的變化可能包括<strong>中膠層變弱，以及纖維素細胞壁本身水解</strong>。……在分離層下方會形成一層由高度木栓化細胞構成的<strong>保護層</strong>……最後，葉只靠少數幾束維管束組織與植株相連；<strong>分離層中的薄壁細胞增大時，可能使這些維管束組織斷裂</strong>。</div>
+      </div>
+    </div>
+
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">Campbell Biology (13th ed.)</span>
+        <span class="source-ch">Ch39 植物對內部與外部訊號的反應</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">A change in the ratio of ethylene to auxin controls abscission. An aging leaf produces less and less auxin, rendering the cells of the abscission layer more sensitive to ethylene. As the influence of ethylene on the abscission layer prevails, the cells produce enzymes that digest the cellulose and other components of cell walls.</div>
+        <div class="quote-tw"><strong>乙烯與生長素比值的改變控制著落葉</strong>：老化的葉片產生越來越少的生長素，使離層細胞對乙烯更加敏感。隨著乙烯對離層影響的加強，這些細胞產生<strong>消化纖維素和細胞壁其他成分的酵素</strong>。</div>
+      </div>
+    </div>
+
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">Solomon Biology (11th ed.) &amp; Raven Biology (13th ed.)</span>
+        <span class="source-ch">Solomon Ch34 · Raven Ch39</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">When the duration and intensity of light diminishes, resulting in lower temperatures as winter approaches, or when other environmental changes occur, enzymes break down the pectins in the middle lamellae of the separation cells. Wind and rain can then easily separate the leaf from the stem. (Raven 13e Ch39)</div>
+        <div class="quote-tw">酵素會<strong>分解分離層細胞中膠層的果膠</strong>。接著，風與雨便能輕易使葉片與莖分離（Raven 13e Ch39）。／酵素接著溶解離層區的<strong>中膠層（middle lamella，把相鄰細胞初級細胞壁黏在一起的「水泥」）</strong>，只剩少數木質部細胞（Solomon 11e Ch34，本機譯本採純中文排版）。</div>
+      </div>
+    </div>
+
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">Freeman Biological Science (8th ed.)</span>
+        <span class="source-ch">Ch37 植物的感覺系統、訊號與反應</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">Increased ethylene sensitivity activates enzymes that weaken the walls of cells in the abscission zone. At the same time, chlorophyll in the leaf is broken down, and nutrients are withdrawn and stored in parenchyma cells in the stem. Eventually the cell walls at the base of the petiole degrade enough that the leaf falls.</div>
+        <div class="quote-tw">增加的乙烯敏感性<strong>活化弱化離層帶細胞壁的酵素</strong>。同時，葉中的葉綠素被分解，養分被撤回並儲存在莖的薄壁細胞中。最終葉柄基部的細胞壁降解到足以使葉片掉落。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Teaching & Boundary -->
+  <section id="sec-teaching">
+    <h2><span class="sec-num">05</span> 教學切入點、命題陷阱與考證邊界</h2>
+
+    <div class="callout">
+      <div class="callout-title">給高中生的精準一句話講解</div>
+      <p style="margin-bottom:0;">離層脫落不是「只溶中膠層」或「只拆纖維素」，而是老葉的生長素下降、讓離層區對<strong>乙烯</strong>敏感後，活細胞同時吐出<strong>果膠酶</strong>去溶掉黏住相鄰細胞的<strong>中膠層果膠</strong>，並用<strong>纖維素酶與擴張蛋白</strong>去弱化<strong>初生細胞壁的纖維素</strong>。而且細胞並不是死掉爛掉——留在樹上的細胞活著直接長出角質層與木栓保護層封口，把傷口包紮好才放手讓葉子落下。</p>
+    </div>
+
+    <div class="callout callout-warn">
+      <div class="callout-title">三大高頻命題陷阱</div>
+      <ul style="margin-bottom:0;">
+        <li><strong>陷阱 1</strong>：「離層只分解細胞壁纖維素，不影響中膠層」（或反過來「只溶中膠層、不需纖維素酶」）→ <strong>皆偏頗</strong>。兩類酵素（果膠酶＋纖維素酶）與 XTH、擴張蛋白協同作用。</li>
+        <li><strong>陷阱 2</strong>：「離層處的細胞發生凋亡或瓦解死亡，導致葉片脫落」→ <strong>錯</strong>。分離層執行的是受控的活細胞分離（cell separation），保留側活細胞脫落後甚至會轉分化成表皮細胞。</li>
+        <li><strong>陷阱 3</strong>：「葉片脫落主要是由離層酸（ABA）誘導離層細胞分泌水解酵素」→ <strong>錯</strong>。離層酸的名稱屬歷史誤稱；真正驅動離層形成的是<strong>生長素梯度下降＋乙烯上升／致敏</strong>。</li>
+      </ul>
+    </div>
+
+    <div class="callout boundary">
+      <div class="callout-title">考證邊界說明（Vault 原典支持 vs. 查無邊界）</div>
+      <p><strong>Vault 原典直接支持</strong>：上述 6 部正典（《Taiz 7e》Ch23、《Raven Biology of Plants 8e》Ch25、《Campbell 13e》Ch39、《Solomon 11e》Ch34、《Raven 13e》Ch39、《Freeman 8e》Ch37）之原文、譯文與 5 張原書圖解，以及三民／全華／泰宇／翰林／龍騰高中選修生物Ⅱ文本比對，均已完成本機知識庫查核並建立 <code>^anchor</code>（概念問答庫筆記：<code>離層形成機制_中膠層果膠降解與纖維素水解之辨.md</code>）。</p>
+      <p style="margin-bottom:0;"><strong>查無資料邊界</strong>：全 Vault 原文書譯本中，無任何一本將離層機制寫成「分離層細胞破裂死亡或細胞凋亡」（grep 0 筆）；另《Taiz 7e》Ch23 離層節直接列出 β-1,4-葡聚糖酶、聚半乳糖醛酸酶、XTH 與胞壁擴張蛋白，未在該節展開果膠甲基酯酶（PME）與果膠裂解酶之離層細部角色（PME 僅見於 Ch02 中膠層黏合段落）。</p>
+    </div>
+  </section>
+
+  <footer>
+    400X 的日常切片 Bio-Wiki • 遵循臺灣教育部生物審定名詞規範 • 依據 Vault 6 部植物與普生正典及高中 5 版教材考證製作
+  </footer>
+
+</main>
+
+<!-- Reading Outpost Bottom Bar & Script -->
+<button class="ro-bottom-toc" type="button" onclick="roOpenDrawer('roTocDrawer')">📑 本篇段落導覽</button>
+<a class="ro-up-btn" href="#top" aria-label="回到頂部" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑</a>
+
+<script>
+  function roToggleTheme() {
+    var root = document.documentElement;
+    var current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    var next = current === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('biowiki-theme', next); } catch (e) {}
+    roUpdateThemeBtn();
+  }
+  function roUpdateThemeBtn() {
+    var btn = document.getElementById('roThemeBtn');
+    if (!btn) return;
+    var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    btn.innerHTML = isLight ? '🌙 深色' : '☀️ 亮色';
+    btn.setAttribute('aria-label', isLight ? '切換為深色閱讀模式' : '切換為亮色閱讀模式');
+  }
+  roUpdateThemeBtn();
+  function roOpenDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.add('open');
+  }
+  function roCloseDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.remove('open');
+  }
+  function openLightbox(src, alt) {
+    var lb = document.getElementById('roLightbox');
+    var img = document.getElementById('roLightboxImg');
+    if (lb && img) {
+      img.src = src;
+      img.alt = alt || '';
+      lb.classList.add('open');
+    }
+  }
+  function toggleEnglish() {
+    document.body.classList.toggle('hide-en');
+    var btn = document.getElementById('toggleEnBtn');
+    if (btn) {
+      btn.textContent = document.body.classList.contains('hide-en')
+        ? '完整：顯示英文原文'
+        : '精簡：隱藏英文原文';
+    }
+  }
+  (function initReadingOutpostShell() {
+    var tocList = document.getElementById('roTocList');
+    var headings = document.querySelectorAll('h2, .card-title');
+    if (tocList && headings.length) {
+      headings.forEach(function(h, idx) {
+        if (!h.id) h.id = 'ro-sec-' + (idx + 1);
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent.trim();
+        tocList.appendChild(a);
+      });
+    }
+    document.querySelectorAll('table').forEach(function(table) {
+      var headers = Array.from(table.querySelectorAll('thead th, tr:first-child th')).map(function(th) {
+        return th.innerText.trim().replace(/[\r\n\t ]+/g, ' ');
+      });
+      if (!headers.length) return;
+      table.classList.add('ro-resp-table');
+      table.querySelectorAll('tr').forEach(function(tr) {
+        if (tr.querySelector('th')) return;
+        Array.from(tr.children).forEach(function(td, idx) {
+          if (td.tagName === 'TD' && !td.getAttribute('data-label') && headers[idx]) {
+            td.setAttribute('data-label', headers[idx]);
+          }
+        });
+      });
+    });
+    document.querySelectorAll('main img, .container img').forEach(function(img) {
+      img.addEventListener('click', function() {
+        openLightbox(img.src, img.alt);
+      });
+    });
+  })();
+</script>
+<script src="site-nav.js"></script>
+</body>
+</html>

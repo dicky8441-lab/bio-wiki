@@ -259,6 +259,12 @@
       shortName: '植物生理',
       items: [
         {
+          href: 'abscission-middle-lamella-vs-cellulose.html',
+          title: '離層形成機制：是纖維素分解，還是中膠層脫落？',
+          tag: '跨版考證',
+          keywords: '離層 離層區 abscission zone 分離層 separation layer 保護層 protective layer 中膠層 middle lamella 果膠 pectin 纖維素 cellulose 纖維素酶 cellulase β-1,4-葡聚糖酶 聚半乳糖醛酸酶 polygalacturonase XTH 擴張蛋白 expansin 細胞分離 cell separation 殘留細胞 residuum 脫離細胞 secession 木質素蜂窩架 角質層 木栓質 乙烯 生長素 三民 全華 泰宇 翰林 龍騰 Taiz Raven Campbell Solomon Freeman'
+        },
+        {
           href: 'ethylene-photooxidation-triple-response.html',
           title: '乙烯避免幼苗光氧化損傷與三重反應：課文正確性考證與相伴蛋白之辨',
           tag: '課文考證',
