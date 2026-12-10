@@ -298,6 +298,12 @@
       shortName: '細胞與代謝',
       items: [
         {
+          href: 'endomembrane-secretory-protein-diagrams.html',
+          title: '內膜系統與分泌性蛋白修飾示意圖：原文書與高中課本對照',
+          tag: '示意圖對照',
+          keywords: '內膜系統 endomembrane system 分泌性蛋白 secretory protein 分泌路徑 secretory pathway 蛋白質修飾 醣基化 glycosylation N-醣基化 雙硫鍵 disulfide PDI 訊號胜肽 訊息肽 signal peptide SRP 粗糙內質網 高基氏體 運輸囊泡 分泌囊泡 胞吐 胰島素原 C胜肽 膜方向性 Campbell Solomon Freeman Alberts Becker Lodish Vander 三民 南一 龍騰 泰宇 翰林 全華 高中必修 選修生物一'
+        },
+        {
           href: 'krebs-cycle-atp-or-gtp.html',
           title: '克氏循環是產生 ATP 還是 GTP？（琥珀醯輔酶 A 合成酶同功酶與能量等價）',
           tag: '細胞呼吸',
