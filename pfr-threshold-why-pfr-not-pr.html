@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>為什麼用 Pfr / Ptotal 做臨界值，而不是 Pr？｜Bio-Wiki</title>
+<style>
+  :root {
+    --bg-primary: #181614;
+    --bg-pillbar: #24201c;
+    --bg-card: #211e1a;
+    --bg-quote: #26221e;
+    --bg-tag: #2d2823;
+    --text-primary: #f6f1ea;
+    --text-body: #ddd5ca;
+    --text-secondary: #bfb5a8;
+    --text-muted: #9a8e80;
+    --primary: #5bc0eb;
+    --primary-light: rgba(91, 192, 235, 0.12);
+    --primary-border: rgba(91, 192, 235, 0.32);
+    --accent: #f4c44e;
+    --accent-light: rgba(244, 196, 78, 0.12);
+    --border-color: rgba(246, 241, 234, 0.09);
+    --border-strong: rgba(246, 241, 234, 0.16);
+    --taupe-fab: rgba(104, 91, 78, 0.94);
+    --radius: 16px;
+    --radius-sm: 12px;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+  }
+
+  body {
+    font-family: "Noto Sans TC", "PingFang TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-body);
+    font-size: 18px;
+    line-height: 1.78;
+    padding: 0 0 96px 0;
+    -webkit-font-smoothing: antialiased;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Reading Outpost Signature Top Pill Header */
+  .ro-header-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 12px 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(180deg, var(--bg-primary) 70%, rgba(24, 22, 20, 0));
+  }
+
+  .ro-pillbar {
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+
+  .ro-brand-group {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+
+  .ro-menu-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #181614;
+    border: none;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .ro-menu-circle span {
+    display: block;
+    width: 16px;
+    height: 2.2px;
+    background: #181614;
+    border-radius: 2px;
+  }
+
+  .ro-brand-link {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    min-width: 0;
+  }
+
+  .ro-brand-zh {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-brand-en {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+
+  .ro-cta-pill {
+    appearance: none;
+    background: var(--accent);
+    color: #1c1814;
+    border: none;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  /* Main Reading Column */
+  .container, .wrap, main.container, main.wrap {
+    max-width: 700px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 22px 0;
+  }
+
+  /* Hero / Article Header */
+  header, .hero {
+    text-align: left !important;
+    margin-bottom: 32px;
+    padding: 4px 0 20px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .badge-bar, .meta-line {
+    display: flex;
+    justify-content: flex-start !important;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .badge, .meta-pill, .meta-pill-muted, .eyebrow, .tag {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--bg-tag);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+  }
+
+  .badge-primary, .meta-pill, .eyebrow {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: var(--primary-border);
+  }
+
+  h1 {
+    font-size: clamp(26px, 6.2vw, 34px);
+    line-height: 1.38;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.015em;
+    margin: 6px 0 14px;
+    text-align: left;
+  }
+
+  .subtitle, .lead, .meta {
+    font-size: 17px;
+    line-height: 1.68;
+    color: var(--text-muted);
+    margin: 0;
+    max-width: none;
+    text-align: left;
+  }
+
+  /* Unboxed Article Flow */
+  section, section.card, .card {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    margin-bottom: 42px;
+    scroll-margin-top: 84px;
+  }
+
+  h2, .card-title {
+    font-size: clamp(22px, 5.2vw, 27px);
+    line-height: 1.45;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 44px 0 18px;
+    padding: 0 0 10px 0;
+    border-bottom: 1px solid var(--border-color);
+    display: block;
+  }
+
+  h2::before {
+    display: none !important;
+  }
+
+  h2 .sec-num {
+    color: var(--accent);
+    margin-right: 6px;
+    font-weight: 800;
+  }
+
+  h3 {
+    font-size: 20px;
+    line-height: 1.5;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 30px 0 12px;
+  }
+
+  p {
+    font-size: 18px;
+    line-height: 1.78;
+    color: var(--text-body);
+    margin-bottom: 18px;
+  }
+
+  ul, ol {
+    margin: 0 0 22px 24px;
+    color: var(--text-body);
+  }
+
+  li {
+    font-size: 18px;
+    line-height: 1.75;
+    margin-bottom: 10px;
+    color: var(--text-body);
+  }
+
+  strong, b {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.88em;
+    background: var(--bg-tag);
+    padding: 2px 6px;
+    border-radius: 6px;
+    color: var(--primary);
+  }
+
+  main a:not(.ro-cta-pill):not(.ro-brand-link),
+  .container a:not(.ro-cta-pill):not(.ro-brand-link) {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  /* Soft Warm Sub-cards */
+  .tldr-card, .source-card, .callout, .callout-warn, .boundary {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: var(--radius) !important;
+    padding: 20px 20px !important;
+    margin: 20px 0 !important;
+    box-shadow: none !important;
+  }
+
+  .tldr-card, .callout-warn {
+    border-left: 4px solid var(--accent) !important;
+  }
+
+  .callout, .boundary {
+    border-left: 4px solid var(--primary) !important;
+  }
+
+  .tldr-label, .source-book, .callout-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent) !important;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .timeline-step {
+    padding-left: 4px;
+    border-bottom: 1px dashed var(--border-color);
+    padding-bottom: 12px;
+  }
+
+  .timeline-step:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .timeline-step-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .timeline-step-title span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #181614;
+    font-size: 14px;
+    font-weight: 800;
+    margin-right: 8px;
+  }
+
+  /* Bilingual Textbook Quote Blocks */
+  .source-header {
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .source-loc {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  .quote-block {
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed var(--border-color);
+  }
+
+  .quote-block:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .quote-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .quote-en {
+    background: var(--bg-quote);
+    border-left: 3px solid var(--primary);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 15px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin: 10px 0 12px;
+    word-break: break-word;
+  }
+
+  body.hide-en .quote-en {
+    display: none;
+  }
+
+  .quote-tw {
+    font-size: 17.5px;
+    line-height: 1.78;
+    color: var(--text-body);
+  }
+
+  .quote-tw strong {
+    color: var(--accent);
+    background: rgba(244, 196, 78, 0.10);
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+
+  .toggle-en-btn {
+    appearance: none;
+    background: var(--bg-tag);
+    color: var(--accent);
+    border: 1px solid rgba(244, 196, 78, 0.35);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+
+  /* Figures & Images */
+  .figure-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 24px 0;
+  }
+
+  .figure-img-wrap, .figure-body {
+    padding: 14px;
+  }
+
+  .figure-img-wrap {
+    background: #f8fafc;
+    cursor: zoom-in;
+  }
+
+  main img, .container img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    background: #ffffff;
+    padding: 8px;
+    margin: 0 auto;
+    cursor: zoom-in;
+  }
+
+  .zoom-hint {
+    display: block;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    padding: 6px 4px 0;
+  }
+
+  .figure-title {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    padding: 6px 4px 4px;
+  }
+
+  .figure-caption {
+    font-size: 15px;
+    line-height: 1.68;
+    color: var(--text-secondary);
+    padding: 6px 4px 10px;
+    margin-bottom: 0;
+  }
+
+  .figure-caption-en {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    font-style: italic;
+    padding: 0 4px 6px;
+    margin-bottom: 0;
+  }
+
+  /* Layer List */
+  .layer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 16px 0 24px;
+  }
+
+  .layer-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    font-size: 17px;
+  }
+
+  .layer-badge {
+    font-size: 13px;
+    font-weight: 700;
+    color: #181614;
+    background: var(--accent);
+    padding: 2px 9px;
+    border-radius: 6px;
+    white-space: nowrap;
+    margin-top: 3px;
+  }
+
+  /* Responsive Tables -> Stacked Mobile Cards (< 680px) */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0 24px;
+    font-size: 16px;
+  }
+
+  th, td {
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+    vertical-align: top;
+    color: var(--text-body);
+  }
+
+  th {
+    background: var(--bg-pillbar);
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  @media (max-width: 680px) {
+    table.ro-resp-table,
+    table.ro-resp-table thead,
+    table.ro-resp-table tbody,
+    table.ro-resp-table th,
+    table.ro-resp-table td,
+    table.ro-resp-table tr {
+      display: block;
+      width: 100%;
+    }
+
+    table.ro-resp-table thead {
+      display: none;
+    }
+
+    table.ro-resp-table tr {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    table.ro-resp-table td {
+      border: none;
+      border-bottom: 1px dashed var(--border-color);
+      padding: 8px 0;
+      text-align: left !important;
+    }
+
+    table.ro-resp-table td:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    table.ro-resp-table td:first-child {
+      padding-top: 0;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    table.ro-resp-table td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+  }
+
+  /* Bottom TOC Pill & Up Button */
+  .ro-bottom-toc {
+    position: fixed;
+    left: 16px;
+    bottom: 20px;
+    z-index: 95;
+    background: var(--taupe-fab);
+    color: var(--text-primary);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 9px 15px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    max-width: calc(100vw - 88px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-up-btn {
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    z-index: 95;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--taupe-fab);
+    color: var(--text-primary);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    text-decoration: none !important;
+  }
+
+  /* Drawers & Lightbox */
+  .ro-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 200;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .ro-drawer-backdrop.open {
+    display: flex;
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-backdrop {
+      align-items: center;
+      padding: 24px;
+    }
+  }
+
+  .ro-drawer-panel {
+    width: 100%;
+    max-width: 500px;
+    max-height: 78vh;
+    overflow-y: auto;
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-strong);
+    border-radius: 20px 20px 0 0;
+    padding: 18px 18px 28px;
+    box-shadow: var(--shadow);
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-panel {
+      border-radius: 18px;
+    }
+  }
+
+  .ro-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .ro-drawer-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .ro-drawer-close {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+
+  .ro-drawer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ro-drawer-list a {
+    display: block;
+    text-decoration: none !important;
+    color: var(--text-body) !important;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .ro-drawer-list a.active {
+    color: #181614 !important;
+    background: var(--accent);
+    border-color: var(--accent);
+    font-weight: 800;
+  }
+
+  .ro-lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 300;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    cursor: zoom-out;
+  }
+
+  .ro-lightbox.open {
+    display: flex;
+  }
+
+  .ro-lightbox img {
+    max-width: 100%;
+    max-height: 92vh;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 8px;
+  }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+
+  html[data-theme="light"] {
+    --bg-primary: #fbf8f4;
+    --bg-pillbar: #f0ece3;
+    --bg-card: #ffffff;
+    --bg-quote: #f6f2ea;
+    --bg-tag: #eee8dd;
+    --text-primary: #2f2820;
+    --text-body: #4a3f35;
+    --text-secondary: #5e5043;
+    --text-muted: #756656;
+    --primary: #1b9dce;
+    --primary-light: rgba(27, 157, 206, 0.12);
+    --primary-border: rgba(27, 157, 206, 0.35);
+    --accent: #b86b11;
+    --accent-light: rgba(244, 196, 78, 0.22);
+    --border-color: rgba(74, 63, 53, 0.12);
+    --border-strong: rgba(74, 63, 53, 0.22);
+    --taupe-fab: rgba(105, 90, 74, 0.94);
+    --shadow: 0 4px 18px rgba(47, 40, 32, 0.08);
+    color-scheme: light;
+  }
+
+  html[data-theme="light"] .ro-header-wrap {
+    background: linear-gradient(180deg, #fbf8f4 70%, rgba(251, 248, 244, 0));
+  }
+
+  html[data-theme="light"] .ro-menu-circle {
+    background: #67c3eb;
+    color: #1f1a15;
+  }
+
+  html[data-theme="light"] .ro-cta-pill {
+    background: #f6c84c;
+    color: #2f2820;
+  }
+
+  html[data-theme="light"] .ro-bottom-toc,
+  html[data-theme="light"] .ro-up-btn {
+    color: #ffffff;
+  }
+
+  html[data-theme="light"] .ro-drawer-list a.active {
+    background: #f6c84c;
+    border-color: #e0b034;
+    color: #2f2820 !important;
+  }
+
+  html[data-theme="light"] .quote-tw strong {
+    color: #8c4d06;
+    background: rgba(246, 200, 76, 0.28);
+  }
+
+  .ro-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .ro-theme-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    transition: transform 0.15s ease;
+  }
+
+  .ro-theme-btn:active {
+    transform: scale(0.96);
+  }
+</style>
+<script>
+  (function() {
+    try {
+      var saved = localStorage.getItem('biowiki-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<!-- Reading Outpost Dark Style Shell -->
+<div class="ro-header-wrap">
+  <div class="ro-pillbar">
+    <div class="ro-brand-group">
+      <button class="ro-menu-circle" type="button" aria-label="開啟專題選單" onclick="roOpenDrawer('roSiteDrawer')">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="ro-brand-link" href="index.html">
+        <span class="ro-brand-zh">400X 的日常切片</span>
+        <span class="ro-brand-en">BIO-WIKI EVIDENCE</span>
+      </a>
+    </div>
+    <div class="ro-top-actions">
+      <button class="ro-theme-btn" id="roThemeBtn" type="button" onclick="roToggleTheme()">☀️ 亮色</button>
+      <button class="ro-cta-pill" type="button" onclick="roOpenDrawer('roSiteDrawer')">專題目錄</button>
+    </div>
+  </div>
+</div>
+
+<div class="ro-drawer-backdrop" id="roSiteDrawer" onclick="if(event.target===this)roCloseDrawer('roSiteDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📚 Bio-Wiki 全站專題</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roSiteDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list">
+            <a href="index.html">🏠 首頁：主題分類總覽</a>
+      <a href="chromatin.html">1. 染色質與染色體本質</a>
+      <a href="wheat-polygenic.html">2. 小麥多基因累加模型 (Campbell 14e)</a>
+      <a href="spermatogonia-hole.html">3. 精原細胞與生精歷程 (跨正典考證)</a>
+      <a href="griffith-transformation.html">4. Griffith 轉形作用</a>
+      <a href="promoter-tata-box.html">5. 啟動子、TATA 匣與甲基化</a>
+      <a href="sickle-cell-dominance.html">6. 鐮刀型貧血顯隱性層次分析</a>
+      <a href="endosymbiosis.html">7. 內共生假說與演化序列</a>
+      <a href="lactose-intolerance-lac-operon.html">8. 乳糖不耐症與大腸桿菌 lac 操縱組</a>
+      <a href="operon-inference-pierce.html">9. Pierce 操縱組推論過程</a>
+      <a href="gene-allele-dna-chromosome.html">10. 遺傳因子、基因、等位基因與染色體</a>
+      <a href="oogenesis-interphase-dyad.html">11. 初級卵母細胞、間期與二分體</a>
+      <a href="xy-synapsis-crossing-over.html">12. 人類 XY 染色體聯會、互換與四分體判定</a>
+      <a href="chromosome-breakage-cri-du-chat.html">13. 染色體斷裂成因與貓叫症（5p 缺失）</a>
+      <a href="operator-transcription-translation.html">14. 操作子會不會被轉錄與轉譯？（基因 vs. 子）</a>
+      <a href="lac-operon-sugar-sensing.html">15. 大腸桿菌如何感測葡萄糖與乳糖？</a>
+      <a href="why-eukaryotes-lack-operons.html">16. 為什麼原核有操縱組，真核卻幾乎沒有？</a>
+      <a href="plant-photoreceptor-photoperiodism.html">17. 沒有感官如何感知世界？（細菌乳糖 vs. 植物光週期）</a>
+      <a href="genbio-8books-lac-detection.html">18. 普生 8 套課本怎麼講大腸桿菌偵測乳糖？</a>
+      <a href="prokaryote-gene-regulation-types.html">19. 原核基因調控分類：正／負 vs. 持續／誘導／抑制</a>
+      <a href="lac-operon-vs-insulin-exocytosis.html">20. 按需供應的兩種速度：lac 操縱組 vs. 胰島素胞吐</a>
+      <a href="prokaryotic-eukaryotic-gene-regulation.html">26. 原核與真核的基因表現調控</a>
+    </div>
+  </div>
+</div>
+
+<div class="ro-drawer-backdrop" id="roTocDrawer" onclick="if(event.target===this)roCloseDrawer('roTocDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📑 本篇段落導覽</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roTocDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list" id="roTocList" onclick="roCloseDrawer('roTocDrawer')"></div>
+  </div>
+</div>
+
+<div class="ro-lightbox" id="roLightbox" onclick="this.classList.remove('open')">
+  <img id="roLightboxImg" alt="">
+</div>
+
+<main class="container">
+<!-- Hero -->
+  <div class="hero">
+    <div class="meta-line">
+      <span class="meta-tag">🌻 植物構造與生理調控</span>
+      <span class="meta-tag">📐 課本圖解與判準邏輯</span>
+      <span class="meta-tag">3 部正典＋南一圖 3-47＋教甄題</span>
+    </div>
+    <h1>為什麼用 Pfr / Ptotal 做臨界值，而不是 Pr？（南一版圖 3-47 與活化分子判準）</h1>
+    <p class="subtitle">南一版選修生物圖 3-47 用 <code>Pfr / Ptotal &gt; 臨界值</code> 與 <code>&lt; 臨界值</code> 判斷開花與種子萌發。這個「臨界值」到底代表什麼？既然數學上 <code>Pr / Ptotal ＝ 1 − Pfr / Ptotal</code> 互補，為什麼植物生理學一律用 Pfr 而不是 Pr 當判準？</p>
+  </div>
+
+  <!-- TL;DR -->
+  <section id="sec-tldr">
+    <div class="tldr-card">
+      <div class="tldr-title">⚡ 一句話核心結論</div>
+      <p><strong>南一版圖 3-47 中的「臨界值」，是指觸發或抑制該物種特定光敏素反應所需的活性光敏素比例（光平衡值 φ ＝ Pfr / Ptotal）門檻；之所以用 Pfr 而不用 Pr，是因為唯有 Pfr 是能暴露核定位訊號、移入細胞核並專一結合下游轉錄因子（如 PIF 家族）的生理活化形態，且定量實驗證明生理反應強度與 Pfr 生成量（而非 Pr 消失量）呈明確對應。</strong></p>
+      <div class="timeline">
+        <div class="timeline-step">
+          <div class="timeline-step-title"><span>①</span> 算式拆解｜Pfr / Ptotal 就是植物生理學的「光平衡值（φ）」</div>
+          <p><code>Ptotal ＝ Pr ＋ Pfr</code>。因 Pr 與 Pfr 吸收光譜重疊，飽和紅光下 <code>Pfr / Ptotal</code> 約為 <strong>0.80–0.88</strong>，遠紅光下約為 <strong>0.02–0.03</strong>。「臨界值」並非全植物單一固定數字，而是依物種與反應而異的門檻比例。</p>
+        </div>
+        <div class="timeline-step">
+          <div class="timeline-step-title"><span>②</span> 分子與定量鐵證｜只有 Pfr 會進核工作，且 0.01% Pfr 就能觸發極低光量反應</div>
+          <p>Pr 留在細胞質無活性；只有 <strong>Pfr</strong> 能進核與 <strong>PIF</strong> 結合並解除抑制。極低光量反應（VLFR）僅需將 <strong>0.01%</strong> 光敏素轉成 Pfr 就能啟動——此時 Pr 從 100% 變 99.99% 幾乎沒動，直接證明起作用的是 Pfr 出現，而非 Pr 減少。</p>
+        </div>
+        <div class="timeline-step">
+          <div class="timeline-step-title"><span>③</span> 教學提醒｜Pfr 臨界值屬高中簡化模型，並順帶勘誤南一圖面「遠紅外光」印製瑕疵</div>
+          <p>現代光週期開花計時靠內建 <strong>24 小時近日時鐘＋外部一致性模型（CO → FT）</strong>，非單靠 Pfr 暗回復倒數；另外南一圖 3-47 把 730 nm 標成「遠紅外光（730 nm）」，正確應為<strong>遠紅光（far-red light）</strong>。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Nanyi_Fig3-47_phytochrome_pfr_ptotal_threshold.jpg" alt="南一版高中生物課本圖 3-47：紅光與遠紅光對於光敏素活性以及植物開花的影響">
+      </div>
+      <div class="figure-caption">
+        <strong>南一版課本圖 3-47｜以 <code>Pfr / Ptotal</code> 與「臨界值」判讀開花與種子萌發</strong><br>
+        圖示整合了高中簡化模型：黑夜短於臨界夜長時 <code>Pfr / Ptotal &gt; 臨界值</code>（長日照植物開花、短日照植物不開花、需光種子萌發）；黑夜長於臨界夜長時 <code>Pfr / Ptotal &lt; 臨界值</code>（短日照植物開花）。注意圖中箭頭將 730 nm 誤標為「遠紅外光」，下方圖說則正確寫作「遠紅光」；另黑暗箭頭寫「緩慢轉變」，未提酵素分解。
+      </div>
+    </div>
+
+    <h2><span class="sec-num">01</span> 為什麼用 Pfr（而非 Pr）做臨界值？四大核心理由</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>比較層面</th>
+          <th>以 Pfr（或 Pfr / Ptotal）作為判準</th>
+          <th>若改用 Pr（或 Pr 絕對量）的問題</th>
+          <th>主要依據</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>① 分子功能與胞內定位</strong></td>
+          <td><strong>Pfr 是唯一生理活化形態</strong>：吸收紅光變形 → 暴露核定位訊號（NLS）→ 移入細胞核 → 專一結合核內 <strong>PIF</strong> 等轉錄因子改寫基因表現</td>
+          <td><strong>Pr 是無活性待機形態</strong>：留在細胞質不具轉錄調控功能；短日照植物長夜開花是「Pfr 抑制解除」，不是「Pr 主動催花」</td>
+          <td>《Taiz 7e》Ch16、《Hopkins 4e》Ch22</td>
+        </tr>
+        <tr>
+          <td><strong>② 定量實驗證據</strong></td>
+          <td>生理反應強度與光生成的 <strong>Pfr 量</strong>有明確定量關係；極低光量反應（VLFR）僅需 <strong>0.01% Pfr</strong> 即可引發</td>
+          <td>生理反應與 <strong>Pr 消失量</strong>沒有定量關係；0.01% 轉換時 Pr 從 100% 變 99.99% 幾乎無法區分</td>
+          <td>《Taiz 7e》Ch16、《Hopkins 4e》Ch22</td>
+        </tr>
+        <tr>
+          <td><strong>③ 總量動態變動</strong></td>
+          <td>以比值 <strong>Pfr / Ptotal（φ）</strong>呈現，直接對應環境紅光／遠紅光比值，不受總光敏素量起伏干擾</td>
+          <td>光敏素一邊以 Pr 合成、一邊以 Pfr（特別是 phyA）降解，暗生幼苗與綠葉的 <strong>Pr 絕對量</strong>相差懸殊，無法作統一判準</td>
+          <td>《Hopkins 4e》Ch22、115 花蓮女中多選 5</td>
+        </tr>
+        <tr>
+          <td><strong>④ 科學因果主語</strong></td>
+          <td>以直接執行訊號的<strong>活性效應分子</strong>為主語（如同動作電位達閾值、激素濃度達門檻），因果方向精準</td>
+          <td>雖數學上 <code>Pr / Ptotal ＝ 1 − Pfr / Ptotal</code> 可互換寫法，但改用 Pr 為主語極易讓學生誤以為「Pr 促進短日照植物開花」</td>
+          <td>科學表述慣例與教學辨析</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Hopkins4e_Fig22-1_pr_pfr_absorption_spectra.png" alt="Hopkins 4e 圖 22.1：Pr 與 Pfr 吸收光譜重疊示意圖">
+      </div>
+      <div class="figure-caption">
+        <strong>《Hopkins 植物生理學 4e》Ch22 圖 22.1｜Pr 與 Pfr 吸收光譜重疊決定光平衡值 φ ＝ Pfr / Ptot</strong><br>
+        因 Pr 與 Pfr 在紅光與遠紅光區皆有部分重疊吸收，任何光源下都會建立動態光平衡比例 φ ＝ Pfr / Ptot（飽和 660 nm 紅光約 0.80；720–730 nm 遠紅光約 0.03）。多數光敏素生理反應即取決於系統中的 Pfr 比例 φ。
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Molecular Evidence -->
+  <section id="sec-molecular">
+    <h2><span class="sec-num">02</span> 分子機制圖解：為何細胞只「讀得懂」Pfr？</h2>
+
+    <p>如果學生追問「為什麼不能說是 Pr 去抑制長日照植物、促進短日照植物？」，直接看光敏素在細胞內的定位與交互對象就能一次說服：</p>
+    <ul>
+      <li><strong>暗中待機（Pr）</strong>：細胞質內的光敏素呈 Pr 型，核定位訊號被遮蔽，無法進核；此時細胞核內的 <strong>PIF（光敏素交互作用因子）</strong>持續壓住光形態發生基因、啟動暗中黃化基因。</li>
+      <li><strong>紅光開機（Pfr）</strong>：呈色基團吸收 660 nm 紅光發生順反異構化，帶動蛋白質變形為 <strong>Pfr 型</strong>並暴露入核訊號，隨即進入細胞核。</li>
+      <li><strong>專一結合 PIF 解除煞車</strong>：至少五種 PIF／PIL 成員會<strong>選擇性地只與活化態 Pfr 結合</strong>（不結合 Pr）；Pfr 招募並促成 PIF 經磷酸化與 26S 蛋白酶體降解，進而大規模改寫下游基因表現（《Taiz 7e》Ch16、《Hopkins 4e》Ch22）。</li>
+    </ul>
+
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Taiz7e_Fig16-13_pfr_pif_nuclear_signaling.png" alt="Taiz 7e 圖 16.13：Pfr 進入細胞核促進 PIF 降解，解除光形態發生基因之抑制">
+      </div>
+      <div class="figure-caption">
+        <strong>《Taiz 7e》Ch16 圖 16.13｜只有活化態 Pfr 能進核移除 PIF 煞車</strong><br>
+        （A）暗中或遮蔭下 PIF 活化暗形態發生基因；（B）PIF 結合 G/PBE box 抑制光誘導基因。唯有光照產生 <strong>Pfr</strong> 並進入細胞核，才能誘發 PIF 降解周轉，開啟光形態發生轉錄。
+      </div>
+    </div>
+
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Hopkins4e_Fig22-12_phytochrome_gene_activation.png" alt="Hopkins 4e 圖 22.12：紅光使 Pr 轉為 Pfr 移入細胞核並招募 PIF 經蛋白酶體降解之基因活化模型">
+      </div>
+      <div class="figure-caption">
+        <strong>《Hopkins 植物生理學 4e》Ch22 圖 22.12｜Pr 留細胞質 vs. Pfr 入核調控基因模型</strong><br>
+        紅光將細胞質 Pr 轉成活化型 Pfr 後輸入細胞核，招募並促成 PIF 經 26S 蛋白酶體降解以啟動轉錄；遠紅光將 Pfr 轉回 Pr 後，立即與 PIF 分離並恢復抑制。
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Original Textbook Quotes -->
+  <section id="sec-sources">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+      <h2 style="margin:0;"><span class="sec-num">03</span> 經典教科書原始文獻考證（中英對照）</h2>
+      <button id="toggleEnBtn" class="ro-theme-btn" type="button" onclick="toggleEnglish()">精簡：隱藏英文原文</button>
+    </div>
+
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">Taiz et al., Plant Physiology and Development (7th ed.)</span>
+        <span class="source-ch">Ch16 來自陽光的訊號</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">Because phytochrome responses are induced by red light, they could, in theory, result from either the appearance of Pfr or the disappearance of Pr. In most cases studied, a quantitative relationship holds between the magnitude of the physiological response and the amount of Pfr generated by light, but no such relationship holds between the physiological response and the loss of Pr. Evidence such as this has led to the conclusion that Pfr is the physiologically active form of phytochrome.</div>
+        <div class="quote-tw">由於光敏素反應是由紅光誘導的，理論上它們可能來自 Pfr 型的出現，或是 Pr 型的消失。在多數已研究的案例中，<strong>生理反應的強度與光所生成的 Pfr 型量之間存在定量關係，但生理反應與 Pr 型的消失之間卻沒有這種關係</strong>。諸如此類的證據使人得出結論：<strong>Pfr 型才是光敏素在生理上的活化形態</strong>。</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">PIF3 and several related PIF or PIF-like proteins (PILs) are particularly notable because at least five members of this gene family selectively interact with phytochromes in their active Pfr conformations. The fact that these proteins are localized to the nucleus and can bind to DNA suggests an intimate association between phytochrome and gene transcription.</div>
+        <div class="quote-tw">PIF3 以及數個相關的 PIF 或類 PIF 蛋白之所以特別受矚目，是因為這個基因家族中至少有五個成員會<strong>選擇性地與處於活性 Pfr 構型的光敏素交互作用</strong>。</div>
+      </div>
+    </div>
+
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">Hopkins &amp; Hüner, Introduction to Plant Physiology (4th ed.)</span>
+        <span class="source-ch">Ch22 光形態發生：對光的反應</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">This photoequilibrium is conveniently defined as φ = Pfr/PTOT, in which PTOT is the total phytochrome or the sum of Pr and Pfr. The photoequilibrium established by red light (660 nm) in etiolated tissues, for example, is 0.8 while the value for far-red light at 720 nm is 0.03. ... The biological response in most cases will depend on the proportion of Pfr, or (φ) in the system.</div>
+        <div class="quote-tw">此光平衡可方便地定義為 <strong>φ ＝ Pfr / Ptot</strong>，其中 Ptot 是光敏素總量（Pr 與 Pfr 之和）。純紅光（660 nm）建立的光平衡值為 0.8，遠紅光（720 nm）為 0.03。……<strong>多數情況下，生物反應取決於系統中 Pfr 的比例，即 φ</strong>。</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">Phytochrome responses stimulated by light levels in the range of 10−6 to 10−3 μmole−2 are called very low fluence responses (VLFRs). Typically, such low levels of light (comparable to the light emitted from a firefly) convert only about 0.01 percent of the phytochrome.</div>
+        <div class="quote-tw">極低光量反應（VLFR）所需光量極低（相當於螢火蟲發光），<strong>只轉換約 0.01% 的光敏素</strong>（例如僅需 0.01% Pfr 即可引發中胚軸伸長抑制）。</div>
+      </div>
+    </div>
+
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">Urry et al., Campbell Biology (13th ed.)</span>
+        <span class="source-ch">Ch39 植物對內部與外部訊號的反應</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">When seeds are exposed to adequate sunlight, the production and accumulation of Pfr trigger their germination. ... In contrast, direct sunlight increases the proportion of Pfr, which stimulates branching and inhibits vertical growth.</div>
+        <div class="quote-tw">當種子暴露於充足陽光時，<strong>Pfr 的產生和積累觸發萌發</strong>。……相反，直射陽光增加 <strong>Pfr 的比例</strong>，刺激分枝並抑制垂直生長。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Teaching & Exam Tips -->
+  <section id="sec-teaching">
+    <h2><span class="sec-num">04</span> 教學切入點、命題陷阱與考證邊界</h2>
+
+    <div class="callout">
+      <div class="callout-title">回應聰明學生「數學上 Pr 跟 Pfr 互補為何不用 Pr？」</div>
+      <p style="margin-bottom:0;">可以這樣直接回學生：「純數學上把『室溫高於 28 °C 開冷氣』改寫成『涼爽度低於某值開冷氣』確實等價；但在細胞裡，只有 <strong>Pfr</strong> 能進細胞核去推動基因開關。而且遇到像極低光量反應（10,000 顆裡只打開 1 顆，0.01%）時，你看開機的 Pfr（從 0 變 1）清清楚楚，看待機的 Pr（從 10,000 變 9,999）幾乎看不出差別！」</p>
+    </div>
+
+    <div class="callout callout-warn">
+      <div class="callout-title">高頻教甄陷阱與簡化模型邊界</div>
+      <ul style="margin-bottom:0;">
+        <li><strong>陷阱 1（考 Pr 絕對量）</strong>：115 花蓮女中多選第 5 題選項 (E)「乙植物之開花主要取決於葉片中 Pr 的絕對量，而非黑暗期間 Pfr 的變化」→ <strong>錯</strong>（官方正解 ABC）。</li>
+        <li><strong>陷阱 2（高中簡化模型 vs. 現代機制）</strong>：114 全國聯招第 25 題選項 (C)「短夜植物葉部累積 Pfr 的量若高於臨界值，就會開花」在高中層次給對，但大學植物生理學須知道真正計時器是內建 <strong>24 小時近日時鐘</strong>與<strong>外部一致性模型（CO → FT 開花素）</strong>，不是單靠 Pfr 暗回復倒數。</li>
+        <li><strong>圖面勘誤提醒</strong>：南一圖 3-47 將 730 nm 標成「遠紅外光（730 nm）」，教學時應順口提醒學生正確名詞為<strong>遠紅光（far-red light）</strong>。</li>
+      </ul>
+    </div>
+
+    <div class="callout boundary">
+      <div class="callout-title">考證邊界說明（Vault 原典支持 vs. 查無邊界）</div>
+      <p><strong>Vault 原典直接支持</strong>：上述 3 部正典（《Taiz 7e》Ch16、《Hopkins 4e》Ch22、《Campbell 13e》Ch39，另參《Sadava 12e》Ch37 與《Taiz 7e》Ch20 近日時鐘實驗）、南一課本圖 3-47 原圖截圖，以及 115 花蓮女中多選 5、114 全國聯招第 25 題，均已完成本機查核並建立 <code>^anchor</code>（概念問答庫筆記：<code>光敏素Pfr臨界值_為何以Pfr而非Pr作為反應判準.md</code>）。</p>
+      <p style="margin-bottom:0;"><strong>查無資料邊界</strong>：① 本機 workspace 尚無南一版圖 3-47 對應之原課本正文文字檔；② Vault 原文書強調現代光週期開花由近日時鐘與外部一致性模型主導，未收錄各農作物「開花 <code>Pfr / Ptotal</code> 精確臨界數值對照表」。</p>
+    </div>
+  </section>
+
+  <footer>
+    400X 的日常切片 Bio-Wiki • 遵循臺灣教育部生物審定名詞規範 • 依據 Vault 3 部植物與普生正典、南一圖 3-47 與教甄題庫考證製作
+  </footer>
+</main>
+
+<!-- Reading Outpost Bottom Bar & Script -->
+<button class="ro-bottom-toc" type="button" onclick="roOpenDrawer('roTocDrawer')">📑 本篇段落導覽</button>
+<a class="ro-up-btn" href="#top" aria-label="回到頂部" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑</a>
+
+<script>
+  function roToggleTheme() {
+    var root = document.documentElement;
+    var current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    var next = current === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('biowiki-theme', next); } catch (e) {}
+    roUpdateThemeBtn();
+  }
+  function roUpdateThemeBtn() {
+    var btn = document.getElementById('roThemeBtn');
+    if (!btn) return;
+    var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    btn.innerHTML = isLight ? '🌙 深色' : '☀️ 亮色';
+    btn.setAttribute('aria-label', isLight ? '切換為深色閱讀模式' : '切換為亮色閱讀模式');
+  }
+  roUpdateThemeBtn();
+  function roOpenDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.add('open');
+  }
+  function roCloseDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.remove('open');
+  }
+  function openLightbox(src, alt) {
+    var lb = document.getElementById('roLightbox');
+    var img = document.getElementById('roLightboxImg');
+    if (lb && img) {
+      img.src = src;
+      img.alt = alt || '';
+      lb.classList.add('open');
+    }
+  }
+  function toggleEnglish() {
+    document.body.classList.toggle('hide-en');
+    var btn = document.getElementById('toggleEnBtn');
+    if (btn) {
+      btn.textContent = document.body.classList.contains('hide-en')
+        ? '完整：顯示英文原文'
+        : '精簡：隱藏英文原文';
+    }
+  }
+  (function initReadingOutpostShell() {
+    var tocList = document.getElementById('roTocList');
+    var headings = document.querySelectorAll('h2, .card-title');
+    if (tocList && headings.length) {
+      headings.forEach(function(h, idx) {
+        if (!h.id) h.id = 'ro-sec-' + (idx + 1);
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent.trim();
+        tocList.appendChild(a);
+      });
+    }
+    document.querySelectorAll('table').forEach(function(table) {
+      var headers = Array.from(table.querySelectorAll('thead th, tr:first-child th')).map(function(th) {
+        return th.innerText.trim().replace(/[\r\n\t ]+/g, ' ');
+      });
+      if (!headers.length) return;
+      table.classList.add('ro-resp-table');
+      table.querySelectorAll('tr').forEach(function(tr) {
+        if (tr.querySelector('th')) return;
+        Array.from(tr.children).forEach(function(td, idx) {
+          if (td.tagName === 'TD' && !td.getAttribute('data-label') && headers[idx]) {
+            td.setAttribute('data-label', headers[idx]);
+          }
+        });
+      });
+    });
+    document.querySelectorAll('main img, .container img').forEach(function(img) {
+      img.addEventListener('click', function() {
+        openLightbox(img.src, img.alt);
+      });
+    });
+  })();
+</script>
+<script src="site-nav.js"></script>
+</body>
+</html>

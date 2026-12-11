@@ -259,6 +259,12 @@
       shortName: '植物生理',
       items: [
         {
+          href: 'pfr-threshold-why-pfr-not-pr.html',
+          title: '為什麼用 Pfr / Ptotal 做臨界值，而不是 Pr？（南一版圖 3-47 與活化分子判準）',
+          tag: '課本圖解',
+          keywords: '光敏素 phytochrome Pfr Pr Ptotal Ptot 臨界值 threshold 光平衡值 photoequilibrium 光穩態 photostationary 南一 圖3-47 遠紅光 遠紅外光 PIF VLFR 極低光量反應 0.01% Taiz Hopkins Campbell 115花蓮女中 114全國聯招'
+        },
+        {
           href: 'pfr-dark-degradation-reversion.html',
           title: '黑暗中 Pfr 會被酵素分解嗎？熱回復 vs. 蛋白酶體降解與高中各版課本考證',
           tag: '跨版考證',
