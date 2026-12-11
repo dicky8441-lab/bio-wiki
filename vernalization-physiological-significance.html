@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>春化作用的生理意義：低溫季節鎖與表觀遺傳記憶｜Bio-Wiki</title>
+<style>
+  :root {
+    --bg-primary: #181614;
+    --bg-pillbar: #24201c;
+    --bg-card: #211e1a;
+    --bg-quote: #26221e;
+    --bg-tag: #2d2823;
+    --text-primary: #f6f1ea;
+    --text-body: #ddd5ca;
+    --text-secondary: #bfb5a8;
+    --text-muted: #9a8e80;
+    --primary: #5bc0eb;
+    --primary-light: rgba(91, 192, 235, 0.12);
+    --primary-border: rgba(91, 192, 235, 0.32);
+    --accent: #f4c44e;
+    --accent-light: rgba(244, 196, 78, 0.12);
+    --border-color: rgba(246, 241, 234, 0.09);
+    --border-strong: rgba(246, 241, 234, 0.16);
+    --taupe-fab: rgba(104, 91, 78, 0.94);
+    --radius: 16px;
+    --radius-sm: 12px;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+  }
+
+  body {
+    font-family: "Noto Sans TC", "PingFang TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-body);
+    font-size: 18px;
+    line-height: 1.78;
+    padding: 0 0 96px 0;
+    -webkit-font-smoothing: antialiased;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Reading Outpost Signature Top Pill Header */
+  .ro-header-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 12px 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(180deg, var(--bg-primary) 70%, rgba(24, 22, 20, 0));
+  }
+
+  .ro-pillbar {
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+
+  .ro-brand-group {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+
+  .ro-menu-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #181614;
+    border: none;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .ro-menu-circle span {
+    display: block;
+    width: 16px;
+    height: 2.2px;
+    background: #181614;
+    border-radius: 2px;
+  }
+
+  .ro-brand-link {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    min-width: 0;
+  }
+
+  .ro-brand-zh {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-brand-en {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+
+  .ro-cta-pill {
+    appearance: none;
+    background: var(--accent);
+    color: #1c1814;
+    border: none;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  /* Main Reading Column */
+  .container, .wrap, main.container, main.wrap {
+    max-width: 700px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 22px 0;
+  }
+
+  /* Hero / Article Header */
+  header, .hero {
+    text-align: left !important;
+    margin-bottom: 32px;
+    padding: 4px 0 20px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .badge-bar, .meta-line {
+    display: flex;
+    justify-content: flex-start !important;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .badge, .meta-pill, .meta-pill-muted, .eyebrow, .tag {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--bg-tag);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+  }
+
+  .badge-primary, .meta-pill, .eyebrow {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: var(--primary-border);
+  }
+
+  h1 {
+    font-size: clamp(26px, 6.2vw, 34px);
+    line-height: 1.38;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.015em;
+    margin: 6px 0 14px;
+    text-align: left;
+  }
+
+  .subtitle, .lead, .meta {
+    font-size: 17px;
+    line-height: 1.68;
+    color: var(--text-muted);
+    margin: 0;
+    max-width: none;
+    text-align: left;
+  }
+
+  /* Unboxed Article Flow */
+  section, section.card, .card {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    margin-bottom: 42px;
+    scroll-margin-top: 84px;
+  }
+
+  h2, .card-title {
+    font-size: clamp(22px, 5.2vw, 27px);
+    line-height: 1.45;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 44px 0 18px;
+    padding: 0 0 10px 0;
+    border-bottom: 1px solid var(--border-color);
+    display: block;
+  }
+
+  h2::before {
+    display: none !important;
+  }
+
+  h2 .sec-num {
+    color: var(--accent);
+    margin-right: 6px;
+    font-weight: 800;
+  }
+
+  h3 {
+    font-size: 20px;
+    line-height: 1.5;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 30px 0 12px;
+  }
+
+  p {
+    font-size: 18px;
+    line-height: 1.78;
+    color: var(--text-body);
+    margin-bottom: 18px;
+  }
+
+  ul, ol {
+    margin: 0 0 22px 24px;
+    color: var(--text-body);
+  }
+
+  li {
+    font-size: 18px;
+    line-height: 1.75;
+    margin-bottom: 10px;
+    color: var(--text-body);
+  }
+
+  strong, b {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.88em;
+    background: var(--bg-tag);
+    padding: 2px 6px;
+    border-radius: 6px;
+    color: var(--primary);
+  }
+
+  main a:not(.ro-cta-pill):not(.ro-brand-link),
+  .container a:not(.ro-cta-pill):not(.ro-brand-link) {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  /* Soft Warm Sub-cards */
+  .tldr-card, .source-card, .callout, .callout-warn, .boundary {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: var(--radius) !important;
+    padding: 20px 20px !important;
+    margin: 20px 0 !important;
+    box-shadow: none !important;
+  }
+
+  .tldr-card, .callout-warn {
+    border-left: 4px solid var(--accent) !important;
+  }
+
+  .callout, .boundary {
+    border-left: 4px solid var(--primary) !important;
+  }
+
+  .tldr-label, .source-book, .callout-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent) !important;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .timeline-step {
+    padding-left: 4px;
+    border-bottom: 1px dashed var(--border-color);
+    padding-bottom: 12px;
+  }
+
+  .timeline-step:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .timeline-step-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .timeline-step-title span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #181614;
+    font-size: 14px;
+    font-weight: 800;
+    margin-right: 8px;
+  }
+
+  /* Bilingual Textbook Quote Blocks */
+  .source-header {
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .source-loc {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  .quote-block {
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed var(--border-color);
+  }
+
+  .quote-block:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .quote-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .quote-en {
+    background: var(--bg-quote);
+    border-left: 3px solid var(--primary);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 15px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin: 10px 0 12px;
+    word-break: break-word;
+  }
+
+  body.hide-en .quote-en {
+    display: none;
+  }
+
+  .quote-tw {
+    font-size: 17.5px;
+    line-height: 1.78;
+    color: var(--text-body);
+  }
+
+  .quote-tw strong {
+    color: var(--accent);
+    background: rgba(244, 196, 78, 0.10);
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+
+  .toggle-en-btn {
+    appearance: none;
+    background: var(--bg-tag);
+    color: var(--accent);
+    border: 1px solid rgba(244, 196, 78, 0.35);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+
+  /* Figures & Images */
+  .figure-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 24px 0;
+  }
+
+  .figure-img-wrap, .figure-body {
+    padding: 14px;
+  }
+
+  .figure-img-wrap {
+    background: #f8fafc;
+    cursor: zoom-in;
+  }
+
+  main img, .container img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    background: #ffffff;
+    padding: 8px;
+    margin: 0 auto;
+    cursor: zoom-in;
+  }
+
+  .zoom-hint {
+    display: block;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    padding: 6px 4px 0;
+  }
+
+  .figure-title {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    padding: 6px 4px 4px;
+  }
+
+  .figure-caption {
+    font-size: 15px;
+    line-height: 1.68;
+    color: var(--text-secondary);
+    padding: 6px 4px 10px;
+    margin-bottom: 0;
+  }
+
+  .figure-caption-en {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    font-style: italic;
+    padding: 0 4px 6px;
+    margin-bottom: 0;
+  }
+
+  /* Layer List */
+  .layer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 16px 0 24px;
+  }
+
+  .layer-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    font-size: 17px;
+  }
+
+  .layer-badge {
+    font-size: 13px;
+    font-weight: 700;
+    color: #181614;
+    background: var(--accent);
+    padding: 2px 9px;
+    border-radius: 6px;
+    white-space: nowrap;
+    margin-top: 3px;
+  }
+
+  /* Responsive Tables -> Stacked Mobile Cards (< 680px) */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0 24px;
+    font-size: 16px;
+  }
+
+  th, td {
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+    vertical-align: top;
+    color: var(--text-body);
+  }
+
+  th {
+    background: var(--bg-pillbar);
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  @media (max-width: 680px) {
+    table.ro-resp-table,
+    table.ro-resp-table thead,
+    table.ro-resp-table tbody,
+    table.ro-resp-table th,
+    table.ro-resp-table td,
+    table.ro-resp-table tr {
+      display: block;
+      width: 100%;
+    }
+
+    table.ro-resp-table thead {
+      display: none;
+    }
+
+    table.ro-resp-table tr {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    table.ro-resp-table td {
+      border: none;
+      border-bottom: 1px dashed var(--border-color);
+      padding: 8px 0;
+      text-align: left !important;
+    }
+
+    table.ro-resp-table td:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    table.ro-resp-table td:first-child {
+      padding-top: 0;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    table.ro-resp-table td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+  }
+
+  /* Bottom TOC Pill & Up Button */
+  .ro-bottom-toc {
+    position: fixed;
+    left: 16px;
+    bottom: 20px;
+    z-index: 95;
+    background: var(--taupe-fab);
+    color: var(--text-primary);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 9px 15px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    max-width: calc(100vw - 88px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-up-btn {
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    z-index: 95;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--taupe-fab);
+    color: var(--text-primary);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    text-decoration: none !important;
+  }
+
+  /* Drawers & Lightbox */
+  .ro-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 200;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .ro-drawer-backdrop.open {
+    display: flex;
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-backdrop {
+      align-items: center;
+      padding: 24px;
+    }
+  }
+
+  .ro-drawer-panel {
+    width: 100%;
+    max-width: 500px;
+    max-height: 78vh;
+    overflow-y: auto;
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-strong);
+    border-radius: 20px 20px 0 0;
+    padding: 18px 18px 28px;
+    box-shadow: var(--shadow);
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-panel {
+      border-radius: 18px;
+    }
+  }
+
+  .ro-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .ro-drawer-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .ro-drawer-close {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+
+  .ro-drawer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ro-drawer-list a {
+    display: block;
+    text-decoration: none !important;
+    color: var(--text-body) !important;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .ro-drawer-list a.active {
+    color: #181614 !important;
+    background: var(--accent);
+    border-color: var(--accent);
+    font-weight: 800;
+  }
+
+  .ro-lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 300;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    cursor: zoom-out;
+  }
+
+  .ro-lightbox.open {
+    display: flex;
+  }
+
+  .ro-lightbox img {
+    max-width: 100%;
+    max-height: 92vh;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 8px;
+  }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+
+  html[data-theme="light"] {
+    --bg-primary: #fbf8f4;
+    --bg-pillbar: #f0ece3;
+    --bg-card: #ffffff;
+    --bg-quote: #f6f2ea;
+    --bg-tag: #eee8dd;
+    --text-primary: #2f2820;
+    --text-body: #4a3f35;
+    --text-secondary: #5e5043;
+    --text-muted: #756656;
+    --primary: #1b9dce;
+    --primary-light: rgba(27, 157, 206, 0.12);
+    --primary-border: rgba(27, 157, 206, 0.35);
+    --accent: #b86b11;
+    --accent-light: rgba(244, 196, 78, 0.22);
+    --border-color: rgba(74, 63, 53, 0.12);
+    --border-strong: rgba(74, 63, 53, 0.22);
+    --taupe-fab: rgba(105, 90, 74, 0.94);
+    --shadow: 0 4px 18px rgba(47, 40, 32, 0.08);
+    color-scheme: light;
+  }
+
+  html[data-theme="light"] .ro-header-wrap {
+    background: linear-gradient(180deg, #fbf8f4 70%, rgba(251, 248, 244, 0));
+  }
+
+  html[data-theme="light"] .ro-menu-circle {
+    background: #67c3eb;
+    color: #1f1a15;
+  }
+
+  html[data-theme="light"] .ro-cta-pill {
+    background: #f6c84c;
+    color: #2f2820;
+  }
+
+  html[data-theme="light"] .ro-bottom-toc,
+  html[data-theme="light"] .ro-up-btn {
+    color: #ffffff;
+  }
+
+  html[data-theme="light"] .ro-drawer-list a.active {
+    background: #f6c84c;
+    border-color: #e0b034;
+    color: #2f2820 !important;
+  }
+
+  html[data-theme="light"] .quote-tw strong {
+    color: #8c4d06;
+    background: rgba(246, 200, 76, 0.28);
+  }
+
+  .ro-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .ro-theme-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    transition: transform 0.15s ease;
+  }
+
+  .ro-theme-btn:active {
+    transform: scale(0.96);
+  }
+</style>
+<script>
+  (function() {
+    try {
+      var saved = localStorage.getItem('biowiki-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<!-- Reading Outpost Dark Style Shell -->
+<div class="ro-header-wrap">
+  <div class="ro-pillbar">
+    <div class="ro-brand-group">
+      <button class="ro-menu-circle" type="button" aria-label="開啟專題選單" onclick="roOpenDrawer('roSiteDrawer')">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="ro-brand-link" href="index.html">
+        <span class="ro-brand-zh">400X 的日常切片</span>
+        <span class="ro-brand-en">BIO-WIKI EVIDENCE</span>
+      </a>
+    </div>
+    <div class="ro-top-actions">
+      <button class="ro-theme-btn" id="roThemeBtn" type="button" onclick="roToggleTheme()">☀️ 亮色</button>
+      <button class="ro-cta-pill" type="button" onclick="roOpenDrawer('roSiteDrawer')">專題目錄</button>
+    </div>
+  </div>
+</div>
+
+<div class="ro-drawer-backdrop" id="roSiteDrawer" onclick="if(event.target===this)roCloseDrawer('roSiteDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📚 Bio-Wiki 全站專題</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roSiteDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list">
+            <a href="index.html">🏠 首頁：主題分類總覽</a>
+      <a href="chromatin.html">1. 染色質與染色體本質</a>
+      <a href="wheat-polygenic.html">2. 小麥多基因累加模型 (Campbell 14e)</a>
+      <a href="spermatogonia-hole.html">3. 精原細胞與生精歷程 (跨正典考證)</a>
+      <a href="griffith-transformation.html">4. Griffith 轉形作用</a>
+      <a href="promoter-tata-box.html">5. 啟動子、TATA 匣與甲基化</a>
+      <a href="sickle-cell-dominance.html">6. 鐮刀型貧血顯隱性層次分析</a>
+      <a href="endosymbiosis.html">7. 內共生假說與演化序列</a>
+      <a href="lactose-intolerance-lac-operon.html">8. 乳糖不耐症與大腸桿菌 lac 操縱組</a>
+      <a href="operon-inference-pierce.html">9. Pierce 操縱組推論過程</a>
+      <a href="gene-allele-dna-chromosome.html">10. 遺傳因子、基因、等位基因與染色體</a>
+      <a href="oogenesis-interphase-dyad.html">11. 初級卵母細胞、間期與二分體</a>
+      <a href="xy-synapsis-crossing-over.html">12. 人類 XY 染色體聯會、互換與四分體判定</a>
+      <a href="chromosome-breakage-cri-du-chat.html">13. 染色體斷裂成因與貓叫症（5p 缺失）</a>
+      <a href="operator-transcription-translation.html">14. 操作子會不會被轉錄與轉譯？（基因 vs. 子）</a>
+      <a href="lac-operon-sugar-sensing.html">15. 大腸桿菌如何感測葡萄糖與乳糖？</a>
+      <a href="why-eukaryotes-lack-operons.html">16. 為什麼原核有操縱組，真核卻幾乎沒有？</a>
+      <a href="plant-photoreceptor-photoperiodism.html">17. 沒有感官如何感知世界？（細菌乳糖 vs. 植物光週期）</a>
+      <a href="genbio-8books-lac-detection.html">18. 普生 8 套課本怎麼講大腸桿菌偵測乳糖？</a>
+      <a href="prokaryote-gene-regulation-types.html">19. 原核基因調控分類：正／負 vs. 持續／誘導／抑制</a>
+      <a href="lac-operon-vs-insulin-exocytosis.html">20. 按需供應的兩種速度：lac 操縱組 vs. 胰島素胞吐</a>
+      <a href="prokaryotic-eukaryotic-gene-regulation.html">26. 原核與真核的基因表現調控</a>
+    </div>
+  </div>
+</div>
+
+<div class="ro-drawer-backdrop" id="roTocDrawer" onclick="if(event.target===this)roCloseDrawer('roTocDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📑 本篇段落導覽</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roTocDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list" id="roTocList" onclick="roCloseDrawer('roTocDrawer')"></div>
+  </div>
+</div>
+
+<div class="ro-lightbox" id="roLightbox" onclick="this.classList.remove('open')">
+  <img id="roLightboxImg" alt="">
+</div>
+
+<main class="container">
+<!-- Hero -->
+  <div class="hero">
+    <div class="meta-line">
+      <span class="meta-tag">🌻 植物構造與生理調控</span>
+      <span class="meta-tag">🧬 表觀遺傳記憶</span>
+      <span class="meta-tag">6 部原文正典＋教甄考點</span>
+    </div>
+    <h1>春化作用的生理意義：低溫季節鎖與表觀遺傳記憶</h1>
+    <p class="subtitle">為什麼冬小麥、胡蘿蔔、甘藍與冬性阿拉伯芥非得熬過整個寒冬才能開花？低溫並不是直接「催出花芽」的開關，而是一道消除春秋日長含糊、保護花器免於霜害、並由莖頂分生組織記住的季節驗證鎖。</p>
+  </div>
+
+  <!-- TL;DR -->
+  <section id="sec-tldr">
+    <div class="tldr-card">
+      <div class="tldr-title">⚡ 一句話核心結論</div>
+      <p><strong>春化作用（vernalization）是植物在代謝活躍的莖頂分生組織或吸脹種子中，經由長時間低溫（多為 1–7 °C 數週）表觀遺傳地關閉開花抑制基因（如阿拉伯芥的 <em>FLC</em>），藉以解除開花抑制、取得開花「勝任能力（competence）」的生理歷程。</strong>它確保溫帶植物只在「冬天真正過去之後」才啟動生殖發育。</p>
+      <div class="timeline">
+        <div class="timeline-step">
+          <div class="timeline-step-title"><span>①</span> 四大生理與生態意義｜避霜害、解春秋含糊、防初秋誤判、對齊完整生長季</div>
+          <p>花芽對霜害極度敏感，且春、秋兩季擁有完全相同的日長。把<strong>長時間低溫（春化）</strong>與<strong>長日照（光週期）</strong>耦合，再搭配不足時會被高溫抹除的<strong>去春化（devernalization）</strong>保護，能精準避免植物在秋天就誤判開花，確保種子於隔年溫暖生長季充分成熟。</p>
+        </div>
+        <div class="timeline-step">
+          <div class="timeline-step-title"><span>②</span> 運作條件與表觀記憶｜莖頂感受、乾種子無效、當代有絲分裂記憶但下代重置</div>
+          <p>不同於光週期由葉片感受，春化低溫由<strong>莖頂分生組織</strong>直接感受且需要活躍代謝（<strong>乾種子無效</strong>）。低溫透過 <code>VIN3</code>、長鏈非編碼 RNA <code>COLDAIR</code> 與 <code>PRC2</code> 複合體對 <em>FLC</em> 進行組蛋白 H3 第 27 位離胺酸三甲基化而長期沉默，花芽能跨細胞分裂「記得」過冬，但<strong>下一代種子會重新開啟 <em>FLC</em></strong>。</p>
+        </div>
+        <div class="timeline-step">
+          <div class="timeline-step-title"><span>③</span> 兩大必考辨析｜春化 ≠ 層積處理、吉貝素（GA）不是春化素</div>
+          <p><strong>層積處理（stratification）</strong>解除的是<strong>種子休眠</strong>（促發芽），春化解除的是<strong>開花抑制</strong>；外施吉貝素雖可誘發部分蓮座狀二年生植物抽苔開花，但三重突變株實驗證明春化與吉貝素屬<strong>獨立遺傳路徑</strong>，吉貝素不能完全取代春化作用。</p>
+        </div>
+      </div>
+    </div>
+
+    <h2><span class="sec-num">01</span> 春化作用的四大生理與生態演化意義</h2>
+
+    <p>從溫帶植物的生活史來看，春化作用同時解決了四個攸關繁殖成敗的環境挑戰：</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>生理與生態面向</th>
+          <th>解決的生存難題</th>
+          <th>具體生理意義與機制</th>
+          <th>主要原文依據</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>① 避開冬季霜害</strong></td>
+          <td>花芽與花器組織柔嫩，對低溫霜害遠比葉片與莖敏感</td>
+          <td>讓冬性一年生植物（如冬小麥）與二年生植物（如胡蘿蔔、甘藍、甜菜）在寒冬維持耐寒的營養生長（常呈貼地蓮座狀 rosette），待嚴冬過後再抽苔開花</td>
+          <td>《Taiz 7e》Ch20、《Raven 13e》Ch40</td>
+        </tr>
+        <tr>
+          <td><strong>② 消除日長春秋含糊性</strong></td>
+          <td>春天與秋天具有完全相同的日長，光週期本身無法分辨春秋</td>
+          <td>將「長時間低溫（春化）」與「長日照（光週期）」耦合，使植物在越冬前不會對光週期起反應，避免把初秋誤判成晚春而過早開花</td>
+          <td>《Taiz 7e》Ch20、《Campbell 13e》Ch39、115 台中一中教甄</td>
+        </tr>
+        <tr>
+          <td><strong>③ 低溫計時與去春化保護</strong></td>
+          <td>初秋偶發寒流或晚秋短暫回暖可能誤導季節判斷</td>
+          <td>須連續數週暴露於 1–7 °C（低於 10 °C）才能使春化效果趨於穩定；若低溫不足又緊接高溫（30–35 °C），會發生<strong>去春化（devernalization）</strong>抹除效應</td>
+          <td>《Taiz 7e》Ch20、《Hopkins 4e》Ch25、《Raven 普植 8e》Ch28</td>
+        </tr>
+        <tr>
+          <td><strong>④ 對齊完整生長季與溫帶演化</strong></td>
+          <td>生長季末期開花將面臨傳粉者減少、種子未成熟即遇凍死亡</td>
+          <td>防止生長季後期過早生殖發育，將開花與結實對齊至隔年溫暖生長季開端；演化上，起源於溫暖氣候的被子植物各類群隨溫帶形成而<strong>各自獨立演化</strong>出春化機制（阿拉伯芥用 <em>FLC</em>、禾穀類用 <code>VRN2</code>）</td>
+          <td>《Hopkins 4e》Ch25、《Taiz 7e》Ch20、《Pierce 7e》Ch17</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Taiz7e_Fig20-17_vernalization_arabidopsis.png" alt="Taiz 7e 圖 20.17：春化作用誘導冬性一年生阿拉伯芥開花對照">
+      </div>
+      <div class="figure-caption">
+        <strong>《Taiz 7e》Ch20 圖 20.17｜春化誘導冬性一年生阿拉伯芥開花</strong><br>
+        左右兩株基因型完全相同。左側未經低溫處理，長期維持貼地耐寒的蓮座狀（rosette）營養生長；右側於幼苗期在 4 °C 低溫處理 40 天，低溫結束後 3 週即抽苔開花。
+      </div>
+    </div>
+
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Taiz7e_Fig20-18_vernalization_stability_devernalization.png" alt="Taiz 7e 圖 20.18：低溫暴露時間愈長，冬黑麥春化效果愈耐高溫去春化">
+      </div>
+      <div class="figure-caption">
+        <strong>《Taiz 7e》Ch20 圖 20.18｜低溫暴露時間愈長，春化效果愈不易被去春化逆轉</strong><br>
+        已吸脹水分的冬黑麥（<em>Secale cereale</em>）種子於 5 °C 暴露不同週數後，立刻施予 35 °C、3 天的去春化處理。低溫時間愈短，春化越容易被高溫抹除；累積足夠週數後，春化狀態才趨於永久穩定（Purvis &amp; Gregory, 1952）。
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Conditions & Molecular Mechanism -->
+  <section id="sec-mechanism">
+    <h2><span class="sec-num">02</span> 關鍵生理條件與分子表觀記憶機制</h2>
+
+    <h3>1. 感應部位、代謝需求與種子 vs. 幼苗敏感期</h3>
+    <ul>
+      <li><strong>感應部位在莖頂分生組織（與光週期不同）</strong>：光週期由<strong>葉片</strong>感受，但春化低溫主要直接發生在<strong>莖頂分生組織</strong>。局部冷卻實驗證明，只要單獨降溫莖頂端就能誘導開花，與植株其餘部位溫度幾乎無關；切下的莖頂或主要由莖頂構成的胚體碎片也能被成功春化（《Taiz 7e》Ch20、《Raven 普植 8e》Ch28、114 全國聯招）。</li>
+      <li><strong>需要活躍代謝，乾種子無效</strong>：春化需要水分、氧氣、糖類養分與細胞分裂活性。因此<strong>乾燥種子放低溫完全無法春化</strong>；冬性一年生穀類只要種子吸脹水分並進入代謝活躍狀態，甚至可在胚根伸出前完成「種子春化」；但多數二年生植物不能在種子階段春化，必須先長到物種特定的<strong>最小體型</strong>才對低溫敏感（《Taiz 7e》Ch20、《Hopkins 4e》Ch25）。</li>
+    </ul>
+
+    <h3>2. 表觀遺傳記憶：「當代記得過冬，下代重新歸零」</h3>
+    <p>以冬性一年生阿拉伯芥（<em>Arabidopsis thaliana</em>）為例，低溫並不是改變 DNA 序列，而是改寫開花抑制基因 <strong><em>FLOWERING LOCUS C</em>（<em>FLC</em>）</strong> 的染色質狀態（《Brooker 遺傳學 8e》Ch16、《Taiz 7e》Ch20、《Raven 普植 8e》Ch28）：</p>
+    <ul>
+      <li><strong>越冬前（煞車踩死）</strong>：<em>FRIGIDA</em>（<em>FRI</em>）促使 <em>FLC</em> 高度表現；FLC 轉錄因子直接抑制葉片開花素基因 <em>FT</em> 以及莖頂轉錄因子基因 <em>SOC1</em>、<em>FD</em>，即使遇到長日照也無法開花。</li>
+      <li><strong>長期低溫（啟動靜默）</strong>：持續數週接近冰點的低溫，誘發莖頂分生組織表現 <code>VIN3</code> 蛋白與位於 <em>FLC</em> 內含子中的長鏈非編碼 RNA <code>COLDAIR</code>（約 20 天起作用、30–40 天完成靜默）。<code>COLDAIR</code> 將 <code>VIN3／PRC2</code> 複合體導引至 <em>FLC</em> 基因座，使<strong>組蛋白 H3 第 27 位離胺酸三甲基化</strong>（並伴隨組蛋白去乙醯化，見《Sadava 12e》Ch36），關閉 <em>FLC</em> 轉錄。</li>
+      <li><strong>跨細胞分裂記憶與下代重置</strong>：回溫後，<code>VRN1</code>、<code>VRN2</code> 等蛋白與 <code>PRC2</code> 合作，在有絲分裂中把 <em>FLC</em> 沉默狀態傳給子細胞，讓花芽「記得」自己過了冬；但<strong>進入下一代種子時 <em>FLC</em> 會重新開啟</strong>，確保子代恢復越冬保護（也否定了 Lysenko 過去主張春化性狀可拉馬克式遺傳的錯誤說法）。</li>
+    </ul>
+
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Brooker8e_Fig16-17_flc_prc2_epigenetic_vernalization.png" alt="Brooker 遺傳學 8e 圖 16.17：阿拉伯芥春化作用中 FLC、VIN3、COLDAIR 與 PRC2 之表觀遺傳調控">
+      </div>
+      <div class="figure-caption">
+        <strong>《Brooker 遺傳學 8e》Ch16 圖 16.17｜阿拉伯芥春化作用的表觀遺傳完整路徑</strong><br>
+        （a）越冬前 FLC 抑制 <em>FT</em> 與 <em>SOC1</em>；（b）長期低溫誘發 <code>VIN3</code> 與內含子 lncRNA <code>COLDAIR</code>，導引 <code>PRC2</code> 使組蛋白 H3 第 27 位離胺酸三甲基化以沉默 <em>FLC</em>；（c）莖頂分生組織中 <code>VRN1</code>／<code>VRN2</code> 與 <code>PRC2</code> 維持跨有絲分裂記憶，使花芽在春季開花（d）。
+      </div>
+    </div>
+
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Hopkins4e_Fig25-7_cereals_vs_arabidopsis_vernalization.png" alt="Hopkins 植物生理學 4e 圖 25.7：冬性穀類與阿拉伯芥以不同基因路徑連結低溫與開花">
+      </div>
+      <div class="figure-caption">
+        <strong>《Hopkins 植物生理學 4e》Ch25 圖 25.7｜冬性穀類 vs. 阿拉伯芥的獨立演化路徑比較</strong><br>
+        兩類植物最終都匯聚於長日照誘發的開花素基因 <em>FT</em>，但上游低溫解鎖開關完全不同：阿拉伯芥靠低溫沉默 <em>FLC</em>；冬小麥與冬大麥則靠低溫誘發 <code>VRN1</code>、壓制開花抑制基因 <code>VRN2</code>，進而放行 <code>FT</code>（<code>VRN3</code>），佐證春化機制在溫帶被子植物中多次獨立演化。
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Comparisons -->
+  <section id="sec-compare">
+    <h2><span class="sec-num">03</span> 高頻易混概念辨析：春化 vs. 層積 vs. 吉貝素（GA）</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>比較項目</th>
+          <th>春化作用（Vernalization）</th>
+          <th>層積處理（Stratification）</th>
+          <th>外施吉貝素（GA）處理</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>處理對象</strong></td>
+          <td>吸脹種子（冬性穀類）或達最小體型的營養植株</td>
+          <td>處於休眠狀態的潮濕種子</td>
+          <td>未經春化的蓮座狀二年生／長日照植物</td>
+        </tr>
+        <tr>
+          <td><strong>主要生理結果</strong></td>
+          <td>解除<strong>開花抑制</strong>，使莖頂獲得開花勝任能力</td>
+          <td>解除<strong>種子休眠</strong>，促進種子發芽</td>
+          <td>誘導莖快速伸長（抽苔），有時伴隨開花</td>
+        </tr>
+        <tr>
+          <td><strong>核心機制</strong></td>
+          <td>表觀遺傳沉默 <em>FLC</em>（或禾穀類 <code>VRN2</code>），屬獨立遺傳路徑</td>
+          <td>降低種子內離層酸／吉貝素（ABA／GA）比例</td>
+          <td>促使 DELLA 降解並先促成營養莖伸長；花芽較晚才出現</td>
+        </tr>
+        <tr>
+          <td><strong>能否等同取代？</strong></td>
+          <td>—</td>
+          <td><strong>不可混淆</strong>（《Hopkins 4e》Ch26 明文區分）</td>
+          <td><strong>吉貝素不是春化素</strong>；損害長日、自主與 GA 路徑的三重突變株（<code>co-2; fca-1; ga1-3</code>）經 5 °C 春化 7 週仍可開花（《Hopkins 4e》Ch25）</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 4: Original Textbook Quotes -->
+  <section id="sec-sources">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+      <h2 style="margin:0;"><span class="sec-num">04</span> 經典教科書原始文獻考證（中英對照）</h2>
+      <button id="toggleEnBtn" class="ro-theme-btn" type="button" onclick="toggleEnglish()">精簡：隱藏英文原文</button>
+    </div>
+
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">Taiz et al., Plant Physiology and Development (7th ed.)</span>
+        <span class="source-ch">Ch20 開花的調控與花器發育</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">Another mechanism for avoiding the ambiguity of day length is the coupling of a temperature requirement to a photoperiodic response. Certain plant species, such as winter wheat, do not respond to photoperiod until after a cold period (vernalization or overwintering) has occurred.</div>
+        <div class="quote-tw">另一種避免<strong>日長含糊性</strong>的機制，是把溫度需求與光週期反應耦合起來。某些植物物種，例如冬小麥，在經歷一段寒冷期（春化作用或越冬）之前不會對光週期起反應。</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">Vernalization is the process whereby repression of flowering is alleviated by a prolonged cold treatment given to a hydrated seed (i.e., a seed that has imbibed water) or to a growing plant (dry seeds do not respond to the cold treatment because vernalization is an active metabolic process). Without the cold treatment, plants that require vernalization show delayed flowering or remain vegetative, and they are not competent to respond to floral signals such as inductive photoperiods.</div>
+        <div class="quote-tw">春化作用是指以長時間的低溫處理，施加於<strong>已吸水的種子（已吸脹水分）或正在生長的植株</strong>，藉此解除對開花的抑制的過程（<strong>乾種子不會對低溫處理產生反應</strong>，因為春化作用是一種需要活躍代謝的過程）。若缺少低溫處理，需要春化的植物會延遲開花或維持在營養生長階段，並且不具備回應誘導性光週期等開花訊號的勝任能力。</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">The vernalization requirement of such plants ensures that flowering does not occur until spring, allowing the plants to survive winter vegetatively (flowers are especially sensitive to frost). A vernalizing plant must not only sense cold exposure, but also have a mechanism to measure the duration of cold exposure. For example, if a plant is exposed to a short period of cold early in the fall followed by a return of warm temperatures later that fall, it is important for the plant not to perceive the brief exposure to cold as winter and the following warm weather as spring. Accordingly, vernalization occurs only after exposure to a duration of cold sufficient to indicate that a complete winter season has passed.</div>
+        <div class="quote-tw">這類植物的春化需求可確保開花要到春天才發生，讓植株得以在冬天以營養生長的狀態存活（<strong>花朵對霜害特別敏感</strong>）。一株需要春化的植物不只要能感知低溫暴露，還必須具備<strong>量測低溫暴露時間長短</strong>的機制……不能把初秋短暫低溫誤判為冬天、也不能把隨後的暖天氣誤判為春天。因此，唯有在暴露於足以指示一整個冬季已經過去的低溫時間之後，春化作用才會發生。</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">Vernalization appears to take place primarily in the shoot apical meristem. Localized cooling causes flowering when only the stem apex is chilled, and this effect appears to be largely independent of the temperature experienced by the rest of the plant.</div>
+        <div class="quote-tw">春化作用似乎主要發生在<strong>莖頂分生組織</strong>。局部降溫實驗顯示，只要冷卻莖頂端就能誘導開花，而且這個效應在很大程度上與植株其餘部位所經歷的溫度無關。</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">After vernalization, this gene is epigenetically switched off for the remainder of the plant's life cycle, permitting flowering in response to long days to occur (Figure 20.19). In the next generation, however, the gene is switched on again, restoring the requirement for cold.</div>
+        <div class="quote-tw">經過春化之後，<em>FLC</em> 基因會在植物往後的整個生活史中被表觀遺傳地關閉，從而使植物得以在長日照下開花。然而<strong>到了下一代，這個基因又會重新開啟</strong>，恢復對低溫的需求。</div>
+      </div>
+    </div>
+
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">Hopkins &amp; Hüner, Introduction to Plant Physiology (4th ed.)</span>
+        <span class="source-ch">Ch25 開花與果實發育 · Ch26 溫度</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">Vernalization is a means of preventing precocious reproductive development late in the growing season, ensuring instead that seed production does not begin until the beginning of the next growing season so that the seed will have sufficient time to reach maturity.</div>
+        <div class="quote-tw">春化可<strong>防止生長季後期過早生殖發育</strong>，確保種子生產直到下一生長季開始才進行，讓種子有足夠時間成熟。</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">On the other hand, all cold-requiring plants that have been studied are capable of being devernalized—vernalization can be reversed if followed immediately by a high-temperature treatment. Flowering in vernalized winter wheat, for example, can be fully nullified if the seedlings are held near 30◦ C for three to five days. For most plants, then, there is a “neutral” temperature where neither vernalization nor devernalization occurs.</div>
+        <div class="quote-tw">所有已研究的需冷植物都能<strong>去春化</strong>：低溫後立即給予高溫可逆轉春化。例如春化冬小麥幼苗保持約 30 °C 三至五天，開花效果可完全消除。因此多數植物有既不春化也不去春化的「中性」溫度（Petkus 黑麥約為 15 °C）。</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">Recent genetic studies of flowering have confirmed that gibberellin and vernalization operate via separate genetic pathways (see Figure 25.1). ... However, if the triple mutant seedlings were first vernalized at 5◦ C for 7 weeks, all the plants flowered after approximately 50 leaves had been produced.</div>
+        <div class="quote-tw">近期開花遺傳研究已證實<strong>吉貝素與春化經不同遺傳途徑作用</strong>。損害長日、自主與 GA 依賴途徑的三重突變株（<code>co-2</code>、<code>fca-1</code>、<code>ga1-3</code>）原不開花，但若先在 5 °C 春化七週，所有植株皆能開花。</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">It is important that the pre-chilling requirement for release of seed dormancy not be confused with vernalization, which is a cold treatment to an already germinated seedling, as discussed earlier in the previous chapter.</div>
+        <div class="quote-tw"><strong>解除種子休眠的預冷需求（層積處理），不應與前章討論的春化混淆</strong>。</div>
+      </div>
+    </div>
+
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">Brooker, Genetics: Analysis and Principles (8th ed.)</span>
+        <span class="source-ch">Ch16 真核生物的基因調控 II：表觀遺傳學</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">The exposure of plants to prolonged periods of cold induces the expression of the VIN3 and COLDAIR genes. The VIN3 protein forms a complex with PRC2 (shown earlier in Figure 16.13), and this complex causes chromatin modifications. For example, the complex recognizes histone H3 and trimethylates a lysine at position 27. This modification occurs at multiple locations within the FLC gene and causes gene repression.</div>
+        <div class="quote-tw">植物長期暴露於低溫會誘發 <code>VIN3</code> 與 <code>COLDAIR</code> 基因表現。VIN3 蛋白質會與 <code>PRC2</code> 形成複合體，辨識組蛋白 H3 並使<strong>第 27 位離胺酸三甲基化</strong>。此修飾發生於 <em>FLC</em> 基因內多個位置，並造成基因抑制。</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">Later on, other proteins, such as VRN1 and VRN2, form complexes with PRC2, which are needed to maintain the repression of the FLC gene. Such repression is transmitted from cell to cell as the flower buds continue to grow when conditions are favorable. In other words, the growing flower bud “remembers” it has been vernalized.</div>
+        <div class="quote-tw">之後，<code>VRN1</code> 與 <code>VRN2</code> 等蛋白質與 <code>PRC2</code> 形成複合體以維持對 <em>FLC</em> 基因的抑制；當生長條件有利、花芽持續生長時，這種抑制會由一個細胞傳遞至另一個細胞。換言之，生長中的花芽<strong>「記得」自己已經過春化</strong>。</div>
+      </div>
+    </div>
+
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">Evert &amp; Eichhorn, Raven Biology of Plants (8th ed.) · Urry et al., Campbell Biology (13th ed.)</span>
+        <span class="source-ch">Raven 普植 Ch28 · Campbell 13e Ch39</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">Unlike photoperiod, which is perceived in leaves, vernalization takes place directly in the cells of the shoot apical meristem. In winter-annual types of Arabidopsis, two genes, FLOWERING LOCUS C (FLC) and FRIGIDA (FRI), are associated with the vernalization requirement. ... After exposure to 20 days of near-freezing temperatures, COLDAIR becomes active. The process of silencing FLC is completed after about 30 to 40 days of cold.</div>
+        <div class="quote-tw">光週期由葉片感受，春化則不同，會直接發生在<strong>莖頂分生組織的細胞中</strong>。<em>FRI</em> 基因是 <em>FLC</em> 高度表現所必需的；接近冰點的低溫處理 20 天後，<code>COLDAIR</code> 開始作用，約經過 30～40 天低溫，<em>FLC</em> 靜默完成。</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">Other species respond to a photoperiod only if they have been previously exposed to some other environmental stimulus, such as a period of cold. Winter wheat, for example, will not flower unless it has been exposed to several weeks of temperatures below 10°C. The use of pretreatment with cold to induce flowering is called vernalization (from the Latin for "spring").</div>
+        <div class="quote-tw">另一些物種只有先接觸過一段低溫期，才會對光週期產生反應。例如冬小麥若未經歷數週低於 10 °C 的溫度，就不會開花。利用低溫預處理來誘導開花，稱為<strong>春化（vernalization）</strong>。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Teaching & Exam Tips -->
+  <section id="sec-teaching">
+    <h2><span class="sec-num">05</span> 教學切入點、命題陷阱與考證邊界</h2>
+
+    <div class="callout">
+      <div class="callout-title">高中課堂與教甄申論的精準框架</div>
+      <p style="margin-bottom:0;">講「春化作用的生理意義」時，只要抓住四個關鍵字就能涵蓋所有得分點：<strong>① 避霜害</strong>（冬天維持營養生長保護花芽）、<strong>② 分春秋</strong>（與光週期耦合，消除春秋日長相同造成的含糊性）、<strong>③ 量時長</strong>（須累積數週低溫，不足會被高溫去春化，防止誤判初秋寒流）、<strong>④ 對齊生長季</strong>（把開花與種子成熟排在隔年完整溫暖季）。</p>
+    </div>
+
+    <div class="callout callout-warn">
+      <div class="callout-title">四大高頻命題陷阱與高中版本差異</div>
+      <ul style="margin-bottom:0;">
+        <li><strong>陷阱 1（乾種子春化）</strong>：「將乾燥的冬小麥種子冷藏於 4 °C 數週即可春化」→ <strong>錯</strong>。春化需活躍代謝，必須先吸水吸脹。</li>
+        <li><strong>陷阱 2（感應部位混為一談）</strong>：「春化作用與光週期一樣皆由葉片感受」→ <strong>錯</strong>。光週期由葉片感受，春化低溫由<strong>莖頂分生組織</strong>直接感受（114 全國聯招第 16 題）。</li>
+        <li><strong>陷阱 3（表觀記憶跨代遺傳）</strong>：「春化造成的 <em>FLC</em> 靜默會傳給下一代種子，使子代免除低溫需求」→ <strong>錯</strong>。此記憶只維持於當代有絲分裂譜系，下一代會重置開啟。</li>
+        <li><strong>陷阱 4（高中版別分歧：吉貝素能否取代春化）</strong>：全華手冊稱可噴灑吉貝素完成「人工春化」，而龍騰迷思概念 15 明確指出<strong>吉貝素不能完全取代春化作用</strong>——《Hopkins 4e》Ch25 已證實兩者為獨立遺傳路徑，龍騰說法較嚴謹。</li>
+      </ul>
+    </div>
+
+    <div class="callout boundary">
+      <div class="callout-title">考證邊界說明（Vault 原典支持 vs. 查無邊界）</div>
+      <p><strong>Vault 原典直接支持</strong>：上述 6 部正典（《Taiz 7e》Ch20、《Hopkins 4e》Ch25 &amp; Ch26、《Raven Biology of Plants 8e》Ch28、《Campbell 13e》Ch39、《Brooker Genetics 8e》Ch16，另參《Sadava 12e》Ch36、《Raven 13e》Ch40、《Pierce 7e》Ch17）之原文、譯文與 4 張原書圖解，以及高中跨版本手冊問題集與 114–115 教甄試題（115 台中一中、115 鳳山高中、114 全國聯招、114 新北聯招），均已完成本機知識庫查核並建立 <code>^anchor</code>（概念問答庫筆記：<code>春化作用的生理意義_低溫季節鎖與表觀遺傳記憶.md</code>）。</p>
+      <p style="margin-bottom:0;"><strong>查無資料邊界</strong>：Vault 中《Taiz 7e》與《Hopkins 4e》僅說明去春化的生理條件（30–35 °C 高溫、乾燥、厭氧），尚未展開高溫逆轉 <code>VIN3</code>／<code>PRC2</code> 分子交互細節；另初級低溫分子感溫受器（如核內液相分離感溫機制）亦未收錄於現有譯本。臺灣審定譯名已核對 <code>生命科學名詞.tsv</code>，一律採用「吉貝素」、「開花素」、「去春化」。</p>
+    </div>
+  </section>
+
+  <footer>
+    400X 的日常切片 Bio-Wiki • 遵循臺灣教育部生物審定名詞規範 • 依據 Vault 6 部植物、普生與遺傳正典及教甄題庫考證製作
+  </footer>
+</main>
+
+<!-- Reading Outpost Bottom Bar & Script -->
+<button class="ro-bottom-toc" type="button" onclick="roOpenDrawer('roTocDrawer')">📑 本篇段落導覽</button>
+<a class="ro-up-btn" href="#top" aria-label="回到頂部" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑</a>
+
+<script>
+  function roToggleTheme() {
+    var root = document.documentElement;
+    var current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    var next = current === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('biowiki-theme', next); } catch (e) {}
+    roUpdateThemeBtn();
+  }
+  function roUpdateThemeBtn() {
+    var btn = document.getElementById('roThemeBtn');
+    if (!btn) return;
+    var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    btn.innerHTML = isLight ? '🌙 深色' : '☀️ 亮色';
+    btn.setAttribute('aria-label', isLight ? '切換為深色閱讀模式' : '切換為亮色閱讀模式');
+  }
+  roUpdateThemeBtn();
+  function roOpenDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.add('open');
+  }
+  function roCloseDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.remove('open');
+  }
+  function openLightbox(src, alt) {
+    var lb = document.getElementById('roLightbox');
+    var img = document.getElementById('roLightboxImg');
+    if (lb && img) {
+      img.src = src;
+      img.alt = alt || '';
+      lb.classList.add('open');
+    }
+  }
+  function toggleEnglish() {
+    document.body.classList.toggle('hide-en');
+    var btn = document.getElementById('toggleEnBtn');
+    if (btn) {
+      btn.textContent = document.body.classList.contains('hide-en')
+        ? '完整：顯示英文原文'
+        : '精簡：隱藏英文原文';
+    }
+  }
+  (function initReadingOutpostShell() {
+    var tocList = document.getElementById('roTocList');
+    var headings = document.querySelectorAll('h2, .card-title');
+    if (tocList && headings.length) {
+      headings.forEach(function(h, idx) {
+        if (!h.id) h.id = 'ro-sec-' + (idx + 1);
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent.trim();
+        tocList.appendChild(a);
+      });
+    }
+    document.querySelectorAll('table').forEach(function(table) {
+      var headers = Array.from(table.querySelectorAll('thead th, tr:first-child th')).map(function(th) {
+        return th.innerText.trim().replace(/[\r\n\t ]+/g, ' ');
+      });
+      if (!headers.length) return;
+      table.classList.add('ro-resp-table');
+      table.querySelectorAll('tr').forEach(function(tr) {
+        if (tr.querySelector('th')) return;
+        Array.from(tr.children).forEach(function(td, idx) {
+          if (td.tagName === 'TD' && !td.getAttribute('data-label') && headers[idx]) {
+            td.setAttribute('data-label', headers[idx]);
+          }
+        });
+      });
+    });
+    document.querySelectorAll('main img, .container img').forEach(function(img) {
+      img.addEventListener('click', function() {
+        openLightbox(img.src, img.alt);
+      });
+    });
+  })();
+</script>
+<script src="site-nav.js"></script>
+</body>
+</html>

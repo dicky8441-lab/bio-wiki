@@ -675,7 +675,7 @@
       <a href="#cat-metabolism">⚡ 細胞與能量代謝（2 篇）</a>
       <a href="#cat-evolution">🦠 細胞演化與生物多樣性（3 篇）</a>
       <a href="#cat-physiology">🫀 動物構造與生理調控（5 篇）</a>
-      <a href="#cat-plant">🌻 植物構造與生理調控（5 篇）</a>
+      <a href="#cat-plant">🌻 植物構造與生理調控（7 篇）</a>
     </div>
   </div>
 </div>
@@ -696,14 +696,14 @@
         <input class="search-input" id="searchInput" type="search" placeholder="搜尋概念、關鍵字或教科書（例：內共生、Campbell、RecA、鐮刀）" oninput="filterPosts()">
       </div>
       <div class="filter-pills">
-        <button class="filter-pill active" type="button" data-cat="all" onclick="selectCat('all', this)">全部專題 (46)</button>
+        <button class="filter-pill active" type="button" data-cat="all" onclick="selectCat('all', this)">全部專題 (48)</button>
         <button class="filter-pill" type="button" data-cat="operon" onclick="selectCat('operon', this)">操縱組與原核調控 (10)</button>
         <button class="filter-pill" type="button" data-cat="molbio" onclick="selectCat('molbio', this)">DNA 與真核轉錄 (9)</button>
         <button class="filter-pill" type="button" data-cat="genetics" onclick="selectCat('genetics', this)">遺傳與數量性狀 (11)</button>
         <button class="filter-pill" type="button" data-cat="metabolism" onclick="selectCat('metabolism', this)">細胞與能量代謝 (2)</button>
         <button class="filter-pill" type="button" data-cat="evolution" onclick="selectCat('evolution', this)">演化與生物多樣性 (3)</button>
         <button class="filter-pill" type="button" data-cat="physiology" onclick="selectCat('physiology', this)">動物生理與免疫 (6)</button>
-        <button class="filter-pill" type="button" data-cat="plant" onclick="selectCat('plant', this)">植物生理與激素 (5)</button>
+        <button class="filter-pill" type="button" data-cat="plant" onclick="selectCat('plant', this)">植物生理與激素 (7)</button>
       </div>
     </div>
   </section>
@@ -1349,11 +1349,41 @@
   <section class="category-section" id="cat-plant" data-cat-section="plant">
     <div class="category-header">
       <h2 class="category-title">植物構造與生理調控</h2>
-      <p class="category-subtitle">離層細胞分離機制、乙烯光氧化與三重反應、離層酸合成與受體、激素時程圖與光週期</p>
+      <p class="category-subtitle">光敏素 Pfr 暗中命運、春化作用生理意義、離層細胞分離機制、乙烯與離層酸考證及光週期</p>
       <div class="category-divider"></div>
     </div>
 
     <div class="post-list">
+      <a class="post-card" href="pfr-dark-degradation-reversion.html" data-keywords="光敏素 phytochrome Pfr Pr 黑暗 分解 酵素分解 enzymatic destruction 暗回復 熱回復 dark reversion thermal reversion 泛素 ubiquitin 蛋白酶體 26S proteasome phyA phyB Type I Type II 真雙子葉 泰宇 龍騰 三民 全華 翰林 康熹 南一 Campbell 12e 13e Raven Taiz Hopkins Sadava 教甄">
+        <div class="post-thumb">
+          <span class="post-thumb-icon">🌗</span>
+          <span class="post-thumb-tag">跨版考證</span>
+        </div>
+        <div class="post-content">
+          <h3 class="post-title">黑暗中 Pfr 會被酵素分解嗎？熱回復 vs. 蛋白酶體降解與高中各版課本考證</h3>
+          <p class="post-excerpt">逐版查核台灣高中 6 版全文＋5,275 題教甄庫：僅<strong>泰宇課文</strong>與<strong>龍騰教師用書</strong>提到黑暗分解且無「酵素」二字，「酵素破壞」源頭實為 <em>Campbell 12e</em> 正文與 <em>13e</em> 圖 39.17；拆清 <strong>phyB 非酵素熱回復</strong> vs. <strong>phyA 泛素－蛋白酶體降解</strong>兩條路徑。</p>
+          <div class="post-meta">
+            <span class="post-badge accent">7 部正典＋高中 6 版 · 5 張原圖</span>
+            <span class="post-badge">Campbell 12e/13e · Taiz 7e · Hopkins 4e · Raven 13e</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="post-card" href="vernalization-physiological-significance.html" data-keywords="春化作用 vernalization 生理意義 生態演化 霜害 蓮座 rosette 春秋含糊 光週期 去春化 devernalization 層積處理 stratification 勝任能力 competence 莖頂分生組織 乾種子 冬小麥 二年生 FLC FRI VIN3 COLDAIR PRC2 H3K27 VRN1 VRN2 吉貝素 GA Taiz Hopkins Raven Campbell Brooker Sadava 115台中一中 115鳳山高中 114全國聯招">
+        <div class="post-thumb">
+          <span class="post-thumb-icon">❄️</span>
+          <span class="post-thumb-tag">開花調控</span>
+        </div>
+        <div class="post-content">
+          <h3 class="post-title">春化作用的生理意義：低溫季節鎖與表觀遺傳記憶</h3>
+          <p class="post-excerpt">拆解溫帶植物越冬開花的四大生理與演化意義（<strong>避霜害、解春秋日長含糊、低溫計時防初秋誤判、對齊完整生長季</strong>），完整對照 <em>FLC</em>／<code>PRC2</code>／<code>COLDAIR</code> 表觀記憶與禾穀類 <code>VRN1/2/3</code> 獨立演化，並釐清層積處理與吉貝素獨立路徑。</p>
+          <div class="post-meta">
+            <span class="post-badge accent">6 部正典＋教甄考點 · 4 張原圖</span>
+            <span class="post-badge">Taiz 7e · Hopkins 4e · Brooker 8e · Raven 普植 8e</span>
+          </div>
+        </div>
+      </a>
+
       <a class="post-card" href="abscission-middle-lamella-vs-cellulose.html" data-keywords="離層 離層區 abscission zone 分離層 separation layer 保護層 protective layer 中膠層 middle lamella 果膠 pectin 纖維素 cellulose 纖維素酶 cellulase β-1,4-葡聚糖酶 聚半乳糖醛酸酶 polygalacturonase XTH 擴張蛋白 expansin 細胞分離 cell separation 殘留細胞 residuum 脫離細胞 secession 木質素蜂窩架 角質層 木栓質 乙烯 生長素 三民 全華 泰宇 翰林 龍騰 Taiz Raven Campbell Solomon Freeman">
         <div class="post-thumb">
           <span class="post-thumb-icon">🍂</span>

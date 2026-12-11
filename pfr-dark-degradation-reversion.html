@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>黑暗中 Pfr 會被酵素分解嗎？熱回復 vs. 蛋白酶體降解與高中各版課本考證｜Bio-Wiki</title>
+<style>
+  :root {
+    --bg-primary: #181614;
+    --bg-pillbar: #24201c;
+    --bg-card: #211e1a;
+    --bg-quote: #26221e;
+    --bg-tag: #2d2823;
+    --text-primary: #f6f1ea;
+    --text-body: #ddd5ca;
+    --text-secondary: #bfb5a8;
+    --text-muted: #9a8e80;
+    --primary: #5bc0eb;
+    --primary-light: rgba(91, 192, 235, 0.12);
+    --primary-border: rgba(91, 192, 235, 0.32);
+    --accent: #f4c44e;
+    --accent-light: rgba(244, 196, 78, 0.12);
+    --border-color: rgba(246, 241, 234, 0.09);
+    --border-strong: rgba(246, 241, 234, 0.16);
+    --taupe-fab: rgba(104, 91, 78, 0.94);
+    --radius: 16px;
+    --radius-sm: 12px;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+  }
+
+  body {
+    font-family: "Noto Sans TC", "PingFang TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-body);
+    font-size: 18px;
+    line-height: 1.78;
+    padding: 0 0 96px 0;
+    -webkit-font-smoothing: antialiased;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Reading Outpost Signature Top Pill Header */
+  .ro-header-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 12px 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(180deg, var(--bg-primary) 70%, rgba(24, 22, 20, 0));
+  }
+
+  .ro-pillbar {
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+
+  .ro-brand-group {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+
+  .ro-menu-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #181614;
+    border: none;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .ro-menu-circle span {
+    display: block;
+    width: 16px;
+    height: 2.2px;
+    background: #181614;
+    border-radius: 2px;
+  }
+
+  .ro-brand-link {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    min-width: 0;
+  }
+
+  .ro-brand-zh {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-brand-en {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+
+  .ro-cta-pill {
+    appearance: none;
+    background: var(--accent);
+    color: #1c1814;
+    border: none;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  /* Main Reading Column */
+  .container, .wrap, main.container, main.wrap {
+    max-width: 700px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 22px 0;
+  }
+
+  /* Hero / Article Header */
+  header, .hero {
+    text-align: left !important;
+    margin-bottom: 32px;
+    padding: 4px 0 20px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .badge-bar, .meta-line {
+    display: flex;
+    justify-content: flex-start !important;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .badge, .meta-pill, .meta-pill-muted, .eyebrow, .tag {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--bg-tag);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+  }
+
+  .badge-primary, .meta-pill, .eyebrow {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: var(--primary-border);
+  }
+
+  h1 {
+    font-size: clamp(26px, 6.2vw, 34px);
+    line-height: 1.38;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.015em;
+    margin: 6px 0 14px;
+    text-align: left;
+  }
+
+  .subtitle, .lead, .meta {
+    font-size: 17px;
+    line-height: 1.68;
+    color: var(--text-muted);
+    margin: 0;
+    max-width: none;
+    text-align: left;
+  }
+
+  /* Unboxed Article Flow */
+  section, section.card, .card {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    margin-bottom: 42px;
+    scroll-margin-top: 84px;
+  }
+
+  h2, .card-title {
+    font-size: clamp(22px, 5.2vw, 27px);
+    line-height: 1.45;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 44px 0 18px;
+    padding: 0 0 10px 0;
+    border-bottom: 1px solid var(--border-color);
+    display: block;
+  }
+
+  h2::before {
+    display: none !important;
+  }
+
+  h2 .sec-num {
+    color: var(--accent);
+    margin-right: 6px;
+    font-weight: 800;
+  }
+
+  h3 {
+    font-size: 20px;
+    line-height: 1.5;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 30px 0 12px;
+  }
+
+  p {
+    font-size: 18px;
+    line-height: 1.78;
+    color: var(--text-body);
+    margin-bottom: 18px;
+  }
+
+  ul, ol {
+    margin: 0 0 22px 24px;
+    color: var(--text-body);
+  }
+
+  li {
+    font-size: 18px;
+    line-height: 1.75;
+    margin-bottom: 10px;
+    color: var(--text-body);
+  }
+
+  strong, b {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.88em;
+    background: var(--bg-tag);
+    padding: 2px 6px;
+    border-radius: 6px;
+    color: var(--primary);
+  }
+
+  main a:not(.ro-cta-pill):not(.ro-brand-link),
+  .container a:not(.ro-cta-pill):not(.ro-brand-link) {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  /* Soft Warm Sub-cards */
+  .tldr-card, .source-card, .callout, .callout-warn, .boundary {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: var(--radius) !important;
+    padding: 20px 20px !important;
+    margin: 20px 0 !important;
+    box-shadow: none !important;
+  }
+
+  .tldr-card, .callout-warn {
+    border-left: 4px solid var(--accent) !important;
+  }
+
+  .callout, .boundary {
+    border-left: 4px solid var(--primary) !important;
+  }
+
+  .tldr-label, .source-book, .callout-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent) !important;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .timeline-step {
+    padding-left: 4px;
+    border-bottom: 1px dashed var(--border-color);
+    padding-bottom: 12px;
+  }
+
+  .timeline-step:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .timeline-step-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .timeline-step-title span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #181614;
+    font-size: 14px;
+    font-weight: 800;
+    margin-right: 8px;
+  }
+
+  /* Bilingual Textbook Quote Blocks */
+  .source-header {
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .source-loc {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  .quote-block {
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed var(--border-color);
+  }
+
+  .quote-block:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .quote-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .quote-en {
+    background: var(--bg-quote);
+    border-left: 3px solid var(--primary);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 15px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin: 10px 0 12px;
+    word-break: break-word;
+  }
+
+  body.hide-en .quote-en {
+    display: none;
+  }
+
+  .quote-tw {
+    font-size: 17.5px;
+    line-height: 1.78;
+    color: var(--text-body);
+  }
+
+  .quote-tw strong {
+    color: var(--accent);
+    background: rgba(244, 196, 78, 0.10);
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+
+  .toggle-en-btn {
+    appearance: none;
+    background: var(--bg-tag);
+    color: var(--accent);
+    border: 1px solid rgba(244, 196, 78, 0.35);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+
+  /* Figures & Images */
+  .figure-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 24px 0;
+  }
+
+  .figure-img-wrap, .figure-body {
+    padding: 14px;
+  }
+
+  .figure-img-wrap {
+    background: #f8fafc;
+    cursor: zoom-in;
+  }
+
+  main img, .container img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    background: #ffffff;
+    padding: 8px;
+    margin: 0 auto;
+    cursor: zoom-in;
+  }
+
+  .zoom-hint {
+    display: block;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    padding: 6px 4px 0;
+  }
+
+  .figure-title {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    padding: 6px 4px 4px;
+  }
+
+  .figure-caption {
+    font-size: 15px;
+    line-height: 1.68;
+    color: var(--text-secondary);
+    padding: 6px 4px 10px;
+    margin-bottom: 0;
+  }
+
+  .figure-caption-en {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    font-style: italic;
+    padding: 0 4px 6px;
+    margin-bottom: 0;
+  }
+
+  /* Layer List */
+  .layer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 16px 0 24px;
+  }
+
+  .layer-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    font-size: 17px;
+  }
+
+  .layer-badge {
+    font-size: 13px;
+    font-weight: 700;
+    color: #181614;
+    background: var(--accent);
+    padding: 2px 9px;
+    border-radius: 6px;
+    white-space: nowrap;
+    margin-top: 3px;
+  }
+
+  /* Responsive Tables -> Stacked Mobile Cards (< 680px) */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0 24px;
+    font-size: 16px;
+  }
+
+  th, td {
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+    vertical-align: top;
+    color: var(--text-body);
+  }
+
+  th {
+    background: var(--bg-pillbar);
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  @media (max-width: 680px) {
+    table.ro-resp-table,
+    table.ro-resp-table thead,
+    table.ro-resp-table tbody,
+    table.ro-resp-table th,
+    table.ro-resp-table td,
+    table.ro-resp-table tr {
+      display: block;
+      width: 100%;
+    }
+
+    table.ro-resp-table thead {
+      display: none;
+    }
+
+    table.ro-resp-table tr {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    table.ro-resp-table td {
+      border: none;
+      border-bottom: 1px dashed var(--border-color);
+      padding: 8px 0;
+      text-align: left !important;
+    }
+
+    table.ro-resp-table td:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    table.ro-resp-table td:first-child {
+      padding-top: 0;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    table.ro-resp-table td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+  }
+
+  /* Bottom TOC Pill & Up Button */
+  .ro-bottom-toc {
+    position: fixed;
+    left: 16px;
+    bottom: 20px;
+    z-index: 95;
+    background: var(--taupe-fab);
+    color: var(--text-primary);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 9px 15px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    max-width: calc(100vw - 88px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-up-btn {
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    z-index: 95;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--taupe-fab);
+    color: var(--text-primary);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    text-decoration: none !important;
+  }
+
+  /* Drawers & Lightbox */
+  .ro-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 200;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .ro-drawer-backdrop.open {
+    display: flex;
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-backdrop {
+      align-items: center;
+      padding: 24px;
+    }
+  }
+
+  .ro-drawer-panel {
+    width: 100%;
+    max-width: 500px;
+    max-height: 78vh;
+    overflow-y: auto;
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-strong);
+    border-radius: 20px 20px 0 0;
+    padding: 18px 18px 28px;
+    box-shadow: var(--shadow);
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-panel {
+      border-radius: 18px;
+    }
+  }
+
+  .ro-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .ro-drawer-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .ro-drawer-close {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+
+  .ro-drawer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ro-drawer-list a {
+    display: block;
+    text-decoration: none !important;
+    color: var(--text-body) !important;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .ro-drawer-list a.active {
+    color: #181614 !important;
+    background: var(--accent);
+    border-color: var(--accent);
+    font-weight: 800;
+  }
+
+  .ro-lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 300;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    cursor: zoom-out;
+  }
+
+  .ro-lightbox.open {
+    display: flex;
+  }
+
+  .ro-lightbox img {
+    max-width: 100%;
+    max-height: 92vh;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 8px;
+  }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+
+  html[data-theme="light"] {
+    --bg-primary: #fbf8f4;
+    --bg-pillbar: #f0ece3;
+    --bg-card: #ffffff;
+    --bg-quote: #f6f2ea;
+    --bg-tag: #eee8dd;
+    --text-primary: #2f2820;
+    --text-body: #4a3f35;
+    --text-secondary: #5e5043;
+    --text-muted: #756656;
+    --primary: #1b9dce;
+    --primary-light: rgba(27, 157, 206, 0.12);
+    --primary-border: rgba(27, 157, 206, 0.35);
+    --accent: #b86b11;
+    --accent-light: rgba(244, 196, 78, 0.22);
+    --border-color: rgba(74, 63, 53, 0.12);
+    --border-strong: rgba(74, 63, 53, 0.22);
+    --taupe-fab: rgba(105, 90, 74, 0.94);
+    --shadow: 0 4px 18px rgba(47, 40, 32, 0.08);
+    color-scheme: light;
+  }
+
+  html[data-theme="light"] .ro-header-wrap {
+    background: linear-gradient(180deg, #fbf8f4 70%, rgba(251, 248, 244, 0));
+  }
+
+  html[data-theme="light"] .ro-menu-circle {
+    background: #67c3eb;
+    color: #1f1a15;
+  }
+
+  html[data-theme="light"] .ro-cta-pill {
+    background: #f6c84c;
+    color: #2f2820;
+  }
+
+  html[data-theme="light"] .ro-bottom-toc,
+  html[data-theme="light"] .ro-up-btn {
+    color: #ffffff;
+  }
+
+  html[data-theme="light"] .ro-drawer-list a.active {
+    background: #f6c84c;
+    border-color: #e0b034;
+    color: #2f2820 !important;
+  }
+
+  html[data-theme="light"] .quote-tw strong {
+    color: #8c4d06;
+    background: rgba(246, 200, 76, 0.28);
+  }
+
+  .ro-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .ro-theme-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    transition: transform 0.15s ease;
+  }
+
+  .ro-theme-btn:active {
+    transform: scale(0.96);
+  }
+</style>
+<script>
+  (function() {
+    try {
+      var saved = localStorage.getItem('biowiki-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<!-- Reading Outpost Dark Style Shell -->
+<div class="ro-header-wrap">
+  <div class="ro-pillbar">
+    <div class="ro-brand-group">
+      <button class="ro-menu-circle" type="button" aria-label="開啟專題選單" onclick="roOpenDrawer('roSiteDrawer')">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="ro-brand-link" href="index.html">
+        <span class="ro-brand-zh">400X 的日常切片</span>
+        <span class="ro-brand-en">BIO-WIKI EVIDENCE</span>
+      </a>
+    </div>
+    <div class="ro-top-actions">
+      <button class="ro-theme-btn" id="roThemeBtn" type="button" onclick="roToggleTheme()">☀️ 亮色</button>
+      <button class="ro-cta-pill" type="button" onclick="roOpenDrawer('roSiteDrawer')">專題目錄</button>
+    </div>
+  </div>
+</div>
+
+<div class="ro-drawer-backdrop" id="roSiteDrawer" onclick="if(event.target===this)roCloseDrawer('roSiteDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📚 Bio-Wiki 全站專題</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roSiteDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list">
+            <a href="index.html">🏠 首頁：主題分類總覽</a>
+      <a href="chromatin.html">1. 染色質與染色體本質</a>
+      <a href="wheat-polygenic.html">2. 小麥多基因累加模型 (Campbell 14e)</a>
+      <a href="spermatogonia-hole.html">3. 精原細胞與生精歷程 (跨正典考證)</a>
+      <a href="griffith-transformation.html">4. Griffith 轉形作用</a>
+      <a href="promoter-tata-box.html">5. 啟動子、TATA 匣與甲基化</a>
+      <a href="sickle-cell-dominance.html">6. 鐮刀型貧血顯隱性層次分析</a>
+      <a href="endosymbiosis.html">7. 內共生假說與演化序列</a>
+      <a href="lactose-intolerance-lac-operon.html">8. 乳糖不耐症與大腸桿菌 lac 操縱組</a>
+      <a href="operon-inference-pierce.html">9. Pierce 操縱組推論過程</a>
+      <a href="gene-allele-dna-chromosome.html">10. 遺傳因子、基因、等位基因與染色體</a>
+      <a href="oogenesis-interphase-dyad.html">11. 初級卵母細胞、間期與二分體</a>
+      <a href="xy-synapsis-crossing-over.html">12. 人類 XY 染色體聯會、互換與四分體判定</a>
+      <a href="chromosome-breakage-cri-du-chat.html">13. 染色體斷裂成因與貓叫症（5p 缺失）</a>
+      <a href="operator-transcription-translation.html">14. 操作子會不會被轉錄與轉譯？（基因 vs. 子）</a>
+      <a href="lac-operon-sugar-sensing.html">15. 大腸桿菌如何感測葡萄糖與乳糖？</a>
+      <a href="why-eukaryotes-lack-operons.html">16. 為什麼原核有操縱組，真核卻幾乎沒有？</a>
+      <a href="plant-photoreceptor-photoperiodism.html">17. 沒有感官如何感知世界？（細菌乳糖 vs. 植物光週期）</a>
+      <a href="genbio-8books-lac-detection.html">18. 普生 8 套課本怎麼講大腸桿菌偵測乳糖？</a>
+      <a href="prokaryote-gene-regulation-types.html">19. 原核基因調控分類：正／負 vs. 持續／誘導／抑制</a>
+      <a href="lac-operon-vs-insulin-exocytosis.html">20. 按需供應的兩種速度：lac 操縱組 vs. 胰島素胞吐</a>
+      <a href="prokaryotic-eukaryotic-gene-regulation.html">26. 原核與真核的基因表現調控</a>
+    </div>
+  </div>
+</div>
+
+<div class="ro-drawer-backdrop" id="roTocDrawer" onclick="if(event.target===this)roCloseDrawer('roTocDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📑 本篇段落導覽</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roTocDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list" id="roTocList" onclick="roCloseDrawer('roTocDrawer')"></div>
+  </div>
+</div>
+
+<div class="ro-lightbox" id="roLightbox" onclick="this.classList.remove('open')">
+  <img id="roLightboxImg" alt="">
+</div>
+
+<main class="container">
+<!-- Hero -->
+  <div class="hero">
+    <div class="meta-line">
+      <span class="meta-tag">🌻 植物構造與生理調控</span>
+      <span class="meta-tag">📚 高中 7 版＋原文書考證</span>
+      <span class="meta-tag">7 部正典＋5,275 題教甄庫</span>
+    </div>
+    <h1>黑暗中 Pfr 會被酵素分解嗎？熱回復 vs. 蛋白酶體降解與高中各版課本考證</h1>
+    <p class="subtitle">「在黑暗中，活性光敏素 Pfr 會被酵素分解」——這句話究竟有沒有出現在台灣高中生物課本裡？從現代植物生理學拆開來看，黑暗中 Pfr 減少其實混雜了「非酵素的熱回復」與「phyA 的泛素－蛋白酶體降解」兩條截然不同的路徑。</p>
+  </div>
+
+  <!-- TL;DR -->
+  <section id="sec-tldr">
+    <div class="tldr-card">
+      <div class="tldr-title">⚡ 一句話核心結論</div>
+      <p><strong>在可檢索的 6 版高中教材全文中，只有「泰宇」課本正文與「龍騰」教師用書提到「黑暗中 Pfr 會分解」，且沒有任何一版寫「被『酵素』分解」；「Pfr 被酵素破壞／蛋白酶水解」的真正源頭是大學原文書（《Campbell 12e》正文與圖 39.17、《Campbell 13e》圖 39.17 圖片標籤、《Raven 普植 8e》圖 28-19）。</strong></p>
+      <div class="timeline">
+        <div class="timeline-step">
+          <div class="timeline-step-title"><span>①</span> 高中教材實查｜泰宇課文、龍騰教師用書有寫「分解」，其餘 4 版只寫「轉回 Pr」</div>
+          <p>三民、全華、翰林、康熹皆只寫 Pfr 在黑暗中緩慢轉變為 Pr；只有<strong>泰宇選修二課本 p.182</strong> 寫「部分 Pfr 會緩慢轉變為 Pr，部分 Pfr 會逐漸分解」，以及<strong>龍騰教師用書 p.156</strong> 寫「Pfr 黑暗分解和轉變成 Pr 的速度卻很慢」（皆無「酵素」字眼；南一缺該章全文待查紙本）。</p>
+        </div>
+        <div class="timeline-step">
+          <div class="timeline-step-title"><span>②</span> 路徑 A：暗回復／熱回復（Thermal Reversion）｜非酵素催化、以 phyB 為主</div>
+          <p>Pr 在熱力學上比 Pfr 更穩定。沒有紅光時（其實光照下也會），Pfr 會靠環境熱動能自發鬆弛變回 Pr，溫度愈高愈快——這完全<strong>不是酵素反應</strong>，而是以光穩定型 <strong>phyB</strong> 為主的溫度感測物理過程。</p>
+        </div>
+        <div class="timeline-step">
+          <div class="timeline-step-title"><span>③</span> 路徑 B：泛素－26S 蛋白酶體降解｜確實是酵素分解，但主角是 phyA 且「見光就拆」</div>
+          <p>光不穩定型 <strong>phyA</strong>（Type I）在暗生幼苗中大量累積，一旦照光轉為 Pfr 就會迅速被<strong>泛素（ubiquitin）標記、送進 26S 蛋白酶體分解</strong>（半衰期 1–1.5 小時）。早期實驗把暗生幼苗照一下紅光再放回黑暗觀察，未區分 phyA／phyB，才統稱為「黑暗中 Pfr 的酵素破壞」。</p>
+        </div>
+      </div>
+    </div>
+
+    <h2><span class="sec-num">01</span> 台灣高中 7 版生物教材逐版查證總表</h2>
+
+    <p>我們完整檢索了本機收錄之 6 家版本高中選修生物課文與教師手冊全文（<code>tmp/handbook_txt/</code>）與 100–115 學年共 5,275 題歷屆教甄題庫，結果顯示「Pfr 在黑暗中被『酵素』分解」在 6 版高中教材與 5,275 題歷屆教甄考題中皆為<strong>零命中</strong>：</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>高中版本</th>
+          <th>課本正文寫法</th>
+          <th>教師手冊／備課用書補充</th>
+          <th>查證重點與潛在誤區</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>泰宇</strong>（選修二 Ch4）</td>
+          <td><strong>明確寫到分解（無「酵素」）</strong>：「Pfr 是較不穩定的光敏素型式，<strong>在黑暗中，部分 Pfr 會緩慢轉變為 Pr，部分 Pfr 會逐漸分解</strong>。」（課本 p.182）</td>
+          <td>授課指引 p.300 表格卻印成「Pfr 較不穩，<strong>在黑暗中穩定</strong>」（與次頁課文直接衝突，應為表格誤植）</td>
+          <td><strong>唯二寫到分解之一</strong>，且直接寫在學生課本正文；未出現「酵素」二字</td>
+        </tr>
+        <tr>
+          <td><strong>龍騰</strong>（選修 II Ch4）</td>
+          <td><strong>只寫轉回 Pr</strong>：「Pfr 長時間在黑暗中或經遠紅光照射後，會再轉變回 Pr」（課本 p.154、p.157）</td>
+          <td><strong>教學策略 10 引導討論有寫分解（無「酵素」）</strong>：「<strong>Pfr 黑暗分解</strong>和轉變成 Pr 的速度卻很慢，常需幾小時」（授課用書 p.156）</td>
+          <td><strong>唯二寫到分解之一</strong>，但僅出現於教師引導討論；學生課文正文只寫轉回 Pr</td>
+        </tr>
+        <tr>
+          <td><strong>三民</strong>（113 選生 II Ch4）</td>
+          <td><strong>只寫恢復為 Pr</strong>：「到了晚上則會逐漸恢復為 Pr 形式」</td>
+          <td>手冊 p.310 寫「若只是處於黑暗，<strong>僅有微量的遠紅光</strong>，則將 Pfr 轉回 Pr 的過程是十分緩慢的」</td>
+          <td>未提分解；<strong>瑕疵提醒</strong>：以「黑暗有微量遠紅光」解釋暗回復，與原文書「無光亦發生之熱回復」不符</td>
+        </tr>
+        <tr>
+          <td><strong>全華</strong>（選修二 Ch5）</td>
+          <td><strong>只寫緩慢轉回 Pr</strong>：「在黑暗中，或吸收遠紅光，則可轉變回 Pr」（課本 p.147）</td>
+          <td>備課用書 p.242 補充 Type I（phyA，暗生幼苗、較不安定）與 Type II（phyB–E，穩定型），未提分解機制</td>
+          <td>已引入 Type I／Type II 穩定度概念，但未寫黑暗分解或酵素</td>
+        </tr>
+        <tr>
+          <td><strong>翰林</strong>（選修二 Ch5）</td>
+          <td><strong>只寫轉為 Pr</strong>：「處於連續黑暗中會轉為 Pr」（課本 p.150、p.152）</td>
+          <td>教師手冊 p.365 亦僅寫「處於黑暗時，體內的 Pfr 較容易轉成 Pr」</td>
+          <td>未提分解或酵素</td>
+        </tr>
+        <tr>
+          <td><strong>康熹</strong>（103 選修上 Ch4）</td>
+          <td><strong>只寫轉變為 Pr</strong>：「將 Pfr 照遠紅光或將其置於較長的黑暗中，就會轉變為 Pr」</td>
+          <td>教師手冊提及豌豆具有 Type I 與 Type II 光敏素</td>
+          <td>未提分解或酵素</td>
+        </tr>
+        <tr>
+          <td><strong>南一</strong>（108 選修 II Ch2）</td>
+          <td>本機缺乏該章完整課文文字（尚待核對紙本／PDF 原件）</td>
+          <td>跨版本手冊問題集所收 4 則 2-6 提問皆為菊花／路燈光週期實例，未涉 Pfr 暗反應</td>
+          <td>查找狀態：缺少該版該章全文</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 2: Where did "enzymatic destruction" come from? -->
+  <section id="sec-origin">
+    <h2><span class="sec-num">02</span> 「被酵素分解」從何而來？原文書演變追蹤</h2>
+
+    <p>既然 6 版台灣高中教材都沒寫「酵素」，那「黑暗中 Pfr 被酵素分解」的印象究竟來自哪裡？回到大學原文教科書一字一句核對，答案立刻水落石出：</p>
+    <ul>
+      <li><strong>《Campbell 12e》Ch39 正文與圖 39.17（直接源頭）</strong>：12 版正文直接寫著「色素以 Pr 形式合成，<strong>酵素破壞的 Pfr 多於 Pr</strong>（<code>enzymes destroy more Pfr than Pr</code>）」，並在圖 39.17 從 Pfr 向下拉出兩條箭頭：<code>Slow conversion in darkness (some species)</code> 與 <code>Enzymatic destruction</code>。</li>
+      <li><strong>《Campbell 13e》Ch39（正文已刪、圖片標籤仍留）</strong>：到了 13 版，作者群已經把正文中 <code>enzymes destroy more Pfr than Pr</code> 那整段刪掉了，但圖 39.17 原圖檔案裡那支指向 <code>Enzymatic destruction</code> 的箭頭還完整保留著。</li>
+      <li><strong>《Raven 植物學 8e》Ch28 圖 28-19</strong>：直接寫出黑暗中 Pfr 會走「暗回復」或「破壞（destruction）」，並補充破壞「<strong>可能涉及蛋白質分解酵素的水解作用</strong>（<code>probably involves hydrolysis by a protease</code>）」，還註記暗回復當時僅在<strong>真雙子葉植物</strong>中偵測到。</li>
+    </ul>
+
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Campbell13e_Fig39-17_phytochrome_enzymatic_destruction.jpg" alt="Campbell 13e 圖 39.17：光敏素分子開關機制，保留 Enzymatic destruction 與 Slow conversion in darkness 箭頭">
+      </div>
+      <div class="figure-caption">
+        <strong>《Campbell 13e》Ch39 圖 39.17｜「Enzymatic destruction」的視覺源頭</strong><br>
+        圖中從 Pfr 向下分出兩條路徑：左側弧線標示「Slow conversion in darkness (some species)」（暗回復），右側直箭頭標示「<strong>Enzymatic destruction</strong>」（酵素破壞）。13 版正文雖已刪去相關描述，此圖標仍廣泛流傳於教學簡報與講義中。
+      </div>
+    </div>
+
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/RavenPlants8e_Fig28-19_phytochrome_synthesis_destruction.png" alt="Raven 植物學 8e 圖 28-19：光敏素的合成、暗回復與破壞路徑">
+      </div>
+      <div class="figure-caption">
+        <strong>《Raven Biology of Plants 8e》Ch28 圖 28-19｜光敏素的合成、暗回復與破壞</strong><br>
+        圖示由 Pfr 出發的三條移除路徑：遠紅光光轉換、長暗期暗回復（Dark reversion），以及破壞形成分解產物（Destruction → Breakdown products）。原文圖說推測破壞可能涉及蛋白酶（protease）水解。
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Modern Plant Physiology -->
+  <section id="sec-modern">
+    <h2><span class="sec-num">03</span> 現代植物生理學拆解：熱回復 vs. 泛素－蛋白酶體降解</h2>
+
+    <p>《Taiz 7e》、《Hopkins 4e》、《Raven 13e》與《Sadava 12e》已經把早期混在一起講的「黑暗中 Pfr 消失」拆成兩套完全獨立的分子機制：</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>比較面向</th>
+          <th>路徑 ①：暗回復／熱回復（Thermal / Dark Reversion）</th>
+          <th>路徑 ②：泛素－26S 蛋白酶體降解（Pfr Destruction / Degradation）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>是否由酵素催化？</strong></td>
+          <td><strong>不是</strong>（熱力學自發構形鬆弛；光敏素自身磷酸化可微調其速率）</td>
+          <td><strong>是</strong>（泛素標記酵素群＋大型蛋白水解複合體 26S 蛋白酶體）</td>
+        </tr>
+        <tr>
+          <td><strong>光敏素總量變化</strong></td>
+          <td>Pfr <strong>可逆</strong>回復為原本的 Pr（總量不減）</td>
+          <td>Pfr <strong>不可逆</strong>被拆解回收（總量隨之下降）</td>
+        </tr>
+        <tr>
+          <td><strong>主要代表型別</strong></td>
+          <td>光穩定型 <strong>phyB</strong>（Type II）</td>
+          <td>光不穩定型 <strong>phyA</strong>（Type I）；phyB 在核內傳訊時亦會連同 PIF 較緩慢降解</td>
+        </tr>
+        <tr>
+          <td><strong>只在黑暗中發生嗎？</strong></td>
+          <td><strong>不是</strong>——光照下與黑暗中都會發生，且溫度愈高愈快（phyB 兼作溫度感測器）</td>
+          <td><strong>不是</strong>——只要照光轉成 Pfr 型 phyA，在光照下就會迅速啟動降解（半衰期 1–1.5 小時，速率約為 Pr 的 100 倍）</td>
+        </tr>
+        <tr>
+          <td><strong>為何過去常寫成「黑暗中分解」？</strong></td>
+          <td>無紅光補充時，Pr 比例才明顯回升</td>
+          <td>早期實驗把暗生燕麥幼苗（富含 phyA）照短紅光脈衝後<strong>放回黑暗</strong>追蹤吸光度，看到總量驟降，當時尚未區分 phyA 與 phyB（《Hopkins 4e》Ch22）</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Hopkins4e_Fig22-4_etiolated_oat_pfr_decay.png" alt="Hopkins 4e 圖 22.4：暗生燕麥芽鞘短紅光脈衝後放回黑暗之 Pfr 與總光敏素快速衰減曲線">
+      </div>
+      <div class="figure-caption">
+        <strong>《Hopkins 植物生理學 4e》Ch22 圖 22.4｜為何早期把 phyA 降解看成「黑暗中破壞」？</strong><br>
+        暗生燕麥芽鞘（體內幾乎全是 phyA）在第 0 分鐘接受短暫低光量紅光脈衝後立刻放回黑暗，可見 Pfr（虛線）與總光敏素（實線）同步以 1–1.5 小時半衰期劇烈下降，Pr 幾乎未回升——這正是 phyA 經泛素－26S 蛋白酶體快速降解的經典歷史實驗。
+      </div>
+    </div>
+
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Raven13e_Fig39-2_phya_ubiquitin_proteasome.png" alt="Raven 13e 圖 39.2：PHYA 的 Pfr 形式受泛素標記並送進蛋白酶體降解">
+      </div>
+      <div class="figure-caption">
+        <strong>《Raven 生物學 13e》Ch39 圖 39.2｜PHYA 的泛素－蛋白酶體降解路徑</strong><br>
+        以阿拉伯芥的 <strong>PHYA</strong> 為例：紅光（660 nm）使 Pr 轉成活化型 Pfr；細胞透過泛素（Ubiquitin）共價標記 Pfr，將其送往蛋白酶體（Proteasome）降解成碎片，精準調控細胞內光敏素含量。
+      </div>
+    </div>
+
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Sadava12e_Fig37-8_dark_reversion_temperature.png" alt="Sadava 12e 圖 37.8：光敏素暗逆轉速率隨溫度升高而加快，證明為熱依賴自發反應">
+      </div>
+      <div class="figure-caption">
+        <strong>《Sadava 生物學 12e》Ch37 圖 37.8｜暗回復（熱回復）對溫度敏感，光照下與黑暗中皆發生</strong><br>
+        （A）Pfr 經遠紅光或暗逆轉回 Pr；（B）在固定微弱紅光下，溫度從 10 °C 升至 30 °C 時穩態 Pfr 含量明顯下降（Legris et al., 2016, <em>Science</em>），證明暗回復是溫度驅動的物理構形回復，使光敏素（特別是 phyB）兼作溫度感測器。
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Original Textbook Quotes -->
+  <section id="sec-sources">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+      <h2 style="margin:0;"><span class="sec-num">04</span> 經典教科書原始文獻考證（中英對照）</h2>
+      <button id="toggleEnBtn" class="ro-theme-btn" type="button" onclick="toggleEnglish()">精簡：隱藏英文原文</button>
+    </div>
+
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">Urry et al., Campbell Biology (12th &amp; 13th ed.)</span>
+        <span class="source-ch">Ch39 植物對內部與外部訊號的反應</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">Consider again the photoreversible system in Figure 39.17. In darkness, the phytochrome ratio shifts gradually in favor of the Pr form, partly as a result of turnover in the overall phytochrome pool. The pigment is synthesized in the Pr form, and enzymes destroy more Pfr than Pr. In some plant species, Pfr present at sundown slowly converts to Pr.</div>
+        <div class="quote-tw">（Campbell 12e 正文）黑暗中，光敏素比例逐漸偏向 Pr，部分原因是整體光敏素池持續汰換。色素以 Pr 形式合成，<strong>酵素破壞的 Pfr 多於 Pr</strong>。有些植物的 Pfr 在日落後緩慢轉成 Pr。（註：Campbell 13e 正文已刪除本段，但圖 39.17 原圖仍留有 <code>Enzymatic destruction</code> 箭頭標籤。）</div>
+      </div>
+    </div>
+
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">Evert &amp; Eichhorn, Raven Biology of Plants (8th ed.)</span>
+        <span class="source-ch">Ch28 外在因子與植物生長（圖 28-19）</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">In darkness, Pfr reverts to Pr (dark reversion) or is lost through a process termed “destruction” that occurs over several hours and probably involves hydrolysis by a protease. All three alternative pathways for Pfr removal provide the potential for reversing induced responses. It should be noted, however, that dark reversion has been detected only in eudicots.</div>
+        <div class="quote-tw">在黑暗中，Pfr 會轉回 Pr（暗回復），或經過稱為「破壞」的過程消失。破壞會持續數小時，<strong>可能涉及蛋白質分解酵素的水解作用</strong>。移除 Pfr 的 3 條替代路徑，都有可能使已誘導的反應逆轉。不過，<strong>暗回復目前只在真雙子葉植物中偵測到</strong>。</div>
+      </div>
+    </div>
+
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">Hopkins &amp; Hüner, Introduction to Plant Physiology (4th ed.)</span>
+        <span class="source-ch">Ch22 光形態發生：對光的反應</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">Note that when the tissue is returned to darkness after Pr is converted to Pfr with a brief pulse of low fluence red light, the concentration of Pfr declines with a half-life of 1 to 1.5 hours. This loss of Pfr is accompanied by a corresponding decline in the total amount of phytochrome. ... First, the rate of Pfr degradation is approximately 100 times greater than the rate of Pr degradation. Immunochemical studies have demonstrated the conjugation of Pfr with ubiquitin, indicating that Pfr is subject to degradation by the ubiquitin/26S proteasome system.</div>
+        <div class="quote-tw">以短暫低光量紅光脈衝使 Pr 轉為 Pfr，再將組織放回黑暗後，Pfr 濃度下降，半衰期為 1–1.5 小時；Pfr 減少同時伴隨光敏素總量相應下降……第一，<strong>Pfr 分解速率約為 Pr 的 100 倍</strong>。免疫化學研究顯示 Pfr 與泛素結合，表示 Pfr 會經<strong>泛素／26S 蛋白酶體系統分解</strong>。</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">Although it was not known at the time of the original studies, it is now clear that only phyA accumulates to high levels in etiolated tissue and is rapidly degraded in the light. All other phytochromes (phyB–E) are stable when irradiated and are present in constant, although much lower, amounts regardless of the light conditions.</div>
+        <div class="quote-tw">原始研究當時雖不清楚這一點，如今已知<strong>只有 phyA 在黃化組織中大量累積，並在光照下迅速分解</strong>；其他光敏素 phyB–E 在照光時穩定，無論光照條件如何，都以恆定但低得多的含量存在。</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">The pigment can be returned to the more stable Pr configuration by either FR light or thermal-dependent reversion in darkness.</div>
+        <div class="quote-tw">色素可藉遠紅光照射，或在黑暗中依溫度發生回復，<strong>返回較穩定的 Pr 構型</strong>。</div>
+      </div>
+    </div>
+
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">Taiz et al., Plant Physiology and Development (7th ed.) · Raven Biology (13th ed.) · Sadava Life (12th ed.)</span>
+        <span class="source-ch">Taiz Ch16 · Raven 13e Ch39 · Sadava Ch37</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">Pfr will also revert back to Pr in the absence of red light. This process, known as thermal reversion, contributes to the photostationary state and is sensitive to changes in temperature, which can affect phytochrome performance, leading to the proposal that phytochrome can also function as a temperature sensor.</div>
+        <div class="quote-tw">（Taiz 7e）在缺乏紅光的情況下，Pfr 型也會回復成 Pr 型；這個稱為<strong>熱回復（thermal reversion）</strong>的過程對光穩態也有貢獻，並且對溫度變化敏感，因而有人提出光敏素也能作為溫度感測器。</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">Four of the five phytochromes, phyB–phyE, appear to be mostly light-stable in the plant and function primarily in the regulation of LFRs such as shade avoidance involving changes in the R:FR ratio. In contrast, phyA is rapidly degraded as Pfr and controls plant VLFRs and far-red HIRs. Recent studies suggest that phyB also is degraded in the nucleus along with its phytochrome interacting factor (PIF) targets during signaling. Thus, Pfr turnover appears to be a conserved property of plant phytochromes.</div>
+        <div class="quote-tw">（Taiz 7e）五種光敏素中的四種（phyB–phyE）大多為光穩定型；相對地，<strong>phyA 在 Pfr 型時會被快速降解</strong>。近期研究顯示，phyB 在訊號傳遞過程中也會連同它的 PIF 標的一起在核內被降解。因此，Pfr 的周轉似乎是植物光敏素一項保守的性質。</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">The amount of Pfr is also regulated by degradation. Ubiquitin is a protein that can be attached to Pfr in a process called ubiquitination. Ubiquitinated Pfr is tagged for transport to the proteasome, a large complex that degrades proteins.</div>
+        <div class="quote-tw">（Raven 13e）Pfr 的量也受到降解的調節。泛素是一種能在泛素化過程中附著到 Pfr 上的蛋白質。泛素化的 Pfr 會被標記並運送到<strong>蛋白酶體</strong>進行降解。</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">In addition, Pfr can revert to Pr on its own without the addition of far-red light; this process is called dark reversion because it does not require light. However, dark reversion actually occurs both in the light and the dark. If the rate at which Pfr dark-reverts to Pr speeds up as the temperature rises, then the amount of Pfr in a plant will decline, even if the light exposure stays the same.</div>
+        <div class="quote-tw">（Sadava 12e）Pfr 不必添加遠紅光也能自行逆轉回 Pr；這個過程稱為暗逆轉，因為它不需要光。然而，<strong>暗逆轉其實在光照下與黑暗中都會發生</strong>，且速率隨溫度上升而加快。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Teaching & Boundary -->
+  <section id="sec-teaching">
+    <h2><span class="sec-num">05</span> 教學切入點、命題陷阱與考證邊界</h2>
+
+    <div class="callout">
+      <div class="callout-title">高中課堂最穩妥的口述說法</div>
+      <p style="margin-bottom:0;">教光敏素暗中變化時，講清這兩句就不會踩雷：「白天紅光把 Pr 轉成有活性的 Pfr；進入黑暗後，因為 Pr 構形原本就比較穩定，Pfr 不必照光也會隨溫度緩慢回復成 Pr（稱為<strong>暗回復／熱回復</strong>），同時部分較不穩定的 Pfr 也會被細胞內的蛋白質回收系統（泛素－蛋白酶體）分解。」若學生拿著 <em>Campbell</em> 問「酵素分解」，就能順手把 phyA 降解與 phyB 熱回復拆開講清楚。</p>
+    </div>
+
+    <div class="callout callout-warn">
+      <div class="callout-title">三大高頻誤解與版本地雷</div>
+      <ul style="margin-bottom:0;">
+        <li><strong>誤解 1（把暗回復當成酵素反應）</strong>：「黑暗中 Pfr 經酵素催化變回 Pr」→ <strong>錯</strong>。暗回復／熱回復是非酵素、受熱力學驅動的構形回復；由蛋白酶體（酵素）負責的是 <strong>Pfr 降解（特別是 phyA）</strong>，且分解後會讓總光敏素減少，不是變回 Pr。</li>
+        <li><strong>誤解 2（三民教師手冊 p.310 簡化瑕疵）</strong>：「黑暗中仍有微量遠紅光，使 Pfr 緩慢轉回 Pr」→ <strong>不精確</strong>。完全黑暗中沒有任何遠紅光光子，暗回復依然會靠環境熱能進行。</li>
+        <li><strong>誤解 3（泰宇授課指引 p.300 表格誤植）</strong>：表格印成「Pfr 較不穩，在黑暗中穩定」，直接與次頁課本正文（p.182）「在黑暗中，部分 Pfr 會緩慢轉變為 Pr，部分 Pfr 會逐漸分解」相矛盾，備課使用該表時須提醒勘誤。</li>
+      </ul>
+    </div>
+
+    <div class="callout boundary">
+      <div class="callout-title">考證邊界說明（Vault 原典支持 vs. 查無邊界）</div>
+      <p><strong>Vault 原典直接支持</strong>：上述 7 部正典（《Campbell 12e》&amp;《Campbell 13e》Ch39、《Raven Biology of Plants 8e》Ch28、《Hopkins 4e》Ch22、《Taiz 7e》Ch16、《Raven 13e》Ch39、《Sadava 12e》Ch37，另參《Solomon 11e》Ch38）之原文、譯文與 5 張原書圖解，以及 6 版高中選修生物全文（泰宇、龍騰、三民、全華、翰林、康熹）與 100–115 學年 5,275 題歷屆教甄題庫核查（概念問答庫筆記：<code>黑暗中Pfr的命運與分解考證_熱回復與蛋白酶體降解及各版課本比較.md</code>）。</p>
+      <p style="margin-bottom:0;"><strong>查無資料邊界</strong>：① <strong>南一</strong>選修生物 II 植物感應章節完整課文不在本機 workspace（僅手冊問題集有 4 則光週期實例題），仍待查對原始紙本或 PDF；② 本機譯本未收錄 phyA 專一 E3 泛素接合酶細節及 phyA–phyE 各自精確的暗回復半衰期對照表。</p>
+    </div>
+  </section>
+
+  <footer>
+    400X 的日常切片 Bio-Wiki • 遵循臺灣教育部生物審定名詞規範 • 依據 Vault 7 部正典、高中 6 版教材與 5,275 題教甄題庫考證製作
+  </footer>
+</main>
+
+<!-- Reading Outpost Bottom Bar & Script -->
+<button class="ro-bottom-toc" type="button" onclick="roOpenDrawer('roTocDrawer')">📑 本篇段落導覽</button>
+<a class="ro-up-btn" href="#top" aria-label="回到頂部" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑</a>
+
+<script>
+  function roToggleTheme() {
+    var root = document.documentElement;
+    var current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    var next = current === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('biowiki-theme', next); } catch (e) {}
+    roUpdateThemeBtn();
+  }
+  function roUpdateThemeBtn() {
+    var btn = document.getElementById('roThemeBtn');
+    if (!btn) return;
+    var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    btn.innerHTML = isLight ? '🌙 深色' : '☀️ 亮色';
+    btn.setAttribute('aria-label', isLight ? '切換為深色閱讀模式' : '切換為亮色閱讀模式');
+  }
+  roUpdateThemeBtn();
+  function roOpenDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.add('open');
+  }
+  function roCloseDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.remove('open');
+  }
+  function openLightbox(src, alt) {
+    var lb = document.getElementById('roLightbox');
+    var img = document.getElementById('roLightboxImg');
+    if (lb && img) {
+      img.src = src;
+      img.alt = alt || '';
+      lb.classList.add('open');
+    }
+  }
+  function toggleEnglish() {
+    document.body.classList.toggle('hide-en');
+    var btn = document.getElementById('toggleEnBtn');
+    if (btn) {
+      btn.textContent = document.body.classList.contains('hide-en')
+        ? '完整：顯示英文原文'
+        : '精簡：隱藏英文原文';
+    }
+  }
+  (function initReadingOutpostShell() {
+    var tocList = document.getElementById('roTocList');
+    var headings = document.querySelectorAll('h2, .card-title');
+    if (tocList && headings.length) {
+      headings.forEach(function(h, idx) {
+        if (!h.id) h.id = 'ro-sec-' + (idx + 1);
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent.trim();
+        tocList.appendChild(a);
+      });
+    }
+    document.querySelectorAll('table').forEach(function(table) {
+      var headers = Array.from(table.querySelectorAll('thead th, tr:first-child th')).map(function(th) {
+        return th.innerText.trim().replace(/[\r\n\t ]+/g, ' ');
+      });
+      if (!headers.length) return;
+      table.classList.add('ro-resp-table');
+      table.querySelectorAll('tr').forEach(function(tr) {
+        if (tr.querySelector('th')) return;
+        Array.from(tr.children).forEach(function(td, idx) {
+          if (td.tagName === 'TD' && !td.getAttribute('data-label') && headers[idx]) {
+            td.setAttribute('data-label', headers[idx]);
+          }
+        });
+      });
+    });
+    document.querySelectorAll('main img, .container img').forEach(function(img) {
+      img.addEventListener('click', function() {
+        openLightbox(img.src, img.alt);
+      });
+    });
+  })();
+</script>
+<script src="site-nav.js"></script>
+</body>
+</html>

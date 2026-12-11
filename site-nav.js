@@ -259,6 +259,18 @@
       shortName: '植物生理',
       items: [
         {
+          href: 'pfr-dark-degradation-reversion.html',
+          title: '黑暗中 Pfr 會被酵素分解嗎？熱回復 vs. 蛋白酶體降解與高中各版課本考證',
+          tag: '跨版考證',
+          keywords: '光敏素 phytochrome Pfr Pr 黑暗 分解 酵素分解 enzymatic destruction 暗回復 熱回復 dark reversion thermal reversion 泛素 ubiquitin 蛋白酶體 26S proteasome phyA phyB Type I Type II 真雙子葉 泰宇 龍騰 三民 全華 翰林 康熹 南一 Campbell 12e 13e Raven Taiz Hopkins Sadava 教甄'
+        },
+        {
+          href: 'vernalization-physiological-significance.html',
+          title: '春化作用的生理意義：低溫季節鎖與表觀遺傳記憶',
+          tag: '開花調控',
+          keywords: '春化作用 vernalization 生理意義 生態演化 霜害 蓮座 rosette 春秋含糊 光週期 去春化 devernalization 層積處理 stratification 勝任能力 competence 莖頂分生組織 乾種子 冬小麥 二年生 FLC FRI VIN3 COLDAIR PRC2 H3K27 VRN1 VRN2 吉貝素 GA Taiz Hopkins Raven Campbell Brooker Sadava 115台中一中 115鳳山高中 114全國聯招'
+        },
+        {
           href: 'abscission-middle-lamella-vs-cellulose.html',
           title: '離層形成機制：是纖維素分解，還是中膠層脫落？',
           tag: '跨版考證',
