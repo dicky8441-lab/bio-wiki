@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>病毒快篩試劑的種類與原理：抗原、抗體與核酸快篩｜Bio-Wiki</title>
+<script>
+  (function() {
+    try {
+      var saved = localStorage.getItem('biowiki-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root {
+    --bg-primary: #181614;
+    --bg-pillbar: #24201c;
+    --bg-card: #211e1a;
+    --bg-quote: #26221e;
+    --bg-tag: #2d2823;
+    --text-primary: #f6f1ea;
+    --text-body: #ddd5ca;
+    --text-secondary: #bfb5a8;
+    --text-muted: #9a8e80;
+    --primary: #5bc0eb;
+    --primary-light: rgba(91, 192, 235, 0.12);
+    --primary-border: rgba(91, 192, 235, 0.32);
+    --accent: #f4c44e;
+    --accent-light: rgba(244, 196, 78, 0.12);
+    --warn: #f87171;
+    --warn-bg: rgba(248, 113, 113, 0.10);
+    --border-color: rgba(246, 241, 234, 0.09);
+    --border-strong: rgba(246, 241, 234, 0.16);
+    --taupe-fab: rgba(104, 91, 78, 0.94);
+    --radius: 16px;
+    --radius-sm: 12px;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  html[data-theme="light"] {
+    --bg-primary: #fbf8f4;
+    --bg-pillbar: #f0ece3;
+    --bg-card: #ffffff;
+    --bg-quote: #f6f2ea;
+    --bg-tag: #eee8dd;
+    --text-primary: #2f2820;
+    --text-body: #4a3f35;
+    --text-secondary: #5e5043;
+    --text-muted: #756656;
+    --primary: #1b9dce;
+    --primary-light: rgba(27, 157, 206, 0.12);
+    --primary-border: rgba(27, 157, 206, 0.35);
+    --accent: #b86b11;
+    --accent-light: rgba(244, 196, 78, 0.22);
+    --warn: #dc2626;
+    --warn-bg: rgba(220, 38, 38, 0.08);
+    --border-color: rgba(74, 63, 53, 0.12);
+    --border-strong: rgba(74, 63, 53, 0.22);
+    --taupe-fab: rgba(105, 90, 74, 0.94);
+    --shadow: 0 4px 18px rgba(47, 40, 32, 0.08);
+    color-scheme: light;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+  }
+
+  body {
+    font-family: "Noto Sans TC", "PingFang TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-body);
+    font-size: 18px;
+    line-height: 1.78;
+    padding: 0 0 96px 0;
+    -webkit-font-smoothing: antialiased;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Reading Outpost Top Pill Header */
+  .ro-header-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 12px 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(180deg, var(--bg-primary) 70%, rgba(24, 22, 20, 0));
+  }
+
+  html[data-theme="light"] .ro-header-wrap {
+    background: linear-gradient(180deg, #fbf8f4 70%, rgba(251, 248, 244, 0));
+  }
+
+  .ro-pillbar {
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+
+  .ro-brand-group {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+
+  .ro-menu-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #5bc0eb;
+    color: #181614;
+    border: none;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  html[data-theme="light"] .ro-menu-circle {
+    background: #67c3eb;
+    color: #1f1a15;
+  }
+
+  .ro-menu-circle span {
+    display: block;
+    width: 16px;
+    height: 2.2px;
+    background: #181614;
+    border-radius: 2px;
+  }
+
+  .ro-brand-link {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    min-width: 0;
+  }
+
+  .ro-brand-zh {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-brand-en {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+
+  .ro-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .ro-theme-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .ro-cta-pill {
+    appearance: none;
+    background: #f4c44e;
+    color: #1c1814;
+    border: none;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  html[data-theme="light"] .ro-cta-pill {
+    background: #f6c84c;
+    color: #2f2820;
+  }
+
+  /* Main Reading Column */
+  main.container {
+    max-width: 700px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 22px 0;
+  }
+
+  /* Hero */
+  .hero {
+    text-align: left;
+    margin-bottom: 32px;
+    padding: 4px 0 20px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .meta-line {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .meta-pill, .meta-pill-muted {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--bg-tag);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+  }
+
+  .meta-pill {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: var(--primary-border);
+  }
+
+  h1 {
+    font-size: clamp(26px, 6.2vw, 34px);
+    line-height: 1.38;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.015em;
+    margin: 6px 0 14px;
+    text-align: left;
+  }
+
+  .subtitle {
+    font-size: 17px;
+    line-height: 1.68;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  /* Sections */
+  section {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin-bottom: 42px;
+    scroll-margin-top: 84px;
+  }
+
+  h2 {
+    font-size: clamp(22px, 5.2vw, 27px);
+    line-height: 1.45;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 44px 0 18px;
+    padding: 0 0 10px 0;
+    border-bottom: 1px solid var(--border-color);
+    display: block;
+  }
+
+  h2 .sec-num {
+    color: var(--accent);
+    margin-right: 6px;
+    font-weight: 800;
+  }
+
+  h3 {
+    font-size: 20px;
+    line-height: 1.5;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 28px 0 12px;
+  }
+
+  p {
+    font-size: 18px;
+    line-height: 1.78;
+    color: var(--text-body);
+    margin-bottom: 18px;
+  }
+
+  ul, ol {
+    margin: 0 0 22px 24px;
+    color: var(--text-body);
+  }
+
+  li {
+    font-size: 18px;
+    line-height: 1.75;
+    margin-bottom: 10px;
+  }
+
+  strong {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.9em;
+    background: var(--bg-tag);
+    color: var(--accent);
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+
+  main a:not(.ro-cta-pill):not(.ro-brand-link) {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  /* Sub-cards */
+  .tldr-card, .source-card, .callout, .callout-warn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin: 20px 0;
+  }
+
+  .tldr-card {
+    border-left: 4px solid var(--accent);
+  }
+
+  .callout {
+    border-left: 4px solid var(--primary);
+  }
+
+  .callout-warn {
+    border-left: 4px solid var(--warn);
+    background: var(--warn-bg);
+  }
+
+  .tldr-label, .callout-title, .source-book {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .callout-warn .callout-title {
+    color: var(--warn);
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .timeline-step {
+    padding-left: 4px;
+    border-bottom: 1px dashed var(--border-color);
+    padding-bottom: 12px;
+  }
+
+  .timeline-step:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .timeline-step-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .timeline-step-title span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #181614;
+    font-size: 14px;
+    font-weight: 800;
+    margin-right: 8px;
+  }
+
+  /* Figures */
+  .figure-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 24px 0;
+  }
+
+  .figure-img-wrap {
+    padding: 14px;
+    background: #f8fafc;
+    cursor: zoom-in;
+  }
+
+  main img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    background: #ffffff;
+    padding: 8px;
+    margin: 0 auto;
+    cursor: zoom-in;
+  }
+
+  .zoom-hint {
+    display: block;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    padding: 6px 4px 0;
+  }
+
+  .figure-body {
+    padding: 14px 16px 16px;
+  }
+
+  .figure-title {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .figure-caption {
+    font-size: 15.5px;
+    line-height: 1.68;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+
+  .figure-caption-en {
+    font-size: 13.5px;
+    line-height: 1.58;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 10px;
+  }
+
+  .figure-guide {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--bg-quote);
+    border-left: 3px solid var(--accent);
+    font-size: 15px;
+    line-height: 1.68;
+    color: var(--text-body);
+  }
+
+  .figure-guide strong {
+    color: var(--accent);
+  }
+
+  /* Bilingual Textbook Quote Blocks */
+  .source-header {
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .source-loc {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  .quote-block {
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed var(--border-color);
+  }
+
+  .quote-block:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .quote-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .quote-en {
+    background: var(--bg-quote);
+    border-left: 3px solid var(--primary);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 15px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin: 10px 0 12px;
+    word-break: break-word;
+  }
+
+  body.hide-en .quote-en {
+    display: none;
+  }
+
+  .quote-tw {
+    font-size: 17.5px;
+    line-height: 1.78;
+    color: var(--text-body);
+  }
+
+  .quote-tw strong {
+    color: var(--accent);
+    background: rgba(244, 196, 78, 0.10);
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+
+  html[data-theme="light"] .quote-tw strong {
+    color: #8c4d06;
+    background: rgba(246, 200, 76, 0.28);
+  }
+
+  .toggle-en-btn {
+    appearance: none;
+    background: var(--bg-tag);
+    color: var(--accent);
+    border: 1px solid rgba(244, 196, 78, 0.35);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+
+  /* Responsive Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0 26px;
+    font-size: 16px;
+  }
+
+  th, td {
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+    vertical-align: top;
+    color: var(--text-body);
+  }
+
+  th {
+    background: var(--bg-pillbar);
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  @media (max-width: 680px) {
+    table.ro-resp-table,
+    table.ro-resp-table thead,
+    table.ro-resp-table tbody,
+    table.ro-resp-table th,
+    table.ro-resp-table td,
+    table.ro-resp-table tr {
+      display: block;
+      width: 100%;
+    }
+
+    table.ro-resp-table thead {
+      display: none;
+    }
+
+    table.ro-resp-table tr {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    table.ro-resp-table td {
+      border: none;
+      border-bottom: 1px dashed var(--border-color);
+      padding: 8px 0;
+      text-align: left !important;
+    }
+
+    table.ro-resp-table td:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    table.ro-resp-table td:first-child {
+      padding-top: 0;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    table.ro-resp-table td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+  }
+
+  /* Bottom Floating Controls */
+  .ro-bottom-toc {
+    position: fixed;
+    left: 16px;
+    bottom: 20px;
+    z-index: 95;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 9px 15px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    max-width: calc(100vw - 88px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-up-btn {
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    z-index: 95;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    text-decoration: none !important;
+  }
+
+  /* Drawers & Lightbox */
+  .ro-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 200;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .ro-drawer-backdrop.open {
+    display: flex;
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-backdrop {
+      align-items: center;
+      padding: 24px;
+    }
+  }
+
+  .ro-drawer-panel {
+    width: 100%;
+    max-width: 500px;
+    max-height: 78vh;
+    overflow-y: auto;
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-strong);
+    border-radius: 20px 20px 0 0;
+    padding: 18px 18px 28px;
+    box-shadow: var(--shadow);
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-panel {
+      border-radius: 18px;
+    }
+  }
+
+  .ro-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .ro-drawer-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .ro-drawer-close {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+
+  .ro-drawer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ro-drawer-list a {
+    display: block;
+    text-decoration: none !important;
+    color: var(--text-body) !important;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .ro-drawer-list a.active {
+    color: #181614 !important;
+    background: var(--accent);
+    border-color: var(--accent);
+    font-weight: 800;
+  }
+
+  .ro-lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 300;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    cursor: zoom-out;
+  }
+
+  .ro-lightbox.open {
+    display: flex;
+  }
+
+  .ro-lightbox img {
+    max-width: 100%;
+    max-height: 92vh;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 8px;
+  }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+</style>
+</head>
+<body>
+
+<div class="ro-header-wrap">
+  <div class="ro-pillbar">
+    <div class="ro-brand-group">
+      <button class="ro-menu-circle" type="button" aria-label="開啟專題選單" onclick="roOpenDrawer('roSiteDrawer')">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="ro-brand-link" href="index.html">
+        <span class="ro-brand-zh">400X 的日常切片</span>
+        <span class="ro-brand-en">BIO-WIKI EVIDENCE</span>
+      </a>
+    </div>
+    <div class="ro-top-actions">
+      <button class="ro-theme-btn" id="roThemeBtn" type="button" onclick="roToggleTheme()">☀️ 亮色</button>
+      <button class="ro-cta-pill" type="button" onclick="roOpenDrawer('roSiteDrawer')">專題目錄</button>
+    </div>
+  </div>
+</div>
+
+<!-- Site-Wide Topics Drawer (dynamically populated by site-nav.js) -->
+<div class="ro-drawer-backdrop" id="roSiteDrawer" onclick="if(event.target===this)roCloseDrawer('roSiteDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📚 Bio-Wiki 全站專題</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roSiteDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list">
+      <a href="index.html">🏠 首頁：主題分類總覽</a>
+      <a href="viral-rapid-tests.html" class="active">病毒快篩試劑的種類與原理</a>
+    </div>
+  </div>
+</div>
+
+<!-- In-Page TOC Drawer -->
+<div class="ro-drawer-backdrop" id="roTocDrawer" onclick="if(event.target===this)roCloseDrawer('roTocDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📑 本篇段落導覽</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roTocDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list" id="roTocList" onclick="roCloseDrawer('roTocDrawer')"></div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="ro-lightbox" id="roLightbox" onclick="this.classList.remove('open')">
+  <img id="roLightboxImg" alt="">
+</div>
+
+<main class="container" id="top">
+
+  <div class="hero">
+    <div class="meta-line">
+      <span class="meta-pill">免疫與分子檢測</span>
+      <span class="meta-pill-muted">6 部經典原文教科書</span>
+      <span class="meta-pill-muted">抗原・抗體・核酸快篩</span>
+      <span class="meta-pill-muted">4 張原書圖解</span>
+    </div>
+    <h1>病毒快篩試劑有哪些種類？從側向流動免疫層析到等溫擴增與 CRISPR 診斷原理</h1>
+    <p class="subtitle">居家 COVID-19 或流感快篩為什麼滴幾滴萃取液、15 分鐘內就能跑出 T 線與 C 線？除了常見的抗原試紙，抗體快篩與核酸快篩各自在分子層次偵測什麼？本文對照 6 部生技、微生物與遺傳學英文正典，完整拆解三大類病毒快篩的結構、原理與判讀邏輯。</p>
+  </div>
+
+  <!-- TL;DR -->
+  <div class="tldr-card">
+    <div class="tldr-label">⚡ 一句話結論與四大重點</div>
+    <div class="timeline">
+      <div class="timeline-step">
+        <div class="timeline-step-title"><span>1</span>依偵測目標分三大類：抗原（病毒蛋白）、抗體（人體 IgM／IgG）、核酸（病毒 RNA／DNA）</div>
+        <p style="margin-bottom:0;">抗原與核酸快篩測「<strong>當下是否正在感染</strong>」，抗體快篩則測「<strong>身體是否對病毒產生免疫反應</strong>」（近期或過去感染紀錄）。</p>
+      </div>
+      <div class="timeline-step">
+        <div class="timeline-step-title"><span>2</span>抗原與抗體快篩：紙基「側向流動免疫層析術（LFA）」</div>
+        <p style="margin-bottom:0;">仰賴<strong>毛細作用</strong>讓檢體依序流過樣本墊、接合區（過量膠體金／乳膠標記抗體）、硝化纖維素膜（T 線捕捉＋C 線驗證）與吸收墊，15 分鐘肉眼判讀。</p>
+      </div>
+      <div class="timeline-step">
+        <div class="timeline-step-title"><span>3</span>核酸快篩：免熱循環儀的「等溫擴增（LAMP）」與「CRISPR 附帶切割（SHERLOCK）」</div>
+        <p style="margin-bottom:0;">透過股置換聚合酶在單一恆溫大量擴增核酸，或由 Cas13a 辨識目標序列後無差別切斷帶色探針放大訊號，兼顧高靈敏度與現場便攜性。</p>
+      </div>
+      <div class="timeline-step">
+        <div class="timeline-step-title"><span>4</span>判讀與教學必懂關鍵：接合區標記抗體為何必須「過量」？</div>
+        <p style="margin-bottom:0;">未與抗原結合的多餘標記抗體必須繼續流抵 <strong>C 線（控制線）</strong>顯色，以驗證毛細流動正常且試劑有效；<strong>C 線未出現一律為無效</strong>，並非陰性。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 1 -->
+  <section id="sec-overview">
+    <h2><span class="sec-num">01</span> 三大類病毒快篩試劑總覽與判準</h2>
+    <p>要區分市面上所有病毒快篩試劑，最清楚的切法是看它「<strong>鎖定哪一種生物分子</strong>」。目標分子不同，決定了它所使用的生技原理、採檢部位、靈敏度以及適用的感染時間點：</p>
+
+    <table class="ro-resp-table">
+      <thead>
+        <tr>
+          <th>快篩種類</th>
+          <th>偵測目標</th>
+          <th>核心技術原理</th>
+          <th>臨床判斷意義</th>
+          <th>代表實例與限制</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>抗原快篩<br>（Antigen）</td>
+          <td>病毒本身的蛋白質（如核衣殼蛋白、表面蛋白）</td>
+          <td><strong>直接側向流動免疫層析</strong>（雙抗體夾心法＋膠體金或有色乳膠微珠）</td>
+          <td><strong>當下是否正在感染</strong>（且病毒量達到偵測門檻）</td>
+          <td>SARS-CoV-2 居家快篩、A／B 型流感、RSV、輪狀病毒快篩。<br><strong>限制</strong>：無分子擴增步驟，病毒量低時容易偽陰性。</td>
+        </tr>
+        <tr>
+          <td>抗體快篩<br>（Antibody）</td>
+          <td>人體免疫系統分泌的抗體（IgM、IgG）</td>
+          <td><strong>間接側向流動免疫層析</strong>（以固定病毒抗原捕捉血清／黏膜抗體）</td>
+          <td><strong>近期感染（IgM）</strong>或<strong>過去曾感染／具免疫記憶（IgG）</strong></td>
+          <td>登革熱、屈公病血清快篩、OraQuick® HIV 口腔試紙。<br><strong>限制</strong>：受限於抗體產生空窗期，不適合抓剛發病的早期感染。</td>
+        </tr>
+        <tr>
+          <td>核酸快篩<br>（Nucleic Acid）</td>
+          <td>病毒的遺傳物質（RNA 或 DNA）</td>
+          <td><strong>等溫核酸擴增</strong>（LAMP／RT-LAMP、NASBA）或 <strong>CRISPR-Cas 附帶切割</strong>（SHERLOCK）</td>
+          <td><strong>當下是否正在感染</strong>（極低病毒量即可檢出）</td>
+          <td>可攜式分子快篩、CRISPR 診斷試紙（茲卡、登革熱、HPV）。<br><strong>限制</strong>：成本較高，部分產品仍須搭配小型恆溫加熱模組。</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 2 -->
+  <section id="sec-lfa">
+    <h2><span class="sec-num">02</span> 抗原與抗體快篩：側向流動免疫層析術（LFA）機制</h2>
+    <p>抗原快篩與抗體快篩都屬於紙基微流體裝置——<strong>側向流動分析（lateral flow assay, LFA）</strong>，早期於 1988 年開發用於居家驗孕（偵測尿液中的 hCG），如今廣泛用於病毒快速篩檢。整個反應不需要外接電源或幫浦，完全仰賴液體在多孔膜上的<strong>毛細作用（capillary action）</strong>單向推進。</p>
+
+    <h3>試紙條的四個功能分區（以抗原快篩為例）</h3>
+    <ol>
+      <li><strong>樣本墊（Sample Pad）</strong>：通常由醋酸纖維素製成，接收滴入的鼻咽／口咽檢體萃取液，濾除黏液雜質並將液體均勻導入試紙。</li>
+      <li><strong>接合區（Conjugate Pad）</strong>：預先乾燥保存著<strong>過量</strong>且可自由移動的「標記偵測抗體」（辨識病毒抗原的單株抗體，共軛<strong>膠體金奈米粒子</strong>或<strong>有色乳膠微珠</strong>）。檢體流過時若含有病毒抗原，就會在此形成「病毒抗原－標記抗體」複合體，未結合的多餘標記抗體也一起隨液流前進。</li>
+      <li><strong>硝化纖維素膜（Nitrocellulose Membrane）</strong>：判讀結果的核心膜條，其上預先固定了兩條不可移動的捕捉線：
+        <ul>
+          <li><strong>測試線（Test Line, T 線）</strong>：固定了辨識同一病毒抗原另一位點的「捕捉抗體」。只有「病毒抗原－標記抗體」複合體會在此被攔截，形成「捕捉抗體－抗原－標記抗體」的<strong>雙抗體夾心結構</strong>，使大量膠體金聚集顯出紅線。</li>
+          <li><strong>控制線（Control Line, C 線）</strong>：固定了能直接結合「標記抗體本身」的二級抗體。因為接合區的標記抗體預先放得過量，無論檢體有沒有病毒，多餘的標記抗體流到 C 線都會被抓住顯色，證明毛細流動正常且試劑未失效。</li>
+        </ul>
+      </li>
+      <li><strong>吸收墊（Absorbent Pad）</strong>：位於試紙末端，持續吸走殘餘液體與未結合粒子，維持穩定的單向拉動並防止倒流。</li>
+    </ol>
+
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/WilsonWalker8e_Fig14-15_lateral_flow_assay.png" alt="Wilson & Walker 8e Fig. 14.15：典型側向流動裝置的四區構造與陽性陰性無效判讀示意圖">
+        <span class="zoom-hint">點擊放大查看原圖</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 1｜側向流動分析四區構造全圖：樣本墊 → 接合區 → 測試線／控制線 → 吸收墊</div>
+        <div class="figure-caption">出處：Wilson &amp; Walker's <em>Principles and Techniques of Biochemistry and Molecular Biology</em>, 8e, Fig. 14.15。圖中完整呈現抗原（Unknown Analyte）進入樣本區後，於接合區與帶示蹤物標記的 Antibody 2 結合，依序通過 Test Line（Antibody 1 夾心捕捉）與 Control Line（Antibody 3 直接結合示蹤抗體），底部並列 Positive、Negative、Invalid 三種判讀結果。</div>
+        <div class="figure-caption-en">Figure 14.15 Working schematics of a typical lateral flow device. Sample containing analyte is added to a sample pad (cellulose acetate), where it is wicked by capillary action through a series of embedded reaction zones.</div>
+        <div class="figure-guide"><strong>物理限制來源：</strong>Wilson &amp; Walker 特別指出，液體流經紙基材料時，許多分子會被紙材吸附流失，這是側向流動試紙靈敏度天生不如實驗室 RT-qPCR 的重要物理原因之一。</div>
+      </div>
+    </div>
+
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/WilsonWalker8e_Fig7-15_lateral_flow_device.png" alt="Wilson & Walker 8e Fig. 7.15：塑膠匣式側向流裝置示意圖">
+        <span class="zoom-hint">點擊放大查看原圖</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 2｜塑膠匣式側向流裝置：加樣孔、抗體標記乳膠珠試劑墊與捕捉區</div>
+        <div class="figure-caption">出處：Wilson &amp; Walker, 8e, Fig. 7.15。展示側向流裝置裝入塑膠外匣後的水平結構：樣本自加樣孔滴入含標記乳膠珠的試劑墊，藉毛細作用移向固定捕捉抗體的偵測區。</div>
+        <div class="figure-caption-en">Figure 7.15 Schematics of a lateral flow device. The sample migrates from the application port to the capture zone by capillarity. If antigen is present in the sample, a coloured line is formed.</div>
+        <div class="figure-guide"><strong>多重化延伸：</strong>同一條膜上若配置多種捕捉抗體與不同顏色的標記粒子，最多可同時在單一卡匣上偵測 3 種不同抗原（例如「新冠＋A 流＋B 流」三合一快篩）。</div>
+      </div>
+    </div>
+
+    <h3>直接法（測抗原）vs. 間接法（測抗體）</h3>
+    <p>依 <em>Prescott's Microbiology</em> 第 12 版第 36 章的系統分類，側向流動分析與實驗室的 ELISA 一樣分為<strong>直接法</strong>與<strong>間接法</strong>：直接法在膜上捕捉病毒抗原（如輪狀病毒、SARS-CoV-2、流感病毒）；間接法則以病毒抗原捕捉患者血清或口腔滲出液中的抗體（如登革熱病毒、屈公病病毒與 OraQuick® HIV 口腔抗體檢驗）。</p>
+
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Prescott12e_Fig36-13_lateral_flow_assay.png" alt="Prescott 12e Fig. 36.13：側向流動分析抗原捕捉與控制線示意圖">
+        <span class="zoom-hint">點擊放大查看原圖</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 3｜Prescott 12e 側向流動分析圖解與「為何抗體必須過量」微型探究</div>
+        <div class="figure-caption">出處：<em>Prescott's Microbiology</em>, 12e, Fig. 36.13。圖示患者抗原與標記抗體結合後於檢驗線受捕捉顯色，多餘未結合的抗體則繼續往前移動至控制線形成色帶。</div>
+        <div class="figure-caption-en">Figure 36.13 Lateral Flow Assay. In this case, patient antigen is detected. Other lateral flow assays detect patient antibody by providing antigen at the site where sample is added.</div>
+        <div class="figure-guide"><strong>考題神問：</strong>Prescott 就在本圖旁設計了一題 Micro Inquiry：「濾紙上為什麼必須有過量抗體？」答案正是為了確保即便樣本充滿抗原，仍有剩餘標記抗體能抵達控制線確認試劑有效！</div>
+      </div>
+    </div>
+
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Brock15e_Fig28-20_rapid_tests_rsv_flu.png" alt="Brock 15e Fig. 28.20：RSV、A群鏈球菌與A/B型流感快速檢驗實物照">
+        <span class="zoom-hint">點擊放大查看原圖</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 4｜臨床呼吸道病毒快篩實物：RSV 與 A／B 型流感快速檢驗</div>
+        <div class="figure-caption">出處：<em>Brock Biology of Microorganisms</em>, 15e, Fig. 28.20。(a) 毛細流動與試驗線／對照線顯色示意；(b) 臨床照護現場的呼吸道融合病毒（RSV）、A 群鏈球菌（GAS）及 A／B 型流感快速檢驗實拍。</div>
+        <div class="figure-caption-en">Figure 28.20 Rapid Tests. (a) Capillary flow and specific binding can generate a colored test line, with a separate control line. (b) Reactive and nonreactive examples for RSV, group A streptococci, and influenza A/B.</div>
+        <div class="figure-guide"><strong>判讀練習：</strong>觀察 (b) 圖右側的流感範例——只出現對照線（C 線）代表陰性；唯有試驗線與對照線雙雙出現（如左側 RSV）才判讀為陽性。</div>
+      </div>
+    </div>
+
+    <table class="ro-resp-table">
+      <thead>
+        <tr>
+          <th>測試線（T 線）</th>
+          <th>控制線（C 線）</th>
+          <th>判讀結果</th>
+          <th>背後分子意義</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>顯色</td>
+          <td>顯色</td>
+          <td><strong>陽性（Positive）</strong></td>
+          <td>目標病毒抗原（或抗體）於 T 線形成夾心累積；且多餘標記物順利抵達 C 線，試劑有效。</td>
+        </tr>
+        <tr>
+          <td>不顯色</td>
+          <td>顯色</td>
+          <td><strong>陰性（Negative）</strong></td>
+          <td>液流與標記試劑皆正常，但檢體中無目標分子，或濃度低於試紙偵測極限。</td>
+        </tr>
+        <tr>
+          <td>顯色或不顯色</td>
+          <td><strong>不顯色</strong></td>
+          <td><strong>無效（Invalid）</strong></td>
+          <td>液體未順利跑完、檢體滴量不足或抗體受潮變性失效，必須重測。</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 3 -->
+  <section id="sec-nucleic">
+    <h2><span class="sec-num">03</span> 核酸快篩：免熱循環的等溫擴增與 CRISPR 診斷</h2>
+    <p>實驗室偵測病毒核酸的黃金標準是<strong>定量反轉錄酶－聚合酶連鎖反應（RT-qPCR）</strong>：先將病毒 RNA 反轉錄成 cDNA，再用熱循環儀進行數十個「高溫變性 → 低溫黏合 → 中溫延伸」的溫度循環，因此靈敏度極高，但需要精密溫控儀器與較長時間。為了將核酸檢測做成現場快篩，分子生物學發展出兩大免熱循環路線：</p>
+
+    <h3>1. 等溫核酸擴增（Isothermal Amplification：LAMP 與 NASBA）</h3>
+    <ul>
+      <li><strong>LAMP（迴圈介導等溫擴增，Loop-Mediated Isothermal Amplification）</strong>：採用 4–6 條針對目標序列不同區段設計的引子，以及具備<strong>股置換（strand displacement）</strong>活性的 DNA 聚合酶，在<strong>單一恆定溫度</strong>下即可一邊推開雙股、一邊連續複製出大量迴圈狀核酸產物，完全免去熱循環儀，非常適合實驗室外現場使用（Wilson &amp; Walker 8e Ch04）。</li>
+      <li><strong>NASBA（核酸序列依賴擴增）</strong>：同樣屬於等溫擴增，結合反轉錄酶、RNase H 與 T7 RNA 聚合酶直接對 RNA 進行等溫擴增，應用於 HIV 等 RNA 病毒偵測（Wilson &amp; Walker 8e Ch04 表 4.5）。</li>
+      <li>若將 LAMP 加上反轉錄步驟用來直接測 RNA 病毒，即稱為 <strong>RT-LAMP</strong>，其大量擴增的產物可進一步靠 pH 指示劑比色或側流試紙條直接判讀。</li>
+    </ul>
+
+    <h3>2. CRISPR-Cas 診斷試紙（如 SHERLOCK）</h3>
+    <ul>
+      <li>與用來編輯雙股 DNA 的傳統 Cas9 不同，病毒診斷平台利用具備<strong>附帶切割（collateral cleavage）</strong>活性的 Cas 蛋白——例如切割單股 RNA 的 <strong>CRISPR-Cas13a</strong>（構成 <strong>SHERLOCK</strong> 平台；Pierce 7e Ch19 表 19.2）。</li>
+      <li><strong>訊號放大機制</strong>：當導引 RNA 帶著 Cas 蛋白精準結合並切割目標病毒核酸後，會立刻啟動該 Cas 蛋白的「無差別切割」開關，把周圍預先加入的大量「帶螢光或顯色標記之非特異性單股核酸探針」全數剪斷。</li>
+      <li>這套元件已成功塗覆在<strong>紙條</strong>上，偵測到病毒核酸時試紙條即變色，成為高靈敏、快速、免儀器的現場診斷套組，已應用於茲卡病毒、登革熱病毒與人類乳突病毒（HPV）偵測（Pierce 7e Ch19）。</li>
+    </ul>
+  </section>
+
+  <!-- Section 4: Original Textbook Sources -->
+  <section id="sec-sources">
+    <h2>
+      <span class="sec-num">04</span> 6 部經典教科書原始文獻段落考證
+      <div><button class="toggle-en-btn" id="toggleEnBtn" type="button" onclick="toggleEnglish()">精簡：隱藏英文原文</button></div>
+    </h2>
+
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">1. 《Wilson &amp; Walker's Principles and Techniques of Biochemistry and Molecular Biology》8e</span>
+        <span class="source-loc">Ch. 4 (4.10.6)、Ch. 7 (7.5) ＆ Ch. 14 (14.6.2)</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-label">Ch. 14：側向流動分析為紙基微流體裝置，毛細力驅動且紙材吸附限制靈敏度</div>
+        <div class="quote-en">"One of the simplest forms of microfluidics is the lateral flow assay (Figure 14.15), a paper-based device where molecules are embedded into several reaction zones within a solid phase, and liquids are wicked through the device by capillary force. ... The sensitivity of the device is limited, as many molecules are absorbed by the paper material as it progresses through the device. Initially developed to detect human chorionic gonadotropin (hCG) by Unipath in 1988 (home pregnancy testing), the device has subsequently been used to detect parasites, bacteria, viruses, cells, toxins, hormones and biological markers."</div>
+        <div class="quote-tw">「微流體最簡單的形式之一，是<strong>側向流動分析</strong>（圖 14.15）。這種紙基裝置把分子嵌入固相內的數個反應區，再由<strong>毛細力</strong>引導液體流經裝置。……這類裝置的<strong>靈敏度有限</strong>，因為液體通過裝置時，許多分子會被紙材吸收。此裝置最初由 Unipath 於 1988 年開發，用來偵測人類絨毛膜促性腺素（hCG；居家驗孕）；此後也用於偵測寄生蟲、細菌、病毒、細胞、毒素、荷爾蒙及生物標記。」</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-label">Ch. 7：側向流裝置使用乳膠或膠體金標記，並以雙抗體夾心於測試線顯色</div>
+        <div class="quote-en">"The detection antibody is conjugated to a solid coloured marker, usually latex or colloidal gold, and is stored in a fibre pad, which acts as a reservoir. ... If the sample contains the specific antigen it will bind to both the conjugated and capture antibodies. This results in a coloured line if the sample is positive. ... The system lends itself to multiplexing and up to three different antigens can be tested for simultaneously with appropriate capture antibodies and different coloured marker particles."</div>
+        <div class="quote-tw">「偵測抗體會與<strong>乳膠或膠體金</strong>等固態有色標記接合，並儲存在作為貯存區的纖維墊中。……若樣本含有特定抗原，它會同時與偵測抗體及捕捉抗體結合，在測試線形成有色訊號。……這套系統可進行多重化；使用適當的捕捉抗體與不同顏色的標記粒子時，<strong>最多可同時檢測 3 種不同抗原</strong>。」</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-label">Ch. 4：LAMP 等溫擴增免除熱循環器，適合實驗室外現場核酸檢測</div>
+        <div class="quote-en">"The success of the PCR process has given impetus to the development of other amplification techniques that are based on either thermal cycling or non-thermal cycling (isothermal) methods. Indeed, the development of isothermal systems such as the LAMP DNA amplification system (loop-mediated isothermal amplification) do away with the need for a thermal cycler and have the advantage of being able to be used outside the laboratory."</div>
+        <div class="quote-tw">「PCR 過程的成功，推動了其他以溫度循環或非溫度循環（等溫）方法為基礎的擴增技術。事實上，<strong>LAMP DNA 擴增系統（迴圈介導等溫擴增）</strong>等等溫系統的發展，<strong>免除了使用溫度循環器的需要</strong>，並具有可在實驗室外使用的優點。」</div>
+      </div>
+    </div>
+
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">2. 《Prescott's Microbiology》12e</span>
+        <span class="source-loc">Ch. 36 Clinical Microbiology and Immunology ＆ Ch. 37 Human Diseases Caused by Viruses</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-label">Ch. 36：側向流動分析分為直接法（測抗原）與間接法（測抗體）</div>
+        <div class="quote-en">"Lateral flow assays, like ELISAs, can be direct (antigen is detected) or indirect (antibody is detected). Patient sample is placed at one end of a filter paper, typically mounted in a plastic or cardboard case. The liquid sample is wicked or drawn up the filter paper (i.e., flowing laterally) where antibody-antigen interaction takes place. ... examples of other direct lateral flow assays include those for rotavirus, Giardia intestinalis, and toxins produced by Clostridioides difficile in stool samples. Indirect lateral flow assays are used to detect antibodies to dengue and chikungunya viruses and Anaplasma bacteria in serum."</div>
+        <div class="quote-tw">「側向流動分析和 ELISA 一樣，可分為<strong>直接法（偵測抗原）與間接法（偵測抗體）</strong>。……其他直接側向流動分析的例子還包括偵測輪狀病毒、腸賈第蟲及艱難梭菌毒素；<strong>間接側向流動分析</strong>則可用來偵測血清中針對<strong>登革熱病毒、屈公病病毒</strong>的抗體。」</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-label">Ch. 37：COVID-19 診斷中 RT-PCR 與病毒抗原檢測之效能比較</div>
+        <div class="quote-en">"COVID-19 is most reliably diagnosed by reverse transcriptase quantitative polymerase chain reaction (RT-PCR). ... Assays that detect viral antigen (e.g., protein) are also available. Although these tests are cheaper and easier to perform, they are not quite as sensitive or specific as the RT-PCR-based assays."</div>
+        <div class="quote-tw">「診斷 COVID-19 最可靠的方法是定量反轉錄酶－聚合酶連鎖反應（RT-PCR）。……目前也有偵測病毒抗原（例如蛋白質）的分析；這些檢驗雖然比較便宜、操作較容易，<strong>靈敏度與專一性卻略遜於 RT-PCR 分析</strong>。」</div>
+      </div>
+    </div>
+
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">3. 《Practical Skills in Biology》7e (Jones et al.) ＆ 《Brock Biology of Microorganisms》15e</span>
+        <span class="source-loc">Jones Ch. 68 ＆ Brock Ch. 28 (28.7 Rapid Tests)</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-label">Jones 7e Ch. 68：SARS-CoV-2 快速側向流動檢測直接採用水平層析免疫分析原理</div>
+        <div class="quote-en">"Understanding lateral flow testing – the UK’s rapid lateral flow test for SARS-CoV-2 (coronavirus) operates on the same chromatographic principle as a dipstick immunoassay (Fig. 68.11), except that the strip is kept in a horizontal position and a small amount of sample is added to one end, travelling across the strip by capillary action."</div>
+        <div class="quote-tw">「英國的 <strong>SARS-CoV-2（冠狀病毒）快速側向流動檢測</strong>，使用與試紙條免疫分析（圖 68.11）相同的層析原理；差別在於試紙條保持水平，將少量樣本加在一端，樣本再藉毛細管作用橫向移過試紙條。」</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-label">Brock 15e Ch. 28：照護現場快速檢驗（RSV、A／B 型流感）與速度／靈敏度取捨</div>
+        <div class="quote-en">"[Summary] Rapid tests can return point-of-care results with little delay. For some applications, they are less sensitive or specific than more elaborate assays. Additional testing may be needed depending on the assay and context."</div>
+        <div class="quote-tw">「照護現場快速檢驗可大幅縮短等待結果的時間；取捨在於部分快速檢驗的<strong>靈敏度或專一性低於較複雜的分析</strong>，視使用情境可能需要以其他方法進一步確認。」</div>
+      </div>
+    </div>
+
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">4. 《Biology》4e (Brooker et al.) ＆ 《Genetics: A Conceptual Approach》7e (Pierce)</span>
+        <span class="source-loc">Brooker Ch. 40 ＆ Pierce Ch. 19</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-label">Brooker 4e Ch. 40：血清學抗體檢測（測過去感染）vs. 快篩抗原檢測（測當下感染）</div>
+        <div class="quote-en">"For example, IgM and IgG antibodies increase in humans infected with SARS-CoV-2. Indeed, one way of determining whether someone has been infected with this virus at some prior time is with a procedure, called serology, that tests an individual’s blood for the presence of antibodies that can react with proteins derived from SARS-CoV-2. A different test based on a similar principle (called the rapid antigen test) determines if a person is currently infected and not yet recovered."</div>
+        <div class="quote-tw">「感染 SARS-CoV-2 的人，其 <strong>IgM 與 IgG 抗體</strong>會增加。要判斷某人<strong>過去是否曾感染</strong>，可採用<strong>血清學（serology）</strong>檢測血液中抗體；另一種根據類似原理的<strong>快篩抗原檢測</strong>，則用來判斷一個人<strong>目前是否感染且尚未康復</strong>。」</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-label">Pierce 7e Ch. 19：CRISPR-Cas 病毒診斷試紙（SHERLOCK／Cas13a）與附帶切割機制</div>
+        <div class="quote-en">"CRISPR-Cas has also been adapted for use as a quick and efficient diagnostic tool for detecting viruses. For this function, researchers use a CRISPR-Cas system that attaches to specific viral DNA or RNA and cleaves it. The cleavage by this particular Cas protein then unleashes indiscriminate cleavage of nearby nonspecific single-stranded DNA that has been added and to which a fluorescent or other color tag has been attached. This produces a visual signal that the viral DNA is present. The components of this system have been applied to a strip of paper, which changes color when the viral DNA is detected, creating a diagnostic kit that provides a sensitive, rapid, and instrument-free method of detecting pathogens. This method has been used in the detection of Zika virus, Dengue virus, and human papillomavirus (see Chapter 9)."</div>
+        <div class="quote-tw">「CRISPR-Cas 也被改造成快速有效偵測病毒的診斷工具：特定 Cas 蛋白辨認並切割目標病毒 DNA 或 RNA 後，會釋放對附近帶螢光或顏色標記之非特異性單股 DNA 的<strong>無差別（附帶）切割</strong>，產生視覺訊號。此系統元件已塗覆於<strong>試紙條</strong>上，做成靈敏、快速、免儀器的病原體偵測套組，已用於偵測<strong>茲卡病毒、登革熱病毒和人類乳突病毒</strong>。」</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Boundaries & Teaching Tips -->
+  <section id="sec-boundaries">
+    <h2><span class="sec-num">05</span> 高中教學切入點、常見迷思與來源邊界</h2>
+
+    <div class="callout">
+      <div class="callout-title">高中課堂與教甄命題的 3 個黃金切入點</div>
+      <ul style="margin-bottom:0;">
+        <li><strong>抓住「目標分子 → 時間點」唯一分岔</strong>：抗原快篩看「病毒蛋白質還在不在現場」、抗體快篩看「免疫系統有沒有留下 IgM／IgG 紀錄」、核酸快篩看「病毒基因體在不在，且透過擴增／酵素切割大幅壓低偵測極限」。</li>
+        <li><strong>控制線（C 線）為何絕不能省</strong>：題目常問「為什麼接合區的標記抗體必須刻意放<strong>過量</strong>？」——必須留有多餘未結合的標記抗體流到 C 線顯色，否則陽性檢體把標記抗體全消耗在 T 線時，C 線反而會消失變成無效結果。</li>
+        <li><strong>看懂 <code>RT-PCR</code> 的雙重縮寫陷阱</strong>：依教育部審定名詞表，<code>RT-PCR</code> 既指「反轉錄酶－聚合酶連鎖反應（reverse transcriptase-PCR）」，舊文獻也偶爾簡寫「即時聚合酶連鎖反應（real-time PCR）」；教學與命題時寫清楚 <strong>RT-qPCR</strong> 最不易誤解。</li>
+      </ul>
+    </div>
+
+    <div class="callout-warn">
+      <div class="callout-title">⚠️ 來源邊界聲明（外部學術常識補充）</div>
+      <ul style="margin-bottom:0;">
+        <li><strong>RT-LAMP 與臨床比色／試紙讀出細節</strong>：本機原文書庫（Wilson &amp; Walker 8e Ch. 4）收錄 DNA 層級之 LAMP 與 NASBA 等溫擴增原理，未單獨列出加上反轉錄酶之 <strong>RT-LAMP</strong> 專名與臨床比色快篩產品細節，該部分屬外部教科書與臨床檢驗常識補充。</li>
+        <li><strong>DETECTR（Cas12a）與 RPA 前段擴增</strong>：本機原文書庫（Pierce 7e Ch. 19）收錄 CRISPR-Cas13a 與 SHERLOCK 試紙機制；臨床上另有以 Cas12a 辨識 DNA 的 <strong>DETECTR</strong> 平台，以及前段搭配 RPA（重組酶聚合酶擴增）或 RT-LAMP 進一步提高靈敏度的串接設計，屬外部學術常識補充。</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    400X 的日常切片 Bio-Wiki · 依 Wilson &amp; Walker 8e、Prescott 12e、Brock 15e、Jones 7e、Brooker 4e、Pierce 7e 與臺灣審定名詞編整
+  </footer>
+
+</main>
+
+<button class="ro-bottom-toc" type="button" onclick="roOpenDrawer('roTocDrawer')">📑 本篇段落導覽</button>
+<a class="ro-up-btn" href="#top" aria-label="回到頂部" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑</a>
+
+<script>
+  function roToggleTheme() {
+    var root = document.documentElement;
+    var current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    var next = current === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('biowiki-theme', next); } catch (e) {}
+    roUpdateThemeBtn();
+  }
+  function roUpdateThemeBtn() {
+    var btn = document.getElementById('roThemeBtn');
+    if (!btn) return;
+    var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    btn.innerHTML = isLight ? '🌙 深色' : '☀️ 亮色';
+    btn.setAttribute('aria-label', isLight ? '切換為深色閱讀模式' : '切換為亮色閱讀模式');
+  }
+  roUpdateThemeBtn();
+
+  function roOpenDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.add('open');
+  }
+  function roCloseDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.remove('open');
+  }
+  function openLightbox(src, alt) {
+    var lb = document.getElementById('roLightbox');
+    var img = document.getElementById('roLightboxImg');
+    if (lb && img) {
+      img.src = src;
+      img.alt = alt || '';
+      lb.classList.add('open');
+    }
+  }
+  function toggleEnglish() {
+    document.body.classList.toggle('hide-en');
+    var btn = document.getElementById('toggleEnBtn');
+    if (btn) {
+      btn.textContent = document.body.classList.contains('hide-en')
+        ? '完整：顯示英文原文'
+        : '精簡：隱藏英文原文';
+    }
+  }
+  (function initReadingOutpostShell() {
+    var tocList = document.getElementById('roTocList');
+    var headings = document.querySelectorAll('h2');
+    if (tocList && headings.length) {
+      headings.forEach(function(h, idx) {
+        if (!h.id) h.id = 'ro-sec-' + (idx + 1);
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent.trim();
+        tocList.appendChild(a);
+      });
+    }
+    document.querySelectorAll('table').forEach(function(table) {
+      var headers = Array.from(table.querySelectorAll('thead th, tr:first-child th')).map(function(th) {
+        return th.innerText.trim().replace(/[\r\n\t ]+/g, ' ');
+      });
+      if (!headers.length) return;
+      table.classList.add('ro-resp-table');
+      table.querySelectorAll('tr').forEach(function(tr) {
+        if (tr.querySelector('th')) return;
+        Array.from(tr.children).forEach(function(td, idx) {
+          if (td.tagName === 'TD' && !td.getAttribute('data-label') && headers[idx]) {
+            td.setAttribute('data-label', headers[idx]);
+          }
+        });
+      });
+    });
+    document.querySelectorAll('main img').forEach(function(img) {
+      img.addEventListener('click', function() {
+        openLightbox(img.src, img.alt);
+      });
+    });
+  })();
+</script>
+<script src="site-nav.js"></script>
+</body>
+</html>

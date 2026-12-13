@@ -232,6 +232,12 @@
           keywords: 'ABO 血型 複等位基因 共顯性 等顯性 輸血 全血 濃縮紅血球 成分輸血 血漿 稀釋效應 自體耐受性 中樞耐受 周邊耐受 受體編輯 選殖刪除 無反應狀態 天然抗體 IgM 腸道菌 交叉反應 Rh血型 抗D抗體 醣萼 glycocalyx 帶3蛋白質 血型糖蛋白 分子擬態 軍備競賽 霍亂 瘧疾 平衡多型性 Guyton Hole Fox Vander Tortora Basic Immunology Campbell Stryer Alberts Junqueira Becker'
         },
         {
+          href: 'viral-rapid-tests.html',
+          title: '病毒快篩試劑的種類與原理（抗原、抗體與核酸快篩）',
+          tag: '免疫與檢測',
+          keywords: '病毒快篩 快篩試劑 抗原快篩 抗體快篩 核酸快篩 側向流動分析 免疫層析術 LFA 膠體金 乳膠微珠 雙抗體夾心 測試線 控制線 毛細作用 IgM IgG 血清學 RT-qPCR 等溫擴增 LAMP RT-LAMP NASBA CRISPR Cas13a SHERLOCK 附帶切割 SARS-CoV-2 COVID-19 流感 RSV 登革熱 Wilson Walker Prescott Brock Jones Brooker Pierce'
+        },
+        {
           href: 'lac-operon-vs-insulin-exocytosis.html',
           title: '沒吃飯不製造胰島素？lac 操縱組 vs. 調控型胞吐',
           tag: '跨單元',
