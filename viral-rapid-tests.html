@@ -442,6 +442,55 @@
     cursor: zoom-in;
   }
 
+  .fig-lang-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--bg-pillbar);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .fig-lang-tabs {
+    display: inline-flex;
+    gap: 6px;
+  }
+
+  .fig-lang-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+
+  .fig-lang-btn.active {
+    background: var(--primary);
+    color: #181614;
+    border-color: var(--primary);
+  }
+
+  html[data-theme="light"] .fig-lang-btn.active {
+    color: #ffffff;
+  }
+
+  .fig-lang-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .figure-img-wrap img.fig-hidden {
+    display: none;
+  }
+
   main img {
     display: block;
     width: 100%;
@@ -971,9 +1020,17 @@
     </ol>
 
     <div class="figure-card">
+      <div class="fig-lang-bar">
+        <div class="fig-lang-tabs">
+          <button class="fig-lang-btn active" type="button" onclick="switchFigLang(this, 'zh')">繁中標註版</button>
+          <button class="fig-lang-btn" type="button" onclick="switchFigLang(this, 'en')">英文原圖</button>
+        </div>
+        <span class="fig-lang-note">雙語原圖對照</span>
+      </div>
       <div class="figure-img-wrap">
-        <img src="images/WilsonWalker8e_Fig14-15_lateral_flow_assay.png" alt="Wilson & Walker 8e Fig. 14.15：典型側向流動裝置的四區構造與陽性陰性無效判讀示意圖">
-        <span class="zoom-hint">點擊放大查看原圖</span>
+        <img class="fig-zh" src="images/WilsonWalker8e_Fig14-15_lateral_flow_assay_zhTW.jpg" alt="Wilson & Walker 8e Fig. 14.15（臺灣正體中文標註版）：典型側向流動裝置的四區構造與陽性陰性無效判讀示意圖">
+        <img class="fig-en fig-hidden" src="images/WilsonWalker8e_Fig14-15_lateral_flow_assay.png" alt="Wilson & Walker 8e Fig. 14.15（英文原圖）：典型側向流動裝置的四區構造與陽性陰性無效判讀示意圖">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
       </div>
       <div class="figure-body">
         <div class="figure-title">圖 1｜側向流動分析四區構造全圖：樣本墊 → 接合區 → 測試線／控制線 → 吸收墊</div>
@@ -984,9 +1041,17 @@
     </div>
 
     <div class="figure-card">
+      <div class="fig-lang-bar">
+        <div class="fig-lang-tabs">
+          <button class="fig-lang-btn active" type="button" onclick="switchFigLang(this, 'zh')">繁中標註版</button>
+          <button class="fig-lang-btn" type="button" onclick="switchFigLang(this, 'en')">英文原圖</button>
+        </div>
+        <span class="fig-lang-note">雙語原圖對照</span>
+      </div>
       <div class="figure-img-wrap">
-        <img src="images/WilsonWalker8e_Fig7-15_lateral_flow_device.png" alt="Wilson & Walker 8e Fig. 7.15：塑膠匣式側向流裝置示意圖">
-        <span class="zoom-hint">點擊放大查看原圖</span>
+        <img class="fig-zh" src="images/WilsonWalker8e_Fig7-15_lateral_flow_device_zhTW.jpg" alt="Wilson & Walker 8e Fig. 7.15（臺灣正體中文標註版）：塑膠匣式側向流裝置示意圖">
+        <img class="fig-en fig-hidden" src="images/WilsonWalker8e_Fig7-15_lateral_flow_device.png" alt="Wilson & Walker 8e Fig. 7.15（英文原圖）：塑膠匣式側向流裝置示意圖">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
       </div>
       <div class="figure-body">
         <div class="figure-title">圖 2｜塑膠匣式側向流裝置：加樣孔、抗體標記乳膠珠試劑墊與捕捉區</div>
@@ -1000,9 +1065,17 @@
     <p>依 <em>Prescott's Microbiology</em> 第 12 版第 36 章的系統分類，側向流動分析與實驗室的 ELISA 一樣分為<strong>直接法</strong>與<strong>間接法</strong>：直接法在膜上捕捉病毒抗原（如輪狀病毒、SARS-CoV-2、流感病毒）；間接法則以病毒抗原捕捉患者血清或口腔滲出液中的抗體（如登革熱病毒、屈公病病毒與 OraQuick® HIV 口腔抗體檢驗）。</p>
 
     <div class="figure-card">
+      <div class="fig-lang-bar">
+        <div class="fig-lang-tabs">
+          <button class="fig-lang-btn active" type="button" onclick="switchFigLang(this, 'zh')">繁中標註版</button>
+          <button class="fig-lang-btn" type="button" onclick="switchFigLang(this, 'en')">英文原圖</button>
+        </div>
+        <span class="fig-lang-note">雙語原圖對照</span>
+      </div>
       <div class="figure-img-wrap">
-        <img src="images/Prescott12e_Fig36-13_lateral_flow_assay.png" alt="Prescott 12e Fig. 36.13：側向流動分析抗原捕捉與控制線示意圖">
-        <span class="zoom-hint">點擊放大查看原圖</span>
+        <img class="fig-zh" src="images/Prescott12e_Fig36-13_lateral_flow_assay_zhTW.jpg" alt="Prescott 12e Fig. 36.13（臺灣正體中文標註版）：側向流動分析抗原捕捉與控制線示意圖">
+        <img class="fig-en fig-hidden" src="images/Prescott12e_Fig36-13_lateral_flow_assay.png" alt="Prescott 12e Fig. 36.13（英文原圖）：側向流動分析抗原捕捉與控制線示意圖">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
       </div>
       <div class="figure-body">
         <div class="figure-title">圖 3｜Prescott 12e 側向流動分析圖解與「為何抗體必須過量」微型探究</div>
@@ -1013,9 +1086,17 @@
     </div>
 
     <div class="figure-card">
+      <div class="fig-lang-bar">
+        <div class="fig-lang-tabs">
+          <button class="fig-lang-btn active" type="button" onclick="switchFigLang(this, 'zh')">繁中標註版</button>
+          <button class="fig-lang-btn" type="button" onclick="switchFigLang(this, 'en')">英文原圖</button>
+        </div>
+        <span class="fig-lang-note">雙語原圖對照</span>
+      </div>
       <div class="figure-img-wrap">
-        <img src="images/Brock15e_Fig28-20_rapid_tests_rsv_flu.png" alt="Brock 15e Fig. 28.20：RSV、A群鏈球菌與A/B型流感快速檢驗實物照">
-        <span class="zoom-hint">點擊放大查看原圖</span>
+        <img class="fig-zh" src="images/Brock15e_Fig28-20_rapid_tests_rsv_flu_zhTW.jpg" alt="Brock 15e Fig. 28.20（臺灣正體中文標註版）：RSV、A群鏈球菌與A/B型流感快速檢驗實物照">
+        <img class="fig-en fig-hidden" src="images/Brock15e_Fig28-20_rapid_tests_rsv_flu.png" alt="Brock 15e Fig. 28.20（英文原圖）：RSV、A群鏈球菌與A/B型流感快速檢驗實物照">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
       </div>
       <div class="figure-body">
         <div class="figure-title">圖 4｜臨床呼吸道病毒快篩實物：RSV 與 A／B 型流感快速檢驗</div>
@@ -1231,6 +1312,20 @@
       btn.textContent = document.body.classList.contains('hide-en')
         ? '完整：顯示英文原文'
         : '精簡：隱藏英文原文';
+    }
+  }
+  function switchFigLang(btn, lang) {
+    var card = btn.closest('.figure-card');
+    if (!card) return;
+    card.querySelectorAll('.fig-lang-btn').forEach(function(b) {
+      b.classList.remove('active');
+    });
+    btn.classList.add('active');
+    var zhImg = card.querySelector('.fig-zh');
+    var enImg = card.querySelector('.fig-en');
+    if (zhImg && enImg) {
+      zhImg.classList.toggle('fig-hidden', lang !== 'zh');
+      enImg.classList.toggle('fig-hidden', lang !== 'en');
     }
   }
   (function initReadingOutpostShell() {
