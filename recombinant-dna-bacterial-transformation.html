@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>重組 DNA 如何進入細菌？跨越細胞壁與細胞膜的轉形作用、電穿孔與噬菌體載體｜Bio-Wiki</title>
+<script>
+  (function() {
+    try {
+      var saved = localStorage.getItem('biowiki-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root {
+    --bg-primary: #181614;
+    --bg-pillbar: #24201c;
+    --bg-card: #211e1a;
+    --bg-quote: #26221e;
+    --bg-tag: #2d2823;
+    --text-primary: #f6f1ea;
+    --text-body: #ddd5ca;
+    --text-secondary: #bfb5a8;
+    --text-muted: #9a8e80;
+    --primary: #5bc0eb;
+    --primary-light: rgba(91, 192, 235, 0.12);
+    --primary-border: rgba(91, 192, 235, 0.32);
+    --accent: #f4c44e;
+    --accent-light: rgba(244, 196, 78, 0.12);
+    --warn: #f87171;
+    --warn-bg: rgba(248, 113, 113, 0.10);
+    --border-color: rgba(246, 241, 234, 0.09);
+    --border-strong: rgba(246, 241, 234, 0.16);
+    --taupe-fab: rgba(104, 91, 78, 0.94);
+    --radius: 16px;
+    --radius-sm: 12px;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  html[data-theme="light"] {
+    --bg-primary: #fbf8f4;
+    --bg-pillbar: #f0ece3;
+    --bg-card: #ffffff;
+    --bg-quote: #f6f2ea;
+    --bg-tag: #eee8dd;
+    --text-primary: #2f2820;
+    --text-body: #4a3f35;
+    --text-secondary: #5e5043;
+    --text-muted: #756656;
+    --primary: #1b9dce;
+    --primary-light: rgba(27, 157, 206, 0.12);
+    --primary-border: rgba(27, 157, 206, 0.35);
+    --accent: #b86b11;
+    --accent-light: rgba(244, 196, 78, 0.22);
+    --warn: #dc2626;
+    --warn-bg: rgba(220, 38, 38, 0.08);
+    --border-color: rgba(74, 63, 53, 0.12);
+    --border-strong: rgba(74, 63, 53, 0.22);
+    --taupe-fab: rgba(105, 90, 74, 0.94);
+    --shadow: 0 4px 18px rgba(47, 40, 32, 0.08);
+    color-scheme: light;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+  }
+
+  body {
+    font-family: "Noto Sans TC", "PingFang TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-body);
+    font-size: 18px;
+    line-height: 1.78;
+    padding: 0 0 96px 0;
+    -webkit-font-smoothing: antialiased;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Reading Outpost Top Pill Header */
+  .ro-header-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 12px 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(180deg, var(--bg-primary) 70%, rgba(24, 22, 20, 0));
+  }
+
+  html[data-theme="light"] .ro-header-wrap {
+    background: linear-gradient(180deg, #fbf8f4 70%, rgba(251, 248, 244, 0));
+  }
+
+  .ro-pillbar {
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+
+  .ro-brand-group {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+
+  .ro-menu-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #5bc0eb;
+    color: #181614;
+    border: none;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  html[data-theme="light"] .ro-menu-circle {
+    background: #67c3eb;
+    color: #1f1a15;
+  }
+
+  .ro-menu-circle span {
+    display: block;
+    width: 16px;
+    height: 2.2px;
+    background: #181614;
+    border-radius: 2px;
+  }
+
+  .ro-brand-link {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    min-width: 0;
+  }
+
+  .ro-brand-zh {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-brand-en {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+
+  .ro-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .ro-theme-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .ro-cta-pill {
+    appearance: none;
+    background: #f4c44e;
+    color: #1c1814;
+    border: none;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  html[data-theme="light"] .ro-cta-pill {
+    background: #f6c84c;
+    color: #2f2820;
+  }
+
+  /* Main Reading Column */
+  main.container {
+    max-width: 700px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 22px 0;
+  }
+
+  /* Hero */
+  .hero {
+    text-align: left;
+    margin-bottom: 32px;
+    padding: 4px 0 20px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .meta-line {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .meta-pill, .meta-pill-muted {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--bg-tag);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+  }
+
+  .meta-pill {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: var(--primary-border);
+  }
+
+  h1 {
+    font-size: clamp(26px, 6.2vw, 34px);
+    line-height: 1.38;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.015em;
+    margin: 6px 0 14px;
+    text-align: left;
+  }
+
+  .subtitle {
+    font-size: 17px;
+    line-height: 1.68;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  /* Sections */
+  section {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin-bottom: 42px;
+    scroll-margin-top: 84px;
+  }
+
+  h2 {
+    font-size: clamp(22px, 5.2vw, 27px);
+    line-height: 1.45;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 44px 0 18px;
+    padding: 0 0 10px 0;
+    border-bottom: 1px solid var(--border-color);
+    display: block;
+  }
+
+  h2 .sec-num {
+    color: var(--accent);
+    margin-right: 6px;
+    font-weight: 800;
+  }
+
+  h3 {
+    font-size: 20px;
+    line-height: 1.5;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 28px 0 12px;
+  }
+
+  p {
+    font-size: 18px;
+    line-height: 1.78;
+    color: var(--text-body);
+    margin-bottom: 18px;
+  }
+
+  ul, ol {
+    margin: 0 0 22px 24px;
+    color: var(--text-body);
+  }
+
+  li {
+    font-size: 18px;
+    line-height: 1.75;
+    margin-bottom: 10px;
+  }
+
+  strong {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.9em;
+    background: var(--bg-tag);
+    color: var(--accent);
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+
+  main a:not(.ro-cta-pill):not(.ro-brand-link) {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  /* Sub-cards */
+  .tldr-card, .source-card, .callout, .callout-warn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin: 20px 0;
+  }
+
+  .tldr-card {
+    border-left: 4px solid var(--accent);
+  }
+
+  .callout {
+    border-left: 4px solid var(--primary);
+  }
+
+  .callout-warn {
+    border-left: 4px solid var(--warn);
+    background: var(--warn-bg);
+  }
+
+  .tldr-label, .callout-title, .source-book {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .callout-warn .callout-title {
+    color: var(--warn);
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .timeline-step {
+    padding-left: 4px;
+    border-bottom: 1px dashed var(--border-color);
+    padding-bottom: 12px;
+  }
+
+  .timeline-step:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .timeline-step-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .timeline-step-title span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #181614;
+    font-size: 14px;
+    font-weight: 800;
+    margin-right: 8px;
+  }
+
+  /* Figures */
+  .figure-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 24px 0;
+  }
+
+  .figure-img-wrap {
+    padding: 14px;
+    background: #f8fafc;
+    cursor: zoom-in;
+  }
+
+  .fig-lang-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--bg-pillbar);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .fig-lang-tabs {
+    display: inline-flex;
+    gap: 6px;
+  }
+
+  .fig-lang-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+
+  .fig-lang-btn.active {
+    background: var(--primary);
+    color: #181614;
+    border-color: var(--primary);
+  }
+
+  html[data-theme="light"] .fig-lang-btn.active {
+    color: #ffffff;
+  }
+
+  .fig-lang-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .figure-img-wrap img.fig-hidden {
+    display: none;
+  }
+
+  main img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    background: #ffffff;
+    padding: 8px;
+    margin: 0 auto;
+    cursor: zoom-in;
+  }
+
+  .zoom-hint {
+    display: block;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    padding: 6px 4px 0;
+  }
+
+  .figure-body {
+    padding: 14px 16px 16px;
+  }
+
+  .figure-title {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .figure-caption {
+    font-size: 15.5px;
+    line-height: 1.68;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+
+  .figure-caption-en {
+    font-size: 13.5px;
+    line-height: 1.58;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 10px;
+  }
+
+  .figure-guide {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--bg-quote);
+    border-left: 3px solid var(--accent);
+    font-size: 15px;
+    line-height: 1.68;
+    color: var(--text-body);
+  }
+
+  .figure-guide strong {
+    color: var(--accent);
+  }
+
+  /* Bilingual Textbook Quote Blocks */
+  .source-header {
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .source-loc {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  .quote-block {
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed var(--border-color);
+  }
+
+  .quote-block:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .quote-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .quote-en {
+    background: var(--bg-quote);
+    border-left: 3px solid var(--primary);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 15px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin: 10px 0 12px;
+    word-break: break-word;
+  }
+
+  body.hide-en .quote-en {
+    display: none;
+  }
+
+  .quote-tw {
+    font-size: 17.5px;
+    line-height: 1.78;
+    color: var(--text-body);
+  }
+
+  .quote-tw strong {
+    color: var(--accent);
+    background: rgba(244, 196, 78, 0.10);
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+
+  html[data-theme="light"] .quote-tw strong {
+    color: #8c4d06;
+    background: rgba(246, 200, 76, 0.28);
+  }
+
+  .toggle-en-btn {
+    appearance: none;
+    background: var(--bg-tag);
+    color: var(--accent);
+    border: 1px solid rgba(244, 196, 78, 0.35);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+
+  /* Responsive Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0 26px;
+    font-size: 16px;
+  }
+
+  th, td {
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+    vertical-align: top;
+    color: var(--text-body);
+  }
+
+  th {
+    background: var(--bg-pillbar);
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  @media (max-width: 680px) {
+    table.ro-resp-table,
+    table.ro-resp-table thead,
+    table.ro-resp-table tbody,
+    table.ro-resp-table th,
+    table.ro-resp-table td,
+    table.ro-resp-table tr {
+      display: block;
+      width: 100%;
+    }
+
+    table.ro-resp-table thead {
+      display: none;
+    }
+
+    table.ro-resp-table tr {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    table.ro-resp-table td {
+      border: none;
+      border-bottom: 1px dashed var(--border-color);
+      padding: 8px 0;
+      text-align: left !important;
+    }
+
+    table.ro-resp-table td:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    table.ro-resp-table td:first-child {
+      padding-top: 0;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    table.ro-resp-table td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+  }
+
+  /* Bottom Floating Controls */
+  .ro-bottom-toc {
+    position: fixed;
+    left: 16px;
+    bottom: 20px;
+    z-index: 95;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 9px 15px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    max-width: calc(100vw - 88px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-up-btn {
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    z-index: 95;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    text-decoration: none !important;
+  }
+
+  /* Drawers & Lightbox */
+  .ro-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 200;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .ro-drawer-backdrop.open {
+    display: flex;
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-backdrop {
+      align-items: center;
+      padding: 24px;
+    }
+  }
+
+  .ro-drawer-panel {
+    width: 100%;
+    max-width: 500px;
+    max-height: 78vh;
+    overflow-y: auto;
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-strong);
+    border-radius: 20px 20px 0 0;
+    padding: 18px 18px 28px;
+    box-shadow: var(--shadow);
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-panel {
+      border-radius: 18px;
+    }
+  }
+
+  .ro-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .ro-drawer-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .ro-drawer-close {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+
+  .ro-drawer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ro-drawer-list a {
+    display: block;
+    text-decoration: none !important;
+    color: var(--text-body) !important;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .ro-drawer-list a.active {
+    color: #181614 !important;
+    background: var(--accent);
+    border-color: var(--accent);
+    font-weight: 800;
+  }
+
+  .ro-lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 300;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    cursor: zoom-out;
+  }
+
+  .ro-lightbox.open {
+    display: flex;
+  }
+
+  .ro-lightbox img {
+    max-width: 100%;
+    max-height: 92vh;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 8px;
+  }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+</style>
+</head>
+<body>
+
+<div class="ro-header-wrap">
+  <div class="ro-pillbar">
+    <div class="ro-brand-group">
+      <button class="ro-menu-circle" type="button" aria-label="開啟專題選單" onclick="roOpenDrawer('roSiteDrawer')">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="ro-brand-link" href="index.html">
+        <span class="ro-brand-zh">400X 的日常切片</span>
+        <span class="ro-brand-en">BIO-WIKI EVIDENCE</span>
+      </a>
+    </div>
+    <div class="ro-top-actions">
+      <button class="ro-theme-btn" id="roThemeBtn" type="button" onclick="roToggleTheme()">☀️ 亮色</button>
+      <button class="ro-cta-pill" type="button" onclick="roOpenDrawer('roSiteDrawer')">專題目錄</button>
+    </div>
+  </div>
+</div>
+
+<!-- Site-Wide Topics Drawer (dynamically populated by site-nav.js) -->
+<div class="ro-drawer-backdrop" id="roSiteDrawer" onclick="if(event.target===this)roCloseDrawer('roSiteDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📚 Bio-Wiki 全站專題</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roSiteDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list">
+      <a href="index.html">🏠 首頁：主題分類總覽</a>
+      <a href="recombinant-dna-bacterial-transformation.html" class="active">重組 DNA 如何進入細菌？</a>
+    </div>
+  </div>
+</div>
+
+<!-- In-Page TOC Drawer -->
+<div class="ro-drawer-backdrop" id="roTocDrawer" onclick="if(event.target===this)roCloseDrawer('roTocDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📑 本篇段落導覽</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roTocDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list" id="roTocList" onclick="roCloseDrawer('roTocDrawer')"></div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="ro-lightbox" id="roLightbox" onclick="this.classList.remove('open')">
+  <img id="roLightboxImg" alt="">
+</div>
+
+<main class="container" id="top">
+
+  <div class="hero">
+    <div class="meta-line">
+      <span class="meta-pill">遺傳與分子生物學</span>
+      <span class="meta-pill-muted">8 部經典原文教科書</span>
+      <span class="meta-pill-muted">細胞壁・細胞膜・轉形作用</span>
+      <span class="meta-pill-muted">2 張雙語原書圖解</span>
+    </div>
+    <h1>重組 DNA 如何進入細菌內？不是會有細胞壁和細胞膜阻礙嗎？</h1>
+    <p class="subtitle">課本總是一句「將重組質體送入大腸桿菌」帶過，但細菌外面包著細胞壁與細胞膜，巨大的 DNA 分子怎麼過得去？本文對照 8 部微生物學、遺傳學、生物化學與普通生物學英文正典，完整拆解阻礙來源、人工轉形（CaCl₂＋熱休克、電穿孔、原生質體）與 λ 噬菌體載體的真實機制。</p>
+  </div>
+
+  <!-- TL;DR -->
+  <div class="tldr-card">
+    <div class="tldr-label">⚡ 一句話結論與四大重點</div>
+    <div class="timeline">
+      <div class="timeline-step">
+        <div class="timeline-step-title"><span>1</span>細胞壁與細胞膜確實是障礙，<em>E. coli</em> 平常不會自己吸收 DNA</div>
+        <p style="margin-bottom:0;">DNA 是巨大的親水性分子，無法自行擴散穿過疏水性細胞膜，且外層還有肽聚醣細胞壁阻隔；實驗室最常用的<strong>大腸桿菌（<em>E. coli</em>）不具天然轉形能力</strong>，必須靠人工處理。</p>
+      </div>
+      <div class="timeline-step">
+        <div class="timeline-step-title"><span>2</span>方法一：低溫 CaCl₂ ＋ 42°C 熱休克（化學人工轉形）</div>
+        <p style="margin-bottom:0;">先以 0–4°C 高濃度 CaCl₂ 處理使細菌成為<strong>勝任細胞（competent cell）</strong>、改變壁膜通透性並讓 DNA 附著，再以 37–43°C 短暫熱休克促使質體進入；效率極低（常 &lt;0.1%），且以<strong>小型環狀質體</strong>效率最高。</p>
+      </div>
+      <div class="timeline-step">
+        <div class="timeline-step-title"><span>3</span>方法二：高壓電穿孔（Electroporation）與原生質體（Protoplast）</div>
+        <p style="margin-bottom:0;">施予短暫高電壓脈衝（&gt;1 kV/cm、&lt;10 ms）在細胞膜上打出<strong>暫時性微小孔洞</strong>；面對細胞壁極厚的革蘭氏陽性菌或植物細胞，常先以酵素去除細胞壁變成<strong>原生質體</strong>再導入。</p>
+      </div>
+      <div class="timeline-step">
+        <div class="timeline-step-title"><span>4</span>方法三：片段超過 10 kb 改用 λ 噬菌體載體直接注入</div>
+        <p style="margin-bottom:0;">當 DNA 大於約 10,000 bp（10 kb）時，化學法與電穿孔皆難以跨越細胞膜；改將重組 DNA 包裝進 <strong>λ 噬菌體頭部</strong>，利用病毒感染機制直接穿過壁與膜注入宿主。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 1: Barriers -->
+  <section id="sec-barriers">
+    <h2><span class="sec-num">01</span> 為什麼細胞壁與細胞膜會阻礙重組 DNA 進入？</h2>
+    <p>學生提出「DNA 不是會被細胞壁和細胞膜擋住嗎？」是一個非常精準的直覺。細菌並不會隨便把環境中游離的 DNA 分子吸進體內，這背後有三道明確的物理與化學屏障：</p>
+    <ul>
+      <li><strong>分子尺寸巨大且具親水性</strong>：即使是一般選殖用的小型環狀質體（數千個鹼基對），相對於細胞膜通道仍是非常龐大的親水性分子，無法自行擴散穿過疏水性的磷脂雙層（<em>Tortora 13e</em> Ch. 8）。</li>
+      <li><strong>細胞壁的物理結構阻隔</strong>：細胞膜外側包覆著肽聚醣細胞壁；特別是革蘭氏陽性菌具有厚重的肽聚醣層（約 20–80 nm），大分子 DNA 更難穿越（<em>Tortora 13e</em> Ch. 8、<em>Goldberg 7e</em> Ch. 16）。</li>
+      <li><strong>同性負電荷的靜電排斥</strong>（<em>外部生化常識補充</em>）：DNA 的磷酸骨架帶有大量負電（PO₄³⁻），而革蘭氏陰性菌外膜的脂多醣（LPS）與細胞膜表面同樣帶負電，靠近時會互相排斥。</li>
+    </ul>
+
+    <div class="callout">
+      <div class="callout-title">自然轉形 vs. 人工轉形：<em>E. coli</em> 本身不會自然轉形</div>
+      <p style="margin-bottom:0;">自然界中只有少數菌屬（如肺炎鏈球菌 <em>Streptococcus pneumoniae</em>、枯草桿菌 <em>Bacillus</em>、嗜血桿菌 <em>Haemophilus</em>、奈瑟菌 <em>Neisseria</em>、<em>Acinetobacter baylyi</em>）具備染色體編碼的天然 DNA 攝取蛋白系統。分子生物學最常使用的<strong>大腸桿菌（<em>E. coli</em>）並不具天然勝任性</strong>，因此必須透過實驗室的<strong>人工轉形（artificial transformation）</strong>暫時提高其細胞壁與細胞膜的通透性。</p>
+    </div>
+
+    <div class="figure-card">
+      <div class="fig-lang-bar">
+        <div class="fig-lang-tabs">
+          <button class="fig-lang-btn active" type="button" onclick="switchFigLang(this, 'zh')">繁中標註版</button>
+          <button class="fig-lang-btn" type="button" onclick="switchFigLang(this, 'en')">英文原圖</button>
+        </div>
+        <span class="fig-lang-note">雙語原圖對照</span>
+      </div>
+      <div class="figure-img-wrap">
+        <img class="fig-zh" src="images/Tortora13e_Fig8-28_bacterial_transformation_zhTW.jpg" alt="Tortora 13e Fig. 8.28（臺灣正體中文標註版）：細菌基因轉形的機制">
+        <img class="fig-en fig-hidden" src="images/Tortora13e_Fig8-28_bacterial_transformation.png" alt="Tortora 13e Fig. 8.28（英文原圖）：細菌基因轉形的機制">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 1｜Tortora 13e 細菌基因轉形機制與勝任細胞概念</div>
+        <div class="figure-caption">出處：<em>Microbiology: An Introduction</em> (Tortora), 13e, Fig. 8.28。圖示外源 DNA 片段跨過受體細菌的細胞壁與細胞膜進入細胞後，與受體染色體對齊並重組。</div>
+        <div class="figure-caption-en">Figure 8.28 The mechanism of genetic transformation in bacteria. Some similarity is needed for the donor and recipient to align. Genes a, b, c, and d may be mutations of genes A, B, C, and D.</div>
+        <div class="figure-guide"><strong>對照重點：</strong>Tortora 在本圖緊接的正文特別點出——即使只是少量 DNA，對受體細菌而言仍是非常巨大的分子，唯有細胞處於<strong>勝任性（competent）</strong>狀態（細胞壁與細胞膜通透性改變）時，大型 DNA 才得以穿越。若導入的是<strong>環狀重組質體</strong>，則因自帶複製起始點（ori），進入後不需整合進細菌染色體即可獨立複製。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Three Methods Comparison -->
+  <section id="sec-methods">
+    <h2><span class="sec-num">02</span> 跨越細胞壁與細胞膜的三大實驗室策略</h2>
+    <p>為了讓重組 DNA 通過細菌外層屏障，分子生物學發展出三種主要途徑，各自對應不同的菌種細胞壁厚度與 DNA 片段長度：</p>
+
+    <table class="ro-resp-table">
+      <thead>
+        <tr>
+          <th>導入方式</th>
+          <th>主要媒介與處理</th>
+          <th>跨越壁與膜的機制</th>
+          <th>適用對象與長度限制</th>
+          <th>導入效率</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>CaCl₂ ＋ 熱休克法</td>
+          <td>0–4°C CaCl₂ 溶液 ＋ 37–43°C（常為 42°C）短暫升溫再冰浴</td>
+          <td>低溫高濃度 Ca²⁺ 改變細胞壁與膜通透性並使 DNA 附著，短暫熱休克促使質體攝入</td>
+          <td>革蘭氏陰性菌（如 <em>E. coli</em>）最常用；<strong>小型環狀質體（&lt;10 kb）</strong>效率最高，長線狀 DNA 幾乎進不去</td>
+          <td>極低（常 &lt;0.1%，約 10,000 細胞僅 1 個成功）</td>
+        </tr>
+        <tr>
+          <td>電穿孔法（Electroporation）</td>
+          <td>極短暫高壓電脈衝（通常 &gt;1 kV/cm、&lt;10 ms）</td>
+          <td>電場在細胞膜上造成<strong>暫時性微小孔洞</strong>，DNA 趁隙進入後膜再自行癒合；厚壁細胞常先去壁成原生質體</td>
+          <td>廣泛適用於大多數細菌（含難轉形菌株）及較大載體（如 BAC），操作前須洗去鹽離子防短路</td>
+          <td>高於化學法，但對極大 DNA 仍有極限</td>
+        </tr>
+        <tr>
+          <td>λ 噬菌體載體（轉導式注入）</td>
+          <td>將重組 DNA 體外包裝進噬菌體蛋白質頭部</td>
+          <td>繞過人工打孔，直接利用噬菌體天然感染機制將 DNA 穿過壁與膜<strong>注入</strong>宿主細胞</td>
+          <td>專治大片段（<strong>&gt;10 kb</strong>，λ 噬菌體可容納約 20 kb 以上真核基因片段）</td>
+          <td>遠高於質體轉形（可高出十餘倍以上）</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>革蘭氏陰性菌 vs. 革蘭氏陽性菌的細胞壁差異</h3>
+    <ul>
+      <li><strong>革蘭氏陰性菌（如大腸桿菌 <em>E. coli</em>）</strong>：肽聚醣層很薄，主要屏障在於外膜與細胞膜。因此 CaCl₂ 處理配合熱休克或電穿孔即可讓質體通過，不須額外分解細胞壁。</li>
+      <li><strong>革蘭氏陽性菌（如枯草桿菌 <em>Bacillus</em>、乳酸菌）</strong>：擁有厚重緻密的肽聚醣細胞壁。若化學法難以穿透，實務上常先用<strong>溶菌酶（lysozyme）</strong>去除細胞壁製成<strong>原生質體（protoplast）</strong>，置於高滲透壓緩衝液中（防止原生質體吸水脹破）再以聚乙二醇（PEG）或電穿孔導入 DNA，最後於再生培養基讓細菌重新合成細胞壁（<em>Tortora 13e</em> Ch. 9）。</li>
+    </ul>
+
+    <div class="figure-card">
+      <div class="fig-lang-bar">
+        <div class="fig-lang-tabs">
+          <button class="fig-lang-btn active" type="button" onclick="switchFigLang(this, 'zh')">繁中標註版</button>
+          <button class="fig-lang-btn" type="button" onclick="switchFigLang(this, 'en')">英文原圖</button>
+        </div>
+        <span class="fig-lang-note">雙語原圖對照</span>
+      </div>
+      <div class="figure-img-wrap">
+        <img class="fig-zh" src="images/Lehninger8e_Fig9-4_pBR322_transformation_selection_zhTW.jpg" alt="Lehninger 8e Fig. 9-4（臺灣正體中文標註版）：利用 pBR322 在大腸桿菌中選殖外源 DNA 與轉形篩選">
+        <img class="fig-en fig-hidden" src="images/Lehninger8e_Fig9-4_pBR322_transformation_selection.png" alt="Lehninger 8e Fig. 9-4（英文原圖）：利用 pBR322 在大腸桿菌中選殖外源 DNA 與轉形篩選">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 2｜Lehninger 8e pBR322 重組質體轉形大腸桿菌與雙重抗生素篩選</div>
+        <div class="figure-caption">出處：<em>Lehninger Principles of Biochemistry</em>, 8e, Fig. 9-4。由於 CaCl₂ ＋熱休克或電穿孔的轉形效率極低（步驟 3 中僅少數細菌攝入質體），因此必須搭配可選擇標記（四環黴素與安比西林抗藥基因）挑出真正帶有重組質體的菌落。</div>
+        <div class="figure-caption-en">FIGURE 9-4 Use of pBR322 to clone foreign DNA in E. coli and identify cells containing the DNA.</div>
+        <div class="figure-guide"><strong>實驗關鍵細節：</strong>轉形剛結束時<strong>不可立刻塗布於含抗生素的培養皿</strong>！如 <em>Wilson &amp; Walker 8e</em> Ch. 4 指出，必須先在無抗生素培養液中短暫復甦培養（約 45–60 分鐘），讓細菌修復細胞膜並轉錄、轉譯出抗藥蛋白，再行篩選。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Primary Sources -->
+  <section id="sec-sources">
+    <h2>
+      <span class="sec-num">03</span> 經典原文教科書原始文獻考證
+      <div><button class="toggle-en-btn" id="toggleEnBtn" type="button" onclick="toggleEnglish()">精簡：隱藏英文原文</button></div>
+    </h2>
+
+    <!-- Tortora 13e -->
+    <div class="source-card">
+      <div class="source-header">
+        <div class="source-book">Tortora — Microbiology: An Introduction (13e)</div>
+        <div class="source-loc">Ch. 8 微生物遺傳學 &amp; Ch. 9 生物技術與 DNA 技術</div>
+      </div>
+
+      <div class="quote-block">
+        <div class="quote-label">① 大型 DNA 須穿越細胞壁與細胞膜；勝任性源自細胞壁改變（Ch. 8）</div>
+        <div class="quote-en">Even though only a small portion of a cell's DNA is transferred to the recipient, the molecule that must pass through the recipient cell wall and membrane is still very large. When a recipient cell is in a physiological state in which it can take up the donor DNA, it is said to be competent. Competence results from alterations in the cell wall that make it permeable to large DNA molecules.</div>
+        <div class="quote-tw">雖然只有細胞 DNA 的一小部分轉移到受體，但必須穿過<strong>受體細胞壁與細胞膜</strong>的分子仍非常巨大。當受體細胞處於能攝入供體 DNA 的生理狀態時，稱為具有<strong>勝任性（competent）</strong>。勝任性源自細胞壁的改變，使大型 DNA 分子得以穿越。</div>
+      </div>
+
+      <div class="quote-block">
+        <div class="quote-label">② E. coli 不會自然轉形，須以 CaCl₂ 與熱休克處理；有壁細胞電穿孔常先去壁成原生質體（Ch. 9）</div>
+        <div class="quote-en">Many cell types, including E. coli, yeast, and mammalian cells, do not naturally transform; however, simple chemical treatments can make all of these cell types competent, or able to take up external DNA. For E. coli, the procedure for making cells competent is to soak them in a solution of calcium chloride for a brief period. Following this treatment, the now-competent cells are mixed with the cloned DNA and given a mild heat shock. Some of these cells will then take up the DNA. ... A process called electroporation uses an electrical current to form microscopic pores in the membranes of cells; the DNA then enters the cells through the pores. Electroporation is generally applicable to all cells; those with cell walls often must be converted to protoplasts first. Protoplasts are produced by enzymatically removing the cell wall, thereby allowing more direct access to the plasma membrane.</div>
+        <div class="quote-tw">包括大腸桿菌、酵母菌與哺乳類細胞在內的許多細胞類型，<strong>並不會自然轉形</strong>；不過，簡單的化學處理可使這些細胞成為勝任細胞。以大腸桿菌而言，是把它們短暫浸泡在<strong>氯化鈣溶液</strong>中，再與選殖 DNA 混合並給予<strong>輕微熱休克</strong>，其中一部分細胞便會攝入 DNA。……<strong>電穿孔</strong>利用電流在細胞膜上形成微小孔洞；具有細胞壁的細胞，通常必須先以酵素去除細胞壁轉變為<strong>原生質體</strong>，以更直接接觸細胞膜。</div>
+      </div>
+    </div>
+
+    <!-- Goldberg 7e -->
+    <div class="source-card">
+      <div class="source-header">
+        <div class="source-book">Goldberg et al. — Genetics: From Genes to Genomes (7e)</div>
+        <div class="source-loc">Ch. 16 細菌遺傳學 · Artificial transformation</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-label">人工轉形的共同本質：使細胞壁與細胞膜受損以提高通透性</div>
+        <div class="quote-en">All the methods include treatments that damage the cell walls and membranes of recipient bacteria so that donor DNA can diffuse into the cells. With E. coli, the most common treatment is to suspend cells in a high concentration of calcium at cold temperature. Under these conditions, the cells become permeable to single- and even double-stranded DNA.</div>
+        <div class="quote-tw">所有人工轉形方法都會處理受體細菌，<strong>使細胞壁與細胞膜受損</strong>，讓供體 DNA 可擴散進入細胞。對大腸桿菌而言，最常見的處理是在低溫下將細胞懸浮於高濃度鈣離子中。在這種條件下，細胞可讓單股甚至雙股 DNA 通過。</div>
+      </div>
+    </div>
+
+    <!-- Lehninger 8e -->
+    <div class="source-card">
+      <div class="source-header">
+        <div class="source-book">Nelson &amp; Cox — Lehninger Principles of Biochemistry (8e)</div>
+        <div class="source-loc">Ch. 9 以 DNA 為基礎的資訊技術</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-label">生化正典的誠實註記：CaCl₂ ＋熱休克的確切機制「尚不完全清楚」</div>
+        <div class="quote-en">The cells (often E. coli, but other bacterial species are also used) and plasmid DNA are incubated together at 0 °C in a calcium chloride solution, then are subjected to heat shock by rapidly shifting the temperature to between 37 °C and 43 °C. For reasons not well understood, some of the cells treated in this way take up the plasmid DNA. Some species of bacteria, such as Acinetobacter baylyi, are naturally competent for DNA uptake and do not require the calcium chloride–heat shock treatment. In an alternative method, called electroporation, cells incubated with the plasmid DNA are subjected to a high-voltage pulse, which transiently renders the bacterial membrane permeable to large molecules.</div>
+        <div class="quote-tw">先將細胞（常用大腸桿菌）與質體 DNA 在 0 °C 的氯化鈣溶液中一起培養，再迅速將溫度升至 37 至 43 °C 進行熱休克。<strong>原因尚不完全清楚</strong>，但部分經此處理的細胞會攝入質體 DNA。有些細菌如 <em>Acinetobacter baylyi</em> 天然具勝任性，不必接受此處理。另一種方法稱<strong>電穿孔</strong>：以高電壓脈衝使細菌細胞膜暫時可讓大型分子通過。</div>
+      </div>
+    </div>
+
+    <!-- Wilson & Walker 8e + Jones 7e -->
+    <div class="source-card">
+      <div class="source-header">
+        <div class="source-book">Wilson &amp; Walker (8e) &amp; Jones Practical Skills in Biology (7e)</div>
+        <div class="source-loc">Wilson &amp; Walker Ch. 4 分子選殖 · Jones Ch. 67 探究分子遺傳學</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-label">① 分子形狀決定能否進入：小型環狀質體最有效，長線狀分子無法進入（Wilson &amp; Walker 8e）</div>
+        <div class="quote-en">Bacteria do not normally take up DNA from their surroundings, but can be induced to do so by prior treatment with Ca2+ at 4 °C; they are then termed competent, since DNA added to the suspension of competent cells will be taken up during a brief increase in temperature termed heat shock. Small, circular molecules are taken up most efficiently, whereas long, linear molecules will not enter the bacteria.</div>
+        <div class="quote-tw">細菌通常不會從周遭環境攝入 DNA，但先以 Ca²⁺ 在 4 °C 處理後再給予短暫熱休克即可誘導攝入。<strong>小型環狀分子的攝入效率最高，較長的線狀分子則無法進入細菌。</strong></div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-label">② 兩階段分工：低溫 CaCl₂ 負責附著、熱休克促進攝入（Jones 7e）</div>
+        <div class="quote-en">Pretreatment with CaCl₂ at low temperature: exponential phase cells are incubated with hypotonic CaCl₂ at 4 °C for around 30 min, followed by a brief heat shock (for example, 42 °C for 2 min). The low-temperature incubation allows DNA to adhere to the cells, while the heat shock promotes DNA uptake. ... Such systems are often inefficient, with fewer than 0.1% of all cells showing stable transformation.</div>
+        <div class="quote-tw">將對數期細胞與低張 CaCl₂ 在 4 °C 培養約 30 分鐘，再給予 42 °C、2 分鐘熱休克。<strong>低溫培養使 DNA 附著於細胞，熱休克則促進 DNA 攝入</strong>；穩定轉形率通常<strong>低於 0.1%</strong>。</div>
+      </div>
+    </div>
+
+    <!-- Sadava 12e + Campbell 13e + Brooker 4e -->
+    <div class="source-card">
+      <div class="source-header">
+        <div class="source-book">Sadava (12e) · Campbell (13e) · Brooker (4e)</div>
+        <div class="source-loc">普通生物學三大正典：大片段噬菌體載體、電穿孔與勝任細胞定義</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-label">① DNA 超過 10,000 bp 難穿過細胞膜，改用 λ 噬菌體直接注入（Sadava 12e Ch. 18）</div>
+        <div class="quote-en">As a DNA molecule becomes larger than about 10,000 base pairs, it becomes challenging to get it across a cell membrane using chemical or electrical methods. ... Bacteriophage λ, which infects E. coli, has a DNA genome of about 45,000 base pairs, all of which are injected into a host cell during infection. ... These phage heads are able to inject the DNA into the host bacterial cell exactly as they would inject their own genome.</div>
+        <div class="quote-tw">當 DNA 分子<strong>大於約 10,000 個鹼基對</strong>時，以化學或電學方法使它穿過細胞膜就很困難。感染大腸桿菌的 <strong>λ 噬菌體</strong>頭部能像注入自己的基因體一樣，將重組 DNA 直接注入宿主細菌細胞。</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-label">② 電穿孔造出臨時孔洞（Campbell 13e Ch. 20）＆ 勝任細胞定義（Brooker 4e Ch. 18）</div>
+        <div class="quote-en">In electroporation, a brief electrical pulse applied to a solution containing cells creates temporary holes in their plasma membranes, through which DNA can enter. (This technique is now commonly used for bacteria as well.) — Campbell 13e<br><br>Bacterial cells with the ability to take up DNA from the extracellular environment are called competent. — Brooker 4e</div>
+        <div class="quote-tw">在<strong>電穿孔</strong>中，對含細胞的溶液施加短暫電脈衝，在其細胞膜上造出<strong>臨時孔洞</strong>，讓 DNA 得以進入（此技術現也常用於細菌）。（Campbell 13e）<br>能從胞外環境攝入 DNA 的細菌稱為<strong>勝任細胞</strong>。（Brooker 4e）</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: High School Textbooks & Teaching -->
+  <section id="sec-teaching">
+    <h2><span class="sec-num">04</span> 高中 7 版課本對照、教學提示與來源邊界</h2>
+
+    <div class="callout">
+      <div class="callout-title">臺灣高中 7 版《選修生物一》跨版本說法落差</div>
+      <ul style="margin-bottom:0;">
+        <li><strong>泰宇、龍騰</strong>：明確說明細菌轉殖常先用<strong>氯化鈣</strong>等化學處理，或以短暫高電壓（<strong>電穿孔法</strong>）增加細胞膜通透性、造成暫時性孔洞以導入重組質體。</li>
+        <li><strong>三民、全華、康熹、翰林、南一</strong>：多簡略帶過為「經適當／特殊處理，短暫增加細胞通透性」。</li>
+        <li><strong>關鍵落差提醒</strong>：7 版高中課本<strong>皆未提及「熱休克（heat shock）」與「勝任細胞（competent cell）」</strong>，且泰宇將氯化鈣直接簡化為「使細胞膜產生暫時性小孔洞」。課堂補充時可點出「低溫 CaCl₂ 處理＋短暫熱休克」的完整實驗流程，幫助學生真正理解為何能跨過壁與膜。</li>
+      </ul>
+    </div>
+
+    <div class="callout">
+      <div class="callout-title">高中課堂與教甄常見陷阱</div>
+      <ul style="margin-bottom:0;">
+        <li><strong>臺灣審定術語</strong>：細菌吸收胞外 DNA 一律稱「<strong>轉形作用</strong>（transformation）」與「<strong>勝任細胞</strong>（competent cell）」，避免混用中國用語「轉化」。</li>
+        <li><strong>轉形 vs. 轉導的考題判準</strong>：轉形作用攝入的是<strong>裸露 DNA</strong>，培養液中加入 DNase 會分解外來 DNA 導致轉形失敗；轉導作用由<strong>噬菌體蛋白質外殼</strong>包裹並注入，不受 DNase 影響。</li>
+        <li><strong>復甦期不可省略</strong>：熱休克後須先在無抗生素培養液中於 37°C 復甦培養，讓細菌修復膜並表現抗藥性蛋白，不可立刻塗布於含抗生素平板。</li>
+      </ul>
+    </div>
+
+    <div class="callout-warn">
+      <div class="callout-title">⚠️ 來源邊界聲明（外部學術常識補充）</div>
+      <ul style="margin-bottom:0;">
+        <li><strong>Ca²⁺ 屏蔽 LPS 負電排斥假說</strong>：全站所引 8 部原文書譯本並未將「Ca²⁺ 中和 DNA 磷酸骨架與革蘭氏陰性菌外膜 LPS 負電荷、消除靜電排斥」作為轉形機制詳述（Prescott 12e Ch. 3 僅於外膜結構章節提過 Ca²⁺ 交聯 LPS 磷酸基以維持外膜穩定）。</li>
+        <li><strong>熱休克膜流動性相變與熱梯度壓（thermal gradient）模型</strong>：Lehninger 8e 與 Cox 2e 均明言「原因尚不完全清楚」；0°C → 42°C → 0°C 造成膜流動性改變與熱梯度壓吸入質體的微觀模型屬外部生化常識補充。</li>
+        <li><strong>電穿孔跨膜電位崩潰之生物物理細節</strong>：原文書譯本均停留在「高壓電脈衝在細胞膜造成暫時性孔洞」，磷脂雙層重排形成奈米級親水孔洞的分子物理過程屬外部補充。</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    400X 的日常切片 Bio-Wiki · 依 Tortora 13e、Goldberg 7e、Lehninger 8e、Wilson &amp; Walker 8e、Jones 7e、Sadava 12e、Campbell 13e、Brooker 4e 與高中選修生物跨版本整合編整
+  </footer>
+
+</main>
+
+<button class="ro-bottom-toc" type="button" onclick="roOpenDrawer('roTocDrawer')">📑 本篇段落導覽</button>
+<a class="ro-up-btn" href="#top" aria-label="回到頂部" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑</a>
+
+<script>
+  function roToggleTheme() {
+    var root = document.documentElement;
+    var current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    var next = current === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('biowiki-theme', next); } catch (e) {}
+    roUpdateThemeBtn();
+  }
+  function roUpdateThemeBtn() {
+    var btn = document.getElementById('roThemeBtn');
+    if (!btn) return;
+    var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    btn.innerHTML = isLight ? '🌙 深色' : '☀️ 亮色';
+    btn.setAttribute('aria-label', isLight ? '切換為深色閱讀模式' : '切換為亮色閱讀模式');
+  }
+  roUpdateThemeBtn();
+
+  function roOpenDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.add('open');
+  }
+  function roCloseDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.remove('open');
+  }
+  function openLightbox(src, alt) {
+    var lb = document.getElementById('roLightbox');
+    var img = document.getElementById('roLightboxImg');
+    if (lb && img) {
+      img.src = src;
+      img.alt = alt || '';
+      lb.classList.add('open');
+    }
+  }
+  function toggleEnglish() {
+    document.body.classList.toggle('hide-en');
+    var btn = document.getElementById('toggleEnBtn');
+    if (btn) {
+      btn.textContent = document.body.classList.contains('hide-en')
+        ? '完整：顯示英文原文'
+        : '精簡：隱藏英文原文';
+    }
+  }
+  function switchFigLang(btn, lang) {
+    var card = btn.closest('.figure-card');
+    if (!card) return;
+    card.querySelectorAll('.fig-lang-btn').forEach(function(b) {
+      b.classList.remove('active');
+    });
+    btn.classList.add('active');
+    var zhImg = card.querySelector('.fig-zh');
+    var enImg = card.querySelector('.fig-en');
+    if (zhImg && enImg) {
+      zhImg.classList.toggle('fig-hidden', lang !== 'zh');
+      enImg.classList.toggle('fig-hidden', lang !== 'en');
+    }
+  }
+  (function initReadingOutpostShell() {
+    var tocList = document.getElementById('roTocList');
+    var headings = document.querySelectorAll('h2');
+    if (tocList && headings.length) {
+      headings.forEach(function(h, idx) {
+        if (!h.id) h.id = 'ro-sec-' + (idx + 1);
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent.trim();
+        tocList.appendChild(a);
+      });
+    }
+    document.querySelectorAll('table').forEach(function(table) {
+      var headers = Array.from(table.querySelectorAll('thead th, tr:first-child th')).map(function(th) {
+        return th.innerText.trim().replace(/[\r\n\t ]+/g, ' ');
+      });
+      if (!headers.length) return;
+      table.classList.add('ro-resp-table');
+      table.querySelectorAll('tr').forEach(function(tr) {
+        if (tr.querySelector('th')) return;
+        Array.from(tr.children).forEach(function(td, idx) {
+          if (td.tagName === 'TD' && !td.getAttribute('data-label') && headers[idx]) {
+            td.setAttribute('data-label', headers[idx]);
+          }
+        });
+      });
+    });
+    document.querySelectorAll('main img').forEach(function(img) {
+      img.addEventListener('click', function() {
+        openLightbox(img.src, img.alt);
+      });
+    });
+  })();
+</script>
+<script src="site-nav.js"></script>
+</body>
+</html>

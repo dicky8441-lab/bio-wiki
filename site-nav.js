@@ -96,6 +96,12 @@
           keywords: 'Griffith 轉形作用 transformation 肺炎鏈球菌 R型菌 S型菌 莢膜 EndA ComEC RecA 同源重組 Pierce Prescott Klug Cox Weaver'
         },
         {
+          href: 'recombinant-dna-bacterial-transformation.html',
+          title: '重組 DNA 如何進入細菌？跨越細胞壁與細胞膜的轉形作用、電穿孔與噬菌體載體',
+          tag: '基因工程',
+          keywords: '重組DNA 質體 細菌 細胞壁 細胞膜 轉形作用 transformation 人工轉形 勝任細胞 competent 氯化鈣 CaCl2 熱休克 heat shock 電穿孔 electroporation 原生質體 protoplast 溶菌酶 λ噬菌體 10kb Tortora Goldberg Lehninger Wilson Walker Jones Sadava Campbell Brooker'
+        },
+        {
           href: 'semiconservative-replication-continuity.html',
           title: 'DNA 半保留複製與概念延續：模板不等於半保留、四大主線與高一氫鍵教學',
           tag: '經典實驗',
