@@ -102,6 +102,12 @@
           keywords: '重組DNA 質體 細菌 細胞壁 細胞膜 轉形作用 transformation 人工轉形 勝任細胞 competent 氯化鈣 CaCl2 熱休克 heat shock 電穿孔 electroporation 原生質體 protoplast 溶菌酶 λ噬菌體 10kb Tortora Goldberg Lehninger Wilson Walker Jones Sadava Campbell Brooker'
         },
         {
+          href: 'plant-gene-transfer-methods.html',
+          title: '基改植物怎麼操作目標基因送入植物細胞？農桿菌 Ti 質體、基因槍與原生質體電穿孔',
+          tag: '植物轉殖',
+          keywords: '基改植物 基因轉殖植物 農桿菌 根癌農桿菌 Agrobacterium Ti質體 T-DNA vir 冠癭瘤 葉圓片 雙重抗生素 carbenicillin kanamycin 基因槍 粒子轟擊 biolistics 金微粒 鎢微粒 原生質體 protoplast 纖維素酶 電穿孔 electroporation PEG 癒傷組織 callus 全能性 生長素 細胞分裂素 浸花轉形法 Brooker Alberts Taiz Raven Stryer 高中7版'
+        },
+        {
           href: 'semiconservative-replication-continuity.html',
           title: 'DNA 半保留複製與概念延續：模板不等於半保留、四大主線與高一氫鍵教學',
           tag: '經典實驗',
