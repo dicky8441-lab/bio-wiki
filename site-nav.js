@@ -176,6 +176,12 @@
           keywords: '減數分裂I 分離律 獨立分配律 自由配合律 同源染色體 姊妹染色分體 二分體 聯會 四分體 二價體 互換 單一細胞兩種配子 遺傳的染色體學說 薩登 包法利 摩根 互交 精卵 細胞核 PCK 教甄 Campbell Alberts Pierce Solomon Goldberg Becker Lodish'
         },
         {
+          href: 'genetic-recombination-2-23-boundary.html',
+          title: '基因重組定義與教學邊界：只用 2²³ × 2²³ = 2⁴⁶ 解釋夠嗎？',
+          tag: '基因重組',
+          keywords: '基因重組 遺傳重組 genetic recombination 獨立分配 independent assortment 互換 crossing over 隨機受精 random fertilization 2的23次方 2的46次方 840萬 70兆 染色體間重組 染色體內重組 單一細胞兩種配子 遺傳變異 表現型可塑性 Campbell Brooker Pierce Goldberg Freeman Alberts 高中必修'
+        },
+        {
           href: 'mitotic-crossing-over.html',
           title: '有絲分裂互換與重組：中節位置、雙生斑與子細胞表現型機率推導',
           tag: '體細胞互換',
