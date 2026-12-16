@@ -283,6 +283,12 @@
       shortName: '植物生理',
       items: [
         {
+          href: 'plant-defense-systemic-responses.html',
+          title: '植物防禦的生理作用與系統性防禦：物理化學免疫與全株警報機制',
+          tag: '植物防禦',
+          keywords: '植物防禦 系統性防禦 後天性系統抗性 SAR 系統性獲得抗性 ISR 誘導系統性抗性 過敏反應 HR 系統素 systemin 茉莉酸 JA JA-Ile JAZ SCF COI1 水楊酸 SA 水楊酸甲酯 MeSA NHP N-羥基哌可酸 NPR1 PR蛋白 植物防禦素 phytoalexins 蛋白酶抑制劑 PTI ETI PAMP PRR R基因 NLR 抗病體 電訊號 GLR 麩胺酸受體 Ca2+波 ROS波 揮發性有機化合物 HIPV GLV 致敏 priming 擬寄生蜂 siRNA RNAi 韌皮部 木質部 尼古丁 近日節律 Taiz Hopkins Campbell Raven Sadava Freeman Brooker 教甄'
+        },
+        {
           href: 'pfr-threshold-why-pfr-not-pr.html',
           title: '為什麼用 Pfr / Ptotal 做臨界值，而不是 Pr？（南一版圖 3-47 與活化分子判準）',
           tag: '課本圖解',

@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>植物防禦的生理作用與系統性防禦：物理化學免疫與全株警報機制｜Bio-Wiki</title>
+<script>
+  (function() {
+    try {
+      var saved = localStorage.getItem('biowiki-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root {
+    --bg-primary: #181614;
+    --bg-pillbar: #24201c;
+    --bg-card: #211e1a;
+    --bg-quote: #26221e;
+    --bg-tag: #2d2823;
+    --text-primary: #f6f1ea;
+    --text-body: #ddd5ca;
+    --text-secondary: #bfb5a8;
+    --text-muted: #9a8e80;
+    --primary: #5bc0eb;
+    --primary-light: rgba(91, 192, 235, 0.12);
+    --primary-border: rgba(91, 192, 235, 0.32);
+    --accent: #f4c44e;
+    --accent-light: rgba(244, 196, 78, 0.12);
+    --warn: #f87171;
+    --warn-bg: rgba(248, 113, 113, 0.10);
+    --border-color: rgba(246, 241, 234, 0.09);
+    --border-strong: rgba(246, 241, 234, 0.16);
+    --taupe-fab: rgba(104, 91, 78, 0.94);
+    --radius: 16px;
+    --radius-sm: 12px;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  html[data-theme="light"] {
+    --bg-primary: #fbf8f4;
+    --bg-pillbar: #f0ece3;
+    --bg-card: #ffffff;
+    --bg-quote: #f6f2ea;
+    --bg-tag: #eee8dd;
+    --text-primary: #2f2820;
+    --text-body: #4a3f35;
+    --text-secondary: #5e5043;
+    --text-muted: #756656;
+    --primary: #1b9dce;
+    --primary-light: rgba(27, 157, 206, 0.12);
+    --primary-border: rgba(27, 157, 206, 0.35);
+    --accent: #b86b11;
+    --accent-light: rgba(244, 196, 78, 0.22);
+    --warn: #dc2626;
+    --warn-bg: rgba(220, 38, 38, 0.08);
+    --border-color: rgba(74, 63, 53, 0.12);
+    --border-strong: rgba(74, 63, 53, 0.22);
+    --taupe-fab: rgba(105, 90, 74, 0.94);
+    --shadow: 0 4px 18px rgba(47, 40, 32, 0.08);
+    color-scheme: light;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+  }
+
+  body {
+    font-family: "Noto Sans TC", "PingFang TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-body);
+    font-size: 18px;
+    line-height: 1.78;
+    padding: 0 0 96px 0;
+    -webkit-font-smoothing: antialiased;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Reading Outpost Top Pill Header */
+  .ro-header-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 12px 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(180deg, var(--bg-primary) 70%, rgba(24, 22, 20, 0));
+  }
+
+  html[data-theme="light"] .ro-header-wrap {
+    background: linear-gradient(180deg, #fbf8f4 70%, rgba(251, 248, 244, 0));
+  }
+
+  .ro-pillbar {
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+
+  .ro-brand-group {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+
+  .ro-menu-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #5bc0eb;
+    color: #181614;
+    border: none;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  html[data-theme="light"] .ro-menu-circle {
+    background: #67c3eb;
+    color: #1f1a15;
+  }
+
+  .ro-menu-circle span {
+    display: block;
+    width: 16px;
+    height: 2.2px;
+    background: #181614;
+    border-radius: 2px;
+  }
+
+  .ro-brand-link {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    min-width: 0;
+  }
+
+  .ro-brand-zh {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-brand-en {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+
+  .ro-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .ro-theme-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .ro-cta-pill {
+    appearance: none;
+    background: #f4c44e;
+    color: #1c1814;
+    border: none;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  html[data-theme="light"] .ro-cta-pill {
+    background: #f6c84c;
+    color: #2f2820;
+  }
+
+  /* Main Reading Column */
+  main.container {
+    max-width: 700px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 22px 0;
+  }
+
+  /* Hero */
+  .hero {
+    text-align: left;
+    margin-bottom: 32px;
+    padding: 4px 0 20px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .meta-line {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .meta-pill, .meta-pill-muted {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--bg-tag);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+  }
+
+  .meta-pill {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: var(--primary-border);
+  }
+
+  h1 {
+    font-size: clamp(26px, 6.2vw, 34px);
+    line-height: 1.38;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.015em;
+    margin: 6px 0 14px;
+    text-align: left;
+  }
+
+  .subtitle {
+    font-size: 17px;
+    line-height: 1.68;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  /* Sections */
+  section {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin-bottom: 42px;
+    scroll-margin-top: 84px;
+  }
+
+  h2 {
+    font-size: clamp(22px, 5.2vw, 27px);
+    line-height: 1.45;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 44px 0 18px;
+    padding: 0 0 10px 0;
+    border-bottom: 1px solid var(--border-color);
+    display: block;
+  }
+
+  h2 .sec-num {
+    color: var(--accent);
+    margin-right: 6px;
+    font-weight: 800;
+  }
+
+  h3 {
+    font-size: 20px;
+    line-height: 1.5;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 28px 0 12px;
+  }
+
+  p {
+    font-size: 18px;
+    line-height: 1.78;
+    color: var(--text-body);
+    margin-bottom: 18px;
+  }
+
+  ul, ol {
+    margin: 0 0 22px 24px;
+    color: var(--text-body);
+  }
+
+  li {
+    font-size: 18px;
+    line-height: 1.75;
+    margin-bottom: 10px;
+  }
+
+  strong {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.9em;
+    background: var(--bg-tag);
+    color: var(--accent);
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+
+  main a:not(.ro-cta-pill):not(.ro-brand-link) {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  /* Sub-cards */
+  .tldr-card, .source-card, .callout, .callout-warn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin: 20px 0;
+  }
+
+  .tldr-card {
+    border-left: 4px solid var(--accent);
+  }
+
+  .callout {
+    border-left: 4px solid var(--primary);
+  }
+
+  .callout-warn {
+    border-left: 4px solid var(--warn);
+    background: var(--warn-bg);
+  }
+
+  .tldr-label, .callout-title, .source-book {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .callout-warn .callout-title {
+    color: var(--warn);
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .timeline-step {
+    padding-left: 4px;
+    border-bottom: 1px dashed var(--border-color);
+    padding-bottom: 12px;
+  }
+
+  .timeline-step:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .timeline-step-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .timeline-step-title span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #181614;
+    font-size: 14px;
+    font-weight: 800;
+    margin-right: 8px;
+  }
+
+  /* Figures */
+  .figure-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 24px 0;
+  }
+
+  .figure-img-wrap {
+    padding: 14px;
+    background: #f8fafc;
+    cursor: zoom-in;
+  }
+
+  .fig-lang-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--bg-pillbar);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .fig-lang-tabs {
+    display: inline-flex;
+    gap: 6px;
+  }
+
+  .fig-lang-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+
+  .fig-lang-btn.active {
+    background: var(--primary);
+    color: #181614;
+    border-color: var(--primary);
+  }
+
+  html[data-theme="light"] .fig-lang-btn.active {
+    color: #ffffff;
+  }
+
+  .fig-lang-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .figure-img-wrap img.fig-hidden {
+    display: none;
+  }
+
+  main img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    background: #ffffff;
+    padding: 8px;
+    margin: 0 auto;
+    cursor: zoom-in;
+  }
+
+  .zoom-hint {
+    display: block;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    padding: 6px 4px 0;
+  }
+
+  .figure-body {
+    padding: 14px 16px 16px;
+  }
+
+  .figure-title {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .figure-caption {
+    font-size: 15.5px;
+    line-height: 1.68;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+
+  .figure-caption-en {
+    font-size: 13.5px;
+    line-height: 1.58;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 10px;
+  }
+
+  .figure-guide {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--bg-quote);
+    border-left: 3px solid var(--accent);
+    font-size: 15px;
+    line-height: 1.68;
+    color: var(--text-body);
+  }
+
+  .figure-guide strong {
+    color: var(--accent);
+  }
+
+  /* Bilingual Textbook Quote Blocks */
+  .source-header {
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .source-loc {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  .quote-block {
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed var(--border-color);
+  }
+
+  .quote-block:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .quote-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .quote-en {
+    background: var(--bg-quote);
+    border-left: 3px solid var(--primary);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 15px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin: 10px 0 12px;
+    word-break: break-word;
+  }
+
+  body.hide-en .quote-en {
+    display: none;
+  }
+
+  .quote-tw {
+    font-size: 17.5px;
+    line-height: 1.78;
+    color: var(--text-body);
+  }
+
+  .quote-tw strong {
+    color: var(--accent);
+    background: rgba(244, 196, 78, 0.10);
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+
+  html[data-theme="light"] .quote-tw strong {
+    color: #8c4d06;
+    background: rgba(246, 200, 76, 0.28);
+  }
+
+  .toggle-en-btn {
+    appearance: none;
+    background: var(--bg-tag);
+    color: var(--accent);
+    border: 1px solid rgba(244, 196, 78, 0.35);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+
+  /* Responsive Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0 26px;
+    font-size: 16px;
+  }
+
+  th, td {
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+    vertical-align: top;
+    color: var(--text-body);
+  }
+
+  th {
+    background: var(--bg-pillbar);
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  @media (max-width: 680px) {
+    table.ro-resp-table,
+    table.ro-resp-table thead,
+    table.ro-resp-table tbody,
+    table.ro-resp-table th,
+    table.ro-resp-table td,
+    table.ro-resp-table tr {
+      display: block;
+      width: 100%;
+    }
+
+    table.ro-resp-table thead {
+      display: none;
+    }
+
+    table.ro-resp-table tr {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    table.ro-resp-table td {
+      border: none;
+      border-bottom: 1px dashed var(--border-color);
+      padding: 8px 0;
+      text-align: left !important;
+    }
+
+    table.ro-resp-table td:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    table.ro-resp-table td:first-child {
+      padding-top: 0;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    table.ro-resp-table td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+  }
+
+  /* Bottom Floating Controls */
+  .ro-bottom-toc {
+    position: fixed;
+    left: 16px;
+    bottom: 20px;
+    z-index: 95;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 9px 15px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    max-width: calc(100vw - 88px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-up-btn {
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    z-index: 95;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    text-decoration: none !important;
+  }
+
+  /* Drawers & Lightbox */
+  .ro-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 200;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .ro-drawer-backdrop.open {
+    display: flex;
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-backdrop {
+      align-items: center;
+      padding: 24px;
+    }
+  }
+
+  .ro-drawer-panel {
+    width: 100%;
+    max-width: 500px;
+    max-height: 78vh;
+    overflow-y: auto;
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-strong);
+    border-radius: 20px 20px 0 0;
+    padding: 18px 18px 28px;
+    box-shadow: var(--shadow);
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-panel {
+      border-radius: 18px;
+    }
+  }
+
+  .ro-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .ro-drawer-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .ro-drawer-close {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+
+  .ro-drawer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ro-drawer-list a {
+    display: block;
+    text-decoration: none !important;
+    color: var(--text-body) !important;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .ro-drawer-list a.active {
+    color: #181614 !important;
+    background: var(--accent);
+    border-color: var(--accent);
+    font-weight: 800;
+  }
+
+  .ro-lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 300;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    cursor: zoom-out;
+  }
+
+  .ro-lightbox.open {
+    display: flex;
+  }
+
+  .ro-lightbox img {
+    max-width: 100%;
+    max-height: 92vh;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 8px;
+  }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+</style>
+</head>
+<body id="top">
+
+<!-- Top Pill Header -->
+<div class="ro-header-wrap">
+  <div class="ro-pillbar">
+    <div class="ro-brand-group">
+      <button class="ro-menu-circle" type="button" aria-label="開啟專題選單" onclick="roOpenDrawer('roSiteDrawer')">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="ro-brand-link" href="index.html">
+        <span class="ro-brand-zh">400X 的日常切片</span>
+        <span class="ro-brand-en">BIO-WIKI EVIDENCE</span>
+      </a>
+    </div>
+    <div class="ro-top-actions">
+      <button class="ro-theme-btn" id="roThemeBtn" type="button" onclick="roToggleTheme()">☀️ 亮色</button>
+      <button class="ro-cta-pill" type="button" onclick="roOpenDrawer('roSiteDrawer')">專題目錄</button>
+    </div>
+  </div>
+</div>
+
+<!-- Site Navigation Drawer (hydrated by site-nav.js) -->
+<div class="ro-drawer-backdrop" id="roSiteDrawer" onclick="if(event.target===this)roCloseDrawer('roSiteDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📚 Bio-Wiki 全站專題</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roSiteDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list">
+      <a href="index.html">🏠 首頁：主題分類總覽</a>
+      <a href="plant-defense-systemic-responses.html" class="active">植物防禦的生理作用與系統性防禦</a>
+    </div>
+  </div>
+</div>
+
+<!-- Page TOC Drawer -->
+<div class="ro-drawer-backdrop" id="roTocDrawer" onclick="if(event.target===this)roCloseDrawer('roTocDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📑 本篇段落導覽</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roTocDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list" id="roTocList" onclick="roCloseDrawer('roTocDrawer')"></div>
+  </div>
+</div>
+
+<!-- Image Lightbox -->
+<div class="ro-lightbox" id="roLightbox" onclick="this.classList.remove('open')">
+  <img id="roLightboxImg" src="" alt="">
+</div>
+
+<main class="container">
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="meta-line">
+      <span class="meta-pill">植物的構造與功能</span>
+      <span class="meta-pill-muted">植物防禦與免疫</span>
+      <span class="meta-pill-muted">8 部正典＋教甄考點 · 4 組雙語原圖</span>
+    </div>
+    <h1>植物防禦的生理作用與系統性防禦：物理化學免疫與全株警報機制</h1>
+    <p class="subtitle">植物紮根在原地，沒有抗體也沒有循環免疫細胞。面對草食動物與微生物病原體，植物究竟動用哪些生理防禦作用？當其中一片葉子遇襲時，整株植物又如何透過「系統性防禦」讓遠端組織與鄰株提前武裝？</p>
+  </header>
+
+  <!-- Section 01: Core Summary & Panorama -->
+  <section id="sec-overview">
+    <h2><span class="sec-num">01</span> 一句話掌握核心與植物防禦四層全景</h2>
+
+    <div class="tldr-card">
+      <div class="tldr-label">核心概念句</div>
+      <p><strong>植物防禦採「常備物理化學屏障（組成型）＋遇襲啟動免疫與毒素（誘導型）」的多層次架構；系統性防禦則透過維管束化學運輸（NHP／水楊酸甲酯／水楊酸、系統素／茉莉酸、根葉雙向調度）、超快速維管電訊號與 Ca²⁺／ROS 波、空氣揮發物（HIPVs）及抗病毒 siRNA 擴散，讓未受損的遠端組織甚至鄰近植株提前進入防禦與致敏（priming）狀態。</strong></p>
+      <div class="timeline">
+        <div class="timeline-step">
+          <div class="timeline-step-title"><span>1</span>第一道防線：物理與機械屏障（常備＋動態封閉）</div>
+          <div>角質層、樹皮、表皮毛、刺與植矽體先擋在外頭；受襲後更主動關閉氣孔、在原生質絲頸部沉積胼胝質，並在感染點周邊交聯細胞壁與沉積木質素。</div>
+        </div>
+        <div class="timeline-step">
+          <div class="timeline-step-title"><span>2</span>第二道防線：化學防禦（組成型隔離儲存＋誘導型從頭合成）</div>
+          <div>萜烯類、酚類與含氮生物鹼平時隔離於液泡（無毒糖結合物）或乳汁管避免自毒；受襲後誘導合成蛋白酶抑制劑、植物防禦素與 PR 蛋白。</div>
+        </div>
+        <div class="timeline-step">
+          <div class="timeline-step-title"><span>3</span>第三道防線：雙層先天免疫（PTI → ETI／HR）與抗病毒 RNAi</div>
+          <div>細胞膜 PRR 辨識 PAMP 啟動 PTI；若病原分泌效應子壓制 PTI，胞內 R 蛋白（NLR 抗病體）專一辨識並引發局部過敏反應（HR）形成死亡環封鎖，對病毒另啟動 Dicer／RISC 降解病毒 mRNA。</div>
+        </div>
+        <div class="timeline-step">
+          <div class="timeline-step-title"><span>4</span>第四道防線：系統性全株警報與生物間接防禦</div>
+          <div>把局部警報沿韌皮部、維管束電訊號與空氣揮發物傳遍全株，同步預備抗病（SAR）、抗草食蛋白，或釋放揮發物招募擬寄生蜂與警示鄰株，並受近日節律校準防禦高峰。</div>
+        </div>
+      </div>
+    </div>
+
+    <h3>植物防禦四大生理層次總覽</h3>
+    <table class="ro-resp-table">
+      <thead>
+        <tr>
+          <th>防禦層次</th>
+          <th>啟動屬性</th>
+          <th>核心構造、分子與生理機制</th>
+          <th>主要防禦對象</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-label="防禦層次">1. 物理與機械防禦</td>
+          <td data-label="啟動屬性">多為組成型；部分可誘導強化</td>
+          <td data-label="核心構造、分子與生理機制"><strong>常備屏障</strong>：蠟質角質層、表皮、周皮／樹皮、厚壁組織、荊刺（莖變態）、棘刺（葉變態）、皮刺（表皮衍生）、表皮毛與腺毛、禾草植矽體、草酸鈣針晶、乳汁管／樹脂道黏液限制行動、含羞草葉枕膨壓閉合。<br><strong>動態封閉</strong>：細菌鞭毛蛋白誘發乙烯與 ABA／NO 關閉氣孔；原生質絲頸部沉積<strong>胼胝質</strong>封閉共質體；感染點沉積<strong>木質素</strong>、<strong>木栓質</strong>與細胞壁蛋白交聯。</td>
+          <td data-label="主要防禦對象">大型與昆蟲草食者、病原體入侵開口、病毒共質體擴散</td>
+        </tr>
+        <tr>
+          <td data-label="防禦層次">2. 化學防禦</td>
+          <td data-label="啟動屬性">組成型隔離儲存＋誘導型從頭合成</td>
+          <td data-label="核心構造、分子與生理機制"><strong>三大類次級（特化）代謝物</strong>：① <strong>萜烯類</strong>（精油、樹脂、除蟲菊酯、強心配質、皂苷）；② <strong>酚類</strong>（單寧抑消化、木質素、大豆異黃酮干擾草食者內分泌、黑胡桃胡桃醌植物相剋）；③ <strong>含氮化合物</strong>（尼古丁／奎寧等生物鹼、生氰配醣體放 HCN、硫代葡萄糖苷＋黑芥子酶、非蛋白胺基酸刀豆胺酸）。<br><strong>防自毒隔離</strong>：存於特化管道或液泡無毒糖結合物，組織破裂才與酵素相遇活化。<br><strong>誘導物質</strong>：抗草食<strong>蛋白酶抑制劑</strong>、α-澱粉酶抑制劑、凝集素；抗病原<strong>植物防禦素</strong>（感染後從頭合成，豆科異黃酮、茄科倍半萜、阿拉伯芥 camalexin）與 <strong>PR 蛋白</strong>。</td>
+          <td data-label="主要防禦對象">草食動物、真菌、細菌、線蟲、競爭植物</td>
+        </tr>
+        <tr>
+          <td data-label="防禦層次">3. 雙層先天免疫與抗病毒 RNAi</td>
+          <td data-label="啟動屬性">誘導型分子辨識與反擊</td>
+          <td data-label="核心構造、分子與生理機制"><strong>PTI</strong>：細胞膜 PRR（RLK）辨識 PAMP（如鞭毛蛋白 flg22）或 DAMP → RLCK → RBOH 氧化爆發（O₂⁻、H₂O₂、•OH）、MAPKKK、Ca²⁺ 內流與 CDPKs → 資源轉向防禦並分泌幾丁質酶、葡聚醣酶。<br><strong>ETI 與過敏反應（HR）</strong>：胞內 R 蛋白（TIR-NLR 四聚體產環核苷酸；CC-NLR 五聚體形成細胞膜 Ca²⁺ 通道抗病體）依基因對基因假說專一辨識效應子 → Ca²⁺ 內流與 H₂O₂／NO 觸發局部計畫性細胞死亡（死亡環）。<br><strong>抗病毒 RNAi</strong>：Dicer（DCL4）切病毒 dsRNA 成 siRNA，載入 RISC 專一降解病毒 mRNA（阿拉伯芥亦能以胞外囊泡送小 RNA 靜默真菌基因）。</td>
+          <td data-label="主要防禦對象">細菌、真菌、卵菌、病毒、線蟲</td>
+        </tr>
+        <tr>
+          <td data-label="防禦層次">4. 生物間接防禦與近日節律調控</td>
+          <td data-label="啟動屬性">組成型互利＋誘導型求救＋時間配置</td>
+          <td data-label="核心構造、分子與生理機制"><strong>互利保鑣</strong>：金合歡以中空棘刺、花外蜜腺與食物體供養螞蟻驅趕草食者。<br><strong>誘導招募天敵</strong>：遭啃食後釋放特定 HIPVs 吸引擬寄生蜂、掠食性昆蟲（地上部）或昆蟲寄生性線蟲（地下部）；萊豆誘導花外蜜腺產蜜。<br><strong>近日節律校準</strong>：約三分之一植物基因受晝夜時鐘調控；JA 抗草食防禦與毛蟲取食高峰同在白天達峰，SA 前驅物異分支酸則受 CCA1 調控在夜間預先累積，對應清晨好發的細菌入侵。</td>
+          <td data-label="主要防禦對象">植食性昆蟲、清晨入侵之病原細菌</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>關鍵專有名詞白話解析</h3>
+    <ul>
+      <li><strong>組成型 vs. 誘導型防禦（Constitutive vs. Inducible Defense）</strong>：前者平時即備好盔甲與毒素、立刻見效但長期耗能；後者遇襲才開啟基因製造防禦蛋白或植物防禦素，把平時的資源留給生長與繁殖。</li>
+      <li><strong>過敏反應（Hypersensitive Response，HR）</strong>：ETI 觸發的局部計畫性細胞死亡；感染點及周圍細胞主動犧牲並硬化細胞壁，形成壞死病斑（「死亡環」），直接切斷養分與活細胞通路，對依賴活細胞的活體營養型病原體與病毒特別有效。</li>
+      <li><strong>植物防禦素（Phytoalexins）</strong>：感染前幾乎測不到、微生物入侵後才透過轉錄轉譯酵素從頭合成的小分子抗菌特化代謝物，不同植物科使用不同化學骨架（豆科異黃酮、茄科倍半萜）。</li>
+      <li><strong>致敏（Priming）</strong>：遠端組織或鄰近植物收到系統性警報（如 NHP、SA 或空氣揮發物）後，不一定立刻耗盡資源全面量產毒素，而是先進入高度戒備狀態；一旦真的遭受二次攻擊，防禦反應會比未受警示的植株更快、更強。</li>
+    </ul>
+  </section>
+
+  <!-- Section 02: Systemic Defenses & Bilingual Figures -->
+  <section id="sec-systemic">
+    <h2><span class="sec-num">02</span> 系統性防禦有哪些具體生理現象？</h2>
+    <p>「系統性防禦」指的是<strong>局部受損或感染後，警報訊號跨越原本的攻擊點，透過維管束、電訊號／離子波、空氣揮發物或共質體通道傳遍全株（甚至鄰近植株），讓未受損組織預先啟動或致敏防禦反應</strong>。彙整各大植物生理與普通生物學原文書，植物共有 <strong>6 大系統性防禦生理現象</strong>：</p>
+
+    <table class="ro-resp-table">
+      <thead>
+        <tr>
+          <th>系統性防禦現象</th>
+          <th>觸發刺激</th>
+          <th>長距離傳遞途徑與訊號</th>
+          <th>遠端／全株的具體生理現象</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-label="系統性防禦現象">① 後天性系統抗性（SAR）</td>
+          <td data-label="觸發刺激">病原體局部感染（常伴隨 ETI 與 HR 壞死病斑）</td>
+          <td data-label="長距離傳遞途徑與訊號"><strong>韌皮部雙向運輸</strong>為主（部分可揮發至空氣）：<br>• <strong>最新機制（Taiz 7e）</strong>：局部由 L-離胺酸合成 <strong>N-羥基哌可酸（NHP）</strong>並醣化為 NHP-Glc 系統性移動，在遠端誘導<strong>水楊酸（SA）</strong>生合成。<br>• <strong>經典普生敘述</strong>：局部合成<strong>水楊酸甲酯（MeSA）</strong>經韌皮部運至遠端再轉回 SA。</td>
+          <td data-label="遠端／全株的具體生理現象">數天內建立<strong>廣效、非專一性</strong>抗性（持續數天至一整個生長季）。遠端 SA 改變細胞氧化還原狀態，使受體 <strong>NPR1</strong> 入核結合 TGA 轉錄因子（並解除 NPR3／NPR4 抑制），啟動全株表現 <strong>PR 蛋白</strong>（幾丁質酶、β-1,3-葡聚醣酶等）並進入致敏狀態。</td>
+        </tr>
+        <tr>
+          <td data-label="系統性防禦現象">② 系統性傷口反應（系統素—茉莉酸路徑）</td>
+          <td data-label="觸發刺激">草食動物啃食（機械傷＋昆蟲唾液激發子如 volicitin）</td>
+          <td data-label="長距離傳遞途徑與訊號">番茄受損細胞釋放 18 個胺基酸胜肽<strong>系統素（systemin）</strong>（植物衍生 DAMP），經質外體入韌皮部並啟動／放大<strong>茉莉酸（JA）</strong>生合成；系統素、系統素 mRNA 與 JA 經<strong>韌皮部</strong>系統性移動。</td>
+          <td data-label="遠端／全株的具體生理現象">遠端葉肉細胞的活性態 <strong>JA-Ile</strong> 結合 SCF-COI1 受體複合體，標記並降解轉錄抑制子 <strong>JAZ</strong>，解除抑制並在全株大量合成<strong>蛋白酶抑制劑</strong>等抗消化蛋白，干擾草食者腸道消化並同步暫時下調生長。</td>
+        </tr>
+        <tr>
+          <td data-label="系統性防禦現象">③ 超快速電訊號、Ca²⁺ 波與 ROS 波</td>
+          <td data-label="觸發刺激">草食啃咬或純機械損傷</td>
+          <td data-label="長距離傳遞途徑與訊號">受損處釋放<strong>麩胺酸</strong>結合維管束（特別是韌皮部篩管）上的<strong>麩胺酸受體樣（GLR）Ca²⁺ 通道</strong>，觸發去極化<strong>電訊號</strong>、<strong>Ca²⁺ 波</strong>與 <strong>ROS 波</strong>沿維管束傳播（最高達 9 cm/min，約 1 mm/s），再經<strong>原生質絲</strong>擴及整片遠端葉。</td>
+          <td data-label="遠端／全株的具體生理現象">攻擊後 <strong>1 分鐘內</strong>發生膜電位變化，約 <strong>10 分鐘內</strong>傳遍大部分植株，數分鐘內誘導遠端未受傷葉片合成 <strong>JA-Ile</strong> 與抗草食基因表現（類神經式快速警報；非生物逆境中類似的 ROS／Ca²⁺ 波則誘導系統性後天馴化 SAA）。</td>
+        </tr>
+        <tr>
+          <td data-label="系統性防禦現象">④ 跨器官維管雙向調度（根—葉分工）</td>
+          <td data-label="觸發刺激">地上部葉片遭草食啃食（或地下部線蟲取食）</td>
+          <td data-label="長距離傳遞途徑與訊號">以菸草為例：受損葉合成的 <strong>JA 經韌皮部向下運至根部</strong>；根部合成生物鹼後，再經<strong>木質部向上運回全株葉片</strong>。</td>
+          <td data-label="遠端／全株的具體生理現象">葉片受傷訊號由根部代工大幅提升<strong>尼古丁</strong>生合成，再送回全株葉片儲存毒殺草食昆蟲；同理，地下部線蟲攻擊亦會系統性重塑根與葉中的尼古丁與酚類配置。</td>
+        </tr>
+        <tr>
+          <td data-label="系統性防禦現象">⑤ 揮發性有機化合物（HIPVs／GLVs／MeSA）空氣系統性傳訊</td>
+          <td data-label="觸發刺激">草食啃食、產卵或病原體感染</td>
+          <td data-label="長距離傳遞途徑與訊號">經<strong>外部空氣氣流</strong>擴散（六碳綠葉揮發物 GLVs、單萜與倍半萜、吲哚、MeSA）。</td>
+          <td data-label="遠端／全株的具體生理現象">① <strong>株內系統警報</strong>：克服山艾等沙漠植物維管分區限制，靠空氣通知同株其他枝條啟動抗性，或促使萊豆同株他處<strong>花外蜜腺</strong>產蜜。<br>② <strong>株間致敏</strong>：鄰近植株偵測揮發物後預先提高 JA／乙烯、蛋白酶抑制劑、植物防禦素或抗病毒蛋白。<br>③ <strong>全株間接求救</strong>：玉米幼苗全株釋放萜類吸引擬寄生蜂；地下部釋放揮發物吸引昆蟲寄生性線蟲；驅避雌蛾產卵。</td>
+        </tr>
+        <tr>
+          <td data-label="系統性防禦現象">⑥ 抗病毒 siRNA 系統性擴散（與地下菌根傳訊）</td>
+          <td data-label="觸發刺激">病毒局部感染（菌根傳訊亦見於草食／病原威脅）</td>
+          <td data-label="長距離傳遞途徑與訊號">病毒同源 <strong>siRNA</strong> 經<strong>原生質絲與韌皮部</strong>系統性運移至幼葉、花與根；植物間另可能透過<strong>共用菌根菌絲網絡</strong>傳遞化學訊號。</td>
+          <td data-label="遠端／全株的具體生理現象">感染後新長出的遠端葉片對<strong>同一病毒或近緣病毒</strong>具備<strong>序列專一性</strong>抗性，使植物從病毒感染中康復（Sadava 12e 視之為另一類型的 SAR，亦為生物技術 VIGS 基礎）；菌根網絡鄰株傳訊學界仍在驗證中。</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>局部過敏反應（HR）vs. 全株後天性系統抗性（SAR）</h3>
+    <table class="ro-resp-table">
+      <thead>
+        <tr>
+          <th>比較面向</th>
+          <th>過敏反應（HR）</th>
+          <th>後天性系統抗性（SAR）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-label="比較面向">作用範圍</td>
+          <td data-label="過敏反應（HR）">局部（感染點及緊鄰細胞）</td>
+          <td data-label="後天性系統抗性（SAR）">全株系統性（含遠端未受感染組織）</td>
+        </tr>
+        <tr>
+          <td data-label="比較面向">速度與持續時間</td>
+          <td data-label="過敏反應（HR）">快速（數小時內形成壞死病斑）</td>
+          <td data-label="後天性系統抗性（SAR）">較慢（數天建立），可持續數天至整個生長季</td>
+        </tr>
+        <tr>
+          <td data-label="比較面向">病原專一性</td>
+          <td data-label="過敏反應（HR）">專一性高（多由 R 蛋白專一辨識效應子 ETI 觸發）</td>
+          <td data-label="後天性系統抗性（SAR）"><strong>廣效、非專一性</strong>（同時提高對多種病原體的抵抗力）</td>
+        </tr>
+        <tr>
+          <td data-label="比較面向">核心生理變化</td>
+          <td data-label="過敏反應（HR）">Ca²⁺ 內流、H₂O₂／NO 爆發、木質素與細胞壁交聯、局部計畫性細胞死亡</td>
+          <td data-label="後天性系統抗性（SAR）">NHP／MeSA 經韌皮部運移、遠端 SA 活化 NPR1、全株表現 PR 蛋白與致敏</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>四組經典原文教科書雙語機制圖解</h3>
+
+    <!-- Figure 1: Taiz 7e Fig 24.28 -->
+    <div class="figure-card">
+      <div class="fig-lang-bar">
+        <div class="fig-lang-tabs">
+          <button class="fig-lang-btn active" type="button" onclick="switchFigLang(this, 'zh')">繁中標註版</button>
+          <button class="fig-lang-btn" type="button" onclick="switchFigLang(this, 'en')">英文原圖</button>
+        </div>
+        <span class="fig-lang-note">雙語原圖對照</span>
+      </div>
+      <div class="figure-img-wrap">
+        <img class="fig-zh" src="images/Taiz7e_Fig24-28_sar_nhp_sa_npr_signaling_zhTW.jpg" alt="Taiz 7e Fig. 24.28（臺灣正體中文標註版）：對病原體反應期間的 SAR 訊號傳遞，呈現初級感染過敏反應、L-離胺酸合成 NHP 與 NHP-Glc 系統性移動，及遠端 SA 結合 NPR1/NPR3/NPR4 誘導 PR 基因轉錄">
+        <img class="fig-en fig-hidden" src="images/Taiz7e_Fig24-28_sar_nhp_sa_npr_signaling.png" alt="Taiz 7e Fig. 24.28（英文原圖）：SAR signaling during the response to pathogens">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 1｜SAR 最新分子訊號全圖：局部 HR → NHP／NHP-Glc 系統性移動 → 遠端 SA 與 NPR1／3／4 啟動 PR 基因</div>
+        <div class="figure-caption">出處：Taiz &amp; Zeiger, <em>Plant Physiology and Development</em>, 7e, Fig. 24.28。局部細菌感染誘導 ETI、過敏反應（HR）與 SA 合成，同時由 L-離胺酸經 FMO1 合成 N-羥基哌可酸（NHP）並由 UGT76B1 醣化為 NHP-Glc 以進行系統性移動；到達遠端部位後誘導 SA 生合成，SA 結合受體 NPR1（與轉錄因子 TF 活化 PR 基因）並中和 NPR3／NPR4 的共抑制，最終在遠端葉片表現 PR1、PR2、PR5 賦予二次感染抗性。</div>
+        <div class="figure-caption-en">Figure 24.28 SAR signaling during the response to pathogens. A bacterial infection can induce effector-triggered immunity (ETI) and the hypersensitive response and induction of SA production locally, and can also increase N-hydroxy-pipecolic acid (NHP) production and conjugation to glucose to permit NHP systemic movement through the plant.</div>
+        <div class="figure-guide"><strong>看圖重點：</strong>把「長距離移動訊號（NHP-Glc）」與「遠端細胞內執行開關（SA → NPR1／NPR3／NPR4 → PR 基因）」的分工一次看懂；NPR1 平常以失活多聚體留在細胞質，結合 SA 後構形改變入核才能開啟轉錄。</div>
+      </div>
+    </div>
+
+    <!-- Figure 2: Raven 13e Fig 38.10 -->
+    <div class="figure-card">
+      <div class="fig-lang-bar">
+        <div class="fig-lang-tabs">
+          <button class="fig-lang-btn active" type="button" onclick="switchFigLang(this, 'zh')">繁中標註版</button>
+          <button class="fig-lang-btn" type="button" onclick="switchFigLang(this, 'en')">英文原圖</button>
+        </div>
+        <span class="fig-lang-note">雙語原圖對照</span>
+      </div>
+      <div class="figure-img-wrap">
+        <img class="fig-zh" src="images/Raven13e_Fig38-10_tomato_systemin_ja_wound_response_zhTW.jpg" alt="Raven 13e Fig. 38.10（臺灣正體中文標註版）：番茄傷口反應，呈現受傷葉片釋放系統素經韌皮部運移、結合細胞膜受體釋出次亞麻油酸產茉莉酸，經 SCF 標記複合體降解 JAZ 抑制蛋白以轉錄蛋白酶抑制劑">
+        <img class="fig-en fig-hidden" src="images/Raven13e_Fig38-10_tomato_systemin_ja_wound_response.png" alt="Raven 13e Fig. 38.10（英文原圖）：Wound response in tomato">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 2｜系統性傷口反應經典路徑：系統素 → 韌皮部運移 → 茉莉酸 → SCF 降解 JAZ → 全株蛋白酶抑制劑</div>
+        <div class="figure-caption">出處：Raven et al., <em>Biology</em>, 13e, Fig. 38.10。番茄單一葉片受傷後釋放 18 個胺基酸的系統素，經韌皮部移動至全株；系統素結合細胞膜受體活化脂酶，由膜脂質釋出游離次亞麻油酸合成茉莉酸（JA）。JA 進入細胞核促使 SCF 標記複合體將 JAZ 抑制蛋白送入蛋白酶體降解，解除抑制後啟動蛋白酶抑制劑基因轉錄與轉譯。</div>
+        <div class="figure-caption-en">Figure 38.10 Wound response in tomato. Wounding a tomato leaf leads to the production of jasmonic acid (JA) in other parts of the plant. JA also binds to a protein complex, SCF, that targets the repressor for degradation in a proteasome. With the repressor removed, the gene can now be transcribed.</div>
+        <div class="figure-guide"><strong>看圖重點：</strong>記住因果方向絕不能倒置——<strong>「系統素（局部觸發）→ 茉莉酸（核心激素）→ 降解 JAZ 抑制子 → 蛋白酶抑制劑（抗消化武器）」</strong>；而且它走的是去抑制（解除煞車）機制，與生長素降解 Aux/IAA 的邏輯如出一轍。</div>
+      </div>
+    </div>
+
+    <!-- Figure 3: Taiz 7e Fig 24.20 -->
+    <div class="figure-card">
+      <div class="fig-lang-bar">
+        <div class="fig-lang-tabs">
+          <button class="fig-lang-btn active" type="button" onclick="switchFigLang(this, 'zh')">繁中標註版</button>
+          <button class="fig-lang-btn" type="button" onclick="switchFigLang(this, 'en')">英文原圖</button>
+        </div>
+        <span class="fig-lang-note">雙語原圖對照</span>
+      </div>
+      <div class="figure-img-wrap">
+        <img class="fig-zh" src="images/Taiz7e_Fig24-20_glr_electrical_ca2_ros_wave_zhTW.jpg" alt="Taiz 7e Fig. 24.20（臺灣正體中文標註版）：阿拉伯芥對草食者攻擊的系統性反應，上圖為 GLR 通道觸發電訊號、Ca2+ 波與 ROS 波沿維管束擴散啟動茉莉酸防禦，下圖為 0 至 90 秒 Ca2+ 螢光時序實拍">
+        <img class="fig-en fig-hidden" src="images/Taiz7e_Fig24-20_glr_electrical_ca2_ros_wave.png" alt="Taiz 7e Fig. 24.20（英文原圖）：Systemic response of Arabidopsis to herbivore attack">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 3｜植物的「類神經」超快速全株警報：GLR 通道觸發電訊號、Ca²⁺ 波與 ROS 波（0–90 秒實拍）</div>
+        <div class="figure-caption">出處：Taiz &amp; Zeiger, <em>Plant Physiology and Development</em>, 7e, Fig. 24.20（螢光影像引自 Toyota et al., 2018, <em>Science</em>）。(A) 草食損傷活化麩胺酸受體樣（GLR）Ca²⁺ 通道，觸發電訊號與 Ca²⁺、ROS 化學波沿維管束以最高 9 cm/min 傳至未受傷葉片，誘導遠端茉莉酸（JA-Ile）防禦。(B) 表現 Ca²⁺ 敏感螢光報導蛋白的阿拉伯芥在局部施用傷口激發子後，短短 90 秒內即可見高濃度 Ca²⁺ 沿葉脈席捲整株遠端葉片。</div>
+        <div class="figure-caption-en">Figure 24.20 Systemic response of Arabidopsis to herbivore attack. (A) Injury to the leaf caused by herbivory activates glutamate receptor-like (GLR) ion channels. (B) Spread of Ca2+ signal through a plant in response to local application of a wound elicitor (0 s, 60 s, 74 s, 90 s).</div>
+        <div class="figure-guide"><strong>看圖重點：</strong>從 60 秒到 90 秒的實拍畫面可以看出，Ca²⁺ 波是先沿著<strong>維管束主脈與側脈</strong>高速奔馳，再擴散至整片遠端葉肉；這解釋了植物如何在沒有神經系統的情況下，於數分鐘內拉響全株警報。</div>
+      </div>
+    </div>
+
+    <!-- Figure 4: Taiz 7e Fig 24.21 -->
+    <div class="figure-card">
+      <div class="fig-lang-bar">
+        <div class="fig-lang-tabs">
+          <button class="fig-lang-btn active" type="button" onclick="switchFigLang(this, 'zh')">繁中標註版</button>
+          <button class="fig-lang-btn" type="button" onclick="switchFigLang(this, 'en')">英文原圖</button>
+        </div>
+        <span class="fig-lang-note">雙語原圖對照</span>
+      </div>
+      <div class="figure-img-wrap">
+        <img class="fig-zh" src="images/Taiz7e_Fig24-21_hipv_ecological_systemic_functions_zhTW.jpg" alt="Taiz 7e Fig. 24.21（臺灣正體中文標註版）：草食誘導植物揮發物（HIPV）的生態功能，呈現地上部活化系統性防禦、吸引掠食者與擬寄生物、驅避雌蛾、警示鄰近植物致敏，及地下部吸引昆蟲寄生性線蟲">
+        <img class="fig-en fig-hidden" src="images/Taiz7e_Fig24-21_hipv_ecological_systemic_functions.png" alt="Taiz 7e Fig. 24.21（英文原圖）：Ecological functions of herbivore-induced plant volatiles (HIPV)">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 4｜草食誘導植物揮發物（HIPV）的地上與地下系統性網絡：株內警報、鄰株致敏與招募天敵</div>
+        <div class="figure-caption">出處：Taiz &amp; Zeiger, <em>Plant Physiology and Development</em>, 7e, Fig. 24.21。受昆蟲攻擊時，植物釋放包含萜類、生物鹼（吲哚）、苯丙烷類（水楊酸甲酯）與綠葉揮發物（GLVs）的特定混合氣體：地上部可活化同株系統性防禦、吸引擬寄生蜂與掠食者、驅避雌蛾進一步產卵、並使鄰近植物防禦致敏（priming）；地下部根系受襲亦釋放 HIPV 吸引昆蟲寄生性線蟲攻擊地下害蟲。</div>
+        <div class="figure-caption-en">Figure 24.21 Ecological functions of herbivore-induced plant volatiles (HIPV). Volatiles have been found to act as a systemic defense signal in highly sectorial plants with interrupted vascular connections, and also between plants over short distances by priming defense responses.</div>
+        <div class="figure-guide"><strong>看圖重點：</strong>揮發性有機化合物不只用來「叫救兵」（間接防禦），在維管束高度分區化的植物（如沙漠山艾）中，透過外部空氣繞道傳給同株其他枝條，很可能是它們在演化上最原始的<strong>株內系統性訊號</strong>功能。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 03: Primary Textbook Quotes -->
+  <section id="sec-sources">
+    <h2><span class="sec-num">03</span> 經典英文原文教科書文獻考證</h2>
+    <p>以下完整回溯本機知識庫中 6 部植物生理學與普通生物學正典的原始英文段落與繁中對照；點擊按鈕可切換精簡閱讀模式。</p>
+    <button class="toggle-en-btn" id="toggleEnBtn" type="button" onclick="toggleEnglish()">精簡：隱藏英文原文</button>
+
+    <!-- Source 1: Taiz 7e -->
+    <div class="source-card">
+      <div class="source-header">
+        <div class="source-book">Taiz &amp; Zeiger, <em>Plant Physiology and Development</em> (7th ed.)</div>
+        <div class="source-loc">Chapter 24　Biotic Interactions（生物間交互作用）</div>
+      </div>
+
+      <div class="quote-block">
+        <div class="quote-label">① 機械性屏障與表皮毛兼任感測器（24.2）</div>
+        <div class="quote-en">Mechanical barriers, including surface structures, mineral crystals, and thigmonastic (touch-induced) leaf movements, often provide a first line of defense against pests and pathogens for many plant species. ... In addition to serving as barriers to insect herbivory, trichomes—when bent or damaged—may also act as herbivore sensors, sending electrical or chemical signals to surrounding cells.</div>
+        <div class="quote-tw">機械性屏障（包含表面構造、礦物晶體與觸發性葉片運動）常作為植物抵禦害蟲與病原體的第一道防線……<strong>表皮毛在被彎折或損傷時，除了作為機械阻隔外，還可充當草食者的感測器，向周圍細胞發送電訊號或化學訊號</strong>以觸發誘導性防禦。</div>
+      </div>
+
+      <div class="quote-block">
+        <div class="quote-label">② 液泡無毒配醣體空間隔離防自毒（24.2）</div>
+        <div class="quote-en">Another common mechanism used by plants to safely store potentially dangerous specialized metabolites is to conjugate the toxic compound with a sugar such as glucose to produce a glycoside. This chemical modification produces a nontoxic precursor as well as making the specialized metabolite more water soluble. ... Uncontrolled activation is prevented by the spatial separation of the activating hydrolases and their respective toxic substrates, which come together only when an herbivore starts chewing on the plant.</div>
+        <div class="quote-tw">植物安全儲存潛在有毒特化代謝物的常見機制，是將其與葡萄糖等糖結合形成<strong>配醣體（無毒且水溶性更高）</strong>……活化用的水解酶與受質在空間上分隔，<strong>只有當草食者開始咀嚼破壞組織時兩者才會相遇活化</strong>。</div>
+      </div>
+
+      <div class="quote-block">
+        <div class="quote-label">③ 系統素與 GLR 通道觸發高速電訊號、Ca²⁺ 波與 ROS 波（24.3）</div>
+        <div class="quote-en">In tomato plants under attack from herbivores, this communication is accomplished in part by damaged cells releasing a signaling peptide called systemin, which triggers JA production. The JA, systemin mRNA, and possibly even systemin itself are then thought to move systemically in the phloem ... During feeding of <em>S. littoralis</em> larvae, electrical signals induced near the site of attack subsequently spread to neighboring leaves at a maximum speed of 9 cm per min (Figure 24.20). These changes are also accompanied by propagating waves of Ca²⁺ and reactive oxygen species (ROS). These signals propagate rapidly through the vasculature and then spread throughout the undamaged leaves, probably moving from cell to cell through plasmodesmata to initiate JA-Ile-mediated defense responses. A family of glutamate receptor-like (GLR) genes has been identified as playing an important role in this process.</div>
+        <div class="quote-tw">番茄遇襲時由受損細胞釋放訊號胜肽<strong>系統素</strong>觸發 JA 合成，並經韌皮部系統性移動……在阿拉伯芥中，草食於攻擊處誘發的<strong>電訊號以最高每分鐘 9 公分的速度擴散至鄰近葉片，並伴隨 Ca²⁺ 波與 ROS 波沿維管束高速傳播</strong>，再經原生質絲擴及未受損葉片以啟動 JA-Ile 防禦；<strong>麩胺酸受體樣（GLR）基因家族</strong>編碼可透 Ca²⁺ 通道，為此過程所必需。</div>
+      </div>
+
+      <div class="quote-block">
+        <div class="quote-label">④ 揮發物作為株內系統性訊號與鄰株致敏（24.3）</div>
+        <div class="quote-en">Sagebrush, like other desert plants, is highly sectorial, meaning that the vascular system of the plant is not well integrated by interconnections, possibly as a safeguard against water deficit. ... Instead, volatiles are used to overcome these constraints and provide systemic signaling. ... When leaf beetles attack lima bean, volatiles are released immediately from the damage site and signal other parts of the same plant to activate their defenses and produce extrafloral nectar to draw in their protective insect partners.</div>
+        <div class="quote-tw">山艾等沙漠植物維管束高度分區化、內部未充分互連，因此改以<strong>空氣中的揮發物克服維管限制，在同株不同枝條間提供系統性訊號傳遞</strong>；萊豆遇襲時亦藉揮發物通知同株他處啟動防禦並促使花外蜜腺產蜜招募保鑣節肢動物。</div>
+      </div>
+
+      <div class="quote-block">
+        <div class="quote-label">⑤ ETI 觸發過敏反應（HR）、2018 年確立之 NHP 移動訊號與 NPR1／3／4 受體（24.4）</div>
+        <div class="quote-en">ETI differs from PTI in that it commonly leads to a localized form of cell death called the hypersensitive response (HR), in which the attacked cell and cells immediately surrounding the infection site die rapidly. ... Although the phenomenon of SAR has been known for decades, the identity of the molecule responsible for systemic signaling was not uncovered until 2018, when N-hydroxy-pipecolic acid (NHP) was shown to move systemically in plants and to induce defense genes. ... Binding of SA to NPR1 causes a conformational change in NPR1 that enables it to interact with transcription factors in the nucleus to activate transcription of SA-inducible genes.</div>
+        <div class="quote-tw">ETI 與 PTI 的關鍵差異在於常導向局部細胞死亡的<strong>過敏反應（HR）</strong>……SAR 負責系統性移動的訊號分子直到 2018 年才確立為衍生自 L-離胺酸的 <strong>N-羥基哌可酸（NHP）</strong>，醣化後累積於遠端葉片並誘導 SA 合成；<strong>SA 結合受體 NPR1</strong> 促使其構形改變入核活化 PR 基因（並中和 NPR3／NPR4 的轉錄共抑制）。</div>
+      </div>
+
+      <div class="quote-block">
+        <div class="quote-label">⑥ 抗病毒 RNA 干擾（siRNA）賦予新葉序列專一抗性（24.4）</div>
+        <div class="quote-en">Plants frequently recover from a virus infection, with newly emerging leaves on a virus-infected plant displaying greatly enhanced resistance to reinfection by the same virus—as well as to infection by viruses with closely related sequences, but not to more distantly related viruses. This finding indicates that some sort of sequence-specific immune response must be occurring.</div>
+        <div class="quote-tw">受病毒感染植株上新長出的葉片，展現出對<strong>同一病毒或序列密切相關病毒大幅增強的再感染抗性</strong>（對遠緣病毒則否），顯示植物體內存在以 siRNA 為基礎的<strong>序列專一性系統抗病毒免疫</strong>。</div>
+      </div>
+    </div>
+
+    <!-- Source 2: Hopkins -->
+    <div class="source-card">
+      <div class="source-header">
+        <div class="source-book">Hopkins &amp; Hüner, <em>Introduction to Plant Physiology</em></div>
+        <div class="source-loc">Chapter 27　Secondary Metabolites（27.5.3 水楊酸觸發後天性系統抗性）</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">A change in the cellular redox potential, from an initial burst of reactive oxygen species to a more reducing environment, is induced by salicylic acid and appears to facilitate the transcription of PR genes by triggering the translocation of NPR1 from the cytosol into the nucleus where it is free to interact with the TGA transcription factors.</div>
+        <div class="quote-tw">水楊酸誘導細胞氧化還原電位改變：由最初的活性氧爆發轉為還原性較高的環境；此改變促使 <strong>NPR1 從細胞質移至細胞核，與 TGA 家族轉錄因子結合</strong>，進而促進 PR 基因轉錄。</div>
+      </div>
+    </div>
+
+    <!-- Source 3: Campbell 13e -->
+    <div class="source-card">
+      <div class="source-header">
+        <div class="source-book">Urry et al., <em>Campbell Biology</em> (13th ed.)</div>
+        <div class="source-loc">Chapter 39　Plant Responses to Internal and External Signals（Concept 39.5）</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">The hypersensitive response is localized and specific. However, pathogen invasions can also produce signaling molecules that "sound the alarm" of infection to the whole plant. The resulting systemic acquired resistance arises from the plant-wide expression of defense genes. It is nonspecific, providing protection against a diversity of pathogens that can last for days. A signaling molecule called methylsalicylic acid is produced around the infection site, carried by the phloem throughout the plant, and then converted to salicylic acid in areas remote from the sites of infection. Salicylic acid activates a signal transduction pathway that poises the defense system to respond rapidly to another infection (see step 4 of Figure 39.26).</div>
+        <div class="quote-tw">過敏反應是局部且專一的；而<strong>後天性系統抗性（SAR）來自全株防禦基因表現，是非專一性的，能對多樣病原體提供長達數天的保護</strong>。感染處周邊產生的<strong>水楊酸甲酯由韌皮部輸送到整株植物</strong>，在遠離感染部位的區域轉化為水楊酸，使防禦系統保持備戰狀態以迅速回應下一次感染。</div>
+      </div>
+    </div>
+
+    <!-- Source 4: Raven 13e -->
+    <div class="source-card">
+      <div class="source-header">
+        <div class="source-book">Raven et al., <em>Biology</em> (13th ed.)</div>
+        <div class="source-loc">Chapter 38　Plant Defense Responses（38.4 對入侵者的全身性反應）</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-label">① 系統素經質外體進入韌皮部傳導</div>
+        <div class="quote-en">1. Wounded leaves produce an 18-amino-acid peptide called systemin from a larger precursor protein. 2. Systemin moves through the apoplast (the space between cell walls) of the wounded tissue and into the nearby phloem. This small peptide-signaling molecule then moves throughout the plant in the phloem. 3. Cells with a systemin receptor bind the systemin, which leads to the production of jasmonic acid (JA). 4. JA activates the transcription of defense genes, including the production of a proteinase inhibitor.</div>
+        <div class="quote-tw">受傷葉片由前驅蛋白切出 <strong>18 個胺基酸的系統素</strong> → 穿過質外體進入鄰近<strong>韌皮部</strong>運至全株 → 結合系統素受體誘導產生<strong>茉莉酸（JA）</strong> → 活化包含<strong>蛋白酶抑制劑</strong>在內的防禦基因轉錄。</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-label">② SAR 與哺乳類抗體免疫的本質差異</div>
+        <div class="quote-en">SAR allows the plant to respond more quickly if it is attacked again. This response, however, is not the same as the human or mammalian immune response, in which antibodies (proteins) that recognize specific antigens (foreign proteins) persist in the body. SAR is neither as specific nor as long-lasting.</div>
+        <div class="quote-tw">SAR 讓植物再次受襲時能更快反應，但它不同於哺乳類持續存在專一抗體的適應性免疫——<strong>SAR 的專一性與持續時間都不及哺乳類的抗體免疫</strong>。</div>
+      </div>
+    </div>
+
+    <!-- Source 5: Sadava 12e -->
+    <div class="source-card">
+      <div class="source-header">
+        <div class="source-book">Sadava et al., <em>Life: The Science of Biology</em> (12th ed.)</div>
+        <div class="source-loc">Chapter 37　Plant Responses to Environmental Challenges（37.2 &amp; 37.3）</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-label">① SAR 長效性、菌根傳訊與 siRNA 經原生質絲系統擴散</div>
+        <div class="quote-en">Systemic acquired resistance is a general increase in the resistance of the entire plant to a wide range of pathogens. It is not limited to the pathogen that originally triggered it, or to the site of the original infection, and its effect may last as long as an entire growing season. ... Plant-to-plant signaling is also done through mycorrhizae associated with roots. ... The siRNAs spread quickly throughout the entire plant through plasmodesmata, providing systemic resistance.</div>
+        <div class="quote-tw">SAR 不限於原始病原與原始感染點，<strong>其效應可能持續一整個生長季</strong>；植物間亦可透過根部菌根網絡傳訊。針對 RNA 病毒，Dicer 切割 dsRNA 產生的 <strong>siRNA 會經由原生質絲迅速擴散至整株植物，提供系統性抗性</strong>。</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-label">② 草食攻擊 1 分鐘內膜電位變化、10 分鐘經共質體傳遍全株</div>
+        <div class="quote-en">Within the first minute after an herbivore strikes, changes in the electric potential of the cell membrane occur in the damaged area. ... In the case of plants responding to herbivory, the continuity of the symplast ensures that the signal travels over much of the plant within 10 minutes.</div>
+        <div class="quote-tw">草食動物攻擊後<strong>第一分鐘內</strong>受損處即發生細胞膜電位改變，仰賴<strong>共質體的連續性</strong>，訊號可在 <strong>10 分鐘內</strong>傳遍大部分植株。</div>
+      </div>
+    </div>
+
+    <!-- Source 6: Freeman 8e & Brooker 4e -->
+    <div class="source-card">
+      <div class="source-header">
+        <div class="source-book">Freeman <em>Biological Science</em> (8th ed.) &amp; Brooker <em>Biology</em> (4th ed.)</div>
+        <div class="source-loc">Freeman Unit 6 收尾（菸草尼古丁雙向運輸）｜Brooker Ch29（麩胺酸 1 mm/s 長距離通訊）</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">Leaves damaged by herbivores produce jasmonic acid, which is transported to roots and serves as a signal to increase nicotine production. Nicotine is synthesized in the roots and then transported to and stored in the leaves. [Appendix A: jasmonic acid is transported through phloem while nicotine is transported through xylem.] (Freeman 8e)</div>
+        <div class="quote-tw">菸草受草食損傷的葉片產生<strong>茉莉酸並經韌皮部運至根部</strong>，作為提高尼古丁產量的訊號；<strong>尼古丁在根部合成後，再經木質部運回葉片</strong>儲存防禦。（Freeman 8e）</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">The plant glutamate signaling process starts within seconds after attack. Glutamate released from wounded cells moves through the plant vascular system at about 1 mm/s, causing calcium to enter unharmed cells. The calcium induces healthy cells to accumulate the hormone jasmonic acid (JA), which induces defensive responses. (Brooker 4e)</div>
+        <div class="quote-tw">阿拉伯芥的麩胺酸訊號在遇襲後數秒內啟動，受傷細胞釋出的麩胺酸以約 <strong>1 mm/s</strong> 速度沿維管束系統移動，促使 Ca²⁺ 進入未受傷細胞並誘導健康細胞累積<strong>茉莉酸（JA）</strong>啟動防禦。（Brooker 4e）</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 04: Teaching, Exam Traps & Evidence Boundary -->
+  <section id="sec-teaching">
+    <h2><span class="sec-num">04</span> 教學切入點、教甄命題陷阱與考證邊界</h2>
+
+    <div class="callout">
+      <div class="callout-title">高中課堂三段式教學主線</div>
+      <p style="margin-bottom:0;">講授系統性防禦時，不必讓學生死背零散名詞清單，而是帶他們抓三段因果：<strong>① 訊號從哪裡出發</strong>（病原感染 HR 局部、或昆蟲咬傷葉片）→ <strong>② 走哪條管道長途奔馳</strong>（韌皮部雙向運輸、維管束 GLR 電波與 Ca²⁺ 波、木質部根→葉回運、空氣揮發物、原生質絲 siRNA）→ <strong>③ 遠端組織做出什麼具體生理變化</strong>（PR 蛋白與致敏、蛋白酶抑制劑、尼古丁累積、花外蜜腺分泌、序列專一降解病毒 mRNA）。</p>
+    </div>
+
+    <div class="callout-warn">
+      <div class="callout-title">高中與教甄四大高頻命題陷阱</div>
+      <ul style="margin-bottom:0;">
+        <li><strong>陷阱 1：水楊酸／系統素為何必須走韌皮部而非木質部？</strong> 木質部只能由下而上單向運輸，若上位葉先遭感染，走木質部無法通知下位葉；唯有<strong>韌皮部雙向運輸</strong>才能通達全株（全華選修Ⅱ手冊經典考點）。相對地，菸草葉→根送 JA 走韌皮部，根→葉回送尼古丁才走木質部。</li>
+        <li><strong>陷阱 2：系統素與茉莉酸的因果順序及物種分布</strong> 正確順序為「受傷釋放系統素 → 觸發並放大茉莉酸（JA）→ 誘導全株蛋白酶抑制劑」，系統素走 <strong>JA 路徑</strong>而非 SA 路徑。此外，教甄常以「系統素普遍存在於各種植物」作干擾項（114 沙崙高中考題）——系統素本身原被認為限於茄科，真正普遍存在各類植物的是「胜肽訊號傳遞機制」（Taiz 7e Ch24.3）。</li>
+        <li><strong>陷阱 3：JA 與 SA 拮抗不是絕對鐵律</strong> 雖然「SA 主抗活體營養型病原、JA／乙烯主抗草食與壞死營養型病原」是重要基礎框架，但生態學正典 Begon 5e（引 774 個案例統合分析）提醒 JA–SA 拮抗並非放諸四海皆準的單一法則，兩者存在複雜交互調節。</li>
+        <li><strong>陷阱 4：物理性 vs. 化學性防禦，以及 SAR 縮寫歧義</strong> 黏液與樹脂「封阻昆蟲口器、限制行動」屬<strong>物理性防禦</strong>（115 師大附中多選考點）；另在教甄與普生考卷中，<code>SAR</code> 既可指植物免疫的後天性系統抗性，也可指真核生物分類的 SAR 超類群，審題時須確認上下文。</li>
+      </ul>
+    </div>
+
+    <div class="callout">
+      <div class="callout-title">考證邊界說明（Vault 原典支持 vs. 外部學術補充）</div>
+      <p><strong>本機知識庫（Vault）原典直接支持</strong>：上述 8 部原文正典（Taiz 7e、Hopkins、Raven Plants 8e、Campbell 13e、Raven 13e、Sadava 12e、Freeman 8e、Brooker 4e，另核對 Solomon 11e、Starr 14e、Begon 5e、Smith 9e）之原文、譯文與 4 組雙語機制圖解，皆已於概念問答庫筆記 <code>植物防禦與系統性防禦_物理化學免疫與全株警報機制.md</code> 完成 <code>^anchor</code> 區塊連結查核。</p>
+      <p style="margin-bottom:0;"><strong>外部學術常識與教甄補充（本機原文書目前查無）</strong>：① <strong>誘導系統性抗性（Induced Systemic Resistance，ISR）</strong>——全庫植物學與普生原文書均無 <code>ISR</code> 獨立術語（Taiz 7e Ch24.1 談根圈有益菌 PGPR 促抗病時直接稱其活化 SAR 路徑），但在 114 高師大附中與 115 台南一中教甄考題中常將 ISR（PGPR 誘發、主要依賴 JA／乙烯路徑、無壞死病斑、以防禦致敏為主）與 SAR（病原誘發、SA／NHP 路徑、伴隨 PR 蛋白累積）並列對比。② 其他學界討論之候選 SAR 移動訊號（如壬二酸 azelaic acid、甘油-3-磷酸 G3P）與抗生物逆境之跨代防禦記憶，本機原文書亦查無專節記載，特此誠實標明邊界。</p>
+    </div>
+  </section>
+
+  <footer>
+    400X 的日常切片 Bio-Wiki • 遵循臺灣教育部生物審定名詞規範 • 依據 Vault 8 部原文正典與教甄題庫考證製作
+  </footer>
+
+</main>
+
+<!-- Bottom Bar & Scripts -->
+<button class="ro-bottom-toc" type="button" onclick="roOpenDrawer('roTocDrawer')">📑 本篇段落導覽</button>
+<a class="ro-up-btn" href="#top" aria-label="回到頂部" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑</a>
+
+<script>
+  function roToggleTheme() {
+    var root = document.documentElement;
+    var current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    var next = current === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('biowiki-theme', next); } catch (e) {}
+    roUpdateThemeBtn();
+  }
+  function roUpdateThemeBtn() {
+    var btn = document.getElementById('roThemeBtn');
+    if (!btn) return;
+    var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    btn.innerHTML = isLight ? '🌙 深色' : '☀️ 亮色';
+    btn.setAttribute('aria-label', isLight ? '切換為深色閱讀模式' : '切換為亮色閱讀模式');
+  }
+  roUpdateThemeBtn();
+  function roOpenDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.add('open');
+  }
+  function roCloseDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.remove('open');
+  }
+  function openLightbox(src, alt) {
+    var lb = document.getElementById('roLightbox');
+    var img = document.getElementById('roLightboxImg');
+    if (lb && img) {
+      img.src = src;
+      img.alt = alt || '';
+      lb.classList.add('open');
+    }
+  }
+  function toggleEnglish() {
+    document.body.classList.toggle('hide-en');
+    var btn = document.getElementById('toggleEnBtn');
+    if (btn) {
+      btn.textContent = document.body.classList.contains('hide-en')
+        ? '完整：顯示英文原文'
+        : '精簡：隱藏英文原文';
+    }
+  }
+  function switchFigLang(btn, lang) {
+    var card = btn.closest('.figure-card');
+    if (!card) return;
+    card.querySelectorAll('.fig-lang-btn').forEach(function(b) {
+      b.classList.remove('active');
+    });
+    btn.classList.add('active');
+    var zhImg = card.querySelector('.fig-zh');
+    var enImg = card.querySelector('.fig-en');
+    if (zhImg && enImg) {
+      zhImg.classList.toggle('fig-hidden', lang !== 'zh');
+      enImg.classList.toggle('fig-hidden', lang !== 'en');
+    }
+  }
+  (function initReadingOutpostShell() {
+    var tocList = document.getElementById('roTocList');
+    var headings = document.querySelectorAll('h2');
+    if (tocList && headings.length) {
+      headings.forEach(function(h, idx) {
+        if (!h.id) h.id = 'ro-sec-' + (idx + 1);
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent.trim();
+        tocList.appendChild(a);
+      });
+    }
+    document.querySelectorAll('table').forEach(function(table) {
+      var headers = Array.from(table.querySelectorAll('thead th, tr:first-child th')).map(function(th) {
+        return th.innerText.trim().replace(/[\r\n\t ]+/g, ' ');
+      });
+      if (!headers.length) return;
+      table.classList.add('ro-resp-table');
+      table.querySelectorAll('tr').forEach(function(tr) {
+        if (tr.querySelector('th')) return;
+        Array.from(tr.children).forEach(function(td, idx) {
+          if (td.tagName === 'TD' && !td.getAttribute('data-label') && headers[idx]) {
+            td.setAttribute('data-label', headers[idx]);
+          }
+        });
+      });
+    });
+    document.querySelectorAll('main img, .container img').forEach(function(img) {
+      img.addEventListener('click', function() {
+        openLightbox(img.src, img.alt);
+      });
+    });
+  })();
+</script>
+<script src="site-nav.js"></script>
+</body>
+</html>
