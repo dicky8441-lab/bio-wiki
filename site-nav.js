@@ -284,9 +284,15 @@
       items: [
         {
           href: 'plant-defense-systemic-responses.html',
-          title: '植物防禦的生理作用與系統性防禦：物理化學免疫與全株警報機制',
+          title: '植物防禦的生理作用與系統性防禦：物理化學免疫與全株警報機制（附 APA 考證版）',
           tag: '植物防禦',
-          keywords: '植物防禦 系統性防禦 後天性系統抗性 SAR 系統性獲得抗性 ISR 誘導系統性抗性 過敏反應 HR 系統素 systemin 茉莉酸 JA JA-Ile JAZ SCF COI1 水楊酸 SA 水楊酸甲酯 MeSA NHP N-羥基哌可酸 NPR1 PR蛋白 植物防禦素 phytoalexins 蛋白酶抑制劑 PTI ETI PAMP PRR R基因 NLR 抗病體 電訊號 GLR 麩胺酸受體 Ca2+波 ROS波 揮發性有機化合物 HIPV GLV 致敏 priming 擬寄生蜂 siRNA RNAi 韌皮部 木質部 尼古丁 近日節律 Taiz Hopkins Campbell Raven Sadava Freeman Brooker 教甄'
+          keywords: '植物防禦 系統性防禦 後天性系統抗性 SAR 系統性獲得抗性 ISR 誘導系統性抗性 過敏反應 HR 系統素 systemin 茉莉酸 JA JA-Ile JAZ SCF COI1 水楊酸 SA 水楊酸甲酯 MeSA NHP N-羥基哌可酸 NPR1 PR蛋白 植物防禦素 phytoalexins 蛋白酶抑制劑 PTI ETI PAMP PRR R基因 NLR 抗病體 電訊號 GLR 麩胺酸受體 Ca2+波 ROS波 揮發性有機化合物 HIPV GLV 致敏 priming 擬寄生蜂 siRNA RNAi 韌皮部 木質部 尼古丁 近日節律 APA Taiz Hopkins Campbell Raven Sadava Freeman Brooker 教甄'
+        },
+        {
+          href: 'plant-defense-systemic-responses-clean.html',
+          title: '植物的防禦機制與系統性防禦（無 APA 純淨圖文課文版）',
+          tag: '純淨課文',
+          keywords: '植物防禦 系統性防禦 純淨版 無APA 高中課文 圖文課文 物理屏障 化學防禦 先天免疫 PTI ETI 過敏反應 SAR 系統素 茉莉酸 電訊號 HIPV siRNA 近日節律'
         },
         {
           href: 'pfr-threshold-why-pfr-not-pr.html',
