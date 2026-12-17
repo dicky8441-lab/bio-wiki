@@ -283,6 +283,12 @@
       shortName: '植物生理',
       items: [
         {
+          href: 'pfr-flowering-florigen-gene-expression.html',
+          title: '高中階段如何解釋 Pfr 促進開花？可以說影響開花素基因表現嗎？',
+          tag: '開花調控',
+          keywords: '光敏素 phytochrome Pfr Pr 開花素 florigen FT蛋白 FLOWERING LOCUS T CONSTANS CO Hd1 Hd3a 外部一致性模型 近日時鐘 隱色素 phyA phyB 韌皮部 伴細胞 莖頂分生組織 FD AP1 SOC1 LFY 基因表現 高中教學口徑 三民 龍騰 翰林 康熹 泰宇 全華 Taiz Hopkins Campbell Freeman Raven 教甄'
+        },
+        {
           href: 'plant-defense-systemic-responses.html',
           title: '植物防禦的生理作用與系統性防禦：物理化學免疫與全株警報機制（附 APA 考證版）',
           tag: '植物防禦',
