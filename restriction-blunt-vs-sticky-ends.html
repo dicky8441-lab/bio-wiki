@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>平端與黏性端是什麼？限制酶切割末端與重組 DNA 接合考證｜Bio-Wiki</title>
+<script>
+  (function() {
+    try {
+      var saved = localStorage.getItem('biowiki-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root {
+    --bg-primary: #181614;
+    --bg-pillbar: #24201c;
+    --bg-card: #211e1a;
+    --bg-quote: #26221e;
+    --bg-tag: #2d2823;
+    --text-primary: #f6f1ea;
+    --text-body: #ddd5ca;
+    --text-secondary: #bfb5a8;
+    --text-muted: #9a8e80;
+    --primary: #5bc0eb;
+    --primary-light: rgba(91, 192, 235, 0.12);
+    --primary-border: rgba(91, 192, 235, 0.32);
+    --accent: #f4c44e;
+    --accent-light: rgba(244, 196, 78, 0.12);
+    --warn: #f87171;
+    --warn-bg: rgba(248, 113, 113, 0.10);
+    --border-color: rgba(246, 241, 234, 0.09);
+    --border-strong: rgba(246, 241, 234, 0.16);
+    --taupe-fab: rgba(104, 91, 78, 0.94);
+    --radius: 16px;
+    --radius-sm: 12px;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  html[data-theme="light"] {
+    --bg-primary: #fbf8f4;
+    --bg-pillbar: #f0ece3;
+    --bg-card: #ffffff;
+    --bg-quote: #f6f2ea;
+    --bg-tag: #eee8dd;
+    --text-primary: #2f2820;
+    --text-body: #4a3f35;
+    --text-secondary: #5e5043;
+    --text-muted: #756656;
+    --primary: #1b9dce;
+    --primary-light: rgba(27, 157, 206, 0.12);
+    --primary-border: rgba(27, 157, 206, 0.35);
+    --accent: #b86b11;
+    --accent-light: rgba(244, 196, 78, 0.22);
+    --warn: #dc2626;
+    --warn-bg: rgba(220, 38, 38, 0.08);
+    --border-color: rgba(74, 63, 53, 0.12);
+    --border-strong: rgba(74, 63, 53, 0.22);
+    --taupe-fab: rgba(105, 90, 74, 0.94);
+    --shadow: 0 4px 18px rgba(47, 40, 32, 0.08);
+    color-scheme: light;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+  }
+
+  body {
+    font-family: "Noto Sans TC", "PingFang TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-body);
+    font-size: 18px;
+    line-height: 1.78;
+    padding: 0 0 96px 0;
+    -webkit-font-smoothing: antialiased;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .ro-header-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 12px 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(180deg, var(--bg-primary) 70%, rgba(24, 22, 20, 0));
+  }
+
+  html[data-theme="light"] .ro-header-wrap {
+    background: linear-gradient(180deg, #fbf8f4 70%, rgba(251, 248, 244, 0));
+  }
+
+  .ro-pillbar {
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+
+  .ro-brand-group {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+
+  .ro-menu-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #5bc0eb;
+    color: #181614;
+    border: none;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  html[data-theme="light"] .ro-menu-circle {
+    background: #67c3eb;
+    color: #1f1a15;
+  }
+
+  .ro-menu-circle span {
+    display: block;
+    width: 16px;
+    height: 2.2px;
+    background: #181614;
+    border-radius: 2px;
+  }
+
+  .ro-brand-link {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    min-width: 0;
+  }
+
+  .ro-brand-zh {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-brand-en {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+
+  .ro-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .ro-theme-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .ro-cta-pill {
+    appearance: none;
+    background: #f4c44e;
+    color: #1c1814;
+    border: none;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  html[data-theme="light"] .ro-cta-pill {
+    background: #f6c84c;
+    color: #2f2820;
+  }
+
+  main.container {
+    max-width: 700px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 22px 0;
+  }
+
+  .hero {
+    text-align: left;
+    margin-bottom: 32px;
+    padding: 4px 0 20px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .meta-line {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .meta-pill, .meta-pill-muted {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--bg-tag);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+  }
+
+  .meta-pill {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: var(--primary-border);
+  }
+
+  h1 {
+    font-size: clamp(26px, 6.2vw, 34px);
+    line-height: 1.38;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.015em;
+    margin: 6px 0 14px;
+    text-align: left;
+  }
+
+  .subtitle {
+    font-size: 17px;
+    line-height: 1.68;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  section {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin-bottom: 42px;
+    scroll-margin-top: 84px;
+  }
+
+  h2 {
+    font-size: clamp(22px, 5.2vw, 27px);
+    line-height: 1.45;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 44px 0 18px;
+    padding: 0 0 10px 0;
+    border-bottom: 1px solid var(--border-color);
+    display: block;
+  }
+
+  h2 .sec-num {
+    color: var(--accent);
+    margin-right: 6px;
+    font-weight: 800;
+  }
+
+  h3 {
+    font-size: 20px;
+    line-height: 1.5;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 28px 0 12px;
+  }
+
+  p {
+    font-size: 18px;
+    line-height: 1.78;
+    color: var(--text-body);
+    margin-bottom: 18px;
+  }
+
+  ul, ol {
+    margin: 0 0 22px 24px;
+    color: var(--text-body);
+  }
+
+  li {
+    font-size: 18px;
+    line-height: 1.75;
+    margin-bottom: 10px;
+  }
+
+  strong {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.9em;
+    background: var(--bg-tag);
+    color: var(--accent);
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+
+  main a:not(.ro-cta-pill):not(.ro-brand-link) {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  .tldr-card, .source-card, .callout, .callout-warn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin: 20px 0;
+  }
+
+  .tldr-card {
+    border-left: 4px solid var(--accent);
+  }
+
+  .callout {
+    border-left: 4px solid var(--primary);
+  }
+
+  .callout-warn {
+    border-left: 4px solid var(--warn);
+    background: var(--warn-bg);
+  }
+
+  .tldr-label, .callout-title, .source-book {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .callout-warn .callout-title {
+    color: var(--warn);
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .timeline-step {
+    padding-left: 4px;
+    border-bottom: 1px dashed var(--border-color);
+    padding-bottom: 12px;
+  }
+
+  .timeline-step:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .timeline-step-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .timeline-step-title span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #181614;
+    font-size: 14px;
+    font-weight: 800;
+    margin-right: 8px;
+  }
+
+  .figure-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 24px 0;
+  }
+
+  .figure-img-wrap {
+    padding: 14px;
+    background: #f8fafc;
+    cursor: zoom-in;
+  }
+
+  .fig-lang-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--bg-pillbar);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .fig-lang-tabs {
+    display: inline-flex;
+    gap: 6px;
+  }
+
+  .fig-lang-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+
+  .fig-lang-btn.active {
+    background: var(--primary);
+    color: #181614;
+    border-color: var(--primary);
+  }
+
+  html[data-theme="light"] .fig-lang-btn.active {
+    color: #ffffff;
+  }
+
+  .fig-lang-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .figure-img-wrap img.fig-hidden {
+    display: none;
+  }
+
+  main img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    background: #ffffff;
+    padding: 8px;
+    margin: 0 auto;
+    cursor: zoom-in;
+  }
+
+  .zoom-hint {
+    display: block;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    padding: 6px 4px 0;
+  }
+
+  .figure-body {
+    padding: 14px 16px 16px;
+  }
+
+  .figure-title {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .figure-caption {
+    font-size: 15.5px;
+    line-height: 1.68;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+
+  .figure-caption-en {
+    font-size: 13.5px;
+    line-height: 1.58;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 10px;
+  }
+
+  .figure-guide {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--bg-quote);
+    border-left: 3px solid var(--accent);
+    font-size: 15px;
+    line-height: 1.68;
+    color: var(--text-body);
+  }
+
+  .figure-guide strong {
+    color: var(--accent);
+  }
+
+  .source-header {
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .source-loc {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  .quote-block {
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed var(--border-color);
+  }
+
+  .quote-block:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .quote-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .quote-en {
+    background: var(--bg-quote);
+    border-left: 3px solid var(--primary);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 15px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin: 10px 0 12px;
+    word-break: break-word;
+  }
+
+  body.hide-en .quote-en {
+    display: none;
+  }
+
+  .quote-tw {
+    font-size: 17.5px;
+    line-height: 1.78;
+    color: var(--text-body);
+  }
+
+  .quote-tw strong {
+    color: var(--accent);
+    background: rgba(244, 196, 78, 0.10);
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+
+  html[data-theme="light"] .quote-tw strong {
+    color: #8c4d06;
+    background: rgba(246, 200, 76, 0.28);
+  }
+
+  .toggle-en-btn {
+    appearance: none;
+    background: var(--bg-tag);
+    color: var(--accent);
+    border: 1px solid rgba(244, 196, 78, 0.35);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0 26px;
+    font-size: 16px;
+  }
+
+  th, td {
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+    vertical-align: top;
+    color: var(--text-body);
+  }
+
+  th {
+    background: var(--bg-pillbar);
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  @media (max-width: 680px) {
+    table.ro-resp-table,
+    table.ro-resp-table thead,
+    table.ro-resp-table tbody,
+    table.ro-resp-table th,
+    table.ro-resp-table td,
+    table.ro-resp-table tr {
+      display: block;
+      width: 100%;
+    }
+
+    table.ro-resp-table thead {
+      display: none;
+    }
+
+    table.ro-resp-table tr {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    table.ro-resp-table td {
+      border: none;
+      border-bottom: 1px dashed var(--border-color);
+      padding: 8px 0;
+      text-align: left !important;
+    }
+
+    table.ro-resp-table td:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    table.ro-resp-table td:first-child {
+      padding-top: 0;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    table.ro-resp-table td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+  }
+
+  .ro-bottom-toc {
+    position: fixed;
+    left: 16px;
+    bottom: 20px;
+    z-index: 95;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 9px 15px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    max-width: calc(100vw - 88px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-up-btn {
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    z-index: 95;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    text-decoration: none !important;
+  }
+
+  .ro-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 200;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .ro-drawer-backdrop.open {
+    display: flex;
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-backdrop {
+      align-items: center;
+      padding: 24px;
+    }
+  }
+
+  .ro-drawer-panel {
+    width: 100%;
+    max-width: 500px;
+    max-height: 78vh;
+    overflow-y: auto;
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-strong);
+    border-radius: 20px 20px 0 0;
+    padding: 18px 18px 28px;
+    box-shadow: var(--shadow);
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-panel {
+      border-radius: 18px;
+    }
+  }
+
+  .ro-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .ro-drawer-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .ro-drawer-close {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+
+  .ro-drawer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ro-drawer-list a {
+    display: block;
+    text-decoration: none !important;
+    color: var(--text-body) !important;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .ro-drawer-list a.active {
+    color: #181614 !important;
+    background: var(--accent);
+    border-color: var(--accent);
+    font-weight: 800;
+  }
+
+  .ro-lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 300;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    cursor: zoom-out;
+  }
+
+  .ro-lightbox.open {
+    display: flex;
+  }
+
+  .ro-lightbox img {
+    max-width: 100%;
+    max-height: 92vh;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 8px;
+  }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+</style>
+</head>
+<body>
+
+<div class="ro-header-wrap">
+  <div class="ro-pillbar">
+    <div class="ro-brand-group">
+      <button class="ro-menu-circle" type="button" aria-label="開啟專題選單" onclick="roOpenDrawer('roSiteDrawer')">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="ro-brand-link" href="index.html">
+        <span class="ro-brand-zh">400X 的日常切片</span>
+        <span class="ro-brand-en">BIO-WIKI EVIDENCE</span>
+      </a>
+    </div>
+    <div class="ro-top-actions">
+      <button class="ro-theme-btn" id="roThemeBtn" type="button" onclick="roToggleTheme()">☀️ 亮色</button>
+      <button class="ro-cta-pill" type="button" onclick="roOpenDrawer('roSiteDrawer')">專題目錄</button>
+    </div>
+  </div>
+</div>
+
+<!-- Site-Wide Topics Drawer (dynamically populated by site-nav.js) -->
+<div class="ro-drawer-backdrop" id="roSiteDrawer" onclick="if(event.target===this)roCloseDrawer('roSiteDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📚 Bio-Wiki 全站專題</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roSiteDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list">
+      <a href="index.html">🏠 首頁：主題分類總覽</a>
+      <a href="plant-gene-transfer-methods.html" class="active">基改植物如何將目標基因送入植物細胞？</a>
+    </div>
+  </div>
+</div>
+
+<!-- In-Page TOC Drawer -->
+<div class="ro-drawer-backdrop" id="roTocDrawer" onclick="if(event.target===this)roCloseDrawer('roTocDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📑 本篇段落導覽</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roTocDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list" id="roTocList" onclick="roCloseDrawer('roTocDrawer')"></div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="ro-lightbox" id="roLightbox" onclick="this.classList.remove('open')">
+  <img id="roLightboxImg" alt="">
+</div>
+
+<main class="container" id="top">
+
+  <header class="hero">
+    <div class="badge-bar">
+      <span class="badge badge-primary">分子生物學・重組 DNA</span>
+      <span class="badge">5 部大學原文正典＋高中 7 版</span>
+      <span class="badge">3 張雙語原圖對照</span>
+    </div>
+    <h1>平端與黏性端是什麼？限制酶切割末端與重組 DNA 接合考證</h1>
+    <p class="subtitle">第 II 型限制酶辨識雙股 DNA 迴文序列後，為什麼有些切口整齊切平、有些會留出 5′ 或 3′ 單股突出端？對照 Goldberg、Becker、Alberts、Sadava 與 Lehninger 五部原文正典，一次講清結構差異、氫鍵貼合與接合效率。</p>
+  </header>
+
+  <!-- Section 0: TL;DR -->
+  <section id="sec-tldr">
+    <div class="tldr-card">
+      <div class="tldr-label">⚡ 一句話核心結論</div>
+      <p><strong>平端（blunt end）與黏性端（sticky end）都是第 II 型限制酶切斷雙股 DNA 磷酸二酯鍵後留下的末端形狀：在迴文序列對稱中心正對面直切會產生「平端」，在中心軸兩側錯開切割會留出 2–4 nt 單股突出的「黏性端」（分 5′ 突出與 3′ 突出）。黏性端能先靠互補鹼基形成氫鍵貼合，讓 DNA 連接酶接合效率遠高於平端；但兩者最終都必須靠 DNA 連接酶建立共價磷酸二酯鍵，才能封合成完整的重組 DNA。</strong></p>
+      <div class="timeline">
+        <div class="timeline-step">
+          <div class="timeline-step-title"><span>①</span> 切點決定末端形狀｜正對面直切 → 平端；兩側錯切 → 黏性端</div>
+          <p>兩類限制酶切斷的都是雙股 DNA 的<strong>磷酸二酯鍵</strong>。差別只在於兩股切點是否對齊：對齊直切（如 <em>Hae</em>III、<em>Sma</em>I、<em>Eco</em>RV、<em>Rsa</em>I）不留單股突出，稱為<strong>平端</strong>；錯開切割（如 <em>Eco</em>RI、<em>Hind</em>III、<em>Kpn</em>I）留下 2–4 個未配對核苷酸的單股尾端，稱為<strong>黏性端</strong>（<em>Goldberg 7e</em> Ch10、<em>Lehninger 8e</em> Ch09）。</p>
+        </div>
+        <div class="timeline-step">
+          <div class="timeline-step-title"><span>②</span> 5′ 突出 vs. 3′ 突出｜看伸出來的單股自由端是哪一端</div>
+          <p>切點偏向辨識序列 5′ 側時，切開後伸出的單股自由端為 5′ 端，稱 <strong>5′ 突出端</strong>（例：<em>Eco</em>RI 留 5′-AATT）；切點偏向 3′ 側時，伸出的單股自由端為 3′ 端，稱 <strong>3′ 突出端</strong>（例：<em>Kpn</em>I 留 GTAC-3′）（<em>Sadava 12e</em> Ch18、<em>Goldberg 7e</em> Ch10）。</p>
+        </div>
+        <div class="timeline-step">
+          <div class="timeline-step-title"><span>③</span> 接合效率與方向控制｜互補氫鍵先對齊 vs. 任意平端皆可接</div>
+          <p>互補黏性端會先以<strong>氫鍵</strong>暫時配對固定，使 DNA 連接酶封合效率大幅提升，且搭配兩種不同黏性端（雙酶切）可精準控制插入方向；平端缺乏單股互補固定，接合效率較低且無法控制插入方向，但優點是<strong>任意兩個平端原則上都能相接</strong>（<em>Lehninger 8e</em> Ch09、選修生物一跨版本整合）。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 1: Comparison Table -->
+  <section id="sec-compare">
+    <h2><span class="sec-num">01</span> 平端 vs. 黏性端：核心構造與應用對照表</h2>
+    <p>臺灣國家教育研究院《生命科學名詞》審定譯名為<strong>黏性端／黏端</strong>（sticky end / cohesive end）與<strong>平端／齊平端</strong>（blunt end）；高中教材亦常見「黏性末端」與「鈍端」。以下將兩者的切口機制、代表酵素與實務差異一次攤開：</p>
+
+    <table class="resp-table">
+      <thead>
+        <tr>
+          <th>比較項目</th>
+          <th>黏性端（Sticky end / Cohesive end）</th>
+          <th>平端（Blunt end，又稱齊平端、鈍端）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-label="比較項目"><strong>切點位置</strong></td>
+          <td data-label="黏性端">迴文序列對稱中心軸兩側<strong>交錯切割</strong></td>
+          <td data-label="平端">迴文序列對稱中心正對面<strong>垂直切齊</strong></td>
+        </tr>
+        <tr>
+          <td data-label="比較項目"><strong>末端構造</strong></td>
+          <td data-label="黏性端">留有 2–4 nt <strong>單股突出端</strong>（分 5′ 突出或 3′ 突出）</td>
+          <td data-label="平端"><strong>沒有單股突出端</strong>，末端兩股鹼基皆已配對</td>
+        </tr>
+        <tr>
+          <td data-label="比較項目"><strong>常見限制酶範例</strong></td>
+          <td data-label="黏性端"><strong>5′ 突出</strong>：<em>Eco</em>RI（G↓AATTC）、<em>Hind</em>III（A↓AGCTT）、<em>Bam</em>HI（G↓GATCC）<br><strong>3′ 突出</strong>：<em>Kpn</em>I（GGTAC↓C）、<em>Pst</em>I（CTGCA↓G）</td>
+          <td data-label="平端"><em>Hae</em>III（GG↓CC）、<em>Sma</em>I（CCC↓GGG）、<em>Eco</em>RV（GAT↓ATC）、<em>Rsa</em>I（GT↓AC）</td>
+        </tr>
+        <tr>
+          <td data-label="比較項目"><strong>暫時固定力</strong></td>
+          <td data-label="黏性端">互補單股鹼基先形成<strong>氫鍵</strong>暫時貼合</td>
+          <td data-label="平端">沒有單股互補鹼基可先形成氫鍵，僅靠隨機碰撞接觸</td>
+        </tr>
+        <tr>
+          <td data-label="比較項目"><strong>DNA 連接酶接合效率</strong></td>
+          <td data-label="黏性端"><strong>高</strong>（氫鍵已先將兩端骨架對齊，利於形成磷酸二酯鍵）</td>
+          <td data-label="平端"><strong>較低</strong>（常需提高 DNA 與連接酶濃度）</td>
+        </tr>
+        <tr>
+          <td data-label="比較項目"><strong>配對相容性與方向性</strong></td>
+          <td data-label="黏性端">須與<strong>序列互補的黏性端</strong>配對；採雙酶切可精準控制插入方向</td>
+          <td data-label="平端"><strong>任意兩個平端皆可接合</strong>（即使來自不同平端酶），但無法控制插入方向</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout callout-warn">
+      <div class="callout-title">⚠️ 兩大常見觀念誤區</div>
+      <ul style="margin-bottom:0;">
+        <li><strong>誤區 1：「黏性端黏起來就已經完成重組 DNA？」</strong> 錯！黏性端彼此配對靠的是微弱的<strong>氫鍵</strong>，此時兩股糖—磷酸骨架上仍有斷口（nick），必須加入 <strong>DNA 連接酶</strong>（消耗 ATP）建立共價<strong>磷酸二酯鍵</strong>才算接牢。</li>
+        <li><strong>誤區 2：「平端與黏性端是 DNA 本身的固定分類？」</strong> 錯！平端或黏性端完全取決於<strong>所選限制酶的切割位置</strong>；同一段 DNA 換用不同限制酶，就會切出不同末端。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Section 2: Textbook Figures (Bilingual Toggle) -->
+  <section id="sec-figures">
+    <h2><span class="sec-num">02</span> 經典教科書原圖解析（繁中標註版／英文原圖雙圖切換）</h2>
+    <p>以下精選三張來自遺傳學與細胞分子生物學正典的原始示意圖，預設顯示符合臺灣審定名詞的<strong>繁中標註版</strong>，可點擊上方頁籤隨時切換檢視<strong>英文原圖</strong>，並可點擊圖片全螢幕放大查看鹼基與 5′／3′ 方向。</p>
+
+    <div class="figure-card">
+      <div class="fig-lang-bar">
+        <div class="fig-lang-tabs">
+          <button class="fig-lang-btn active" type="button" onclick="switchFigLang(this, 'zh')">繁中標註版</button>
+          <button class="fig-lang-btn" type="button" onclick="switchFigLang(this, 'en')">英文原圖</button>
+        </div>
+        <span class="fig-lang-note">雙語原圖對照</span>
+      </div>
+      <div class="figure-img-wrap">
+        <img class="fig-zh" src="images/Goldberg7e_Fig10-1_blunt_vs_sticky_ends_zhTW.jpg" alt="Goldberg 遺傳學 7e 圖 10.1（臺灣正體中文標註版）：RsaI 平端、EcoRI 5′ 突出黏性端與 KpnI 3′ 突出黏性端">
+        <img class="fig-en fig-hidden" src="images/Goldberg7e_Fig10-1_blunt_vs_sticky_ends.png" alt="Goldberg Genetics 7e Fig. 10.1 (English original): RsaI blunt ends, EcoRI 5′ sticky ends, and KpnI 3′ sticky ends">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 1｜Goldberg《Genetics》7e 圖 10.1：三種切口末端一次看懂（平端、5′ 突出、3′ 突出）</div>
+        <div class="figure-caption">出處：<em>Genetics: From Genes to Genomes</em> (Goldberg et al.), 7e, Ch10, Fig. 10.1。以剪刀清楚標示兩股切點相對於迴文序列對稱中心的位置：(a) <em>Rsa</em>I 直切形成平端；(b) <em>Eco</em>RI 錯切形成 5′ 突出黏性端；(c) <em>Kpn</em>I 錯切形成 3′ 突出黏性端。</div>
+        <div class="figure-caption-en">Figure 10.1 Restriction enzymes produce DNA fragments with either blunt or sticky ends. (a) The restriction enzyme RsaI produces blunt-ended fragments. (b) EcoRI produces sticky ends with a 5′ overhang. (c) KpnI produces sticky ends with a 3′ overhang.</div>
+        <div class="figure-guide"><strong>判讀技巧：</strong>判別 5′ 或 3′ 突出端時，先找到切開後「單股伸出來那一截」的自由末端——例如 <em>Eco</em>RI 留下的 AATT 單股，露在外面的自由端是 5′ 端，故為 5′ 突出端。</div>
+      </div>
+    </div>
+
+    <div class="figure-card">
+      <div class="fig-lang-bar">
+        <div class="fig-lang-tabs">
+          <button class="fig-lang-btn active" type="button" onclick="switchFigLang(this, 'zh')">繁中標註版</button>
+          <button class="fig-lang-btn" type="button" onclick="switchFigLang(this, 'en')">英文原圖</button>
+        </div>
+        <span class="fig-lang-note">雙語原圖對照</span>
+      </div>
+      <div class="figure-img-wrap">
+        <img class="fig-zh" src="images/Becker10e_Fig21-1_blunt_vs_sticky_ends_zhTW.jpg" alt="Becker 細胞生物學 10e 圖 21-1（臺灣正體中文標註版）：HaeIII 與 SmaI 平端切割、EcoRI 與 NotI 黏性端切割">
+        <img class="fig-en fig-hidden" src="images/Becker10e_Fig21-1_blunt_vs_sticky_ends.png" alt="Becker's World of the Cell 10e Fig. 21-1 (English original): HaeIII and SmaI blunt ends, EcoRI and NotI sticky ends">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 2｜Becker《World of the Cell》10e 圖 21-1：對齊臺灣高中課本常見平端與黏性端範例</div>
+        <div class="figure-caption">出處：<em>Becker’s World of the Cell</em> (Hardin &amp; Lodolce), 10e, Ch21, Fig. 21-1。(a) <em>Hae</em>III（GG↓CC）與 <em>Sma</em>I（CCC↓GGG）正是臺灣三民版與龍騰版課本最常舉的平端範例；(b) <em>Eco</em>RI（6 bp）與 <em>Not</em>I（8 bp）示範不同辨識長度的交錯切割。</div>
+        <div class="figure-caption-en">Figure 21-1 Cleavage of DNA by Restriction Enzymes. (a) HaeIII and SmaI are examples of restriction enzymes that cut both DNA strands in the same location, generating fragments with blunt ends. (b) EcoRI and NotI are examples of enzymes that cut DNA in a staggered fashion, generating fragments with sticky ends.</div>
+        <div class="figure-guide"><strong>延伸觀察：</strong>比較 <em>Hae</em>III（4 bp）、<em>Eco</em>RI（6 bp）與 <em>Not</em>I（8 bp），辨識序列越長，在隨機基因體中出現機率越低（1/4ⁿ），切出的平均 DNA 片段就越長。</div>
+      </div>
+    </div>
+
+    <div class="figure-card">
+      <div class="fig-lang-bar">
+        <div class="fig-lang-tabs">
+          <button class="fig-lang-btn active" type="button" onclick="switchFigLang(this, 'zh')">繁中標註版</button>
+          <button class="fig-lang-btn" type="button" onclick="switchFigLang(this, 'en')">英文原圖</button>
+        </div>
+        <span class="fig-lang-note">雙語原圖對照</span>
+      </div>
+      <div class="figure-img-wrap">
+        <img class="fig-zh" src="images/AlbertsECB6_Fig10-2_restriction_cleavage_zhTW.jpg" alt="Alberts ECB 6e 圖 10-2（臺灣正體中文標註版）：HaeIII 直切平端與 EcoRI、HindIII 錯切黏性端">
+        <img class="fig-en fig-hidden" src="images/AlbertsECB6_Fig10-2_restriction_cleavage.png" alt="Alberts Essential Cell Biology 6e Fig. 10-2 (English original): HaeIII blunt cut vs. EcoRI and HindIII staggered cuts">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 3｜Alberts《Essential Cell Biology》6e 圖 10–2：紅線直觀呈現直切與階梯錯切路徑</div>
+        <div class="figure-caption">出處：<em>Essential Cell Biology</em> (Alberts et al.), 6e, Ch10, Fig. 10–2。以紅色切割線直接畫出 <em>Hae</em>III 垂直切斷雙螺旋，以及 <em>Eco</em>RI、<em>Hind</em>III 在兩股錯開切割並破壞中央氫鍵後的分離狀態。</div>
+        <div class="figure-caption-en">Figure 10–2 Restriction enzymes cleave both strands of the DNA double helix at specific nucleotide sequences. Some enzymes, such as HaeIII, cut straight across the double helix and leave two blunt-ended DNA molecules; with others, such as EcoRI and HindIII, the cuts on each strand are staggered.</div>
+        <div class="figure-guide"><strong>實務銜接（Alberts 圖 10–4B）：</strong>若想把 <em>Eco</em>RI 切出的黏性端接到 <em>Hae</em>III 切出的平端上，可先用 <strong>DNA 聚合酶＋ dNTP</strong> 把 5′ 突出端填補成平端，再由 DNA 連接酶接合。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Original Textbook Quotes -->
+  <section id="sec-sources">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+      <h2 style="margin:0;"><span class="sec-num">03</span> 經典教科書原始文獻考證（中英對照）</h2>
+      <button id="toggleEnBtn" class="ro-theme-btn" type="button" onclick="toggleEnglish()">精簡：隱藏英文原文</button>
+    </div>
+
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">Goldberg et al., Genetics: From Genes to Genomes (7th ed.)</span>
+        <span class="source-ch">Ch10 DNA 的數位分析</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">Most enzymes make their cuts in one of two ways: either straight through both DNA strands right at the line of symmetry to produce fragments with blunt ends, or displaced equally in opposite directions from the line of symmetry by one or more bases to generate fragments with single-stranded ends (Fig. 10.1). Geneticists often refer to these protruding single strands as sticky ends. They are considered sticky because they are free to base pair with a complementary sequence from the DNA of any organism cut by the same restriction enzyme.</div>
+        <div class="quote-tw">多數酵素以下列兩種方式之一切割：<strong>直接在對稱中心線切開兩股 DNA，產生平端片段</strong>；或在<strong>中心線兩側等距、方向相反的位置錯開一個或多個鹼基切割，產生帶有單股末端的片段</strong>（圖 10.1）。遺傳學家常稱這些突出的單股為<strong>黏性端</strong>，因為它們可以自由地與任何生物的 DNA 經相同限制酶切割所產生之互補序列進行鹼基配對。</div>
+      </div>
+    </div>
+
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">Alberts et al., Essential Cell Biology (6th ed.)</span>
+        <span class="source-ch">Ch10 分析基因的結構與功能（圖 10–2、圖 10–4B）</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">Target sequences (orange) are often palindromic—that is, the nucleotide sequence is symmetrical around a central point. Some enzymes, such as HaeIII, cut straight across the double helix and leave two blunt-ended DNA molecules; with others, such as EcoRI and HindIII, the cuts on each strand are staggered. These staggered cuts generate “sticky ends”—short, single-strand overhangs that help the cut DNA molecules join back together through complementary base-pairing.</div>
+        <div class="quote-tw">標的序列（橙色）通常具有迴文性，也就是核苷酸序列以中心點呈對稱。有些酵素（如 <strong>HaeIII</strong>）會平直切過雙螺旋，留下兩個<strong>平端</strong> DNA 分子；另一些酵素（如 <strong>EcoRI 與 HindIII</strong>）則在兩股錯開切割。這類錯開切割會產生「<strong>黏性端</strong>」——短小的單股突出端，可藉互補鹼基配對協助切開的 DNA 分子重新接合。</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">DNA ligase can also be used to join DNA fragments produced by different restriction enzymes—for example, EcoRI and HaeIII. In this case, before the fragments undergo ligation, DNA polymerase plus a mixture of deoxyribonucleoside triphosphates (dNTPs) are used to fill in the staggered cut produced by EcoRI prior to ligation.</div>
+        <div class="quote-tw">DNA 連接酶也可接合由不同限制酶產生的 DNA 片段，例如 EcoRI 與 HaeIII。此時在進行連接前，先使用 <strong>DNA 聚合酶與去氧核糖核苷三磷酸（dNTP）混合物，填補 EcoRI 所產生的錯開切口</strong>（轉為平端後再接合）。</div>
+      </div>
+    </div>
+
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">Hardin &amp; Lodolce, Becker’s World of the Cell (10th ed.)</span>
+        <span class="source-ch">Ch21 細胞生物學的分子生物學技術</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">For example, HaeIII recognizes the tetranucleotide sequence GGCC and cleaves both strands of the DNA double helix at the same point, generating restriction fragments with blunt ends (Figure 21-1a). ... The restriction fragments generated by enzymes with this staggered cleavage pattern always have sticky ends (also called cohesive ends). This term derives from the fact that the single-stranded tail at the end of each such fragment can base-pair with the tail at either end of any other fragment generated by the same enzyme, causing the fragments to stick to one another by hydrogen bonding.</div>
+        <div class="quote-tw">例如，HaeIII 辨認四核苷酸序列 GGCC，並在 DNA 雙螺旋兩股的同一位置切割，產生具有<strong>平端</strong>的限制片段（圖 21-1a）。……具有錯位切割模式的酵素所產生的限制片段，必定具有<strong>黏性端（亦稱互補黏性端，cohesive ends）</strong>。此名稱源自每個片段末端的單股尾端，都能與同一酵素所產生之其他片段尾端進行鹼基配對，使片段<strong>藉由氫鍵彼此黏合</strong>。</div>
+      </div>
+    </div>
+
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">Sadava et al., Life: The Science of Biology (12th ed.)</span>
+        <span class="source-ch">Ch18 重組 DNA 與生物技術（圖 18.1）</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">Some restriction enzymes cut the two strands of DNA at sites that are directly opposite one another, resulting in blunt-ended fragments. Other enzymes make cuts that are offset from one another, which results in staggered ends that have a 5′ or 3′ overhang. These are referred to as “sticky ends” because they are able to form hydrogen bonds with (that is, “stick to”) complementary sequences on other DNA molecules.</div>
+        <div class="quote-tw">有些限制酶在 DNA 兩股彼此正對的位置切割，產生帶有<strong>平端</strong>的片段。另一些酶則在彼此錯開的位置切割，產生具有 <strong>5′ 或 3′ 突出端</strong>的交錯末端。這些末端稱為「<strong>黏性端</strong>」，因為它們能與其他 DNA 分子上的互補序列形成氫鍵（也就是「黏」在一起）。</div>
+      </div>
+    </div>
+
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">Nelson &amp; Cox, Lehninger Principles of Biochemistry (8th ed.)</span>
+        <span class="source-ch">Ch09 以 DNA 為基礎的資訊技術</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">Some restriction endonucleases make staggered cuts on the two DNA strands, leaving two to four nucleotides of one strand unpaired at each resulting end. These unpaired strands are referred to as sticky ends (Fig. 9-2a) because they can base-pair with each other or with complementary sticky ends of other DNA fragments. Other restriction endonucleases cleave both strands of DNA straight across, at opposing phosphodiester bonds, leaving no unpaired bases on the ends, often called blunt ends (Fig. 9-2b). ... The base pairing of complementary sticky ends greatly facilitates the ligation reaction (Fig. 9-2a). Blunt ends can also be ligated, albeit less efficiently.</div>
+        <div class="quote-tw">有些限制性核酸內切酶會在兩股 DNA 上錯開切割，使切口兩端各有一股突出的 <strong>2 至 4 個未配對核苷酸</strong>，稱為黏性端（圖 9-2a）。其他限制酶則在兩股 DNA 上相對的磷酸二酯鍵處直切，不留下未配對鹼基，形成<strong>平端</strong>（圖 9-2b）。……互補黏性末端之間的鹼基配對，會大幅促進接合反應；<strong>平端也能接合，只是效率較低</strong>。</div>
+      </div>
+    </div>
+
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">臺灣高中選修生物一（跨版本整合）</span>
+        <span class="source-ch">第二章 §39 重組 DNA 與限制酶</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-tw">七版高中教材皆以「<em>Eco</em>RI 交錯切割 → 黏性端互補配對 → DNA 連接酶封合」為共同核心；其中<strong>三民版</strong>（<em>Eco</em>RI 對照 <em>Hae</em>III）、<strong>龍騰版</strong>（<em>Eco</em>RI 對照 <em>Sma</em>I）與<strong>翰林／來源 A</strong> 進一步詳述：限制酶也可能在兩股相對位置切割，形成沒有單股突出端的<strong>鈍端／平端</strong>；鈍端仍可由 DNA 連接酶連接，但接合方向與效率較難由互補末端控制。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Teaching & Exam Tips -->
+  <section id="sec-teaching">
+    <h2><span class="sec-num">04</span> 教學切入點與教甄高頻命題陷阱</h2>
+
+    <div class="callout">
+      <div class="callout-title">高中課堂一句話破題策略</div>
+      <p style="margin-bottom:0;">講解時不必把平端與黏性端當成兩件不相干的事背誦，只要抓住<strong>「切點對稱中心有沒有錯開」</strong>這一個分岔：正對面直切就是平端，錯開切就是黏性端；有單股突出就能先靠氫鍵配對對齊，所以接得又快又能靠雙酶切控方向；沒有突出就只能靠碰撞慢慢接，但好處是任何平端都能互相接在一起。</p>
+    </div>
+
+    <div class="callout callout-warn">
+      <div class="callout-title">教甄與能力競賽高頻陷阱</div>
+      <ul style="margin-bottom:0;">
+        <li><strong>陷阱 1（不同平端酶切出的片段能否接合？）</strong>：例如分別以 <em>Sma</em>I 與 <em>Eco</em>RV 切割載體與目標基因，兩者皆產生平端，因此<strong>可以直接由 DNA 連接酶接合</strong>（不需要互補單股）；只是接合後形成雜合序列，原本的 <em>Sma</em>I 與 <em>Eco</em>RV 切位都會消失。</li>
+        <li><strong>陷阱 2（化學鍵辨析）</strong>：限制酶切斷與 DNA 連接酶生成的都是<strong>磷酸二酯鍵</strong>；黏性端靠在一起則是互補鹼基之間的<strong>氫鍵</strong>。</li>
+        <li><strong>陷阱 3（5′ 與 3′ 突出端判讀）</strong>：實作題要求寫出黏性端序列時，一定要先確認上下股 5′ → 3′ 方向，再判斷單股自由端屬於 5′ 還是 3′。</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    400X 的日常切片 Bio-Wiki • 遵循臺灣教育部生物審定名詞規範 • 依據 Goldberg 7e、Alberts ECB6、Becker 10e、Sadava 12e、Lehninger 8e 與高中跨版本整合考證製作
+  </footer>
+</main>
+
+<button class="ro-bottom-toc" type="button" onclick="roOpenDrawer('roTocDrawer')">📑 本篇段落導覽</button>
+<a class="ro-up-btn" href="#top" aria-label="回到頂部" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑</a>
+
+<script>
+  function roToggleTheme() {
+    var root = document.documentElement;
+    var current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    var next = current === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('biowiki-theme', next); } catch (e) {}
+    roUpdateThemeBtn();
+  }
+  function roUpdateThemeBtn() {
+    var btn = document.getElementById('roThemeBtn');
+    if (!btn) return;
+    var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    btn.innerHTML = isLight ? '🌙 深色' : '☀️ 亮色';
+    btn.setAttribute('aria-label', isLight ? '切換為深色閱讀模式' : '切換為亮色閱讀模式');
+  }
+  roUpdateThemeBtn();
+
+  function roOpenDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.add('open');
+  }
+  function roCloseDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.remove('open');
+  }
+  function openLightbox(src, alt) {
+    var lb = document.getElementById('roLightbox');
+    var img = document.getElementById('roLightboxImg');
+    if (lb && img) {
+      img.src = src;
+      img.alt = alt || '';
+      lb.classList.add('open');
+    }
+  }
+  function toggleEnglish() {
+    document.body.classList.toggle('hide-en');
+    var btn = document.getElementById('toggleEnBtn');
+    if (btn) {
+      btn.textContent = document.body.classList.contains('hide-en')
+        ? '完整：顯示英文原文'
+        : '精簡：隱藏英文原文';
+    }
+  }
+  function switchFigLang(btn, lang) {
+    var card = btn.closest('.figure-card');
+    if (!card) return;
+    card.querySelectorAll('.fig-lang-btn').forEach(function(b) {
+      b.classList.remove('active');
+    });
+    btn.classList.add('active');
+    var zhImg = card.querySelector('.fig-zh');
+    var enImg = card.querySelector('.fig-en');
+    if (zhImg && enImg) {
+      zhImg.classList.toggle('fig-hidden', lang !== 'zh');
+      enImg.classList.toggle('fig-hidden', lang !== 'en');
+    }
+  }
+  (function initReadingOutpostShell() {
+    var tocList = document.getElementById('roTocList');
+    var headings = document.querySelectorAll('h2');
+    if (tocList && headings.length) {
+      headings.forEach(function(h, idx) {
+        if (!h.id) h.id = 'ro-sec-' + (idx + 1);
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent.trim();
+        tocList.appendChild(a);
+      });
+    }
+    document.querySelectorAll('table').forEach(function(table) {
+      var headers = Array.from(table.querySelectorAll('thead th, tr:first-child th')).map(function(th) {
+        return th.innerText.trim().replace(/[\r\n\t ]+/g, ' ');
+      });
+      if (!headers.length) return;
+      table.classList.add('ro-resp-table');
+      table.querySelectorAll('tr').forEach(function(tr) {
+        if (tr.querySelector('th')) return;
+        Array.from(tr.children).forEach(function(td, idx) {
+          if (td.tagName === 'TD' && !td.getAttribute('data-label') && headers[idx]) {
+            td.setAttribute('data-label', headers[idx]);
+          }
+        });
+      });
+    });
+    document.querySelectorAll('main img').forEach(function(img) {
+      img.addEventListener('click', function() {
+        openLightbox(img.src, img.alt);
+      });
+    });
+  })();
+</script>
+<script src="site-nav.js"></script>
+</body>
+</html>

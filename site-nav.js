@@ -78,6 +78,12 @@
       shortName: 'DNA 與轉錄',
       items: [
         {
+          href: 'restriction-blunt-vs-sticky-ends.html',
+          title: '平端與黏性端是什麼？限制酶切割末端與重組 DNA 接合考證',
+          tag: '重組 DNA',
+          keywords: '平端 齊平端 鈍端 黏性端 黏性末端 blunt end sticky end cohesive end 5突出 3突出 overhang 限制酶 restriction enzyme EcoRI HindIII KpnI HaeIII SmaI EcoRV RsaI 迴文序列 DNA連接酶 Goldberg Alberts Becker Sadava Lehninger 高中7版'
+        },
+        {
           href: 'chromatin.html',
           title: '染色質與染色體的本質差別是什麼？',
           tag: '分生正典',
