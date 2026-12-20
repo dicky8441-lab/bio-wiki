@@ -287,7 +287,7 @@
         },
         {
           href: 'okazaki-fragments-discovery.html',
-          title: '只存在幾秒的岡崎片段，是怎麼被抓到的？',
+          title: '科學家怎麼證明新合成的 DNA 短片段會接成長鏈？',
           tag: '4-1.2',
           keywords: '岡崎片段 Okazaki fragments 岡崎令治 岡崎恒子 半不連續複製 semidiscontinuous 領先股 延遲股 脈衝追蹤 pulse-chase 鹼性蔗糖密度梯度 鹼性CsCl 變性梯度離心 T4噬菌體 DNA連接酶 lig dut1 ung2 RNA引子 Weaver Cox Stryer Freeman Campbell Klug Becker Lehninger ｜課本 選修I 4-1.2 4-1.2 真核細胞的 DNA 複製過程'
         },
@@ -586,6 +586,12 @@
           title: '離層酸只在葉綠體合成嗎？',
           tag: '4-3',
           keywords: '離層酸 ABA abscisic acid 葉綠體 質體 plastid 澱粉體 amyloplast 細胞質液 NCED 黃氧素 xanthoxin 受體 PYR PYL RCAR PP2C SnRK2 OST1 細胞膜受體 GCR2 GTG1 GTG2 CHLH ABAR 過氧化氫 H2O2 一氧化氮 NO 自由基 氣孔關閉 保衛細胞 RBOH 葉片衰老 根冠比 LEA蛋白 三民 Taiz Hopkins Raven ｜課本 選修II 4-3 4-3 植物激素'
+        },
+        {
+          href: 'darwin-coleoptile-vs-plumule.html',
+          title: '達爾文父子向光性實驗材料：芽鞘（Coleoptile）還是胚芽（Plumule）？',
+          tag: '4-3',
+          keywords: '｜課本 選修II 4-3 4-3 植物激素'
         },
         {
           href: 'pfr-threshold-why-pfr-not-pr.html',
