@@ -20,7 +20,7 @@ for f in sorted(glob.glob(os.path.join(NOTES, "*.md"))):
         skipped.append(name); continue
     notes.append(dict(name=name, pos=fm["課本位置"], level=fm.get("層次", ""), group=fm.get("課本小組", ""),
                       types="、".join(fm.get("筆記類型") or []), related="、".join(fm.get("相關位置") or []),
-                      online=bool(fm.get("biowiki"))))
+                      online=any(os.path.exists(os.path.join(REPO, h)) for h in (fm.get("biowiki") or []))))
 order = {}
 for ci, ch in enumerate(CFG["chapters"]):
     for si, sc in enumerate(ch["sections"]):
