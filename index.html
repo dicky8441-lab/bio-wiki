@@ -717,6 +717,7 @@
         <button class="filter-pill" type="button" data-cat="b1" onclick="selectCat('b1', this)">選修I (24)</button>
         <button class="filter-pill" type="button" data-cat="b2" onclick="selectCat('b2', this)">選修II (11)</button>
         <button class="filter-pill" type="button" data-cat="b3" onclick="selectCat('b3', this)">選修III (4)</button>
+        <button class="filter-pill" type="button" data-cat="b4" onclick="selectCat('b4', this)">選修IV (0)</button>
       </div>
     </div>
   </section>
@@ -1853,6 +1854,10 @@
     </div>
   </section>
 
+  <div class="book-empty" data-book="b4" style="display:none;">
+    <p>📭 選修IV目前尚無已上站的專題，新增後會自動出現在這裡。</p>
+  </div>
+
   <div class="empty-state" id="emptyState">找不到符合關鍵字的專題筆記，試試其他關鍵詞或切換上方分類。</div>
 
   <footer>
@@ -1929,7 +1934,13 @@
       sec.style.display = secVisible > 0 ? 'block' : 'none';
     });
 
-    document.getElementById('emptyState').style.display = totalVisible === 0 ? 'block' : 'none';
+    var bookEmpty = null;
+    document.querySelectorAll('.book-empty').forEach(function(el) {
+      var on = (el.getAttribute('data-book') === activeCategory);
+      el.style.display = on ? 'block' : 'none';
+      if (on) bookEmpty = el;
+    });
+    document.getElementById('emptyState').style.display = (totalVisible === 0 && !bookEmpty) ? 'block' : 'none';
   }
 </script>
 

@@ -117,8 +117,8 @@ for ch in CFG["chapters"]:
 
 pills = [f'<button class="filter-pill active" type="button" data-cat="all" onclick="selectCat(\'all\', this)">全部專題 ({total})</button>']
 for b in CFG["book_order"]:
-    if book_cnt.get(b):
-        pills.append(f'<button class="filter-pill" type="button" data-cat="{BOOK_ID[b]}" onclick="selectCat(\'{BOOK_ID[b]}\', this)">{b} ({book_cnt[b]})</button>')
+    if True:
+        pills.append(f'<button class="filter-pill" type="button" data-cat="{BOOK_ID[b]}" onclick="selectCat(\'{BOOK_ID[b]}\', this)">{b} ({book_cnt.get(b, 0)})</button>')
 idx = re.sub(r'(<div class="filter-pills">).*?(\n      </div>)', lambda m: m.group(1) + "\n        " + "\n        ".join(pills) + m.group(2), idx, count=1, flags=re.S)
 
 start = idx.index('<section class="category-section"')
@@ -126,6 +126,14 @@ cstart = idx.rfind("<!--", 0, start)
 if cstart != -1 and idx[cstart:start].strip().endswith("-->") and "\n" not in idx[cstart:start].strip()[:-3].split("-->")[0][-200:]:
     start = cstart
 last = [m.end() for m in re.finditer(r'<section class="category-section".*?</section>', idx, re.S)][-1]
+mm = re.compile(r'\s*<div class="book-empty".*?</p>\s*</div>', re.S)
+while True:
+    m2 = mm.match(idx, last)
+    if not m2: break
+    last = m2.end()
+for b in CFG["book_order"]:
+    if not book_cnt.get(b):
+        sections_html.append(f'  <div class="book-empty" data-book="{BOOK_ID[b]}" style="display:none;">\n    <p>📭 {b}目前尚無已上站的專題，新增後會自動出現在這裡。</p>\n  </div>')
 idx = idx[:start] + "<!-- 章節樹：由 tools/build_chapter_index.py 依筆記 frontmatter 產生，請勿手動編輯此區 -->\n" + "\n\n".join(sections_html) + idx[last:]
 
 tl = "\n".join(f'      <a href="#{c}">{i} {html.escape(t)}（{k} 篇）</a>' for c, i, t, k in toc)
@@ -136,6 +144,7 @@ css = """
   .sub-group { margin: 0 0 26px; }
   .sub-title { font-size: 1.02rem; font-weight: 800; color: var(--text-primary); margin: 18px 0 10px; padding-left: 10px; border-left: 4px solid var(--accent); }
   .sub-group-title { font-size: 0.92rem; font-weight: 700; color: var(--text-muted); margin: 14px 0 8px; }
+  .book-empty { text-align: center; padding: 40px 16px; color: var(--text-muted); font-size: 16px; border: 1px dashed var(--border-color); border-radius: 16px; margin: 24px 0; }
   .post-badge.chapter { background: var(--primary-light); color: var(--primary); border-color: var(--primary-border); font-weight: 700; }
 """
 if "/* 章節樹" not in idx:
@@ -145,6 +154,16 @@ js_new = ("      sec.querySelectorAll('.sub-group, .post-list').forEach(function
           "        var any = Array.prototype.some.call(g.querySelectorAll('.post-card'), function(c) { return c.style.display !== 'none'; });\n"
           "        g.style.display = any ? '' : 'none';\n"
           "      });\n" + js_old)
+js_be_old = "    document.getElementById('emptyState').style.display = totalVisible === 0 ? 'block' : 'none';"
+js_be_new = ("    var bookEmpty = null;\n"
+             "    document.querySelectorAll('.book-empty').forEach(function(el) {\n"
+             "      var on = (el.getAttribute('data-book') === activeCategory);\n"
+             "      el.style.display = on ? 'block' : 'none';\n"
+             "      if (on) bookEmpty = el;\n"
+             "    });\n"
+             "    document.getElementById('emptyState').style.display = (totalVisible === 0 && !bookEmpty) ? 'block' : 'none';")
+if "book-empty" not in idx.split("<script>")[-1] and js_be_old in idx:
+    idx = idx.replace(js_be_old, js_be_new, 1)
 if "sub-group, .post-list" not in idx:
     assert js_old in idx
     idx = idx.replace(js_old, js_new, 1)
