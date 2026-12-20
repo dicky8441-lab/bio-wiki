@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>藥物和毒物為什麼要靠平滑內質網解毒？｜Bio-Wiki</title>
+<script>
+  (function() {
+    try {
+      var saved = localStorage.getItem('biowiki-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root {
+    --bg-primary: #181614;
+    --bg-pillbar: #24201c;
+    --bg-card: #211e1a;
+    --bg-quote: #26221e;
+    --bg-tag: #2d2823;
+    --text-primary: #f6f1ea;
+    --text-body: #ddd5ca;
+    --text-secondary: #bfb5a8;
+    --text-muted: #9a8e80;
+    --primary: #5bc0eb;
+    --primary-light: rgba(91, 192, 235, 0.12);
+    --primary-border: rgba(91, 192, 235, 0.32);
+    --accent: #f4c44e;
+    --accent-light: rgba(244, 196, 78, 0.12);
+    --warn: #f87171;
+    --warn-bg: rgba(248, 113, 113, 0.10);
+    --border-color: rgba(246, 241, 234, 0.09);
+    --border-strong: rgba(246, 241, 234, 0.16);
+    --taupe-fab: rgba(104, 91, 78, 0.94);
+    --radius: 16px;
+    --radius-sm: 12px;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  html[data-theme="light"] {
+    --bg-primary: #fbf8f4;
+    --bg-pillbar: #f0ece3;
+    --bg-card: #ffffff;
+    --bg-quote: #f6f2ea;
+    --bg-tag: #eee8dd;
+    --text-primary: #2f2820;
+    --text-body: #4a3f35;
+    --text-secondary: #5e5043;
+    --text-muted: #756656;
+    --primary: #1b9dce;
+    --primary-light: rgba(27, 157, 206, 0.12);
+    --primary-border: rgba(27, 157, 206, 0.35);
+    --accent: #b86b11;
+    --accent-light: rgba(244, 196, 78, 0.22);
+    --warn: #dc2626;
+    --warn-bg: rgba(220, 38, 38, 0.08);
+    --border-color: rgba(74, 63, 53, 0.12);
+    --border-strong: rgba(74, 63, 53, 0.22);
+    --taupe-fab: rgba(105, 90, 74, 0.94);
+    --shadow: 0 4px 18px rgba(47, 40, 32, 0.08);
+    color-scheme: light;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+  }
+
+  body {
+    font-family: "Noto Sans TC", "PingFang TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-body);
+    font-size: 18px;
+    line-height: 1.78;
+    padding: 0 0 96px 0;
+    -webkit-font-smoothing: antialiased;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .ro-header-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 12px 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(180deg, var(--bg-primary) 70%, rgba(24, 22, 20, 0));
+  }
+
+  html[data-theme="light"] .ro-header-wrap {
+    background: linear-gradient(180deg, #fbf8f4 70%, rgba(251, 248, 244, 0));
+  }
+
+  .ro-pillbar {
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+
+  .ro-brand-group {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+
+  .ro-menu-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #5bc0eb;
+    color: #181614;
+    border: none;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  html[data-theme="light"] .ro-menu-circle {
+    background: #67c3eb;
+    color: #1f1a15;
+  }
+
+  .ro-menu-circle span {
+    display: block;
+    width: 16px;
+    height: 2.2px;
+    background: #181614;
+    border-radius: 2px;
+  }
+
+  .ro-brand-link {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    min-width: 0;
+  }
+
+  .ro-brand-zh {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-brand-en {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+
+  .ro-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .ro-theme-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .ro-cta-pill {
+    appearance: none;
+    background: #f4c44e;
+    color: #1c1814;
+    border: none;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  html[data-theme="light"] .ro-cta-pill {
+    background: #f6c84c;
+    color: #2f2820;
+  }
+
+  main.container {
+    max-width: 700px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 22px 0;
+  }
+
+  .hero {
+    text-align: left;
+    margin-bottom: 32px;
+    padding: 4px 0 20px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .meta-line {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .meta-pill, .meta-pill-muted {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--bg-tag);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+  }
+
+  .meta-pill {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: var(--primary-border);
+  }
+
+  h1 {
+    font-size: clamp(26px, 6.2vw, 34px);
+    line-height: 1.38;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.015em;
+    margin: 6px 0 14px;
+    text-align: left;
+  }
+
+  .subtitle {
+    font-size: 17px;
+    line-height: 1.68;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  section {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin-bottom: 42px;
+    scroll-margin-top: 84px;
+  }
+
+  h2 {
+    font-size: clamp(22px, 5.2vw, 27px);
+    line-height: 1.45;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 44px 0 18px;
+    padding: 0 0 10px 0;
+    border-bottom: 1px solid var(--border-color);
+    display: block;
+  }
+
+  h2 .sec-num {
+    color: var(--accent);
+    margin-right: 6px;
+    font-weight: 800;
+  }
+
+  h3 {
+    font-size: 20px;
+    line-height: 1.5;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 28px 0 12px;
+  }
+
+  p {
+    font-size: 18px;
+    line-height: 1.78;
+    color: var(--text-body);
+    margin-bottom: 18px;
+  }
+
+  ul, ol {
+    margin: 0 0 22px 24px;
+    color: var(--text-body);
+  }
+
+  li {
+    font-size: 18px;
+    line-height: 1.75;
+    margin-bottom: 10px;
+  }
+
+  strong {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.9em;
+    background: var(--bg-tag);
+    color: var(--accent);
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+
+  main a:not(.ro-cta-pill):not(.ro-brand-link) {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  .tldr-card, .source-card, .callout, .callout-warn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin: 20px 0;
+  }
+
+  .tldr-card {
+    border-left: 4px solid var(--accent);
+  }
+
+  .callout {
+    border-left: 4px solid var(--primary);
+  }
+
+  .callout-warn {
+    border-left: 4px solid var(--warn);
+    background: var(--warn-bg);
+  }
+
+  .tldr-label, .callout-title, .source-book {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .callout-warn .callout-title {
+    color: var(--warn);
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .timeline-step {
+    padding-left: 4px;
+    border-bottom: 1px dashed var(--border-color);
+    padding-bottom: 12px;
+  }
+
+  .timeline-step:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .timeline-step-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .timeline-step-title span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #181614;
+    font-size: 14px;
+    font-weight: 800;
+    margin-right: 8px;
+  }
+
+  .figure-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 24px 0;
+  }
+
+  .figure-img-wrap {
+    padding: 14px;
+    background: #f8fafc;
+    cursor: zoom-in;
+  }
+
+  .fig-lang-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--bg-pillbar);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .fig-lang-tabs {
+    display: inline-flex;
+    gap: 6px;
+  }
+
+  .fig-lang-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+
+  .fig-lang-btn.active {
+    background: var(--primary);
+    color: #181614;
+    border-color: var(--primary);
+  }
+
+  html[data-theme="light"] .fig-lang-btn.active {
+    color: #ffffff;
+  }
+
+  .fig-lang-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .figure-img-wrap img.fig-hidden {
+    display: none;
+  }
+
+  main img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    background: #ffffff;
+    padding: 8px;
+    margin: 0 auto;
+    cursor: zoom-in;
+  }
+
+  .zoom-hint {
+    display: block;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    padding: 6px 4px 0;
+  }
+
+  .figure-body {
+    padding: 14px 16px 16px;
+  }
+
+  .figure-title {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .figure-caption {
+    font-size: 15.5px;
+    line-height: 1.68;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+
+  .figure-caption-en {
+    font-size: 13.5px;
+    line-height: 1.58;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 10px;
+  }
+
+  .figure-guide {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--bg-quote);
+    border-left: 3px solid var(--accent);
+    font-size: 15px;
+    line-height: 1.68;
+    color: var(--text-body);
+  }
+
+  .figure-guide strong {
+    color: var(--accent);
+  }
+
+  .source-header {
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .source-loc {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  .quote-block {
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed var(--border-color);
+  }
+
+  .quote-block:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .quote-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .quote-en {
+    background: var(--bg-quote);
+    border-left: 3px solid var(--primary);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 15px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin: 10px 0 12px;
+    word-break: break-word;
+  }
+
+  body.hide-en .quote-en {
+    display: none;
+  }
+
+  .quote-tw {
+    font-size: 17.5px;
+    line-height: 1.78;
+    color: var(--text-body);
+  }
+
+  .quote-tw strong {
+    color: var(--accent);
+    background: rgba(244, 196, 78, 0.10);
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+
+  html[data-theme="light"] .quote-tw strong {
+    color: #8c4d06;
+    background: rgba(246, 200, 76, 0.28);
+  }
+
+  .toggle-en-btn {
+    appearance: none;
+    background: var(--bg-tag);
+    color: var(--accent);
+    border: 1px solid rgba(244, 196, 78, 0.35);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0 26px;
+    font-size: 16px;
+  }
+
+  th, td {
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+    vertical-align: top;
+    color: var(--text-body);
+  }
+
+  th {
+    background: var(--bg-pillbar);
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  @media (max-width: 680px) {
+    table.ro-resp-table,
+    table.ro-resp-table thead,
+    table.ro-resp-table tbody,
+    table.ro-resp-table th,
+    table.ro-resp-table td,
+    table.ro-resp-table tr {
+      display: block;
+      width: 100%;
+    }
+
+    table.ro-resp-table thead {
+      display: none;
+    }
+
+    table.ro-resp-table tr {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    table.ro-resp-table td {
+      border: none;
+      border-bottom: 1px dashed var(--border-color);
+      padding: 8px 0;
+      text-align: left !important;
+    }
+
+    table.ro-resp-table td:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    table.ro-resp-table td:first-child {
+      padding-top: 0;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    table.ro-resp-table td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+  }
+
+  .ro-bottom-toc {
+    position: fixed;
+    left: 16px;
+    bottom: 20px;
+    z-index: 95;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 9px 15px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    max-width: calc(100vw - 88px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-up-btn {
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    z-index: 95;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    text-decoration: none !important;
+  }
+
+  .ro-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 200;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .ro-drawer-backdrop.open {
+    display: flex;
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-backdrop {
+      align-items: center;
+      padding: 24px;
+    }
+  }
+
+  .ro-drawer-panel {
+    width: 100%;
+    max-width: 500px;
+    max-height: 78vh;
+    overflow-y: auto;
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-strong);
+    border-radius: 20px 20px 0 0;
+    padding: 18px 18px 28px;
+    box-shadow: var(--shadow);
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-panel {
+      border-radius: 18px;
+    }
+  }
+
+  .ro-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .ro-drawer-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .ro-drawer-close {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+
+  .ro-drawer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ro-drawer-list a {
+    display: block;
+    text-decoration: none !important;
+    color: var(--text-body) !important;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .ro-drawer-list a.active {
+    color: #181614 !important;
+    background: var(--accent);
+    border-color: var(--accent);
+    font-weight: 800;
+  }
+
+  .ro-lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 300;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    cursor: zoom-out;
+  }
+
+  .ro-lightbox.open {
+    display: flex;
+  }
+
+  .ro-lightbox img {
+    max-width: 100%;
+    max-height: 92vh;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 8px;
+  }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+</style>
+<link rel="stylesheet" href="site-common.css?v=fea672ed">
+</head>
+<body>
+
+<div class="ro-header-wrap">
+  <div class="ro-pillbar">
+    <div class="ro-brand-group">
+      <button class="ro-menu-circle" type="button" aria-label="開啟專題選單" onclick="roOpenDrawer('roSiteDrawer')">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="ro-brand-link" href="index.html">
+        <span class="ro-brand-zh">400X 的日常切片</span>
+        <span class="ro-brand-en">BIO-WIKI EVIDENCE</span>
+      </a>
+    </div>
+    <div class="ro-top-actions">
+      <button class="ro-theme-btn" id="roThemeBtn" type="button" onclick="roToggleTheme()">☀️ 亮色</button>
+      <button class="ro-cta-pill" type="button" onclick="roOpenDrawer('roSiteDrawer')">專題目錄</button>
+    </div>
+  </div>
+</div>
+
+<!-- Site-Wide Topics Drawer (dynamically populated by site-nav.js) -->
+<div class="ro-drawer-backdrop" id="roSiteDrawer" onclick="if(event.target===this)roCloseDrawer('roSiteDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📚 Bio-Wiki 全站專題</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roSiteDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list">
+      <a href="index.html">🏠 首頁：課本章節總覽</a>
+      <a href="plant-gene-transfer-methods.html" class="active">基改植物如何將目標基因送入植物細胞？</a>
+    </div>
+  </div>
+</div>
+
+<!-- In-Page TOC Drawer -->
+<div class="ro-drawer-backdrop" id="roTocDrawer" onclick="if(event.target===this)roCloseDrawer('roTocDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📑 本篇段落導覽</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roTocDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list" id="roTocList" onclick="roCloseDrawer('roTocDrawer')"></div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="ro-lightbox" id="roLightbox" onclick="this.classList.remove('open')">
+  <img id="roLightboxImg" alt="">
+</div>
+
+<main class="container" id="top">
+
+  <header class="hero">
+    <div class="meta-line">
+      <span class="meta-pill">細胞與代謝</span>
+      <span class="meta-pill-muted">龍騰 選修I 1-2.3</span>
+      <span class="meta-pill-muted">5 部來源 · 4 張原圖</span>
+    </div>
+    <!-- hero-title:start（build_chapter_index.py 依筆記 frontmatter 產生，請勿手改） -->
+    <p class="hero-eyebrow">平滑內質網與藥物毒物代謝</p>
+    <h1>藥物和毒物為什麼要靠平滑內質網解毒？</h1>
+    <p class="subtitle"><strong>多數藥物是脂溶性，而平滑內質網膜上有大量 P450 酵素。</strong>酵素把疏水分子羥化成較易溶於水的衍生物以利排出；長期用藥還會使平滑內質網增生。</p>
+    <!-- hero-title:end -->
+  </header>
+
+  <section id="sec-tldr">
+    <div class="tldr-card">
+      <div class="tldr-label">⚡ 一句話核心結論</div>
+      <p><strong>多數藥物與毒物具脂溶性（非極性），平滑內質網提供了廣大的磷脂雙層膜吸收並溶解這些分子，並嵌入細胞色素 P450 等解毒酵素將其羥基化改造成高水溶性衍生物以利排出；同時其無核糖體附著，能專化提供龐大膜面積進行脂質與外來物代謝。</strong></p>
+    </div>
+  </section>
+
+  <section id="sec-1">
+    <h2><span class="sec-num">01</span> 專有名詞白話解析</h2>
+<ul>
+<li><strong>平滑內質網（Smooth Endoplasmic Reticulum, SER）</strong>：</li>
+<li><strong>課本定義</strong>：真核細胞內由分支膜小管構成的內膜系統，表面無核糖體附著，為脂質合成、鈣離子儲存及外來化合物（藥物、毒物）代謝解毒的主要場所。</li>
+<li>
+<p><strong>白話解釋</strong>：細胞內的「脂質與化學工廠」。因為表面沒有粗糙的核糖體顆粒，所以平滑乾淨，專門處理油溶性（脂溶性）物質的合成與加工分解。</p>
+</li>
+<li>
+<p><strong>細胞色素 P450 酵素群（Cytochrome P450 Enzymes, CYP450）</strong>：</p>
+</li>
+<li><strong>課本定義</strong>：主要嵌於平滑內質網膜上的含血基質（heme）單氧酶超家族，能催化脂溶性外來物與內生性脂質進行氧化、羥基化反應。</li>
+<li>
+<p><strong>白話解釋</strong>：平滑內質網膜上的「化學解毒巨頭」。專門給難溶於水的化學分子接上親水基團（如 -OH），讓它們變濕、變易溶於水。</p>
+</li>
+<li>
+<p><strong>解毒與外來物代謝（Detoxification / Xenobiotic Metabolism）</strong>：</p>
+</li>
+<li><strong>課本定義</strong>：細胞透過化學酵素反應，將外來有毒或活性藥物分子修飾改造成活性較低、水溶性較高以利隨尿液或膽汁排出的過程。</li>
+<li><strong>白話解釋</strong>：身體將「油性毒物/藥物」改造成「水溶性廢棄物」並運出體外的清潔過程。</li>
+</ul>
+  </section>
+
+  <section id="sec-2">
+    <h2><span class="sec-num">02</span> 平滑內質網 vs 粗糙內質網在解毒與代謝上的比較</h2>
+<table class="resp-table">
+<thead>
+<tr>
+<th style="text-align: left;">比較項目</th>
+<th style="text-align: left;">平滑內質網 (SER)</th>
+<th style="text-align: left;">粗糙內質網 (RER)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="比較項目" style="text-align: left;"><strong>表面構造</strong></td>
+<td data-label="平滑內質網 (SER)" style="text-align: left;">無核糖體附著，呈光滑分支管網狀</td>
+<td data-label="粗糙內質網 (RER)" style="text-align: left;">附著密集的核糖體，呈層狀扁囊狀</td>
+</tr>
+<tr>
+<td data-label="比較項目" style="text-align: left;"><strong>主要底物性質</strong></td>
+<td data-label="平滑內質網 (SER)" style="text-align: left;">脂溶性（非極性）分子、脂質、類固醇</td>
+<td data-label="粗糙內質網 (RER)" style="text-align: left;">胺基酸、親水性胜肽與多胜肽鏈</td>
+</tr>
+<tr>
+<td data-label="比較項目" style="text-align: left;"><strong>解毒與代謝功能</strong></td>
+<td data-label="平滑內質網 (SER)" style="text-align: left;">主導藥物、毒物、酒精與外來物（xenobiotics）解毒</td>
+<td data-label="粗糙內質網 (RER)" style="text-align: left;">不參與毒物代謝，專注於蛋白質合成、折疊與運輸</td>
+</tr>
+<tr>
+<td data-label="比較項目" style="text-align: left;"><strong>酵素配置</strong></td>
+<td data-label="平滑內質網 (SER)" style="text-align: left;">嵌入大量脂溶性解毒酵素（如 CYP450、UDP-葡萄糖醛酸轉移酶）</td>
+<td data-label="粗糙內質網 (RER)" style="text-align: left;">嵌入聚糖轉移酶、蛋白質折疊輔助蛋白（Chaperones）</td>
+</tr>
+<tr>
+<td data-label="比較項目" style="text-align: left;"><strong>長期的適應性</strong></td>
+<td data-label="平滑內質網 (SER)" style="text-align: left;">接觸大量藥物/酒精時會顯著<strong>結構增生</strong>與酵素誘導</td>
+<td data-label="粗糙內質網 (RER)" style="text-align: left;">隨蛋白質分泌需求改變大小，不隨藥物刺激增生</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-warn"><p>⚠️ <strong>常見誤解</strong>：學生常以為「解毒就是把毒物徹底破壞分解成碎片」，實際上多數解毒反應是「加側鏈修飾（如羥基化或共軛結合），增加水溶性以利排出」。</p></div>
+  </section>
+
+  <section id="sec-3">
+    <h2><span class="sec-num">03</span> 平滑內質網進行藥物與毒物代謝的四大生化與細胞結構原因</h2>
+<h3>1. 疏水性膜環境（脂溶性分子的反應場）</h3>
+<p>多數藥物、酒精與外來毒物（xenobiotics）皆為非極性（脂溶性）化合物。這些分子會自動嵌入內質網的磷脂雙層膜中。平滑內質網提供巨大的脂質膜基質，使疏水性毒物能高效積聚在膜上，與嵌入膜中的解毒酵素直接碰撞反應。</p>
+<h3>2. 嵌有專一與非專一解毒酵素系統</h3>
+<p>平滑內質網膜上嵌入了龐大的解毒酵素網（以細胞色素 P450 系統為核心）：</p>
+<ul>
+<li><strong>Phase I 反應（第一相反應）</strong>：透過氧化、還原或水解作用，在脂溶性分子上加入極性基團（如 $-\text{OH}$、$-\text{NH₂}$、$-\text{COOH}$）。</li>
+<li><strong>Phase II 反應（第二相反應）</strong>：將極性分子與親水性小分子（如葡萄糖醛酸、穀胱甘肽）結合，大幅提升水溶性，防止其重新穿越細胞膜被吸收，使其能順利隨尿液或膽汁排出。</li>
+</ul>
+<h3>3. 專化膜面積與無核糖體干擾</h3>
+<p>粗糙內質網的膜表面被密集的核糖體佔據，主要進行蛋白質的轉譯與輸入；平滑內質網沒有核糖體阻礙，可以將所有膜表面積用於嵌入解毒酵素與脂質合成酵素，並形成極高表面積對體積比的分支小管網絡。</p>
+<h3>4. 酵素誘導與適應性增生（藥物耐受性機制）</h3>
+<p>當細胞（特別是肝細胞）頻繁接觸酒精、巴比妥類或特定藥物時，會誘發基因表現，使平滑內質網大幅增生，並合成更多解毒酵素。這使得相同劑量的藥物被代謝消除的速度變快，形成生理上的<strong>藥物耐受性（tolerance）</strong>。</p>
+  </section>
+
+  <section id="sec-figures">
+    <h2><span class="sec-num">04</span> 經典教科書原圖解析</h2>
+    <p>以下原書圖取自本頁引用段落所在章節，點擊圖片可全螢幕放大。</p>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Hole15e_Ch03_Fig3-4.png" alt="Hole A&amp;P Ch03 原書圖 1">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 1｜Hole A&amp;P Ch03</div>
+        <div class="figure-caption">內質網是蛋白質與脂質合成的場所，並作為運輸系統。(a) 粗面內質網（ER）的穿透式電子顯微照片（28,500 倍）。(b) 粗面內質網布滿核糖體，而 (c) 平滑內質網則沒有核糖體。所有細胞內的膜都是磷脂雙層。</div>
+        <div class="figure-caption-en">The endoplasmic reticulum is the site of protein and lipid synthesis, and serves as a transport system. (a) A transmission electron micrograph of rough endoplasmic reticulum (ER) (28,500x). (b) Rough ER is dotted with ribosomes, whereas (c) smooth ER does not have ribosomes. All intracellular membranes are phospholipid bilayers.</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Tortora13e_Ch04_Fig4-25.png" alt="Tortora Microbiology Ch04 原書圖 2">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 2｜Tortora Microbiology Ch04</div>
+        <div class="figure-caption">圖 4.25　內質網。（a）粗糙與平滑內質網及核糖體的顯微影像。（b）內質網細部構造示意圖。問：平滑內質網與粗糙內質網有哪些相似的功能？</div>
+        <div class="figure-caption-en">Figure 4.25 Endoplasmic reticulum. (a) A micrograph of the rough and smooth endoplasmic reticulum and ribosomes. (b) A drawing of details of the endoplasmic reticulum. Q What functions of the smooth ER and rough ER are similar?</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Tortora13e_Ch04_Fig4-24.png" alt="Tortora Microbiology Ch04 原書圖 3">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 3｜Tortora Microbiology Ch04</div>
+        <div class="figure-caption">圖 4.24　真核細胞核。（a）細胞核的顯微影像。（b）細胞核細部構造示意圖。問：什麼使細胞核懸浮在細胞內？</div>
+        <div class="figure-caption-en">Figure 4.24 The eukaryotic nucleus. (a) A micrograph of a nucleus. (b) Drawing of details of a nucleus. Q What keeps the nucleus suspended in the cell?</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Hole15e_Ch03_Fig3-5.png" alt="Hole A&amp;P Ch03 原書圖 4">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 4｜Hole A&amp;P Ch03</div>
+        <div class="figure-caption">高基氏體處理分泌物。(a) 一個高基氏體的穿透式電子顯微照片（48,500 倍）。(b) 高基氏體由一疊膜質囊組成，持續從內質網接收囊泡，並產生包覆分泌物的囊泡。所有細胞內的膜都是磷脂雙層。</div>
+        <div class="figure-caption-en">The Golgi apparatus processes secretions. (a) A transmission electron micrograph of a Golgi apparatus (48,500x). (b) The Golgi apparatus consists of membranous sacs that continually receive vesicles from the endoplasmic reticulum and produce vesicles that enclose secretions. All intracellular membranes are phospholipid bilayers.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-sources">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+      <h2 style="margin:0;"><span class="sec-num">05</span> 經典教科書原始文獻考證（中英對照）</h2>
+      <button id="toggleEnBtn" class="ro-theme-btn" type="button" onclick="toggleEnglish()">精簡：隱藏英文原文</button>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Fox A&amp;P Ch03</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Proliferation of the smooth endoplasmic reticulum of liver cells can occur in response to the abuse of alcohol and drugs. The smooth endoplasmic reticulum has numerous functions, including the enzymatic modification of toxic compounds into less toxic, more water-soluble derivatives that can be more easily excreted. Partly because of these enzymes, a person may gain tolerance to a drug, requiring a higher dose of the abused substance to produce the same effect. For example, a greater amount of the enzyme alcohol dehydrogenase will result in a faster elimination of alcohol. Tolerance to alcohol and barbiturates can overlap because of overlapping specificities of the detoxifying enzymes.</div>
+        <div class="quote-tw">濫用酒精與藥物可能使肝細胞的平滑內質網增生。平滑內質網具有許多功能，包括以酵素把有毒化合物改造成毒性較低、水溶性較高且較易排出的衍生物。部分因這些酵素的作用，人體可能對藥物產生耐受性，需要更高劑量的濫用物質才能產生相同作用。例如，酒精去氫酶增加會使酒精消除更快。由於解毒酵素的專一性有重疊，對酒精與巴比妥類藥物的耐受性也可能重疊。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Hole A&amp;P Ch03</span></div>
+      <div class="quote-block">
+        <div class="quote-en">As the ER nears the cell membrane, it becomes more cylindrical and ribosomes become sparse and then are no longer associated with the ER. This section of the ER is called smooth ER (fig. 3.4c). Along the smooth ER are enzymes that are important in lipid synthesis, absorption of fats from the digestive tract, and the metabolism of drugs. Cells that break down drugs and alcohol, such as liver cells, have extensive networks of smooth ER.</div>
+        <div class="quote-tw">當內質網接近細胞膜時，它會變得較為圓柱狀，核糖體變得稀疏、然後不再附著於內質網上。這一段內質網稱為平滑內質網（smooth ER，圖 3.4c）。平滑內質網上分布著對脂質合成、消化道脂肪吸收與藥物代謝很重要的酵素。會分解藥物與酒精的細胞，例如肝細胞，擁有廣大的平滑內質網網絡。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Tortora Microbiology Ch04</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Smooth ER extends from the rough ER to form a network of membrane tubules (see Figure 4.25). Unlike rough ER, smooth ER does not have ribosomes on the outer surface of its membrane. However, smooth ER contains unique enzymes that make it functionally more diverse than rough ER. Although it does not synthesize proteins, smooth ER does synthesize phospholipids, as does rough ER. Smooth ER also synthesizes fats and steroids, such as estrogens and testosterone. In liver cells, enzymes of the smooth ER help release glucose into the bloodstream and inactivate or detoxify drugs and other potentially harmful substances (for example, alcohol). In muscle cells, calcium ions released from the sarcoplasmic reticulum, a form of smooth ER, trigger the contraction process.</div>
+        <div class="quote-tw">平滑內質網自粗糙內質網延伸，形成膜小管網路（見圖 4.25）。與粗糙內質網不同，平滑內質網的膜外表面沒有核糖體。不過，平滑內質網含有獨特的酵素，使其功能比粗糙內質網更多樣。平滑內質網雖不合成蛋白質，卻能像粗糙內質網一樣合成磷脂。平滑內質網也會合成脂肪及雌激素、睪固酮等類固醇。在肝細胞中，平滑內質網的酵素會協助將葡萄糖釋放到血流，並使藥物與其他可能有害的物質（例如酒精）失活或解毒。在肌肉細胞中，肌質網是平滑內質網的一種形式，其釋放的鈣離子會觸發肌肉收縮。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Becker 10e Ch12</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Drug detoxification often involves enzyme-catalyzed hydroxylation because the addition of hydroxyl groups to hydrophobic drugs makes them more soluble and easier to excrete from the body. Hydroxylation of organic acceptor molecules is typically catalyzed by a member of the cytochrome P-450 family of proteins. These proteins are especially prevalent in the smooth ER of hepatocytes (liver cells), in which many drugs are detoxified.</div>
+        <div class="quote-tw">藥物解毒常涉及酵素催化的羥化作用，因為加入羥基可讓疏水性藥物更容易溶解並排出體外。有機受體分子的羥化通常由細胞色素 P-450 蛋白質家族的成員催化；這些蛋白質在肝細胞的平滑內質網中特別豐富，許多藥物即在此處解毒。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Karp 9e Ch08</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Detoxification in the liver of a wide variety of organic compounds, including barbiturates and ethanol, chronic use of which can lead to proliferation of the SER in liver cells. Detoxification is carried out by a collection of oxygen-transferring enzymes (oxygenases), including the cytochrome P450 family. These enzymes are noteworthy for their lack of substrate specificity; they are able to oxidize thousands of different hydrophobic compounds and convert them into more hydrophilic, more readily excreted derivatives. The results are not always positive. For example, the relatively harmless compound benzo[a]pyrene formed when meat is charred on a grill is converted into a potent carcinogen by the “detoxifying” enzymes of the SER. Cytochrome P450s metabolize many prescribed medications, and genetic variation in these enzymes among humans may explain differences from one person to the next in the effectiveness and side effects of many drugs.</div>
+        <div class="quote-tw">肝臟的平滑內質網能協助多種有機化合物解毒，包括巴比妥類藥物與乙醇。長期使用這些物質，可能使肝細胞的平滑內質網增多。解毒作用由一群能轉移氧的酵素（加氧酶）執行，包括細胞色素 P450 家族。這些酵素的特點是受質專一性低。它們能氧化數千種不同的疏水化合物，將它們轉成較親水、也較容易排出的衍生物。結果有時反而有害。例如，肉在烤架上烤焦時形成的苯并[a]芘原本危害相對較低，卻會被平滑內質網的「解毒」酵素轉成強致癌物。細胞色素 P450 可代謝多種處方藥。人與人之間這些酵素的遺傳變異，也許能解釋許多藥物的療效與副作用為何因人而異。</div>
+      </div>
+    </div>
+    <div class="callout"><div class="callout-title">🧭 證據邊界</div><ul>
+<li>「<strong>外來物代謝 Phase I 與 Phase II 的詳細雙相模式（Phase I oxidation via CYP450 &amp; Phase II conjugation via UGTs）</strong>」——全 vault 未出現詳細分相名稱（grep <code>Phase I</code>／<code>Phase II</code> 皆無）。本卡是將生理學教科書的解毒概念，補充生物化學標準的外來物代謝兩階段劃分。未來若要用於高階教甄或醫學生物學教學，可參照 Lehninger Principles of Biochemistry 或 Goodman &amp; Gilman's Pharmacological Basis of Therapeutics。</li>
+</ul></div>
+  </section>
+
+  <section id="sec-teaching">
+    <h2><span class="sec-num">06</span> 教學提示與出題角度</h2>
+<ul>
+<li><strong>切入點</strong>：從「水溶性 vs 脂溶性」切入——身體排泄系統（腎臟）只能排出水溶性物質，因此解毒的核心在於「利用 SER 上的酵素把脂溶性毒物變水溶性」。</li>
+<li><strong>陷阱題</strong>：</li>
+<li>題目問「肝細胞中何種胞器在長期酗酒後會顯著增生？」→ 答案是<strong>平滑內質網</strong>（非粗糙內質網或溶體）。</li>
+<li>題目問「平滑內質網解毒的化學目標是什麼？」→ 答案是<strong>增加極性/水溶性</strong>（而非單純變小分子）。</li>
+<li><strong>易錯用詞</strong>：注意中國用語「光面内质网」，臺灣審定術語一律使用「<strong>平滑內質網</strong>」。</li>
+</ul>
+  </section>
+
+<!-- chapter-nav:start（build_chapter_index.py 產生，請勿手改） -->
+<nav class="bw-chapter-nav" aria-label="課本章節導覽">
+  <div class="bw-cn-head"><span class="bw-cn-title">📖 課本章節導覽</span><a class="bw-cn-pos" href="index.html#b1-ch1">龍騰 選修I 1-2.3｜1-2.3 細胞質（胞器、內膜系統、細胞骨架）</a></div>
+  <div class="bw-cn-pn"><a class="prev" href="prokaryote-protein-modification.html"><small>← 上一篇 · 選修I 1-2.3</small>細菌沒有內質網，蛋白質在哪裡修飾？</a><a class="next" href="liver-regeneration-g0-stem-cells.html"><small>下一篇 · 選修I 1-3 →</small>肝臟受傷時，先分裂的是幹細胞嗎？</a></div>
+  <div class="bw-cn-rel-title">相關章節的文章</div>
+  <div class="bw-cn-rel"><a href="lac-operon-vs-insulin-exocytosis.html"><small>延伸自 選修I 4-3</small>沒吃飯時，身體也像細菌一樣不做胰島素嗎？</a><a href="endomembrane-secretory-protein-diagrams.html"><small>同節 選修I 1-2.3</small>分泌性蛋白一路被「修飾」了什麼？</a><a href="cytoskeleton-three-fibers.html"><small>同節 選修I 1-2.3</small>微管、中間絲、微絲要怎麼分辨？</a></div>
+</nav>
+<!-- chapter-nav:end -->
+</main>
+
+<button class="ro-bottom-toc" type="button" onclick="roOpenDrawer('roTocDrawer')">📑 本篇段落導覽</button>
+<a class="ro-up-btn" href="#top" aria-label="回到頂部" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑</a>
+
+<script>
+  function roToggleTheme() {
+    var root = document.documentElement;
+    var current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    var next = current === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('biowiki-theme', next); } catch (e) {}
+    roUpdateThemeBtn();
+  }
+  function roUpdateThemeBtn() {
+    var btn = document.getElementById('roThemeBtn');
+    if (!btn) return;
+    var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    btn.innerHTML = isLight ? '🌙 深色' : '☀️ 亮色';
+    btn.setAttribute('aria-label', isLight ? '切換為深色閱讀模式' : '切換為亮色閱讀模式');
+  }
+  roUpdateThemeBtn();
+
+  function roOpenDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.add('open');
+  }
+  function roCloseDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.remove('open');
+  }
+  function openLightbox(src, alt) {
+    var lb = document.getElementById('roLightbox');
+    var img = document.getElementById('roLightboxImg');
+    if (lb && img) {
+      img.src = src;
+      img.alt = alt || '';
+      lb.classList.add('open');
+    }
+  }
+  function toggleEnglish() {
+    document.body.classList.toggle('hide-en');
+    var btn = document.getElementById('toggleEnBtn');
+    if (btn) {
+      btn.textContent = document.body.classList.contains('hide-en')
+        ? '完整：顯示英文原文'
+        : '精簡：隱藏英文原文';
+    }
+  }
+  function switchFigLang(btn, lang) {
+    var card = btn.closest('.figure-card');
+    if (!card) return;
+    card.querySelectorAll('.fig-lang-btn').forEach(function(b) {
+      b.classList.remove('active');
+    });
+    btn.classList.add('active');
+    var zhImg = card.querySelector('.fig-zh');
+    var enImg = card.querySelector('.fig-en');
+    if (zhImg && enImg) {
+      zhImg.classList.toggle('fig-hidden', lang !== 'zh');
+      enImg.classList.toggle('fig-hidden', lang !== 'en');
+    }
+  }
+  (function initReadingOutpostShell() {
+    var tocList = document.getElementById('roTocList');
+    var headings = document.querySelectorAll('h2');
+    if (tocList && headings.length) {
+      headings.forEach(function(h, idx) {
+        if (!h.id) h.id = 'ro-sec-' + (idx + 1);
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent.trim();
+        tocList.appendChild(a);
+      });
+    }
+    document.querySelectorAll('table').forEach(function(table) {
+      var headers = Array.from(table.querySelectorAll('thead th, tr:first-child th')).map(function(th) {
+        return th.innerText.trim().replace(/[\r\n\t ]+/g, ' ');
+      });
+      if (!headers.length) return;
+      table.classList.add('ro-resp-table');
+      table.querySelectorAll('tr').forEach(function(tr) {
+        if (tr.querySelector('th')) return;
+        Array.from(tr.children).forEach(function(td, idx) {
+          if (td.tagName === 'TD' && !td.getAttribute('data-label') && headers[idx]) {
+            td.setAttribute('data-label', headers[idx]);
+          }
+        });
+      });
+    });
+    document.querySelectorAll('main img').forEach(function(img) {
+      img.addEventListener('click', function() {
+        openLightbox(img.src, img.alt);
+      });
+    });
+  })();
+</script>
+<script src="site-nav.js?v=dc7ab526"></script>
+</body>
+</html>

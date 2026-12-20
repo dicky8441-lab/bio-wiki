@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>微管、中間絲、微絲要怎麼分辨？｜Bio-Wiki</title>
+<script>
+  (function() {
+    try {
+      var saved = localStorage.getItem('biowiki-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root {
+    --bg-primary: #181614;
+    --bg-pillbar: #24201c;
+    --bg-card: #211e1a;
+    --bg-quote: #26221e;
+    --bg-tag: #2d2823;
+    --text-primary: #f6f1ea;
+    --text-body: #ddd5ca;
+    --text-secondary: #bfb5a8;
+    --text-muted: #9a8e80;
+    --primary: #5bc0eb;
+    --primary-light: rgba(91, 192, 235, 0.12);
+    --primary-border: rgba(91, 192, 235, 0.32);
+    --accent: #f4c44e;
+    --accent-light: rgba(244, 196, 78, 0.12);
+    --warn: #f87171;
+    --warn-bg: rgba(248, 113, 113, 0.10);
+    --border-color: rgba(246, 241, 234, 0.09);
+    --border-strong: rgba(246, 241, 234, 0.16);
+    --taupe-fab: rgba(104, 91, 78, 0.94);
+    --radius: 16px;
+    --radius-sm: 12px;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  html[data-theme="light"] {
+    --bg-primary: #fbf8f4;
+    --bg-pillbar: #f0ece3;
+    --bg-card: #ffffff;
+    --bg-quote: #f6f2ea;
+    --bg-tag: #eee8dd;
+    --text-primary: #2f2820;
+    --text-body: #4a3f35;
+    --text-secondary: #5e5043;
+    --text-muted: #756656;
+    --primary: #1b9dce;
+    --primary-light: rgba(27, 157, 206, 0.12);
+    --primary-border: rgba(27, 157, 206, 0.35);
+    --accent: #b86b11;
+    --accent-light: rgba(244, 196, 78, 0.22);
+    --warn: #dc2626;
+    --warn-bg: rgba(220, 38, 38, 0.08);
+    --border-color: rgba(74, 63, 53, 0.12);
+    --border-strong: rgba(74, 63, 53, 0.22);
+    --taupe-fab: rgba(105, 90, 74, 0.94);
+    --shadow: 0 4px 18px rgba(47, 40, 32, 0.08);
+    color-scheme: light;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+  }
+
+  body {
+    font-family: "Noto Sans TC", "PingFang TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-body);
+    font-size: 18px;
+    line-height: 1.78;
+    padding: 0 0 96px 0;
+    -webkit-font-smoothing: antialiased;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .ro-header-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 12px 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(180deg, var(--bg-primary) 70%, rgba(24, 22, 20, 0));
+  }
+
+  html[data-theme="light"] .ro-header-wrap {
+    background: linear-gradient(180deg, #fbf8f4 70%, rgba(251, 248, 244, 0));
+  }
+
+  .ro-pillbar {
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+
+  .ro-brand-group {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+
+  .ro-menu-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #5bc0eb;
+    color: #181614;
+    border: none;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  html[data-theme="light"] .ro-menu-circle {
+    background: #67c3eb;
+    color: #1f1a15;
+  }
+
+  .ro-menu-circle span {
+    display: block;
+    width: 16px;
+    height: 2.2px;
+    background: #181614;
+    border-radius: 2px;
+  }
+
+  .ro-brand-link {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    min-width: 0;
+  }
+
+  .ro-brand-zh {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-brand-en {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+
+  .ro-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .ro-theme-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .ro-cta-pill {
+    appearance: none;
+    background: #f4c44e;
+    color: #1c1814;
+    border: none;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  html[data-theme="light"] .ro-cta-pill {
+    background: #f6c84c;
+    color: #2f2820;
+  }
+
+  main.container {
+    max-width: 700px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 22px 0;
+  }
+
+  .hero {
+    text-align: left;
+    margin-bottom: 32px;
+    padding: 4px 0 20px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .meta-line {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .meta-pill, .meta-pill-muted {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--bg-tag);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+  }
+
+  .meta-pill {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: var(--primary-border);
+  }
+
+  h1 {
+    font-size: clamp(26px, 6.2vw, 34px);
+    line-height: 1.38;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.015em;
+    margin: 6px 0 14px;
+    text-align: left;
+  }
+
+  .subtitle {
+    font-size: 17px;
+    line-height: 1.68;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  section {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin-bottom: 42px;
+    scroll-margin-top: 84px;
+  }
+
+  h2 {
+    font-size: clamp(22px, 5.2vw, 27px);
+    line-height: 1.45;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 44px 0 18px;
+    padding: 0 0 10px 0;
+    border-bottom: 1px solid var(--border-color);
+    display: block;
+  }
+
+  h2 .sec-num {
+    color: var(--accent);
+    margin-right: 6px;
+    font-weight: 800;
+  }
+
+  h3 {
+    font-size: 20px;
+    line-height: 1.5;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 28px 0 12px;
+  }
+
+  p {
+    font-size: 18px;
+    line-height: 1.78;
+    color: var(--text-body);
+    margin-bottom: 18px;
+  }
+
+  ul, ol {
+    margin: 0 0 22px 24px;
+    color: var(--text-body);
+  }
+
+  li {
+    font-size: 18px;
+    line-height: 1.75;
+    margin-bottom: 10px;
+  }
+
+  strong {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.9em;
+    background: var(--bg-tag);
+    color: var(--accent);
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+
+  main a:not(.ro-cta-pill):not(.ro-brand-link) {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  .tldr-card, .source-card, .callout, .callout-warn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin: 20px 0;
+  }
+
+  .tldr-card {
+    border-left: 4px solid var(--accent);
+  }
+
+  .callout {
+    border-left: 4px solid var(--primary);
+  }
+
+  .callout-warn {
+    border-left: 4px solid var(--warn);
+    background: var(--warn-bg);
+  }
+
+  .tldr-label, .callout-title, .source-book {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .callout-warn .callout-title {
+    color: var(--warn);
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .timeline-step {
+    padding-left: 4px;
+    border-bottom: 1px dashed var(--border-color);
+    padding-bottom: 12px;
+  }
+
+  .timeline-step:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .timeline-step-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .timeline-step-title span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #181614;
+    font-size: 14px;
+    font-weight: 800;
+    margin-right: 8px;
+  }
+
+  .figure-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 24px 0;
+  }
+
+  .figure-img-wrap {
+    padding: 14px;
+    background: #f8fafc;
+    cursor: zoom-in;
+  }
+
+  .fig-lang-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--bg-pillbar);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .fig-lang-tabs {
+    display: inline-flex;
+    gap: 6px;
+  }
+
+  .fig-lang-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+
+  .fig-lang-btn.active {
+    background: var(--primary);
+    color: #181614;
+    border-color: var(--primary);
+  }
+
+  html[data-theme="light"] .fig-lang-btn.active {
+    color: #ffffff;
+  }
+
+  .fig-lang-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .figure-img-wrap img.fig-hidden {
+    display: none;
+  }
+
+  main img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    background: #ffffff;
+    padding: 8px;
+    margin: 0 auto;
+    cursor: zoom-in;
+  }
+
+  .zoom-hint {
+    display: block;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    padding: 6px 4px 0;
+  }
+
+  .figure-body {
+    padding: 14px 16px 16px;
+  }
+
+  .figure-title {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .figure-caption {
+    font-size: 15.5px;
+    line-height: 1.68;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+
+  .figure-caption-en {
+    font-size: 13.5px;
+    line-height: 1.58;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 10px;
+  }
+
+  .figure-guide {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--bg-quote);
+    border-left: 3px solid var(--accent);
+    font-size: 15px;
+    line-height: 1.68;
+    color: var(--text-body);
+  }
+
+  .figure-guide strong {
+    color: var(--accent);
+  }
+
+  .source-header {
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .source-loc {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  .quote-block {
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed var(--border-color);
+  }
+
+  .quote-block:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .quote-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .quote-en {
+    background: var(--bg-quote);
+    border-left: 3px solid var(--primary);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 15px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin: 10px 0 12px;
+    word-break: break-word;
+  }
+
+  body.hide-en .quote-en {
+    display: none;
+  }
+
+  .quote-tw {
+    font-size: 17.5px;
+    line-height: 1.78;
+    color: var(--text-body);
+  }
+
+  .quote-tw strong {
+    color: var(--accent);
+    background: rgba(244, 196, 78, 0.10);
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+
+  html[data-theme="light"] .quote-tw strong {
+    color: #8c4d06;
+    background: rgba(246, 200, 76, 0.28);
+  }
+
+  .toggle-en-btn {
+    appearance: none;
+    background: var(--bg-tag);
+    color: var(--accent);
+    border: 1px solid rgba(244, 196, 78, 0.35);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0 26px;
+    font-size: 16px;
+  }
+
+  th, td {
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+    vertical-align: top;
+    color: var(--text-body);
+  }
+
+  th {
+    background: var(--bg-pillbar);
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  @media (max-width: 680px) {
+    table.ro-resp-table,
+    table.ro-resp-table thead,
+    table.ro-resp-table tbody,
+    table.ro-resp-table th,
+    table.ro-resp-table td,
+    table.ro-resp-table tr {
+      display: block;
+      width: 100%;
+    }
+
+    table.ro-resp-table thead {
+      display: none;
+    }
+
+    table.ro-resp-table tr {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    table.ro-resp-table td {
+      border: none;
+      border-bottom: 1px dashed var(--border-color);
+      padding: 8px 0;
+      text-align: left !important;
+    }
+
+    table.ro-resp-table td:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    table.ro-resp-table td:first-child {
+      padding-top: 0;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    table.ro-resp-table td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+  }
+
+  .ro-bottom-toc {
+    position: fixed;
+    left: 16px;
+    bottom: 20px;
+    z-index: 95;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 9px 15px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    max-width: calc(100vw - 88px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-up-btn {
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    z-index: 95;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    text-decoration: none !important;
+  }
+
+  .ro-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 200;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .ro-drawer-backdrop.open {
+    display: flex;
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-backdrop {
+      align-items: center;
+      padding: 24px;
+    }
+  }
+
+  .ro-drawer-panel {
+    width: 100%;
+    max-width: 500px;
+    max-height: 78vh;
+    overflow-y: auto;
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-strong);
+    border-radius: 20px 20px 0 0;
+    padding: 18px 18px 28px;
+    box-shadow: var(--shadow);
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-panel {
+      border-radius: 18px;
+    }
+  }
+
+  .ro-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .ro-drawer-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .ro-drawer-close {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+
+  .ro-drawer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ro-drawer-list a {
+    display: block;
+    text-decoration: none !important;
+    color: var(--text-body) !important;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .ro-drawer-list a.active {
+    color: #181614 !important;
+    background: var(--accent);
+    border-color: var(--accent);
+    font-weight: 800;
+  }
+
+  .ro-lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 300;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    cursor: zoom-out;
+  }
+
+  .ro-lightbox.open {
+    display: flex;
+  }
+
+  .ro-lightbox img {
+    max-width: 100%;
+    max-height: 92vh;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 8px;
+  }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+</style>
+<link rel="stylesheet" href="site-common.css?v=fea672ed">
+</head>
+<body>
+
+<div class="ro-header-wrap">
+  <div class="ro-pillbar">
+    <div class="ro-brand-group">
+      <button class="ro-menu-circle" type="button" aria-label="開啟專題選單" onclick="roOpenDrawer('roSiteDrawer')">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="ro-brand-link" href="index.html">
+        <span class="ro-brand-zh">400X 的日常切片</span>
+        <span class="ro-brand-en">BIO-WIKI EVIDENCE</span>
+      </a>
+    </div>
+    <div class="ro-top-actions">
+      <button class="ro-theme-btn" id="roThemeBtn" type="button" onclick="roToggleTheme()">☀️ 亮色</button>
+      <button class="ro-cta-pill" type="button" onclick="roOpenDrawer('roSiteDrawer')">專題目錄</button>
+    </div>
+  </div>
+</div>
+
+<!-- Site-Wide Topics Drawer (dynamically populated by site-nav.js) -->
+<div class="ro-drawer-backdrop" id="roSiteDrawer" onclick="if(event.target===this)roCloseDrawer('roSiteDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📚 Bio-Wiki 全站專題</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roSiteDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list">
+      <a href="index.html">🏠 首頁：課本章節總覽</a>
+      <a href="plant-gene-transfer-methods.html" class="active">基改植物如何將目標基因送入植物細胞？</a>
+    </div>
+  </div>
+</div>
+
+<!-- In-Page TOC Drawer -->
+<div class="ro-drawer-backdrop" id="roTocDrawer" onclick="if(event.target===this)roCloseDrawer('roTocDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📑 本篇段落導覽</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roTocDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list" id="roTocList" onclick="roCloseDrawer('roTocDrawer')"></div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="ro-lightbox" id="roLightbox" onclick="this.classList.remove('open')">
+  <img id="roLightboxImg" alt="">
+</div>
+
+<main class="container" id="top">
+
+  <header class="hero">
+    <div class="meta-line">
+      <span class="meta-pill">細胞與代謝</span>
+      <span class="meta-pill-muted">龍騰 選修I 1-2.3</span>
+      <span class="meta-pill-muted">7 部來源 · 4 張原圖</span>
+    </div>
+    <!-- hero-title:start（build_chapter_index.py 依筆記 frontmatter 產生，請勿手改） -->
+    <p class="hero-eyebrow">細胞與代謝</p>
+    <h1>微管、中間絲、微絲要怎麼分辨？</h1>
+    <p class="subtitle"><strong>看分布位置與力學特性。</strong>微管由中心體呈輻射狀發散、抗壓縮；中間絲包圍細胞核並連結胞橋體、抗張力最強；微絲集中於細胞膜下方皮層，參與形變與運動。</p>
+    <!-- hero-title:end -->
+  </header>
+
+  <section id="sec-tldr">
+    <div class="tldr-card">
+      <div class="tldr-label">⚡ 一句話核心結論</div>
+      <p><strong>看分佈定位：微管由中心體呈輻射狀發散遍佈細胞質；中間絲包圍細胞核並連結胞橋體；微絲集中於細胞膜下方皮層與偽足。看構造懂力學：中空的微管（25 nm）抗壓縮與彎曲；由反向平行四聚體組成、無極性的中間絲（10 nm）抗張力最強；雙股螺旋的微絲（7 nm）參與細胞形狀改變與運動。</strong></p>
+    </div>
+  </section>
+
+  <section id="sec-1">
+    <h2><span class="sec-num">01</span> 顯微圖與示意圖對照</h2>
+<figure class="figure-card"><div class="figure-img-wrap"><img src="images/QA_cytoskeleton-three-fibers_1.png" alt="細胞骨架三大蛋白質纖維之顯微鏡螢光影像與構造示意圖（微管 25 nm、中間絲 10 nm、微絲 7 nm）" loading="lazy"></div><figcaption>細胞骨架三大蛋白質纖維之顯微鏡螢光影像與構造示意圖（微管 25 nm、中間絲 10 nm、微絲 7 nm）</figcaption></figure>
+  </section>
+
+  <section id="sec-2">
+    <h2><span class="sec-num">02</span> 專有名詞白話解析</h2>
+<ul>
+<li><strong>微管 (Microtubules)</strong>：</li>
+<li><strong>課本與細胞生物學定義</strong>：由 α 與 β 微管蛋白（tubulin）異二聚體頭尾相連成 13 條原絲（Protofilaments），圍繞成的中空管狀結構，外徑約 25 nm，具極性（+端暴露 β-微管蛋白，−端錨定於 MTOC）。</li>
+<li><strong>白話與高中解析</strong>：細胞內支撐形狀並作為胞內運輸軌道的構造。具備極性與動態不穩定性（GTP 水解），由中心體向外輻射延伸，提供胞內貨物（如囊泡、胞器）沿馬達蛋白（Kinesin/Dynein）移動的軌道，有絲分裂時形成紡錘絲牽引染色體，亦構成纖毛與鞭毛的主體（9+2 雙聯微管結構）。</li>
+<li><strong>中間絲 (Intermediate filaments)</strong>：</li>
+<li><strong>課本與細胞生物學定義</strong>：由 α-螺旋桿狀單體纏繞成二聚體，再由兩個反向平行二聚體交錯組成無極性的四聚體，進而交織成 8 個四聚體側向聚集而成的繩狀纖維，直徑約 8–12 nm（約 10 nm），組裝後極度耐剪力且不易解聚。</li>
+<li><strong>白話與高中解析</strong>：包圍細胞核並連結胞橋體以抵抗機械應力的纖維網絡。耐拉扯度最高（抗張力），包圍在細胞核四周（核內形成核纖層 Lamin 網），並貫穿細胞質連結細胞間的胞橋體（Desmosomes），專門維繫細胞形狀穩定，防止細胞在承受外界機械應力時破裂撕裂。</li>
+<li><strong>微絲 / 肌動蛋白絲 (Microfilaments / Actin filaments)</strong>：</li>
+<li><strong>課本與細胞生物學定義</strong>：由球狀肌動蛋白（G-actin）單體結合 ATP 聚合擰成雙股螺旋的細桿狀蛋白質纖維，直徑約 7 nm，具極性與動態踏車效應（Treadmilling）。</li>
+<li><strong>白話與高中解析</strong>：細胞膜下方的動態變形前線。具快速聚合與解聚能力，高度集中於細胞皮層（Cortex）與伸出的偽足（Lamellipodia/Filopodia），負責白血球變形運動、吞噬作用、細胞質流動、微絨毛的內部支撐，以及動物細胞分裂溝收縮環（Contractile ring）的形成。</li>
+</ul>
+  </section>
+
+  <section id="sec-3">
+    <h2><span class="sec-num">03</span> 三大細胞骨架高中標準對照表</h2>
+<table class="resp-table">
+<thead>
+<tr>
+<th style="text-align: left;">分辨特徵</th>
+<th style="text-align: left;">微管 (Microtubules)</th>
+<th style="text-align: left;">中間絲 (Intermediate filaments)</th>
+<th style="text-align: left;">微絲 (Microfilaments / 肌動蛋白絲)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="分辨特徵" style="text-align: left;"><strong>直徑大小</strong></td>
+<td data-label="微管 (Microtubules)" style="text-align: left;">最粗（~25 nm）</td>
+<td data-label="中間絲 (Intermediate filaments)" style="text-align: left;">居中（~10 nm）</td>
+<td data-label="微絲 (Microfilaments / 肌動蛋白絲)" style="text-align: left;">最細（~7 nm）</td>
+</tr>
+<tr>
+<td data-label="分辨特徵" style="text-align: left;"><strong>蛋白質次單元</strong></td>
+<td data-label="微管 (Microtubules)" style="text-align: left;">α, β-tubulin 異二聚體 (二聚體 → 13 原絲)</td>
+<td data-label="中間絲 (Intermediate filaments)" style="text-align: left;">角蛋白 (Keratin)、核纖層蛋白 (Lamin) 等</td>
+<td data-label="微絲 (Microfilaments / 肌動蛋白絲)" style="text-align: left;">球狀肌動蛋白 (G-actin → F-actin)</td>
+</tr>
+<tr>
+<td data-label="分辨特徵" style="text-align: left;"><strong>極性與動態</strong></td>
+<td data-label="微管 (Microtubules)" style="text-align: left;"><strong>有極性</strong>（(+)端增長快、GTP 蓋頂動態不穩定）</td>
+<td data-label="中間絲 (Intermediate filaments)" style="text-align: left;"><strong>無極性</strong>（反向平行四聚體交錯、最穩定）</td>
+<td data-label="微絲 (Microfilaments / 肌動蛋白絲)" style="text-align: left;"><strong>有極性</strong>（(+)端聚合快、ATP 踏車效應）</td>
+</tr>
+<tr>
+<td data-label="分辨特徵" style="text-align: left;"><strong>結構外型</strong></td>
+<td data-label="微管 (Microtubules)" style="text-align: left;">中空圓柱管 (Hollow rod)</td>
+<td data-label="中間絲 (Intermediate filaments)" style="text-align: left;">多股繩狀纖維 (Rope-like fiber)</td>
+<td data-label="微絲 (Microfilaments / 肌動蛋白絲)" style="text-align: left;">雙股螺旋細繩 (Twisted double chain)</td>
+</tr>
+<tr>
+<td data-label="分辨特徵" style="text-align: left;"><strong>顯微鏡空間分佈</strong></td>
+<td data-label="微管 (Microtubules)" style="text-align: left;"><strong>由中心體（MTOC）呈輻射狀發散</strong>遍佈細胞質</td>
+<td data-label="中間絲 (Intermediate filaments)" style="text-align: left;"><strong>包圍細胞核四周</strong>並交織於細胞質中</td>
+<td data-label="微絲 (Microfilaments / 肌動蛋白絲)" style="text-align: left;"><strong>集中於細胞膜下方皮層 (Cortex)</strong> 與偽足</td>
+</tr>
+<tr>
+<td data-label="分辨特徵" style="text-align: left;"><strong>物理力學功能</strong></td>
+<td data-label="微管 (Microtubules)" style="text-align: left;"><strong>抗彎曲、抗壓縮</strong>（支撐形狀、運輸軌道）</td>
+<td data-label="中間絲 (Intermediate filaments)" style="text-align: left;"><strong>抗張力、耐拉扯</strong>（錨定胞橋體、抵抗機械應力）</td>
+<td data-label="微絲 (Microfilaments / 肌動蛋白絲)" style="text-align: left;"><strong>動態形變與收縮</strong>（細胞皮層形變、偽足運動）</td>
+</tr>
+<tr>
+<td data-label="分辨特徵" style="text-align: left;"><strong>主要代表功能</strong></td>
+<td data-label="微管 (Microtubules)" style="text-align: left;">胞器/囊泡運輸軌道、紡錘絲、纖毛/鞭毛 (9+2)</td>
+<td data-label="中間絲 (Intermediate filaments)" style="text-align: left;">固定細胞核/胞器、連結胞橋體 (Desmosomes)</td>
+<td data-label="微絲 (Microfilaments / 肌動蛋白絲)" style="text-align: left;">變形蟲運動、吞噬作用、胞質流動、收縮環</td>
+</tr>
+</tbody>
+</table>
+  </section>
+
+  <section id="sec-4">
+    <h2><span class="sec-num">04</span> 高中生物與教甄精準判定心法</h2>
+<ol>
+<li><strong>空間分佈判定（顯微鏡螢光圖）</strong>：
+   - 「由中心體（核周區域）呈輻射狀向外延伸至細胞周邊」 → <strong>微管</strong>
+   - 「包圍細胞核且向外延伸至胞橋體連結處」 → <strong>中間絲</strong>
+   - 「緊貼細胞膜內側皮層及突出之偽足前端」 → <strong>微絲</strong></li>
+<li><strong>構造與力學判定（示意圖與生物力學）</strong>：
+   - 中空圓柱管（25 nm，13 條原絲） → <strong>微管</strong>（最硬、抗彎曲、運輸軌道）
+   - 多股繩狀（10 nm，反向四聚體） → <strong>中間絲</strong>（最穩定、耐拉扯、固定細胞核）
+   - 雙股螺旋繩（7 nm，球狀 G-actin） → <strong>微絲</strong>（最動態、靈活組裝、表面變形）</li>
+</ol>
+  </section>
+
+  <section id="sec-5">
+    <h2><span class="sec-num">05</span> 螢光顯微鏡圖之顏色辨識與細胞核（DNA）驗證</h2>
+<p>在多重螢光免疫染色（Multi-color Immunofluorescence Staining）影像中：</p>
+<ul>
+<li><strong>中央粉紅/紫紅色圓形構造</strong>：為<strong>細胞核（Nucleus）內的 DNA / 染色質</strong>。實驗通常使用專一性結合 DNA 的螢光染劑（如 DAPI 或 Hoechst），在多色螢光疊圖時給予洋紅/粉紅偽色以明確標示細胞核範圍。</li>
+<li><strong>金黃色線條</strong>：利用專一性微管蛋白抗體（Anti-tubulin）標示出<strong>微管 (Microtubules)</strong>。</li>
+<li><strong>天藍色線條</strong>：利用專一性中間絲蛋白抗體（如 Anti-vimentin / Anti-keratin）標示出<strong>中間絲 (Intermediate filaments)</strong>。</li>
+</ul>
+  </section>
+
+  <section id="sec-figures">
+    <h2><span class="sec-num">06</span> 經典教科書原圖解析</h2>
+    <p>以下原書圖取自本頁引用段落所在章節，點擊圖片可全螢幕放大。</p>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Lodish9e_Ch18_Fig18-4.jpg" alt="Lodish 9e Ch18 原書圖 1">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 1｜Lodish 9e Ch18</div>
+        <div class="figure-caption">單聯、雙聯與三聯微管。在橫切面中，典型的微管（一根單聯微管）是由 13 條原絲建構成的簡單管。在雙聯微管中，額外一組 10 條原絲藉由融合到單聯（A）微管的管壁上而形成第二根管（B）。再把另外 10 條原絲接到雙聯微管的 (B) 管上，就形成 (C) 管與一個三聯結構。</div>
+        <div class="figure-caption-en">FIGURE 18-4 Singlet, doublet, and triplet microtubules. In cross section, a typical microtubule, a singlet, is a simple tube built from 13 protofilaments. In a doublet microtubule, an additional set of 10 protofilaments forms a second tubule (B) by fusing to the wall of a singlet (A) microtubule. Attaching another 10 protofilaments to the (B) tubule of a doublet microtubule creates a (C) tubule and a triplet structure.</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/AlbertsECB6_Ch17_Fig17-4.png" alt="Alberts ECB6 Ch17 原書圖 2">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 2｜Alberts ECB6 Ch17</div>
+        <div class="figure-caption">（A）中間絲的電子顯微鏡影像。（B）構成中間絲的單體具有 α 螺旋中央桿狀區域，兩端則有非結構化末端區域（未圖示）。每個單體的 C 端標成綠色，以標示它在組裝完成之絲中的位置。（C）成對單體結合形成二聚體；（D）兩個二聚體再排列成交錯、反向平行的四聚體。（E）四聚體可共同堆疊成含有 8 股四聚體的螺旋陣列；（F）這些陣列再組裝成最後的繩索狀中間絲。中間絲可藉由在任一端添加四聚體陣列而延長。（A，取自 L. Norlén et al., Exp. Cell Res. 313:2217–2227, 2007，經 Elsevier 許可。）</div>
+        <div class="figure-caption-en">Figure 17–4 Intermediate filaments are like ropes made of long, twisted strands of protein. (A) An electron micrograph of intermediate filaments. (B) The monomer from which intermediate filaments are built consists of an α-helical central rod domain with unstructured terminal domains at either end (not shown). The C-terminal end of each monomer is colored green to mark its position within the assembled filament. (C) Pairs of monomers associate to form a dimer, and (D) two dimers then line up to form a staggered, antiparallel tetramer. (E) Tetramers can pack together into a helical array containing eight tetramer strands; (F) these in turn assemble into the final ropelike intermediate filament. These filaments can elongate by the addition of tetramer arrays to either end. (A, from L. Norlén et al., Exp. Cell Res. 313:2217–2227, 2007. With permission from Elsevier.)</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Fox16e_Ch07_Fig7-1.png" alt="Fox 16e Ch07 原書圖 3">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 3｜Fox 16e Ch07</div>
+        <div class="figure-caption">圖 7.2　神經元的各部分。此神經元的軸突由許旺細胞包覆，形成髓鞘。髓鞘是絕緣層，能提高神經衝動的傳導速度〔7.2 節討論〕。</div>
+        <div class="figure-caption-en">FIGURE 7.2 Parts of a neuron. The axon of this neuron is wrapped by Schwann cells, which form a myelin sheath. The myelin sheath is an insulating layer that increases the speed of nerve impulse conduction (discussed in section 7.2).</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Lodish9e_Ch18_Fig18-3.jpg" alt="Lodish 9e Ch18 原書圖 4">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 4｜Lodish 9e Ch18</div>
+        <div class="figure-caption">微管蛋白二聚體的結構及其組織成微管。(a) 微管蛋白二聚體的緞帶圖。結合在 α-微管蛋白單體上的 GTP 是不可交換的，而結合在 β-微管蛋白單體上的 GDP 則可與游離 GTP 交換。(b) 微管蛋白次單元在微管中的組織方式。二聚體端對端排列成原絲，而原絲彼此並排堆疊形成微管的管壁。原絲略為交錯，使得某一原絲中的 α-微管蛋白與相鄰原絲中的 α-微管蛋白接觸，唯獨在接縫處例外，那裡是一個 α-次單元與一個 β-次單元接觸。微管展現結構上的極性，因為次單元優先加在 β-微管蛋白單體暴露的那一端。微管的這一端稱為 (+) 端。</div>
+        <div class="figure-caption-en">FIGURE 18-3 Structure of tubulin dimers and their organization into microtubules. (a) Ribbon diagram of the tubulin dimer. The GTP bound to the α-tubulin monomer is nonexchangeable, whereas the GDP bound to the β-tubulin monomer is exchangeable with free GTP. (b) The organization of tubulin subunits in a microtubule. The dimers are aligned end to end into protofilaments, which pack side by side to form the wall of the microtubule. The protofilaments are slightly staggered so that α-tubulin in one protofilament is in contact with α-tubulin in the neighboring protofilaments, except at the seam, where an α-subunit contacts a β-subunit. The microtubule displays a structural polarity in that subunits are added preferentially at the end where β-tubulin monomers are exposed. This end of the microtubule is known as the (+) end.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-sources">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+      <h2 style="margin:0;"><span class="sec-num">07</span> 經典教科書原始文獻考證（中英對照）</h2>
+      <button id="toggleEnBtn" class="ro-theme-btn" type="button" onclick="toggleEnglish()">精簡：隱藏英文原文</button>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Alberts ECB6 Ch17</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Because the paired dimers associate in opposite directions, both ends of the staggered tetramer are the same—as are the two ends of assembled intermediate filaments; as we will see, this feature distinguishes intermediate filaments from microtubules and actin filaments, whose structural polarity is crucial for their function. Almost all of the interactions between intermediate filament subunits depend on noncovalent bonding; it is the combined strength of the overlapping lateral interactions along the length of these proteins that gives intermediate filaments their great tensile strength (Movie 17.1).</div>
+        <div class="quote-tw">由於成對二聚體以相反方向結合，交錯四聚體兩端相同，組裝完成的中間絲兩端也相同。如下文所述，這項特徵使中間絲有別於微管與肌動蛋白絲；後兩者的結構極性對功能非常重要。中間絲次單元之間幾乎所有交互作用都仰賴非共價鍵；沿蛋白質長度方向彼此重疊的大量側向交互作用，其強度加總後，賦予中間絲極高的抗張強度（影片 17.1）。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Lodish 9e Ch18</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Most microtubules in a cell consist of a simple tube, a singlet microtubule, built from 13 protofilaments. In rare cases, singlet microtubules contain more or fewer protofilaments. For example, certain microtubules in the neurons of nematode worms contain 11 or 15 protofilaments. In addition to this simple singlet structure, doublet or triplet microtubules are found in specialized structures such as cilia and flagella (doublet microtubules) and centrioles and basal bodies (triplet microtubules), structures we will explore later in the chapter. Each doublet or triplet contains one complete 13-protofilament microtubule (called the A tubule) and one or two additional tubules (B and C) consisting of 10 protofilaments each (Figure 18-4).</div>
+        <div class="quote-tw">細胞中大多數微管由一根簡單的管構成，即由 13 條原絲建構而成的單聯微管（singlet microtubule）。在罕見的情況下，單聯微管含有較多或較少的原絲。例如，線蟲神經元中的某些微管含有 11 或 15 條原絲。除了這種簡單的單聯結構之外，雙聯（doublet）或三聯（triplet）微管則見於纖毛與鞭毛（雙聯微管）以及中心粒與基體（三聯微管）這類特化結構中，我們會在本章稍後探討這些結構。每個雙聯或三聯都含有一條完整的 13 原絲微管（稱為 A 管）以及一條或兩條額外的管（B 與 C），每條由 10 條原絲組成（圖 18-4）。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Campbell 13e Ch06</span></div>
+      <div class="quote-block">
+        <div class="quote-tw">三種細胞骨架成分的直徑恰好形成「8~25 nm」的連續範圍，而「中間絲（8–15 nm）」的命名正因其直徑介於微管（25 nm）和微絲（7 nm）之間。三者各有所長：微管最硬（抗彎曲）、微絲最動態（快速聚合解聚）、中間絲最耐拉力（抗張力）。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Vander 16e Ch03</span></div>
+      <div class="quote-block">
+        <div class="quote-en">The three classes of cytoskeletal filaments are based on their diameter and the types of protein they contain. In order of size, starting with the thinnest, they are (1) actin filaments (also called microfilaments), (2) intermediate filaments, and (3) microtubules (Figure 3.15). Actin filaments and microtubules can be assembled and disassembled rapidly, allowing a cell to alter these components of its cytoskeletal framework according to changing requirements. In contrast, intermediate filaments, once assembled, are less readily disassembled.</div>
+        <div class="quote-tw">細胞骨架絲可依其直徑及所含蛋白質的種類分為三類。從最細者開始，依大小依序為：（1）肌動蛋白絲（亦稱微絲）、（2）中間絲，以及（3）微管（圖 [[Ch03_細胞構造_蛋白質與代謝路徑#圖 3.15　與細胞形狀及運動相關的細胞骨架絲|3.15]]）。肌動蛋白絲與微管能快速組裝及拆解，使細胞可因應需求變化，改變細胞骨架框架中的這些組成。相較之下，中間絲一旦組裝後，就較不容易拆解。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Vander 16e Ch03</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Intermediate filaments are composed of twisted strands of several different proteins, including keratin, desmin, and lamin. These filaments also contribute to cell shape and help anchor the nucleus. They provide considerable strength to cells and consequently are most extensively developed in the regions of cells subject to mechanical stress (for example, in association with desmosomes).</div>
+        <div class="quote-tw">中間絲由數種不同蛋白質扭轉成股所構成，包括角蛋白、肌間線蛋白及核纖層蛋白。這些絲也有助於維持細胞形狀，並協助固定細胞核。它們能為細胞提供相當大的強度，因此在承受機械應力的細胞區域最為發達，例如與胞橋體相連之處。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Fox 16e Ch07</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Axonal transport may occur from the cell body to the axon and dendrites. This direction is called anterograde transport, and involves molecular motors of kinesin proteins that move cargo along the microtubules of the cytoskeleton (chapter 3, section 3.2). For example, kinesin motors move synaptic vesicles, mitochondria, and ion channels from the cell body through the axon. Similar anterograde transport occurs in the dendrites, as kinesin moves postsynaptic receptors for neurotransmitters and ion channels along the microtubules in the dendrites.</div>
+        <div class="quote-tw">軸突運輸可由細胞本體朝向軸突與樹突進行。這個方向稱為順向運輸，由致動蛋白（kinesin）分子馬達沿著細胞骨架的微管搬運貨物〔第 3 章 3.2 節〕。例如，致動蛋白馬達會把突觸小泡、粒線體與離子通道由細胞本體沿軸突運送。樹突中也會進行類似的順向運輸；致動蛋白會沿樹突內的微管，搬運神經傳遞物的突觸後受器與離子通道。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Campbell 13e Ch06</span></div>
+      <div class="quote-block">
+        <div class="quote-en">The nucleus contains most of the genes in the eukaryotic cell. (Some genes are located in mitochondria and chloroplasts.) It is usually the most conspicuous organelle (see the purple structure in the fluorescence micrograph), averaging about 5 μm in diameter. The nuclear envelope encloses the nucleus (Figure 6.9), separating its contents from the cytoplasm.</div>
+        <div class="quote-tw">細胞核含有真核細胞中的大多數基因（部分基因位於粒線體和葉綠體中）。細胞核通常是最明顯的胞器（見螢光顯微圖中的紫色結構），平均直徑約 5 μm。核膜（nuclear envelope）包圍著細胞核（圖 6.9），將其內容物與細胞質隔開。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">115 全國聯招教甄第 3 題</span></div>
+      <div class="quote-block">
+        <div class="quote-tw">（單選）下列哪一種是細胞骨架中間絲的主要功能？</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">115 花蓮女中教甄第 9 題</span></div>
+      <div class="quote-block">
+        <div class="quote-tw">（多選）下列關於細胞骨架的敘述哪些正確？</div>
+      </div>
+    </div>
+    <div class="callout"><div class="callout-title">🧭 證據邊界</div><ul>
+<li>「微管動態不穩定性（Dynamic instability）」之 GTP Cap 蓋頂與水解機制：目前本機譯本專節著重於正負端生長速率，GTP-tubulin 蓋頂調節微管災變（Catastrophe）與救援（Rescue）的分子細節在目前譯本中未單獨列頁，屬進階細胞生物學常識。</li>
+</ul></div>
+  </section>
+
+  <section id="sec-teaching">
+    <h2><span class="sec-num">08</span> 教學提示與出題角度</h2>
+<ul>
+<li><strong>教學切入點</strong>：引導學生結合「結構工程學（中空管、繩狀纖維、細絲）」與「細胞生理需求」來理解，避免死記數字與清單。</li>
+<li><strong>高頻考點與陷阱題</strong>：</li>
+<li>白血球進行變形運動與吞噬作用時，主要依賴「微絲」的快速重組與肌球蛋白推動，而非微管。</li>
+<li>神經元軸突運輸中，順向運輸（細胞體 → 軸突末端）由致動蛋白（Kinesin）沿微管移動；逆向運輸由動力蛋白（Dynein）沿微管移動。</li>
+<li>藥物影響：秋水仙素（Colchicine）與紫杉醇（Paclitaxel）作用於微管；細胞鬆弛素（Cytochalasin）與拉春庫林（Latrunculin）作用於微絲。</li>
+</ul>
+  </section>
+
+<!-- chapter-nav:start（build_chapter_index.py 產生，請勿手改） -->
+<nav class="bw-chapter-nav" aria-label="課本章節導覽">
+  <div class="bw-cn-head"><span class="bw-cn-title">📖 課本章節導覽</span><a class="bw-cn-pos" href="index.html#b1-ch1">龍騰 選修I 1-2.3｜1-2.3 細胞質（胞器、內膜系統、細胞骨架）</a></div>
+  <div class="bw-cn-pn"><a class="prev" href="endomembrane-secretory-protein-diagrams.html"><small>← 上一篇 · 選修I 1-2.3</small>分泌性蛋白一路被「修飾」了什麼？</a><a class="next" href="prokaryote-protein-modification.html"><small>下一篇 · 選修I 1-2.3 →</small>細菌沒有內質網，蛋白質在哪裡修飾？</a></div>
+  <div class="bw-cn-rel-title">相關章節的文章</div>
+  <div class="bw-cn-rel"><a href="lac-operon-vs-insulin-exocytosis.html"><small>延伸自 選修I 4-3</small>沒吃飯時，身體也像細菌一樣不做胰島素嗎？</a><a href="smooth-er-detoxification.html"><small>同節 選修I 1-2.3</small>藥物和毒物為什麼要靠平滑內質網解毒？</a></div>
+</nav>
+<!-- chapter-nav:end -->
+</main>
+
+<button class="ro-bottom-toc" type="button" onclick="roOpenDrawer('roTocDrawer')">📑 本篇段落導覽</button>
+<a class="ro-up-btn" href="#top" aria-label="回到頂部" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑</a>
+
+<script>
+  function roToggleTheme() {
+    var root = document.documentElement;
+    var current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    var next = current === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('biowiki-theme', next); } catch (e) {}
+    roUpdateThemeBtn();
+  }
+  function roUpdateThemeBtn() {
+    var btn = document.getElementById('roThemeBtn');
+    if (!btn) return;
+    var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    btn.innerHTML = isLight ? '🌙 深色' : '☀️ 亮色';
+    btn.setAttribute('aria-label', isLight ? '切換為深色閱讀模式' : '切換為亮色閱讀模式');
+  }
+  roUpdateThemeBtn();
+
+  function roOpenDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.add('open');
+  }
+  function roCloseDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.remove('open');
+  }
+  function openLightbox(src, alt) {
+    var lb = document.getElementById('roLightbox');
+    var img = document.getElementById('roLightboxImg');
+    if (lb && img) {
+      img.src = src;
+      img.alt = alt || '';
+      lb.classList.add('open');
+    }
+  }
+  function toggleEnglish() {
+    document.body.classList.toggle('hide-en');
+    var btn = document.getElementById('toggleEnBtn');
+    if (btn) {
+      btn.textContent = document.body.classList.contains('hide-en')
+        ? '完整：顯示英文原文'
+        : '精簡：隱藏英文原文';
+    }
+  }
+  function switchFigLang(btn, lang) {
+    var card = btn.closest('.figure-card');
+    if (!card) return;
+    card.querySelectorAll('.fig-lang-btn').forEach(function(b) {
+      b.classList.remove('active');
+    });
+    btn.classList.add('active');
+    var zhImg = card.querySelector('.fig-zh');
+    var enImg = card.querySelector('.fig-en');
+    if (zhImg && enImg) {
+      zhImg.classList.toggle('fig-hidden', lang !== 'zh');
+      enImg.classList.toggle('fig-hidden', lang !== 'en');
+    }
+  }
+  (function initReadingOutpostShell() {
+    var tocList = document.getElementById('roTocList');
+    var headings = document.querySelectorAll('h2');
+    if (tocList && headings.length) {
+      headings.forEach(function(h, idx) {
+        if (!h.id) h.id = 'ro-sec-' + (idx + 1);
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent.trim();
+        tocList.appendChild(a);
+      });
+    }
+    document.querySelectorAll('table').forEach(function(table) {
+      var headers = Array.from(table.querySelectorAll('thead th, tr:first-child th')).map(function(th) {
+        return th.innerText.trim().replace(/[\r\n\t ]+/g, ' ');
+      });
+      if (!headers.length) return;
+      table.classList.add('ro-resp-table');
+      table.querySelectorAll('tr').forEach(function(tr) {
+        if (tr.querySelector('th')) return;
+        Array.from(tr.children).forEach(function(td, idx) {
+          if (td.tagName === 'TD' && !td.getAttribute('data-label') && headers[idx]) {
+            td.setAttribute('data-label', headers[idx]);
+          }
+        });
+      });
+    });
+    document.querySelectorAll('main img').forEach(function(img) {
+      img.addEventListener('click', function() {
+        openLightbox(img.src, img.alt);
+      });
+    });
+  })();
+</script>
+<script src="site-nav.js?v=dc7ab526"></script>
+</body>
+</html>

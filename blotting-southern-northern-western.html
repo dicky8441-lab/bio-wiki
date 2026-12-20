@@ -1,0 +1,1883 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>南方、北方、西方印漬術各在偵測什麼？｜Bio-Wiki</title>
+<script>
+  (function() {
+    try {
+      var saved = localStorage.getItem('biowiki-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root {
+    --bg-primary: #181614;
+    --bg-pillbar: #24201c;
+    --bg-card: #211e1a;
+    --bg-quote: #26221e;
+    --bg-tag: #2d2823;
+    --text-primary: #f6f1ea;
+    --text-body: #ddd5ca;
+    --text-secondary: #bfb5a8;
+    --text-muted: #9a8e80;
+    --primary: #5bc0eb;
+    --primary-light: rgba(91, 192, 235, 0.12);
+    --primary-border: rgba(91, 192, 235, 0.32);
+    --accent: #f4c44e;
+    --accent-light: rgba(244, 196, 78, 0.12);
+    --warn: #f87171;
+    --warn-bg: rgba(248, 113, 113, 0.10);
+    --border-color: rgba(246, 241, 234, 0.09);
+    --border-strong: rgba(246, 241, 234, 0.16);
+    --taupe-fab: rgba(104, 91, 78, 0.94);
+    --radius: 16px;
+    --radius-sm: 12px;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  html[data-theme="light"] {
+    --bg-primary: #fbf8f4;
+    --bg-pillbar: #f0ece3;
+    --bg-card: #ffffff;
+    --bg-quote: #f6f2ea;
+    --bg-tag: #eee8dd;
+    --text-primary: #2f2820;
+    --text-body: #4a3f35;
+    --text-secondary: #5e5043;
+    --text-muted: #756656;
+    --primary: #1b9dce;
+    --primary-light: rgba(27, 157, 206, 0.12);
+    --primary-border: rgba(27, 157, 206, 0.35);
+    --accent: #b86b11;
+    --accent-light: rgba(244, 196, 78, 0.22);
+    --warn: #dc2626;
+    --warn-bg: rgba(220, 38, 38, 0.08);
+    --border-color: rgba(74, 63, 53, 0.12);
+    --border-strong: rgba(74, 63, 53, 0.22);
+    --taupe-fab: rgba(105, 90, 74, 0.94);
+    --shadow: 0 4px 18px rgba(47, 40, 32, 0.08);
+    color-scheme: light;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+  }
+
+  body {
+    font-family: "Noto Sans TC", "PingFang TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-body);
+    font-size: 18px;
+    line-height: 1.78;
+    padding: 0 0 96px 0;
+    -webkit-font-smoothing: antialiased;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .ro-header-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 12px 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(180deg, var(--bg-primary) 70%, rgba(24, 22, 20, 0));
+  }
+
+  html[data-theme="light"] .ro-header-wrap {
+    background: linear-gradient(180deg, #fbf8f4 70%, rgba(251, 248, 244, 0));
+  }
+
+  .ro-pillbar {
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+
+  .ro-brand-group {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+
+  .ro-menu-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #5bc0eb;
+    color: #181614;
+    border: none;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  html[data-theme="light"] .ro-menu-circle {
+    background: #67c3eb;
+    color: #1f1a15;
+  }
+
+  .ro-menu-circle span {
+    display: block;
+    width: 16px;
+    height: 2.2px;
+    background: #181614;
+    border-radius: 2px;
+  }
+
+  .ro-brand-link {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    min-width: 0;
+  }
+
+  .ro-brand-zh {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-brand-en {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+
+  .ro-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .ro-theme-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .ro-cta-pill {
+    appearance: none;
+    background: #f4c44e;
+    color: #1c1814;
+    border: none;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  html[data-theme="light"] .ro-cta-pill {
+    background: #f6c84c;
+    color: #2f2820;
+  }
+
+  main.container {
+    max-width: 700px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 22px 0;
+  }
+
+  .hero {
+    text-align: left;
+    margin-bottom: 32px;
+    padding: 4px 0 20px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .meta-line {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .meta-pill, .meta-pill-muted {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--bg-tag);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+  }
+
+  .meta-pill {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: var(--primary-border);
+  }
+
+  h1 {
+    font-size: clamp(26px, 6.2vw, 34px);
+    line-height: 1.38;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.015em;
+    margin: 6px 0 14px;
+    text-align: left;
+  }
+
+  .subtitle {
+    font-size: 17px;
+    line-height: 1.68;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  section {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin-bottom: 42px;
+    scroll-margin-top: 84px;
+  }
+
+  h2 {
+    font-size: clamp(22px, 5.2vw, 27px);
+    line-height: 1.45;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 44px 0 18px;
+    padding: 0 0 10px 0;
+    border-bottom: 1px solid var(--border-color);
+    display: block;
+  }
+
+  h2 .sec-num {
+    color: var(--accent);
+    margin-right: 6px;
+    font-weight: 800;
+  }
+
+  h3 {
+    font-size: 20px;
+    line-height: 1.5;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 28px 0 12px;
+  }
+
+  p {
+    font-size: 18px;
+    line-height: 1.78;
+    color: var(--text-body);
+    margin-bottom: 18px;
+  }
+
+  ul, ol {
+    margin: 0 0 22px 24px;
+    color: var(--text-body);
+  }
+
+  li {
+    font-size: 18px;
+    line-height: 1.75;
+    margin-bottom: 10px;
+  }
+
+  strong {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.9em;
+    background: var(--bg-tag);
+    color: var(--accent);
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+
+  main a:not(.ro-cta-pill):not(.ro-brand-link) {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  .tldr-card, .source-card, .callout, .callout-warn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin: 20px 0;
+  }
+
+  .tldr-card {
+    border-left: 4px solid var(--accent);
+  }
+
+  .callout {
+    border-left: 4px solid var(--primary);
+  }
+
+  .callout-warn {
+    border-left: 4px solid var(--warn);
+    background: var(--warn-bg);
+  }
+
+  .tldr-label, .callout-title, .source-book {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .callout-warn .callout-title {
+    color: var(--warn);
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .timeline-step {
+    padding-left: 4px;
+    border-bottom: 1px dashed var(--border-color);
+    padding-bottom: 12px;
+  }
+
+  .timeline-step:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .timeline-step-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .timeline-step-title span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #181614;
+    font-size: 14px;
+    font-weight: 800;
+    margin-right: 8px;
+  }
+
+  .figure-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 24px 0;
+  }
+
+  .figure-img-wrap {
+    padding: 14px;
+    background: #f8fafc;
+    cursor: zoom-in;
+  }
+
+  .fig-lang-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--bg-pillbar);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .fig-lang-tabs {
+    display: inline-flex;
+    gap: 6px;
+  }
+
+  .fig-lang-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+
+  .fig-lang-btn.active {
+    background: var(--primary);
+    color: #181614;
+    border-color: var(--primary);
+  }
+
+  html[data-theme="light"] .fig-lang-btn.active {
+    color: #ffffff;
+  }
+
+  .fig-lang-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .figure-img-wrap img.fig-hidden {
+    display: none;
+  }
+
+  main img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    background: #ffffff;
+    padding: 8px;
+    margin: 0 auto;
+    cursor: zoom-in;
+  }
+
+  .zoom-hint {
+    display: block;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    padding: 6px 4px 0;
+  }
+
+  .figure-body {
+    padding: 14px 16px 16px;
+  }
+
+  .figure-title {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .figure-caption {
+    font-size: 15.5px;
+    line-height: 1.68;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+
+  .figure-caption-en {
+    font-size: 13.5px;
+    line-height: 1.58;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 10px;
+  }
+
+  .figure-guide {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--bg-quote);
+    border-left: 3px solid var(--accent);
+    font-size: 15px;
+    line-height: 1.68;
+    color: var(--text-body);
+  }
+
+  .figure-guide strong {
+    color: var(--accent);
+  }
+
+  .source-header {
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .source-loc {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  .quote-block {
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed var(--border-color);
+  }
+
+  .quote-block:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .quote-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .quote-en {
+    background: var(--bg-quote);
+    border-left: 3px solid var(--primary);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 15px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin: 10px 0 12px;
+    word-break: break-word;
+  }
+
+  body.hide-en .quote-en {
+    display: none;
+  }
+
+  .quote-tw {
+    font-size: 17.5px;
+    line-height: 1.78;
+    color: var(--text-body);
+  }
+
+  .quote-tw strong {
+    color: var(--accent);
+    background: rgba(244, 196, 78, 0.10);
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+
+  html[data-theme="light"] .quote-tw strong {
+    color: #8c4d06;
+    background: rgba(246, 200, 76, 0.28);
+  }
+
+  .toggle-en-btn {
+    appearance: none;
+    background: var(--bg-tag);
+    color: var(--accent);
+    border: 1px solid rgba(244, 196, 78, 0.35);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0 26px;
+    font-size: 16px;
+  }
+
+  th, td {
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+    vertical-align: top;
+    color: var(--text-body);
+  }
+
+  th {
+    background: var(--bg-pillbar);
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  @media (max-width: 680px) {
+    table.ro-resp-table,
+    table.ro-resp-table thead,
+    table.ro-resp-table tbody,
+    table.ro-resp-table th,
+    table.ro-resp-table td,
+    table.ro-resp-table tr {
+      display: block;
+      width: 100%;
+    }
+
+    table.ro-resp-table thead {
+      display: none;
+    }
+
+    table.ro-resp-table tr {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    table.ro-resp-table td {
+      border: none;
+      border-bottom: 1px dashed var(--border-color);
+      padding: 8px 0;
+      text-align: left !important;
+    }
+
+    table.ro-resp-table td:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    table.ro-resp-table td:first-child {
+      padding-top: 0;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    table.ro-resp-table td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+  }
+
+  .ro-bottom-toc {
+    position: fixed;
+    left: 16px;
+    bottom: 20px;
+    z-index: 95;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 9px 15px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    max-width: calc(100vw - 88px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-up-btn {
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    z-index: 95;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    text-decoration: none !important;
+  }
+
+  .ro-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 200;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .ro-drawer-backdrop.open {
+    display: flex;
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-backdrop {
+      align-items: center;
+      padding: 24px;
+    }
+  }
+
+  .ro-drawer-panel {
+    width: 100%;
+    max-width: 500px;
+    max-height: 78vh;
+    overflow-y: auto;
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-strong);
+    border-radius: 20px 20px 0 0;
+    padding: 18px 18px 28px;
+    box-shadow: var(--shadow);
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-panel {
+      border-radius: 18px;
+    }
+  }
+
+  .ro-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .ro-drawer-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .ro-drawer-close {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+
+  .ro-drawer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ro-drawer-list a {
+    display: block;
+    text-decoration: none !important;
+    color: var(--text-body) !important;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .ro-drawer-list a.active {
+    color: #181614 !important;
+    background: var(--accent);
+    border-color: var(--accent);
+    font-weight: 800;
+  }
+
+  .ro-lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 300;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    cursor: zoom-out;
+  }
+
+  .ro-lightbox.open {
+    display: flex;
+  }
+
+  .ro-lightbox img {
+    max-width: 100%;
+    max-height: 92vh;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 8px;
+  }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+</style>
+<link rel="stylesheet" href="site-common.css?v=fea672ed">
+</head>
+<body>
+
+<div class="ro-header-wrap">
+  <div class="ro-pillbar">
+    <div class="ro-brand-group">
+      <button class="ro-menu-circle" type="button" aria-label="開啟專題選單" onclick="roOpenDrawer('roSiteDrawer')">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="ro-brand-link" href="index.html">
+        <span class="ro-brand-zh">400X 的日常切片</span>
+        <span class="ro-brand-en">BIO-WIKI EVIDENCE</span>
+      </a>
+    </div>
+    <div class="ro-top-actions">
+      <button class="ro-theme-btn" id="roThemeBtn" type="button" onclick="roToggleTheme()">☀️ 亮色</button>
+      <button class="ro-cta-pill" type="button" onclick="roOpenDrawer('roSiteDrawer')">專題目錄</button>
+    </div>
+  </div>
+</div>
+
+<!-- Site-Wide Topics Drawer (dynamically populated by site-nav.js) -->
+<div class="ro-drawer-backdrop" id="roSiteDrawer" onclick="if(event.target===this)roCloseDrawer('roSiteDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📚 Bio-Wiki 全站專題</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roSiteDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list">
+      <a href="index.html">🏠 首頁：課本章節總覽</a>
+      <a href="plant-gene-transfer-methods.html" class="active">基改植物如何將目標基因送入植物細胞？</a>
+    </div>
+  </div>
+</div>
+
+<!-- In-Page TOC Drawer -->
+<div class="ro-drawer-backdrop" id="roTocDrawer" onclick="if(event.target===this)roCloseDrawer('roTocDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📑 本篇段落導覽</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roTocDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list" id="roTocList" onclick="roCloseDrawer('roTocDrawer')"></div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="ro-lightbox" id="roLightbox" onclick="this.classList.remove('open')">
+  <img id="roLightboxImg" alt="">
+</div>
+
+<main class="container" id="top">
+
+  <header class="hero">
+    <div class="meta-line">
+      <span class="meta-pill">遺傳與分子生物學</span>
+      <span class="meta-pill-muted">龍騰 選修I 4-5</span>
+      <span class="meta-pill-muted">2 部來源 · 4 張原圖</span>
+    </div>
+    <!-- hero-title:start（build_chapter_index.py 依筆記 frontmatter 產生，請勿手改） -->
+    <p class="hero-eyebrow">Southern</p>
+    <h1>南方、北方、西方印漬術各在偵測什麼？</h1>
+    <p class="subtitle"><strong>依序偵測 DNA、RNA、蛋白質。</strong>臺灣學術名詞為南方［氏］、北方、西方印漬術；西方印漬術以抗體辨識目標蛋白，又稱免疫印漬術。</p>
+    <!-- hero-title:end -->
+  </header>
+
+  <section id="sec-tldr">
+    <div class="tldr-card">
+      <div class="tldr-label">⚡ 一句話核心結論</div>
+      <p><strong>依國家教育研究院「樂詞網」的臺灣學術名詞，Southern blotting 是「南方［氏］印漬術」，Northern blotting 是「北方印漬術」，Western blotting 是「西方印漬術」，亦稱「免疫印漬術」；三者最重要的辨別點依序是偵測 DNA、RNA、蛋白質。</strong></p>
+    </div>
+  </section>
+
+  <section id="sec-1">
+    <h2><span class="sec-num">01</span> 官方譯名對照</h2>
+<table class="resp-table">
+<thead>
+<tr>
+<th style="text-align: left;">英文</th>
+<th style="text-align: left;">國家教育研究院譯名</th>
+<th style="text-align: left;">正文建議寫法</th>
+<th style="text-align: left;">主要偵測對象</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="英文" style="text-align: left;">Southern blot</td>
+<td data-label="國家教育研究院譯名" style="text-align: left;">南方［氏］印漬</td>
+<td data-label="正文建議寫法" style="text-align: left;">南方印漬</td>
+<td data-label="主要偵測對象" style="text-align: left;">DNA</td>
+</tr>
+<tr>
+<td data-label="英文" style="text-align: left;">Southern blotting</td>
+<td data-label="國家教育研究院譯名" style="text-align: left;">南方［氏］印漬術</td>
+<td data-label="正文建議寫法" style="text-align: left;"><strong>南方印漬術</strong></td>
+<td data-label="主要偵測對象" style="text-align: left;">特定 DNA 序列</td>
+</tr>
+<tr>
+<td data-label="英文" style="text-align: left;">northern blotting</td>
+<td data-label="國家教育研究院譯名" style="text-align: left;">北方印漬術</td>
+<td data-label="正文建議寫法" style="text-align: left;"><strong>北方印漬術</strong></td>
+<td data-label="主要偵測對象" style="text-align: left;">特定 RNA</td>
+</tr>
+<tr>
+<td data-label="英文" style="text-align: left;">western blotting；immunoblotting</td>
+<td data-label="國家教育研究院譯名" style="text-align: left;">西方印漬術；免疫印漬術</td>
+<td data-label="正文建議寫法" style="text-align: left;"><strong>西方印漬術</strong>（或免疫印漬術）</td>
+<td data-label="主要偵測對象" style="text-align: left;">特定蛋白質</td>
+</tr>
+</tbody>
+</table>
+<p>國家教育研究院名詞中的方括號表示其中的字可以省略，因此「南方［氏］印漬術」可寫成「南方印漬術」或「南方氏印漬術」。一般教材正文採較簡潔的<strong>南方印漬術</strong>即可。</p>
+<div class="callout callout-warn"><p>⚠️ <strong>Southern 不是方位名稱。</strong> 這項技術是 Edwin M. Southern 所開發，Southern 是他的姓氏，因此英文必須大寫。Northern 與 Western 則是後來仿照 Southern 所取的雙關名稱。</p>
+<p>⚠️ 「南方墨點法／北方墨點法／西方墨點法」在華文教材中很常見，但若要遵循臺灣官方學術名詞，應統一使用「印漬術」。個別教材也會寫「印漬法」，意義相同；正式術語表使用的是「印漬術」。</p></div>
+  </section>
+
+  <section id="sec-2">
+    <h2><span class="sec-num">02</span> 三種印漬術如何分辨</h2>
+<table class="resp-table">
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: left;">Southern blotting</th>
+<th style="text-align: left;">Northern blotting</th>
+<th style="text-align: left;">Western blotting</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="項目" style="text-align: left;">官方譯名</td>
+<td data-label="Southern blotting" style="text-align: left;">南方［氏］印漬術</td>
+<td data-label="Northern blotting" style="text-align: left;">北方印漬術</td>
+<td data-label="Western blotting" style="text-align: left;">西方印漬術／免疫印漬術</td>
+</tr>
+<tr>
+<td data-label="項目" style="text-align: left;">偵測分子</td>
+<td data-label="Southern blotting" style="text-align: left;"><strong>DNA</strong></td>
+<td data-label="Northern blotting" style="text-align: left;"><strong>RNA</strong></td>
+<td data-label="Western blotting" style="text-align: left;"><strong>蛋白質</strong></td>
+</tr>
+<tr>
+<td data-label="項目" style="text-align: left;">先如何分離</td>
+<td data-label="Southern blotting" style="text-align: left;">凝膠電泳，依 DNA 片段大小分離</td>
+<td data-label="Northern blotting" style="text-align: left;">凝膠電泳，依 RNA 大小分離</td>
+<td data-label="Western blotting" style="text-align: left;">SDS-PAGE，主要依蛋白質分子量分離</td>
+</tr>
+<tr>
+<td data-label="項目" style="text-align: left;">轉移到膜上後用什麼找</td>
+<td data-label="Southern blotting" style="text-align: left;">與目標序列互補的標記<strong>核酸探針</strong></td>
+<td data-label="Northern blotting" style="text-align: left;">與目標 RNA 互補的標記<strong>核酸探針</strong></td>
+<td data-label="Western blotting" style="text-align: left;">能專一辨識目標蛋白質的<strong>抗體</strong></td>
+</tr>
+<tr>
+<td data-label="項目" style="text-align: left;">結果可回答</td>
+<td data-label="Southern blotting" style="text-align: left;">某特定 DNA 序列是否存在、片段大小為何</td>
+<td data-label="Northern blotting" style="text-align: left;">某 RNA 是否表現、相對含量與大小為何</td>
+<td data-label="Western blotting" style="text-align: left;">某蛋白質是否存在、相對含量與大小為何</td>
+</tr>
+</tbody>
+</table>
+<p>三者的共同骨架都是：</p>
+<ol>
+<li>先以凝膠電泳把混合物中的分子分開。</li>
+<li>把凝膠中的分子<strong>轉移並固定到膜上</strong>，這一步就是 blotting（印漬）。</li>
+<li>用具有專一性的探針找出目標：Southern／Northern 使用互補核酸，Western 使用抗體。</li>
+<li>將探針產生的訊號顯現為條帶。</li>
+</ol>
+<p>一句話記憶：<strong>南 DNA、北 RNA、西蛋白；南北用核酸探針，西方用抗體。</strong></p>
+<h3>英文口訣：SNoW DRoP</h3>
+<div class="callout"><p><strong>SNoW DRoP：Southern → DNA；Northern → RNA；Western → Protein。</strong></p></div>
+<p>這個口訣把兩組關鍵字依序配對：</p>
+<table class="resp-table">
+<thead>
+<tr>
+<th style="text-align: center;"><strong>SNoW</strong></th>
+<th style="text-align: left;">印漬術</th>
+<th style="text-align: center;"><strong>DRoP</strong></th>
+<th style="text-align: left;">偵測對象</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="SNoW" style="text-align: center;"><strong>S</strong></td>
+<td data-label="印漬術" style="text-align: left;"><strong>S</strong>outhern blotting</td>
+<td data-label="DRoP" style="text-align: center;"><strong>D</strong></td>
+<td data-label="偵測對象" style="text-align: left;"><strong>D</strong>NA</td>
+</tr>
+<tr>
+<td data-label="SNoW" style="text-align: center;"><strong>N</strong></td>
+<td data-label="印漬術" style="text-align: left;"><strong>N</strong>orthern blotting</td>
+<td data-label="DRoP" style="text-align: center;"><strong>R</strong></td>
+<td data-label="偵測對象" style="text-align: left;"><strong>R</strong>NA</td>
+</tr>
+<tr>
+<td data-label="SNoW" style="text-align: center;"><strong>W</strong></td>
+<td data-label="印漬術" style="text-align: left;"><strong>W</strong>estern blotting</td>
+<td data-label="DRoP" style="text-align: center;"><strong>P</strong></td>
+<td data-label="偵測對象" style="text-align: left;"><strong>P</strong>rotein</td>
+</tr>
+</tbody>
+</table>
+<p>記憶時要保留特殊大小寫：<strong>S、N、W</strong> 對應三種印漬術，<strong>D、R、P</strong> 對應其偵測分子。把兩組按順序配起來，就是 <strong>S–D、N–R、W–P</strong>。</p>
+  </section>
+
+  <section id="sec-3">
+    <h2><span class="sec-num">03</span> 為什麼 Western blotting 又叫免疫印漬術</h2>
+<p>Western blotting 不是利用互補鹼基配對，而是利用<strong>抗原—抗體的專一性結合</strong>來找蛋白質。通常先加入能辨識目標蛋白質的一級抗體，再以帶有標記或酵素的二級抗體產生容易觀察的訊號。因為核心辨識工具是抗體，所以也稱為 <strong>immunoblotting（免疫印漬術）</strong>。</p>
+  </section>
+
+  <section id="sec-4">
+    <h2><span class="sec-num">04</span> 搜尋覆蓋</h2>
+<table class="resp-table">
+<thead>
+<tr>
+<th style="text-align: left;">搜尋詞</th>
+<th style="text-align: right;">阿摩回傳筆數</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="搜尋詞" style="text-align: left;"><code>blotting</code></td>
+<td data-label="阿摩回傳筆數" style="text-align: right;">139</td>
+</tr>
+<tr>
+<td data-label="搜尋詞" style="text-align: left;"><code>南方墨點</code></td>
+<td data-label="阿摩回傳筆數" style="text-align: right;">105</td>
+</tr>
+<tr>
+<td data-label="搜尋詞" style="text-align: left;"><code>北方墨點</code></td>
+<td data-label="阿摩回傳筆數" style="text-align: right;">64</td>
+</tr>
+<tr>
+<td data-label="搜尋詞" style="text-align: left;"><code>西方墨點</code></td>
+<td data-label="阿摩回傳筆數" style="text-align: right;">223</td>
+</tr>
+<tr>
+<td data-label="搜尋詞" style="text-align: left;"><code>印漬術</code></td>
+<td data-label="阿摩回傳筆數" style="text-align: right;">6</td>
+</tr>
+<tr>
+<td data-label="搜尋詞" style="text-align: left;"><code>印漬法</code></td>
+<td data-label="阿摩回傳筆數" style="text-align: right;">13</td>
+</tr>
+<tr>
+<td data-label="搜尋詞" style="text-align: left;"><strong>合計（含重複）</strong></td>
+<td data-label="阿摩回傳筆數" style="text-align: right;"><strong>550</strong></td>
+</tr>
+<tr>
+<td data-label="搜尋詞" style="text-align: left;"><strong>題號去重後</strong></td>
+<td data-label="阿摩回傳筆數" style="text-align: right;"><strong>421</strong></td>
+</tr>
+<tr>
+<td data-label="搜尋詞" style="text-align: left;"><strong>排除無關命中後</strong></td>
+<td data-label="阿摩回傳筆數" style="text-align: right;"><strong>270</strong></td>
+</tr>
+</tbody>
+</table>
+  </section>
+
+  <section id="sec-5">
+    <h2><span class="sec-num">05</span> 阿摩常考題型</h2>
+<table class="resp-table">
+<thead>
+<tr>
+<th style="text-align: left;">題型</th>
+<th style="text-align: right;">題數</th>
+<th style="text-align: left;">必抓判準</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="題型" style="text-align: left;">基本辨識</td>
+<td data-label="題數" style="text-align: right;">38</td>
+<td data-label="必抓判準" style="text-align: left;">Southern → DNA；Northern → RNA；Western → 蛋白質</td>
+</tr>
+<tr>
+<td data-label="題型" style="text-align: left;">Southern 原理與操作</td>
+<td data-label="題數" style="text-align: right;">48</td>
+<td data-label="必抓判準" style="text-align: left;">限制酶切割 → 電泳 → 變性 → 轉膜 → 探針雜交 → 顯影；常連結 RFLP</td>
+</tr>
+<tr>
+<td data-label="題型" style="text-align: left;">Northern 與基因表現</td>
+<td data-label="題數" style="text-align: right;">59</td>
+<td data-label="必抓判準" style="text-align: left;">偵測特定 RNA、比較轉錄量與 RNA 大小</td>
+</tr>
+<tr>
+<td data-label="題型" style="text-align: left;">Western 與抗體</td>
+<td data-label="題數" style="text-align: right;">59</td>
+<td data-label="必抓判準" style="text-align: left;">SDS-PAGE 分離蛋白質，以一級／二級抗體顯影</td>
+</tr>
+<tr>
+<td data-label="題型" style="text-align: left;">臨床、遺傳與實驗應用</td>
+<td data-label="題數" style="text-align: right;">58</td>
+<td data-label="必抓判準" style="text-align: left;">大片段缺失、重排、病原或蛋白質表現的技術選擇</td>
+</tr>
+<tr>
+<td data-label="題型" style="text-align: left;">其他鑑別題</td>
+<td data-label="題數" style="text-align: right;">8</td>
+<td data-label="必抓判準" style="text-align: left;">與 PCR、微陣列、EMSA、two-hybrid、ELISA 等方法區辨</td>
+</tr>
+<tr>
+<td data-label="題型" style="text-align: left;"><strong>總計</strong></td>
+<td data-label="題數" style="text-align: right;"><strong>270</strong></td>
+<td data-label="必抓判準" style="text-align: left;"></td>
+</tr>
+</tbody>
+</table>
+  </section>
+
+  <section id="sec-6">
+    <h2><span class="sec-num">06</span> 精選高頻經典題與詳解（10 題）</h2>
+<div class="callout"><p>以下不是逐字重製阿摩題目，而是依 270 題搜尋快照中反覆出現的考點，重新編寫成可直接複習或命題的版本。代表原題連結用來回查題源。</p></div>
+<p>在這份題庫快照中，最值得優先掌握的考法依序是：</p>
+<ol>
+<li><strong>先看分析物</strong>：DNA → Southern；RNA → Northern；蛋白質 → Western。</li>
+<li><strong>再看辨識工具</strong>：Southern／Northern 多以互補核酸探針雜交；Western 以抗體辨識。</li>
+<li><strong>最後看題目想知道什麼</strong>：片段大小與基因結構看 Southern；轉錄本大小與相對含量看 Northern；蛋白質大小與相對含量看 Western。</li>
+</ol>
+<h3>〇、三種技術總辨識（1 題）</h3>
+<h4>第 1 題｜DNA、RNA、蛋白質配對</h4>
+<p>下列印漬術與主要偵測對象的配對，何者正確？ ^blot-mcq-01</p>
+<ul>
+<li>(A) Southern—RNA；Northern—DNA；Western—蛋白質</li>
+<li>(B) Southern—蛋白質；Northern—RNA；Western—DNA</li>
+<li>(C) Southern—DNA；Northern—蛋白質；Western—RNA</li>
+<li>(D) Southern—DNA；Northern—RNA；Western—蛋白質</li>
+</ul>
+<p><strong>答案：D</strong></p>
+<p><strong>判斷關鍵：</strong> 先背最穩定的口訣：<strong>SNoW DRoP</strong>，也就是 <strong>S</strong>outhern → <strong>D</strong>NA、<strong>N</strong>orthern → <strong>R</strong>NA、<strong>W</strong>estern → <strong>P</strong>rotein。</p>
+<p><strong>逐項解析：</strong></p>
+<ul>
+<li><strong>(A) 錯誤</strong>：Southern 與 Northern 的對象顛倒；Southern 看 DNA，Northern 看 RNA。</li>
+<li><strong>(B) 錯誤</strong>：Southern 不是蛋白質分析，Western 也不是 DNA 分析。</li>
+<li><strong>(C) 錯誤</strong>：Northern 與 Western 的對象顛倒。</li>
+<li><strong>(D) 正確</strong>：三者依序為 DNA、RNA、蛋白質。</li>
+</ul>
+<p><strong>出題陷阱：</strong> 題幹若使用「南方／北方／西方墨點法」或「墨點技術」，仍是在指這三種印漬術；不要被舊譯名干擾。</p>
+<p><strong>代表原題：</strong> <a href="https://yamol.tw/search?kw=blotting&amp;type=item&amp;popup=questionDialog&amp;questionDialogID=410895&amp;questionDialogType=item">阿摩 #410895</a>、<a href="https://yamol.tw/search?kw=blotting&amp;type=item&amp;popup=questionDialog&amp;questionDialogID=413698&amp;questionDialogType=item">阿摩 #413698</a></p>
+<p><strong>知識庫背書：</strong> Becker Ch21：Southern 用於 DNA · Brooker Ch20：Northern 偵測 RNA · Brooker Ch20：Western 偵測蛋白質</p>
+<h3>一、Southern 印漬術（3 題）</h3>
+<h4>第 2 題｜Southern 的完整步驟順序</h4>
+<p>欲以 Southern 印漬術檢測基因組中某一特定 DNA 序列，下列操作順序何者最合理？ ^blot-mcq-02</p>
+<ul>
+<li>(A) 電泳 → 限制酶切割 → 轉膜 → 探針雜交 → 顯影</li>
+<li>(B) 限制酶切割 → 凝膠電泳 → DNA 變性 → 轉膜 → 探針雜交 → 顯影</li>
+<li>(C) 限制酶切割 → 凝膠電泳 → 探針雜交 → DNA 變性 → 轉膜</li>
+<li>(D) 限制酶切割 → 抗體反應 → 凝膠電泳 → 轉膜 → 顯影</li>
+</ul>
+<p><strong>答案：B</strong></p>
+<p><strong>判斷關鍵：</strong> Southern 的主線是：<strong>切、跑、變、轉、探、顯</strong>。</p>
+<p><strong>逐項解析：</strong></p>
+<ul>
+<li><strong>(A) 錯誤</strong>：DNA 應先由限制酶切成片段，再以電泳依大小分離。</li>
+<li><strong>(B) 正確</strong>：限制酶切割後電泳；將雙股 DNA 變成單股；轉到膜上固定；再讓標記探針與目標序列雜交，最後偵測訊號。</li>
+<li><strong>(C) 錯誤</strong>：探針應在 DNA 已變成單股且轉到膜上之後才進行雜交。</li>
+<li><strong>(D) 錯誤</strong>：抗體是 Western 的核心辨識工具，不是標準 Southern 的核心步驟。</li>
+</ul>
+<p><strong>出題陷阱：</strong> 有些簡化題只列「酶切 → 電泳 → 轉膜 → 雜交」，省略鹼變性與顯影；只要相對順序不衝突，仍可能是正確選項。</p>
+<p><strong>代表原題：</strong> <a href="https://yamol.tw/search?kw=%E5%8D%97%E6%96%B9%E5%A2%A8%E9%BB%9E&amp;type=item&amp;popup=questionDialog&amp;questionDialogID=885950&amp;questionDialogType=item">阿摩 #885950</a>、<a href="https://yamol.tw/search?kw=blotting&amp;type=item&amp;page=3&amp;popup=questionDialog&amp;questionDialogID=2789035&amp;questionDialogType=item">阿摩 #2789035</a></p>
+<p><strong>知識庫背書：</strong> Becker Ch21 圖 21-4：酶切、電泳、變性、轉膜、探針與偵測</p>
+<h4>第 3 題｜為何要用 NaOH 處理 DNA？</h4>
+<p>Southern 印漬術中，凝膠電泳後常以 NaOH 處理 DNA。此步驟最主要的目的為何？ ^blot-mcq-03</p>
+<ul>
+<li>(A) 分解殘留蛋白質</li>
+<li>(B) 將 DNA 切成更短的片段</li>
+<li>(C) 使雙股 DNA 變性為單股 DNA</li>
+<li>(D) 讓抗體固定在 DNA 上</li>
+</ul>
+<p><strong>答案：C</strong></p>
+<p><strong>判斷關鍵：</strong> 核酸探針必須利用<strong>互補鹼基配對</strong>尋找目標，因此雙股 DNA 要先解開成單股。</p>
+<p><strong>逐項解析：</strong></p>
+<ul>
+<li><strong>(A) 錯誤</strong>：去除蛋白質通常在 DNA 純化階段處理，不是此步驟的核心目的。</li>
+<li><strong>(B) 錯誤</strong>：切割 DNA 的工作由限制酶完成；NaOH 並不是用來產生特定限制片段。</li>
+<li><strong>(C) 正確</strong>：強鹼破壞兩股 DNA 之間的氫鍵，使其分開，讓標記探針能與互補序列雜交。</li>
+<li><strong>(D) 錯誤</strong>：Southern 使用核酸探針，不以抗體作為標準辨識工具。</li>
+</ul>
+<p><strong>出題陷阱：</strong> 「變性」是分開兩股，通常不代表切斷 DNA 的磷酸二酯骨架；不要把變性與分解混為一談。</p>
+<p><strong>代表原題：</strong> <a href="https://yamol.tw/search?kw=blotting&amp;type=item&amp;page=3&amp;popup=questionDialog&amp;questionDialogID=3082955&amp;questionDialogType=item">阿摩 #3082955</a></p>
+<p><strong>知識庫背書：</strong> Becker Ch21 圖 21-4：提高 pH 使 DNA 變性為單股，再與互補探針配對</p>
+<h4>第 4 題｜RFLP 與 DNA 指紋</h4>
+<p>某突變改變了限制酶切位，使同一基因座在不同個體中產生長度不同的 DNA 片段。若要找出含目標序列的限制片段，最適合使用哪一技術？ ^blot-mcq-04</p>
+<ul>
+<li>(A) Northern 印漬術</li>
+<li>(B) Western 印漬術</li>
+<li>(C) Southern 印漬術</li>
+<li>(D) ELISA</li>
+</ul>
+<p><strong>答案：C</strong></p>
+<p><strong>判斷關鍵：</strong> 題幹同時出現「限制酶切位、DNA 片段長度、特定序列」，就是典型的 <strong>RFLP＋Southern</strong>。</p>
+<p><strong>逐項解析：</strong></p>
+<ul>
+<li><strong>(A) 錯誤</strong>：Northern 分析 RNA，不能直接顯示基因組 DNA 的限制片段長度。</li>
+<li><strong>(B) 錯誤</strong>：Western 分析蛋白質，不會呈現 DNA 的限制片段多型性。</li>
+<li><strong>(C) 正確</strong>：DNA 經限制酶切割與電泳後，再用探針找出含目標序列的片段；不同帶的位置代表片段長度不同，可應用於 RFLP、早期 DNA 指紋、大片段缺失或重排分析。</li>
+<li><strong>(D) 錯誤</strong>：ELISA 主要利用抗原—抗體反應偵測蛋白質或抗體。</li>
+</ul>
+<p><strong>出題陷阱：</strong> 電泳本身只能看到許多 DNA 片段；Southern 的探針才負責指出「哪一條帶含有目標序列」。</p>
+<p><strong>代表原題：</strong> <a href="https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&amp;type=item&amp;page=10&amp;popup=questionDialog&amp;questionDialogID=3066145&amp;questionDialogType=item">阿摩 #3066145</a></p>
+<p><strong>知識庫背書：</strong> Becker Ch21：切位改變造成 RFLP，並由 Southern 顯示不同片段圖樣</p>
+<h3>二、Northern 印漬術（3 題）</h3>
+<h4>第 5 題｜偵測特定 mRNA</h4>
+<p>研究者想知道某細胞是否含有一種特定 mRNA，最適合直接使用哪一種方法？ ^blot-mcq-05</p>
+<ul>
+<li>(A) Southern 印漬術</li>
+<li>(B) Northern 印漬術</li>
+<li>(C) Western 印漬術</li>
+<li>(D) ELISA</li>
+</ul>
+<p><strong>答案：B</strong></p>
+<p><strong>判斷關鍵：</strong> 看到 <strong>mRNA、RNA、轉錄本</strong>，優先想到 Northern。</p>
+<p><strong>逐項解析：</strong></p>
+<ul>
+<li><strong>(A) 錯誤</strong>：Southern 看 DNA；基因存在不代表當下正在轉錄。</li>
+<li><strong>(B) 正確</strong>：RNA 經電泳、轉膜後，以互補核酸探針偵測特定 RNA。</li>
+<li><strong>(C) 錯誤</strong>：Western 偵測蛋白質，只能反映翻譯後的產物。</li>
+<li><strong>(D) 錯誤</strong>：ELISA 主要偵測蛋白質、抗原或抗體，不直接偵測 mRNA。</li>
+</ul>
+<p><strong>出題陷阱：</strong> 題目若問「某基因是否存在」是 DNA 層次；若問「是否有轉錄」或「mRNA 多寡」才是 RNA 層次。</p>
+<p><strong>代表原題：</strong> <a href="https://yamol.tw/search?kw=%E5%8C%97%E6%96%B9%E5%A2%A8%E9%BB%9E&amp;type=item&amp;popup=questionDialog&amp;questionDialogID=705096&amp;questionDialogType=item">阿摩 #705096</a>、<a href="https://yamol.tw/search?kw=blotting&amp;type=item&amp;popup=questionDialog&amp;questionDialogID=1028862&amp;questionDialogType=item">阿摩 #1028862</a></p>
+<p><strong>知識庫背書：</strong> Brooker Ch20：Northern 從 RNA 混合物鑑定特定 RNA · Brooker Ch20：標記 DNA 探針與互補 RNA 形成條帶</p>
+<h4>第 6 題｜比較不同組織的轉錄量與轉錄本大小</h4>
+<p>研究者要比較心臟、肺與腦中某基因 RNA 的相對含量，並同時判斷轉錄本大小是否不同。下列何者最合適？ ^blot-mcq-06</p>
+<ul>
+<li>(A) RT-qPCR</li>
+<li>(B) Northern 印漬術</li>
+<li>(C) Southern 印漬術</li>
+<li>(D) Western 印漬術</li>
+</ul>
+<p><strong>答案：B</strong></p>
+<p><strong>判斷關鍵：</strong> 題目同時要「<strong>RNA 相對含量</strong>」與「<strong>轉錄本大小</strong>」，Northern 最能一次呈現兩種資訊。</p>
+<p><strong>逐項解析：</strong></p>
+<ul>
+<li><strong>(A) 不選</strong>：RT-qPCR 很適合靈敏定量特定 RNA，但一般結果主要是擴增量，不直接顯示完整轉錄本的表觀大小。</li>
+<li><strong>(B) 正確</strong>：條帶位置反映 RNA 大小；在曝光與訊號未飽和的條件下，條帶強度可比較相對含量。若同一探針出現不同大小的帶，可能暗示可變剪接或不同轉錄起始／終止位置。</li>
+<li><strong>(C) 錯誤</strong>：Southern 顯示 DNA 片段，不能直接比較不同組織的 RNA 表現。</li>
+<li><strong>(D) 錯誤</strong>：Western 比較的是蛋白質，不是轉錄本。</li>
+</ul>
+<p><strong>出題陷阱：</strong> 比較條帶深淺前，必須確認上樣量相當，通常要搭配 rRNA、管家基因或其他 loading control；否則「帶較深」可能只是樣本加得較多。</p>
+<p><strong>代表原題：</strong> <a href="https://yamol.tw/search?kw=blotting&amp;type=item&amp;page=4&amp;popup=questionDialog&amp;questionDialogID=3234735&amp;questionDialogType=item">阿摩 #3234735</a></p>
+<p><strong>知識庫背書：</strong> Brooker Ch20：條帶強度反映相對含量、位置反映 RNA 大小 · Weaver Ch05：以 Northern 比較不同組織的轉錄本大小與豐度</p>
+<h4>第 7 題｜哪一種方法不能直接判斷基因表現量？</h4>
+<p>下列哪一種方法最不適合用來判斷某基因在細胞中的表現量？ ^blot-mcq-07</p>
+<ul>
+<li>(A) RT-qPCR</li>
+<li>(B) Northern 印漬術</li>
+<li>(C) Western 印漬術</li>
+<li>(D) Southern 印漬術</li>
+</ul>
+<p><strong>答案：D</strong></p>
+<p><strong>判斷關鍵：</strong> <strong>基因存在 ≠ 基因正在表現。</strong> Southern 看的是 DNA；表現量通常看 RNA 或蛋白質。</p>
+<p><strong>逐項解析：</strong></p>
+<ul>
+<li><strong>(A) 可用</strong>：RT-qPCR 常用來定量特定 RNA，反映轉錄層次的表現。</li>
+<li><strong>(B) 可用</strong>：Northern 可比較特定 RNA 的相對含量及大小。</li>
+<li><strong>(C) 可用</strong>：Western 可比較目標蛋白質的相對含量，反映蛋白質層次的表現；但不能直接等同 mRNA 量。</li>
+<li><strong>(D) 不適合</strong>：Southern 主要判斷 DNA 序列是否存在及限制片段大小，不會告訴你基因當下是否被轉錄或翻譯。</li>
+</ul>
+<p><strong>出題陷阱：</strong> 若題幹明確寫「轉錄量」，Western 也不是直接方法；但若泛稱「基因表現」且選項只有 Southern 最不相干，通常選 Southern。</p>
+<p><strong>代表原題：</strong> <a href="https://yamol.tw/search?kw=blotting&amp;type=item&amp;page=2&amp;popup=questionDialog&amp;questionDialogID=2698549&amp;questionDialogType=item">阿摩 #2698549</a>、<a href="https://yamol.tw/search?kw=%E5%8D%B0%E6%BC%AC%E6%B3%95&amp;type=item&amp;popup=questionDialog&amp;questionDialogID=2751569&amp;questionDialogType=item">阿摩 #2751569</a></p>
+<p><strong>知識庫背書：</strong> Becker Ch21：Southern 分析 DNA · Brooker Ch20：Northern 研究轉錄 · Brooker Ch20：Western 判定蛋白質是否製造 · Brooker Ch23：mRNA 與蛋白質豐度不可直接畫等號</p>
+<h3>三、Western 印漬術（3 題）</h3>
+<h4>第 8 題｜蛋白質電泳、轉膜與抗體辨識</h4>
+<p>研究者先以 SDS-PAGE 分離細胞中的蛋白質，再將蛋白質轉移到膜上，依序加入目標蛋白質的一級抗體與帶有標記的二級抗體。這是哪一種方法？ ^blot-mcq-08</p>
+<ul>
+<li>(A) Southern 印漬術</li>
+<li>(B) Northern 印漬術</li>
+<li>(C) Western 印漬術</li>
+<li>(D) FISH</li>
+</ul>
+<p><strong>答案：C</strong></p>
+<p><strong>判斷關鍵：</strong> 看到「<strong>蛋白質＋SDS-PAGE＋抗體</strong>」，就是 Western。</p>
+<p><strong>逐項解析：</strong></p>
+<ul>
+<li><strong>(A) 錯誤</strong>：Southern 的分析物是 DNA，辨識工具通常是核酸探針。</li>
+<li><strong>(B) 錯誤</strong>：Northern 的分析物是 RNA，辨識工具通常也是互補核酸探針。</li>
+<li><strong>(C) 正確</strong>：SDS-PAGE 主要依分子量分離蛋白質；一級抗體直接辨識目標蛋白質；二級抗體辨識一級抗體並攜帶酵素或螢光標記，以放大和呈現訊號。</li>
+<li><strong>(D) 錯誤</strong>：FISH 是在細胞或染色體中以螢光核酸探針定位特定序列，不是此處的蛋白質轉膜分析。</li>
+</ul>
+<p><strong>出題陷阱：</strong> 「探針」是廣義的辨識分子；Southern／Northern 常指核酸探針，Western 的辨識分子則是抗體。</p>
+<p><strong>代表原題：</strong> <a href="https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&amp;type=item&amp;page=6&amp;popup=questionDialog&amp;questionDialogID=2148085&amp;questionDialogType=item">阿摩 #2148085</a>、<a href="https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&amp;type=item&amp;page=9&amp;popup=questionDialog&amp;questionDialogID=2928484&amp;questionDialogType=item">阿摩 #2928484</a></p>
+<p><strong>知識庫背書：</strong> Becker Ch21：SDS-PAGE、電轉膜、一級／二級抗體與顯影 · Brooker Ch20：一級抗體直接辨識目標蛋白質 · Brooker Ch20：二級抗體辨識一級抗體並提供訊號</p>
+<h4>第 9 題｜條帶深淺與 loading control</h4>
+<p>Western 結果顯示：處理組的目標蛋白質條帶約為對照組的 2 倍強，但兩組 β-actin 條帶相近。若訊號位於線性範圍內，下列結論何者最合理？ ^blot-mcq-09</p>
+<ul>
+<li>(A) 處理組的目標基因拷貝數一定增加 2 倍</li>
+<li>(B) 處理組的目標蛋白質相對含量增加</li>
+<li>(C) 處理組的目標 mRNA 一定增加 2 倍</li>
+<li>(D) 兩組上樣量明顯不同，因此無法比較</li>
+</ul>
+<p><strong>答案：B</strong></p>
+<p><strong>判斷關鍵：</strong> Western 的目標帶經 loading control 正規化後，才能比較<strong>蛋白質相對含量</strong>。</p>
+<p><strong>逐項解析：</strong></p>
+<ul>
+<li><strong>(A) 錯誤</strong>：蛋白質變多可能來自轉錄、翻譯或降解速率改變，不能直接推論 DNA 拷貝數。</li>
+<li><strong>(B) 正確</strong>：β-actin 相近支持兩組總上樣量可比；目標帶較強表示目標蛋白質的相對量增加。</li>
+<li><strong>(C) 錯誤</strong>：蛋白質量與 mRNA 量不一定成正比；若要驗證 mRNA，應另做 Northern 或 RT-qPCR。</li>
+<li><strong>(D) 錯誤</strong>：loading control 相近反而支持上樣量大致相當，而不是明顯不同。</li>
+</ul>
+<p><strong>出題陷阱：</strong> 條帶強度不是在任何情況下都能直接當作倍數；抗體訊號必須在線性範圍內，且需排除過曝與訊號飽和。若改用「磷酸化專一性抗體」，Western 也可比較蛋白質的磷酸化狀態。</p>
+<p><strong>代表原題：</strong> <a href="https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&amp;type=item&amp;page=9&amp;popup=questionDialog&amp;questionDialogID=2963164&amp;questionDialogType=item">阿摩 #2963164</a>、<a href="https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&amp;type=item&amp;page=11&amp;popup=questionDialog&amp;questionDialogID=3425565&amp;questionDialogType=item">阿摩 #3425565</a></p>
+<p><strong>知識庫背書：</strong> Lodish Ch03：actin 上樣對照相等時才可比較泳道強度 · Weaver Ch05：偵測訊號飽和會破壞倍數定量 · Lodish Ch15：磷酸化專一性抗體可偵測特定位點磷酸化</p>
+<h4>第 10 題｜臨床判讀：沒有蛋白質條帶代表什麼？</h4>
+<p>以 Western 檢測肌肉樣本中的 dystrophin。病人樣本看不到 dystrophin 條帶，但 loading control 正常。僅依此結果，最嚴謹的結論為何？ ^blot-mcq-10</p>
+<ul>
+<li>(A) dystrophin 基因一定整段缺失</li>
+<li>(B) dystrophin 蛋白質缺失或低於偵測極限</li>
+<li>(C) dystrophin mRNA 一定完全不存在</li>
+<li>(D) 病人的 Southern 結果一定沒有任何條帶</li>
+</ul>
+<p><strong>答案：B</strong></p>
+<p><strong>判斷關鍵：</strong> Western 直接回答的是「蛋白質有沒有、約多大、相對多少」，不能單憑蛋白質結果鎖定 DNA 或 RNA 層次的原因。</p>
+<p><strong>逐項解析：</strong></p>
+<ul>
+<li><strong>(A) 錯誤</strong>：蛋白質消失可能由整段或部分基因缺失、無義突變、移碼、RNA 不穩定、翻譯失敗或蛋白質快速降解造成；不能斷定整段基因缺失。</li>
+<li><strong>(B) 正確</strong>：loading control 正常可降低上樣或轉膜全面失敗的疑慮；因此可說目標蛋白質未被偵測到，但仍須保留「低於偵測極限」的可能。</li>
+<li><strong>(C) 錯誤</strong>：有 mRNA 仍可能無法產生穩定蛋白質；是否有轉錄本要用 Northern 或 RT-qPCR 檢驗。</li>
+<li><strong>(D) 錯誤</strong>：即使基因發生突變，Southern 探針仍可能與其他片段雜交而出現條帶；結果取決於突變位置、限制酶與探針設計。</li>
+</ul>
+<p><strong>出題陷阱：</strong> 若病人出現「位置較低、分子量較小」的 dystrophin 條帶，代表可能產生截短蛋白質；Western 能顯示表觀分子量差異，但不能單獨確定是哪一個 DNA 突變。</p>
+<p><strong>代表原題：</strong> <a href="https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&amp;type=item&amp;page=2&amp;popup=questionDialog&amp;questionDialogID=898063&amp;questionDialogType=item">阿摩 #898063</a>、<a href="https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&amp;type=item&amp;page=10&amp;popup=questionDialog&amp;questionDialogID=3388735&amp;questionDialogType=item">阿摩 #3388735</a></p>
+<p><strong>知識庫背書：</strong> Sadava Ch15：dystrophin 可部分缺失或完全缺失 · Becker Ch21：單一抗體無訊號仍可能存在截短蛋白質 · Lodish Ch03：正常上樣對照支持泳道可比較</p>
+  </section>
+
+  <section id="sec-7">
+    <h2><span class="sec-num">07</span> 核心問答題與參考答案（7 題）</h2>
+<div class="callout"><p>這組題目把選擇題背後真正要理解的概念改寫成問答題。建議先遮住答案，以「分析物 → 分離方式 → 辨識工具 → 可讀出的資訊」四個層次作答。</p></div>
+<h3>問答題 1｜如何快速選擇三種印漬術？</h3>
+<p><strong>題目：</strong> 請比較 Southern、Northern、Western 印漬術的偵測對象、主要辨識工具，以及各自能回答的核心問題。 ^blot-qa-01</p>
+<p><strong>參考答案：</strong></p>
+<table class="resp-table">
+<thead>
+<tr>
+<th style="text-align: left;">技術</th>
+<th style="text-align: left;">偵測對象</th>
+<th style="text-align: left;">主要辨識工具</th>
+<th style="text-align: left;">最核心能回答的問題</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="技術" style="text-align: left;">Southern 印漬術</td>
+<td data-label="偵測對象" style="text-align: left;">DNA</td>
+<td data-label="主要辨識工具" style="text-align: left;">與目標 DNA 互補的標記核酸探針</td>
+<td data-label="最核心能回答的問題" style="text-align: left;">某 DNA 序列是否存在？含目標序列的限制片段多大？是否有大片段缺失、插入、重排或 RFLP？</td>
+</tr>
+<tr>
+<td data-label="技術" style="text-align: left;">Northern 印漬術</td>
+<td data-label="偵測對象" style="text-align: left;">RNA，常見為 mRNA</td>
+<td data-label="主要辨識工具" style="text-align: left;">與目標 RNA 互補的標記核酸探針</td>
+<td data-label="最核心能回答的問題" style="text-align: left;">某基因是否被轉錄？轉錄本多大、相對有多少？是否出現不同大小的轉錄本？</td>
+</tr>
+<tr>
+<td data-label="技術" style="text-align: left;">Western 印漬術</td>
+<td data-label="偵測對象" style="text-align: left;">蛋白質</td>
+<td data-label="主要辨識工具" style="text-align: left;">專一性抗體</td>
+<td data-label="最核心能回答的問題" style="text-align: left;">某蛋白質是否存在？表觀分子量與相對含量如何？若使用專一性抗體，是否具有特定修飾？</td>
+</tr>
+</tbody>
+</table>
+<p>作答時可以用三步判斷：</p>
+<ol>
+<li><strong>先圈分析物</strong>：DNA、RNA 或蛋白質。</li>
+<li><strong>再看辨識分子</strong>：互補核酸探針通常指向 Southern／Northern；抗體指向 Western。</li>
+<li><strong>最後確認讀值</strong>：條帶位置主要反映大小，條帶強度在適當控制與線性範圍內可反映相對含量。</li>
+</ol>
+<p><strong>得分關鍵：</strong> 必須寫出 <strong>Southern—DNA、Northern—RNA、Western—蛋白質</strong>，並指出 Western 用抗體，前兩者主要靠互補核酸探針。</p>
+<p><strong>常見失分點：</strong> 只背三個對象，卻沒有說明能從條帶讀出什麼；或把 Western 誤寫成使用核酸探針。</p>
+<p><strong>延伸自阿摩考法：</strong> <a href="https://yamol.tw/search?kw=blotting&amp;type=item&amp;popup=questionDialog&amp;questionDialogID=410895&amp;questionDialogType=item">阿摩 #410895</a>、<a href="https://yamol.tw/search?kw=blotting&amp;type=item&amp;popup=questionDialog&amp;questionDialogID=413698&amp;questionDialogType=item">阿摩 #413698</a></p>
+<p><strong>知識庫背書：</strong> Becker Ch21：Southern 的 DNA 探針原理 · Brooker Ch20：Northern 的 RNA 對象與用途 · Brooker Ch20：Western 的蛋白質對象與 SDS-PAGE · Brooker Ch20：Western 使用抗體而非核酸探針</p>
+<h3>問答題 2｜Southern 的原理與完整流程</h3>
+<p><strong>題目：</strong> 請說明 Southern 印漬術的原理與主要操作步驟，並解釋為何 DNA 在探針雜交前必須先變性。 ^blot-qa-02</p>
+<p><strong>參考答案：</strong></p>
+<p>Southern 印漬術的目的，是從大量 DNA 片段中找出含有特定序列的片段，並判斷其大小。主要步驟如下：</p>
+<ol>
+<li><strong>限制酶切割</strong>：將基因組 DNA 切成許多限制片段。</li>
+<li><strong>瓊脂糖凝膠電泳</strong>：依 DNA 片段大小分離；片段較小者通常移動較遠。</li>
+<li><strong>鹼變性</strong>：以 NaOH 等方式將雙股 DNA 分開成單股 DNA。</li>
+<li><strong>轉膜並固定</strong>：把凝膠中的 DNA 依原有位置轉移到尼龍膜或硝酸纖維素膜上，方便後續反應、洗滌與偵測。</li>
+<li><strong>探針雜交</strong>：加入帶有放射性、螢光或化學標記的互補核酸探針，使其與膜上的目標序列配對。</li>
+<li><strong>洗滌與顯影</strong>：洗去未專一結合的探針，偵測保留下來的訊號，形成條帶。</li>
+</ol>
+<p>DNA 必須先變性，是因為探針要透過互補鹼基配對與目標序列結合；若目標 DNA 的兩股仍彼此配對，探針便難以接近互補序列。變性主要是破壞兩股之間的非共價作用力，並不是把 DNA 骨架切碎。</p>
+<p><strong>得分關鍵：</strong> 順序應包含「限制酶切割 → 電泳 → 變性 → 轉膜 → 探針雜交 → 顯影」，並明確寫出變性是為了讓探針與單股目標序列配對。</p>
+<p><strong>常見失分點：</strong> 把轉膜寫在電泳之前；把 NaOH 說成限制酶；或誤寫成用抗體辨識 DNA。</p>
+<p><strong>延伸自阿摩考法：</strong> <a href="https://yamol.tw/search?kw=%E5%8D%97%E6%96%B9%E5%A2%A8%E9%BB%9E&amp;type=item&amp;popup=questionDialog&amp;questionDialogID=885950&amp;questionDialogType=item">阿摩 #885950</a>、<a href="https://yamol.tw/search?kw=blotting&amp;type=item&amp;page=3&amp;popup=questionDialog&amp;questionDialogID=3082955&amp;questionDialogType=item">阿摩 #3082955</a></p>
+<p><strong>知識庫背書：</strong> Becker Ch21 圖 21-4：Southern 的完整流程與高 pH 變性理由</p>
+<h3>問答題 3｜RFLP 條帶判讀</h3>
+<p><strong>題目：</strong> 某基因座的正常等位基因經限制酶切割後，含探針目標序列的片段為 3 kb。突變等位基因失去其中一個限制酶切位，因此含目標序列的片段變為 5 kb。請預測正常同型合子、異型合子與突變同型合子的 Southern 結果，並說明理由。 ^blot-qa-03</p>
+<p><strong>參考答案：</strong></p>
+<table class="resp-table">
+<thead>
+<tr>
+<th style="text-align: left;">基因型</th>
+<th style="text-align: left;">預期條帶</th>
+<th style="text-align: left;">理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="基因型" style="text-align: left;">正常同型合子</td>
+<td data-label="預期條帶" style="text-align: left;">3 kb</td>
+<td data-label="理由" style="text-align: left;">兩條同源染色體都產生 3 kb 的目標片段；大小相同，因此重疊成一條帶</td>
+</tr>
+<tr>
+<td data-label="基因型" style="text-align: left;">異型合子</td>
+<td data-label="預期條帶" style="text-align: left;">3 kb、5 kb</td>
+<td data-label="理由" style="text-align: left;">一個正常等位基因產生 3 kb 片段，另一個突變等位基因產生 5 kb 片段</td>
+</tr>
+<tr>
+<td data-label="基因型" style="text-align: left;">突變同型合子</td>
+<td data-label="預期條帶" style="text-align: left;">5 kb</td>
+<td data-label="理由" style="text-align: left;">兩個等位基因都失去切位，因此都產生 5 kb 的目標片段</td>
+</tr>
+</tbody>
+</table>
+<p>限制酶切位消失後，原本相鄰的兩段 DNA 不再被切開，所以含探針目標序列的片段變長。電泳後，5 kb 片段通常比 3 kb 片段移動得慢、位置較靠近上樣端；探針只會顯示含有互補目標序列的片段，而不是把所有限制片段都顯示出來。</p>
+<p><strong>得分關鍵：</strong> 正確寫出三種基因型的條帶數與大小，並能以「限制切位消失使片段變長」解釋。</p>
+<p><strong>常見失分點：</strong> 誤以為異型合子只會出現中間大小的一條帶；DNA 片段不會因兩個等位基因同時存在就平均成 4 kb。</p>
+<p><strong>延伸自阿摩考法：</strong> <a href="https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&amp;type=item&amp;page=10&amp;popup=questionDialog&amp;questionDialogID=3066145&amp;questionDialogType=item">阿摩 #3066145</a></p>
+<p><strong>知識庫背書：</strong> Becker Ch21：限制切位消失使片段變長，正常與異型合子的 Southern 圖樣不同</p>
+<h3>問答題 4｜Northern 如何判斷基因表現？</h3>
+<p><strong>題目：</strong> 研究者以 Northern 比較某基因在心臟、肺與腦中的表現。請說明如何由條帶位置與條帶強度判讀結果，以及實驗中為何需要 loading control。 ^blot-qa-04</p>
+<p><strong>參考答案：</strong></p>
+<ul>
+<li><strong>條帶位置</strong>：反映目標 RNA 的表觀大小。同一探針若在不同組織出現位置不同的條帶，可能表示產生不同長度的轉錄本，例如可變剪接、不同轉錄起始點或不同 3′ 端加工。</li>
+<li><strong>條帶強度</strong>：在上樣量相當、探針反應相同且訊號未飽和時，可用來比較目標 RNA 的相對含量。某組織的帶較強，表示該組織含有較多能與探針結合的目標 RNA。</li>
+<li><strong>loading control</strong>：用來確認各泳道加入的總 RNA 量與樣本品質大致可比。可參考穩定表現的 RNA、rRNA 訊號或總 RNA 染色；若沒有控制，條帶較深可能只是因為該泳道加了更多 RNA。</li>
+</ul>
+<p>因此，嚴謹的結論應寫成「經 loading control 正規化後，某組織的目標 RNA 相對含量較高」，不能只憑肉眼看到帶較深就直接下結論。</p>
+<p><strong>得分關鍵：</strong> 位置＝大小；強度＝相對含量；loading control＝校正上樣量與樣本差異。</p>
+<p><strong>常見失分點：</strong> 把 Northern 的條帶直接解讀成蛋白質含量；或忽略過曝、RNA 降解及上樣量不一等問題。</p>
+<p><strong>延伸自阿摩考法：</strong> <a href="https://yamol.tw/search?kw=blotting&amp;type=item&amp;page=4&amp;popup=questionDialog&amp;questionDialogID=3234735&amp;questionDialogType=item">阿摩 #3234735</a></p>
+<p><strong>知識庫背書：</strong> Brooker Ch20：位置反映大小、強度反映相對含量 · Weaver Ch05：Northern 同時顯示轉錄本大小與豐度 · Weaver Ch05 圖 5.26：各泳道以等量 RNA 比較</p>
+<h3>問答題 5｜同一基因為何 Southern 相同、Northern 不同？</h3>
+<p><strong>題目：</strong> 同一個體的肝細胞與神經細胞通常具有相同的基因組 DNA，但某基因的 Northern 結果可能明顯不同。請解釋原因，並說明為何蛋白質量不一定與 mRNA 量完全一致。 ^blot-qa-05</p>
+<p><strong>參考答案：</strong></p>
+<p>同一個體的大多數體細胞具有相同的基因組，因此只要沒有發生該區域的體細胞突變或重排，肝細胞與神經細胞的 Southern 結果通常相同，因為 Southern 反映的是 DNA 序列及限制片段結構。</p>
+<p>然而，不同細胞會啟動不同的基因調控程序。同一基因可能在肝細胞被大量轉錄，在神經細胞幾乎不轉錄，因此兩者的 Northern 條帶強度不同；若 RNA 加工方式不同，也可能出現大小不同的轉錄本。</p>
+<p>此外，mRNA 量不一定與蛋白質量完全一致，因為蛋白質量還受下列因素影響：</p>
+<ul>
+<li>mRNA 的翻譯效率；</li>
+<li>mRNA 與蛋白質的降解速率；</li>
+<li>microRNA 等轉錄後調控；</li>
+<li>蛋白質摺疊、修飾與運送；</li>
+<li>實驗取樣時間差。</li>
+</ul>
+<p>所以，Northern 直接反映 RNA 層次，Western 直接反映蛋白質層次；若要完整判斷基因表現，兩者常需搭配使用。</p>
+<p><strong>得分關鍵：</strong> 寫出「DNA 大致相同，但轉錄調控不同」，並指出轉錄後、翻譯與蛋白質穩定性會造成 mRNA 與蛋白質量不一致。</p>
+<p><strong>常見失分點：</strong> 誤寫成不同組織具有完全不同的一套基因；真正主要不同的是哪些基因被表現，而不是整套基因組。</p>
+<p><strong>延伸自阿摩考法：</strong> <a href="https://yamol.tw/search?kw=blotting&amp;type=item&amp;page=2&amp;popup=questionDialog&amp;questionDialogID=2698549&amp;questionDialogType=item">阿摩 #2698549</a></p>
+<p><strong>知識庫背書：</strong> Becker Ch21：Southern 直接分析 DNA · Brooker Ch20：Northern 可比較不同細胞型別是否轉錄 · Brooker Ch23：蛋白質量另受轉譯速率與周轉率影響</p>
+<h3>問答題 6｜Western 的原理與抗體角色</h3>
+<p><strong>題目：</strong> 請說明 Western 印漬術的主要步驟，並比較一級抗體與二級抗體的功能。 ^blot-qa-06</p>
+<p><strong>參考答案：</strong></p>
+<p>Western 印漬術的目的是從蛋白質混合物中辨識特定蛋白質，並估計其表觀分子量與相對含量。主要步驟如下：</p>
+<ol>
+<li><strong>樣本處理</strong>：常加入 SDS 使蛋白質變性並帶有近似一致的負電荷；視目的加入還原劑，破壞二硫鍵。</li>
+<li><strong>SDS-PAGE</strong>：在聚丙烯醯胺凝膠中主要依分子量分離蛋白質；較小蛋白質通常移動較遠。</li>
+<li><strong>轉膜</strong>：將蛋白質由凝膠轉移到 PVDF 或硝酸纖維素膜上。</li>
+<li><strong>封閉</strong>：以無關蛋白質占據膜上的非專一性結合位置，降低背景訊號。</li>
+<li><strong>加入一級抗體</strong>：一級抗體直接辨識目標蛋白質的特定抗原決定位。</li>
+<li><strong>加入二級抗體</strong>：二級抗體辨識一級抗體，並常連接酵素或螢光分子，以產生及放大訊號。</li>
+<li><strong>顯影與分析</strong>：依分子量標準判斷條帶的表觀大小，並在適當控制下比較相對強度。</li>
+</ol>
+<p>使用帶標記的二級抗體有兩項常見優點：多個二級抗體可結合一個一級抗體，能放大訊號；同一種二級抗體也能搭配多種來自相同物種的一級抗體，較經濟便利。</p>
+<p><strong>得分關鍵：</strong> 必須寫出 SDS-PAGE、轉膜、封閉、一級抗體、二級抗體及顯影，並清楚區分一級抗體「找目標」、二級抗體「找一級抗體並產生訊號」。</p>
+<p><strong>常見失分點：</strong> 誤寫成二級抗體直接決定目標蛋白質專一性；真正直接辨識目標者通常是一級抗體。</p>
+<p><strong>延伸自阿摩考法：</strong> <a href="https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&amp;type=item&amp;page=6&amp;popup=questionDialog&amp;questionDialogID=2148085&amp;questionDialogType=item">阿摩 #2148085</a>、<a href="https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&amp;type=item&amp;page=9&amp;popup=questionDialog&amp;questionDialogID=2928484&amp;questionDialogType=item">阿摩 #2928484</a></p>
+<p><strong>知識庫背書：</strong> Becker Ch21：Western 的 SDS-PAGE、轉膜、抗體與顯影流程 · Brooker Ch20：一級抗體辨識目標蛋白質 · Brooker Ch20：二級抗體辨識一級抗體並提供偵測訊號</p>
+<h3>問答題 7｜Western 臨床結果與方法限制</h3>
+<p><strong>題目：</strong> 以 Western 檢測 Duchenne／Becker 肌肉失養症病人的 dystrophin，可能觀察到「沒有條帶」或「條帶位置較低」兩種結果。請分別解釋其意義，並說明為何僅靠 Western 不能確定基因突變種類。 ^blot-qa-07</p>
+<p><strong>參考答案：</strong></p>
+<ul>
+<li><strong>沒有 dystrophin 條帶，且 loading control 正常</strong>：表示 dystrophin 蛋白質未被偵測到，可能完全缺失、含量極低或低於偵測極限。造成此結果的原因很多，例如大片段缺失、無義突變、移碼、mRNA 不穩定、翻譯失敗或蛋白質快速降解。</li>
+<li><strong>條帶位置較低</strong>：表示偵測到表觀分子量較小的 dystrophin，常提示產生截短蛋白質；但也要排除蛋白質降解、樣本品質及非專一性條帶。</li>
+</ul>
+<p>Western 直接觀察的是蛋白質層次，因此不能單獨判斷 DNA 究竟發生缺失、重複、點突變或剪接突變。若要追查原因，可依問題搭配：</p>
+<ul>
+<li><strong>DNA 層次</strong>：PCR、MLPA、DNA 定序；若關注大片段或限制片段結構，也可考慮 Southern。</li>
+<li><strong>RNA 層次</strong>：RT-PCR、RNA 定序或 Northern，確認是否產生異常大小或含量的轉錄本。</li>
+<li><strong>蛋白質層次</strong>：以不同抗原決定位的抗體重複 Western，確認蛋白質是否只缺少特定區段。</li>
+</ul>
+<p><strong>得分關鍵：</strong> 無帶＝未偵測到蛋白質；低分子量帶＝可能為截短蛋白質；Western 不能單獨確定 DNA 突變，需搭配 DNA／RNA 檢測。</p>
+<p><strong>常見失分點：</strong> 看到沒有蛋白質條帶就斷言「整個基因一定不存在」；這超出了 Western 可以直接支持的結論。</p>
+<p><strong>延伸自阿摩考法：</strong> <a href="https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&amp;type=item&amp;page=2&amp;popup=questionDialog&amp;questionDialogID=898063&amp;questionDialogType=item">阿摩 #898063</a>、<a href="https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&amp;type=item&amp;page=10&amp;popup=questionDialog&amp;questionDialogID=3388735&amp;questionDialogType=item">阿摩 #3388735</a></p>
+<p><strong>知識庫背書：</strong> Sadava Ch15：部分缺失可形成不完整蛋白質，整段缺失可使蛋白質完全缺失 · Becker Ch21：無訊號可能是單株抗體抗原決定位已遺失，另一抗體仍可偵測截短蛋白質 · Brooker Ch20：Western 直接提供蛋白質層次資訊</p>
+  </section>
+
+  <section id="sec-8">
+    <h2><span class="sec-num">08</span> 題庫反推的複習優先順序</h2>
+<ol>
+<li>先熟記 <strong>SNoW DRoP</strong>，拿穩 DNA／RNA／蛋白質配對題。</li>
+<li>再背 Southern 的完整操作順序，特別是 <strong>NaOH 使雙股 DNA 變性為單股</strong>、轉膜後才與標記探針雜交。</li>
+<li>分清楚 Northern 測的是 <strong>RNA 表現量與大小</strong>；Southern 主要看 DNA，不是基因表現量。</li>
+<li>Western 的專一性來自<strong>抗體</strong>；常考一級抗體辨識目標蛋白質、二級抗體提供可偵測訊號。</li>
+<li>最後練應用題：RFLP／大片段缺失與重排偏 Southern；RNA 轉錄偏 Northern；蛋白質表現偏 Western。</li>
+</ol>
+  </section>
+
+  <section id="sec-9">
+    <h2><span class="sec-num">09</span> 270 題完整索引</h2>
+<h3>基本辨識：DNA／RNA／蛋白質與方法配對（38 題）</h3>
+<details>
+<summary>展開全部題目連結</summary>
+
+- [阿摩 #1327134｜答案 A](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=3&popup=questionDialog&questionDialogID=1327134&questionDialogType=item) · [阿摩 #1332980｜答案 A](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=3&popup=questionDialog&questionDialogID=1332980&questionDialogType=item) · [阿摩 #1371970｜答案 C](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=3&popup=questionDialog&questionDialogID=1371970&questionDialogType=item) · [阿摩 #1629763｜答案 D](https://yamol.tw/search?kw=blotting&type=item&page=2&popup=questionDialog&questionDialogID=1629763&questionDialogType=item) · [阿摩 #1644341｜答案 C](https://yamol.tw/search?kw=%E5%8D%97%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=2&popup=questionDialog&questionDialogID=1644341&questionDialogType=item) · [阿摩 #1900181｜答案 A](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=6&popup=questionDialog&questionDialogID=1900181&questionDialogType=item) · [阿摩 #2161904｜答案 E](https://yamol.tw/search?kw=%E5%8D%97%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=3&popup=questionDialog&questionDialogID=2161904&questionDialogType=item) · [阿摩 #2328056｜答案 C](https://yamol.tw/search?kw=blotting&type=item&page=2&popup=questionDialog&questionDialogID=2328056&questionDialogType=item)
+- [阿摩 #2344908｜答案 C](https://yamol.tw/search?kw=blotting&type=item&page=2&popup=questionDialog&questionDialogID=2344908&questionDialogType=item) · [阿摩 #2495254｜答案 C](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=8&popup=questionDialog&questionDialogID=2495254&questionDialogType=item) · [阿摩 #2625924｜答案 C](https://yamol.tw/search?kw=%E5%8D%97%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=4&popup=questionDialog&questionDialogID=2625924&questionDialogType=item) · [阿摩 #2844114｜答案 A](https://yamol.tw/search?kw=blotting&type=item&page=3&popup=questionDialog&questionDialogID=2844114&questionDialogType=item) · [阿摩 #3022496｜答案 C](https://yamol.tw/search?kw=blotting&type=item&page=3&popup=questionDialog&questionDialogID=3022496&questionDialogType=item) · [阿摩 #3085322｜答案 A](https://yamol.tw/search?kw=blotting&type=item&page=3&popup=questionDialog&questionDialogID=3085322&questionDialogType=item) · [阿摩 #3165141｜答案 B](https://yamol.tw/search?kw=blotting&type=item&page=3&popup=questionDialog&questionDialogID=3165141&questionDialogType=item) · [阿摩 #3167891｜答案 A](https://yamol.tw/search?kw=blotting&type=item&page=4&popup=questionDialog&questionDialogID=3167891&questionDialogType=item)
+- [阿摩 #3200914｜答案 B](https://yamol.tw/search?kw=blotting&type=item&page=4&popup=questionDialog&questionDialogID=3200914&questionDialogType=item) · [阿摩 #3201020｜答案 B](https://yamol.tw/search?kw=blotting&type=item&page=4&popup=questionDialog&questionDialogID=3201020&questionDialogType=item) · [阿摩 #3224862｜答案 D](https://yamol.tw/search?kw=blotting&type=item&page=4&popup=questionDialog&questionDialogID=3224862&questionDialogType=item) · [阿摩 #3234753｜答案 D](https://yamol.tw/search?kw=blotting&type=item&page=4&popup=questionDialog&questionDialogID=3234753&questionDialogType=item) · [阿摩 #3257674｜答案 A](https://yamol.tw/search?kw=blotting&type=item&page=4&popup=questionDialog&questionDialogID=3257674&questionDialogType=item) · [阿摩 #3271888｜答案 C](https://yamol.tw/search?kw=blotting&type=item&page=4&popup=questionDialog&questionDialogID=3271888&questionDialogType=item) · [阿摩 #3331962｜答案 B](https://yamol.tw/search?kw=blotting&type=item&page=5&popup=questionDialog&questionDialogID=3331962&questionDialogType=item) · [阿摩 #3388186｜答案 A](https://yamol.tw/search?kw=blotting&type=item&page=5&popup=questionDialog&questionDialogID=3388186&questionDialogType=item)
+- [阿摩 #3389206｜答案 B,C](https://yamol.tw/search?kw=blotting&type=item&page=5&popup=questionDialog&questionDialogID=3389206&questionDialogType=item) · [阿摩 #3403692｜答案 D](https://yamol.tw/search?kw=blotting&type=item&page=5&popup=questionDialog&questionDialogID=3403692&questionDialogType=item) · [阿摩 #3403735｜答案 E](https://yamol.tw/search?kw=blotting&type=item&page=5&popup=questionDialog&questionDialogID=3403735&questionDialogType=item) · [阿摩 #3404029｜答案 E](https://yamol.tw/search?kw=blotting&type=item&page=5&popup=questionDialog&questionDialogID=3404029&questionDialogType=item) · [阿摩 #3409606｜答案 B](https://yamol.tw/search?kw=blotting&type=item&page=6&popup=questionDialog&questionDialogID=3409606&questionDialogType=item) · [阿摩 #3409709｜答案 D](https://yamol.tw/search?kw=blotting&type=item&page=6&popup=questionDialog&questionDialogID=3409709&questionDialogType=item) · [阿摩 #3419870｜答案 C](https://yamol.tw/search?kw=blotting&type=item&page=6&popup=questionDialog&questionDialogID=3419870&questionDialogType=item) · [阿摩 #3419903｜答案 D](https://yamol.tw/search?kw=blotting&type=item&page=6&popup=questionDialog&questionDialogID=3419903&questionDialogType=item)
+- [阿摩 #3420085｜答案 C](https://yamol.tw/search?kw=blotting&type=item&page=6&popup=questionDialog&questionDialogID=3420085&questionDialogType=item) · [阿摩 #3424071｜答案 A](https://yamol.tw/search?kw=blotting&type=item&page=7&popup=questionDialog&questionDialogID=3424071&questionDialogType=item) · [阿摩 #3468966｜答案 D,E](https://yamol.tw/search?kw=blotting&type=item&page=7&popup=questionDialog&questionDialogID=3468966&questionDialogType=item) · [阿摩 #3853450｜答案 無官方正解](https://yamol.tw/search?kw=blotting&type=item&page=7&popup=questionDialog&questionDialogID=3853450&questionDialogType=item) · [阿摩 #3889594｜答案 無官方正解](https://yamol.tw/search?kw=blotting&type=item&page=7&popup=questionDialog&questionDialogID=3889594&questionDialogType=item) · [阿摩 #3910517｜答案 A](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=12&popup=questionDialog&questionDialogID=3910517&questionDialogType=item)
+
+</details>
+
+<h3>Southern 原理、探針、步驟與 RFLP（48 題）</h3>
+<details>
+<summary>展開全部題目連結</summary>
+
+- [阿摩 #670325｜答案 B](https://yamol.tw/search?kw=%E5%8D%97%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&popup=questionDialog&questionDialogID=670325&questionDialogType=item) · [阿摩 #671490｜答案 D](https://yamol.tw/search?kw=%E5%8D%97%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&popup=questionDialog&questionDialogID=671490&questionDialogType=item) · [阿摩 #671495｜答案 B](https://yamol.tw/search?kw=%E5%8D%97%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&popup=questionDialog&questionDialogID=671495&questionDialogType=item) · [阿摩 #776605｜答案 C](https://yamol.tw/search?kw=%E5%8D%97%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&popup=questionDialog&questionDialogID=776605&questionDialogType=item) · [阿摩 #827602｜答案 C](https://yamol.tw/search?kw=%E5%8D%97%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&popup=questionDialog&questionDialogID=827602&questionDialogType=item) · [阿摩 #844310｜答案 E](https://yamol.tw/search?kw=%E5%8D%97%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&popup=questionDialog&questionDialogID=844310&questionDialogType=item) · [阿摩 #848662｜答案 D](https://yamol.tw/search?kw=%E5%8D%97%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&popup=questionDialog&questionDialogID=848662&questionDialogType=item) · [阿摩 #865668｜答案 B](https://yamol.tw/search?kw=blotting&type=item&popup=questionDialog&questionDialogID=865668&questionDialogType=item)
+- [阿摩 #885950｜答案 C](https://yamol.tw/search?kw=%E5%8D%97%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&popup=questionDialog&questionDialogID=885950&questionDialogType=item) · [阿摩 #898022｜答案 A](https://yamol.tw/search?kw=blotting&type=item&popup=questionDialog&questionDialogID=898022&questionDialogType=item) · [阿摩 #905395｜答案 A,B,C,D,E](https://yamol.tw/search?kw=%E5%8D%97%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&popup=questionDialog&questionDialogID=905395&questionDialogType=item) · [阿摩 #914583｜答案 C](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=2&popup=questionDialog&questionDialogID=914583&questionDialogType=item) · [阿摩 #938345｜答案 C](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=2&popup=questionDialog&questionDialogID=938345&questionDialogType=item) · [阿摩 #1152256｜答案 C](https://yamol.tw/search?kw=%E5%8D%97%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&popup=questionDialog&questionDialogID=1152256&questionDialogType=item) · [阿摩 #1405553｜答案 A](https://yamol.tw/search?kw=blotting&type=item&page=2&popup=questionDialog&questionDialogID=1405553&questionDialogType=item) · [阿摩 #1608472｜答案 D](https://yamol.tw/search?kw=blotting&type=item&page=2&popup=questionDialog&questionDialogID=1608472&questionDialogType=item)
+- [阿摩 #1632336｜答案 A](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=4&popup=questionDialog&questionDialogID=1632336&questionDialogType=item) · [阿摩 #1727562｜答案 A](https://yamol.tw/search?kw=%E5%8D%97%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=3&popup=questionDialog&questionDialogID=1727562&questionDialogType=item) · [阿摩 #2043106｜答案 D](https://yamol.tw/search?kw=%E5%8D%97%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=3&popup=questionDialog&questionDialogID=2043106&questionDialogType=item) · [阿摩 #2167161｜答案 C](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=7&popup=questionDialog&questionDialogID=2167161&questionDialogType=item) · [阿摩 #2408277｜答案 C](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=8&popup=questionDialog&questionDialogID=2408277&questionDialogType=item) · [阿摩 #2450339｜答案 A](https://yamol.tw/search?kw=blotting&type=item&page=2&popup=questionDialog&questionDialogID=2450339&questionDialogType=item) · [阿摩 #2751569｜答案 B](https://yamol.tw/search?kw=%E5%8D%B0%E6%BC%AC%E6%B3%95&type=item&popup=questionDialog&questionDialogID=2751569&questionDialogType=item) · [阿摩 #2789035｜答案 D](https://yamol.tw/search?kw=blotting&type=item&page=3&popup=questionDialog&questionDialogID=2789035&questionDialogType=item)
+- [阿摩 #2795650｜答案 A](https://yamol.tw/search?kw=blotting&type=item&page=3&popup=questionDialog&questionDialogID=2795650&questionDialogType=item) · [阿摩 #2860944｜答案 A](https://yamol.tw/search?kw=blotting&type=item&page=3&popup=questionDialog&questionDialogID=2860944&questionDialogType=item) · [阿摩 #2913328｜答案 D](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=9&popup=questionDialog&questionDialogID=2913328&questionDialogType=item) · [阿摩 #3066145｜答案 B](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=10&popup=questionDialog&questionDialogID=3066145&questionDialogType=item) · [阿摩 #3082955｜答案 E](https://yamol.tw/search?kw=blotting&type=item&page=3&popup=questionDialog&questionDialogID=3082955&questionDialogType=item) · [阿摩 #3085314｜答案 E](https://yamol.tw/search?kw=blotting&type=item&page=3&popup=questionDialog&questionDialogID=3085314&questionDialogType=item) · [阿摩 #3187990｜答案 A](https://yamol.tw/search?kw=%E5%8D%97%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=5&popup=questionDialog&questionDialogID=3187990&questionDialogType=item) · [阿摩 #3196007｜答案 E](https://yamol.tw/search?kw=blotting&type=item&page=4&popup=questionDialog&questionDialogID=3196007&questionDialogType=item)
+- [阿摩 #3222895｜答案 C](https://yamol.tw/search?kw=blotting&type=item&page=4&popup=questionDialog&questionDialogID=3222895&questionDialogType=item) · [阿摩 #3331956｜答案 C](https://yamol.tw/search?kw=blotting&type=item&page=5&popup=questionDialog&questionDialogID=3331956&questionDialogType=item) · [阿摩 #3380439｜答案 A](https://yamol.tw/search?kw=%E5%8D%97%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=5&popup=questionDialog&questionDialogID=3380439&questionDialogType=item) · [阿摩 #3380444｜答案 B](https://yamol.tw/search?kw=%E5%8D%97%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=5&popup=questionDialog&questionDialogID=3380444&questionDialogType=item) · [阿摩 #3406431｜答案 B](https://yamol.tw/search?kw=blotting&type=item&page=6&popup=questionDialog&questionDialogID=3406431&questionDialogType=item) · [阿摩 #3418779｜答案 A](https://yamol.tw/search?kw=blotting&type=item&page=6&popup=questionDialog&questionDialogID=3418779&questionDialogType=item) · [阿摩 #3419984｜答案 A](https://yamol.tw/search?kw=blotting&type=item&page=6&popup=questionDialog&questionDialogID=3419984&questionDialogType=item) · [阿摩 #3420058｜答案 C](https://yamol.tw/search?kw=blotting&type=item&page=6&popup=questionDialog&questionDialogID=3420058&questionDialogType=item)
+- [阿摩 #3420060｜答案 C](https://yamol.tw/search?kw=blotting&type=item&page=6&popup=questionDialog&questionDialogID=3420060&questionDialogType=item) · [阿摩 #3420083｜答案 C](https://yamol.tw/search?kw=blotting&type=item&page=6&popup=questionDialog&questionDialogID=3420083&questionDialogType=item) · [阿摩 #3422984｜答案 A](https://yamol.tw/search?kw=blotting&type=item&page=7&popup=questionDialog&questionDialogID=3422984&questionDialogType=item) · [阿摩 #3422987｜答案 D](https://yamol.tw/search?kw=blotting&type=item&page=7&popup=questionDialog&questionDialogID=3422987&questionDialogType=item) · [阿摩 #3470218｜答案 C](https://yamol.tw/search?kw=blotting&type=item&page=7&popup=questionDialog&questionDialogID=3470218&questionDialogType=item) · [阿摩 #3486600｜答案 A](https://yamol.tw/search?kw=blotting&type=item&page=7&popup=questionDialog&questionDialogID=3486600&questionDialogType=item) · [阿摩 #3492681｜答案 A](https://yamol.tw/search?kw=%E5%8D%97%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=5&popup=questionDialog&questionDialogID=3492681&questionDialogType=item) · [阿摩 #3525307｜答案 B](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=11&popup=questionDialog&questionDialogID=3525307&questionDialogType=item)
+
+</details>
+
+<h3>Northern 與 RNA／基因表現（59 題）</h3>
+<details>
+<summary>展開全部題目連結</summary>
+
+- [阿摩 #410895｜答案 B](https://yamol.tw/search?kw=blotting&type=item&popup=questionDialog&questionDialogID=410895&questionDialogType=item) · [阿摩 #579694｜答案 B](https://yamol.tw/search?kw=blotting&type=item&popup=questionDialog&questionDialogID=579694&questionDialogType=item) · [阿摩 #618842｜答案 C](https://yamol.tw/search?kw=blotting&type=item&popup=questionDialog&questionDialogID=618842&questionDialogType=item) · [阿摩 #671015｜答案 C](https://yamol.tw/search?kw=%E5%8C%97%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&popup=questionDialog&questionDialogID=671015&questionDialogType=item) · [阿摩 #705096｜答案 C](https://yamol.tw/search?kw=%E5%8C%97%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&popup=questionDialog&questionDialogID=705096&questionDialogType=item) · [阿摩 #713134｜答案 D](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&popup=questionDialog&questionDialogID=713134&questionDialogType=item) · [阿摩 #841211｜答案 C](https://yamol.tw/search?kw=%E5%8C%97%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&popup=questionDialog&questionDialogID=841211&questionDialogType=item) · [阿摩 #888110｜答案 E](https://yamol.tw/search?kw=%E5%8D%B0%E6%BC%AC%E6%B3%95&type=item&popup=questionDialog&questionDialogID=888110&questionDialogType=item)
+- [阿摩 #927450｜答案 B](https://yamol.tw/search?kw=%E5%8C%97%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&popup=questionDialog&questionDialogID=927450&questionDialogType=item) · [阿摩 #928902｜答案 D](https://yamol.tw/search?kw=blotting&type=item&popup=questionDialog&questionDialogID=928902&questionDialogType=item) · [阿摩 #938292｜答案 E](https://yamol.tw/search?kw=blotting&type=item&popup=questionDialog&questionDialogID=938292&questionDialogType=item) · [阿摩 #1028862｜答案 C](https://yamol.tw/search?kw=blotting&type=item&popup=questionDialog&questionDialogID=1028862&questionDialogType=item) · [阿摩 #1154436｜答案 D](https://yamol.tw/search?kw=blotting&type=item&popup=questionDialog&questionDialogID=1154436&questionDialogType=item) · [阿摩 #1186785｜答案 C](https://yamol.tw/search?kw=blotting&type=item&popup=questionDialog&questionDialogID=1186785&questionDialogType=item) · [阿摩 #1230399｜答案 B](https://yamol.tw/search?kw=blotting&type=item&popup=questionDialog&questionDialogID=1230399&questionDialogType=item) · [阿摩 #1356972｜答案 A](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=3&popup=questionDialog&questionDialogID=1356972&questionDialogType=item)
+- [阿摩 #1371999｜答案 C](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=3&popup=questionDialog&questionDialogID=1371999&questionDialogType=item) · [阿摩 #1558230｜答案 B](https://yamol.tw/search?kw=%E5%8C%97%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&popup=questionDialog&questionDialogID=1558230&questionDialogType=item) · [阿摩 #1654981｜答案 C](https://yamol.tw/search?kw=%E5%8C%97%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&popup=questionDialog&questionDialogID=1654981&questionDialogType=item) · [阿摩 #1753665｜答案 B](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=5&popup=questionDialog&questionDialogID=1753665&questionDialogType=item) · [阿摩 #1857999｜答案 A](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=6&popup=questionDialog&questionDialogID=1857999&questionDialogType=item) · [阿摩 #2081500｜答案 C](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=6&popup=questionDialog&questionDialogID=2081500&questionDialogType=item) · [阿摩 #2161875｜答案 B](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=7&popup=questionDialog&questionDialogID=2161875&questionDialogType=item) · [阿摩 #2163074｜答案 A,E](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=7&popup=questionDialog&questionDialogID=2163074&questionDialogType=item)
+- [阿摩 #2163077｜答案 A,B](https://yamol.tw/search?kw=%E5%8C%97%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=2&popup=questionDialog&questionDialogID=2163077&questionDialogType=item) · [阿摩 #2163225｜答案 B,C,E](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=7&popup=questionDialog&questionDialogID=2163225&questionDialogType=item) · [阿摩 #2240873｜答案 C](https://yamol.tw/search?kw=blotting&type=item&page=2&popup=questionDialog&questionDialogID=2240873&questionDialogType=item) · [阿摩 #2698549｜答案 A](https://yamol.tw/search?kw=blotting&type=item&page=2&popup=questionDialog&questionDialogID=2698549&questionDialogType=item) · [阿摩 #2751503｜答案 E](https://yamol.tw/search?kw=blotting&type=item&page=3&popup=questionDialog&questionDialogID=2751503&questionDialogType=item) · [阿摩 #2940419｜答案 E](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=9&popup=questionDialog&questionDialogID=2940419&questionDialogType=item) · [阿摩 #2980328｜答案 D](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=9&popup=questionDialog&questionDialogID=2980328&questionDialogType=item) · [阿摩 #3022494｜答案 D,E](https://yamol.tw/search?kw=blotting&type=item&page=3&popup=questionDialog&questionDialogID=3022494&questionDialogType=item)
+- [阿摩 #3065014｜答案 C](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=10&popup=questionDialog&questionDialogID=3065014&questionDialogType=item) · [阿摩 #3167793｜答案 A](https://yamol.tw/search?kw=blotting&type=item&page=3&popup=questionDialog&questionDialogID=3167793&questionDialogType=item) · [阿摩 #3187932｜答案 C](https://yamol.tw/search?kw=blotting&type=item&page=4&popup=questionDialog&questionDialogID=3187932&questionDialogType=item) · [阿摩 #3191431｜答案 C](https://yamol.tw/search?kw=blotting&type=item&page=4&popup=questionDialog&questionDialogID=3191431&questionDialogType=item) · [阿摩 #3191539｜答案 A](https://yamol.tw/search?kw=blotting&type=item&page=4&popup=questionDialog&questionDialogID=3191539&questionDialogType=item) · [阿摩 #3207255｜答案 D](https://yamol.tw/search?kw=blotting&type=item&page=4&popup=questionDialog&questionDialogID=3207255&questionDialogType=item) · [阿摩 #3234735｜答案 B](https://yamol.tw/search?kw=blotting&type=item&page=4&popup=questionDialog&questionDialogID=3234735&questionDialogType=item) · [阿摩 #3240031｜答案 B](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=10&popup=questionDialog&questionDialogID=3240031&questionDialogType=item)
+- [阿摩 #3241596｜答案 D](https://yamol.tw/search?kw=blotting&type=item&page=4&popup=questionDialog&questionDialogID=3241596&questionDialogType=item) · [阿摩 #3270537｜答案 B](https://yamol.tw/search?kw=%E5%8C%97%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=3&popup=questionDialog&questionDialogID=3270537&questionDialogType=item) · [阿摩 #3272881｜答案 A](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=10&popup=questionDialog&questionDialogID=3272881&questionDialogType=item) · [阿摩 #3278121｜答案 A](https://yamol.tw/search?kw=%E5%8C%97%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=3&popup=questionDialog&questionDialogID=3278121&questionDialogType=item) · [阿摩 #3281341｜答案 B](https://yamol.tw/search?kw=%E5%8C%97%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=3&popup=questionDialog&questionDialogID=3281341&questionDialogType=item) · [阿摩 #3387052｜答案 A](https://yamol.tw/search?kw=blotting&type=item&page=5&popup=questionDialog&questionDialogID=3387052&questionDialogType=item) · [阿摩 #3388883｜答案 A](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=10&popup=questionDialog&questionDialogID=3388883&questionDialogType=item) · [阿摩 #3388969｜答案 A](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=10&popup=questionDialog&questionDialogID=3388969&questionDialogType=item)
+- [阿摩 #3390553｜答案 D](https://yamol.tw/search?kw=blotting&type=item&page=5&popup=questionDialog&questionDialogID=3390553&questionDialogType=item) · [阿摩 #3403597｜答案 D](https://yamol.tw/search?kw=blotting&type=item&page=5&popup=questionDialog&questionDialogID=3403597&questionDialogType=item) · [阿摩 #3403666｜答案 B](https://yamol.tw/search?kw=blotting&type=item&page=5&popup=questionDialog&questionDialogID=3403666&questionDialogType=item) · [阿摩 #3413609｜答案 B,D,E](https://yamol.tw/search?kw=blotting&type=item&page=6&popup=questionDialog&questionDialogID=3413609&questionDialogType=item) · [阿摩 #3418878｜答案 D](https://yamol.tw/search?kw=blotting&type=item&page=6&popup=questionDialog&questionDialogID=3418878&questionDialogType=item) · [阿摩 #3419064｜答案 A,D,E](https://yamol.tw/search?kw=blotting&type=item&page=6&popup=questionDialog&questionDialogID=3419064&questionDialogType=item) · [阿摩 #3422978｜答案 D](https://yamol.tw/search?kw=blotting&type=item&page=7&popup=questionDialog&questionDialogID=3422978&questionDialogType=item) · [阿摩 #3422990｜答案 C](https://yamol.tw/search?kw=blotting&type=item&page=7&popup=questionDialog&questionDialogID=3422990&questionDialogType=item)
+- [阿摩 #3792942｜答案 無官方正解](https://yamol.tw/search?kw=blotting&type=item&page=7&popup=questionDialog&questionDialogID=3792942&questionDialogType=item) · [阿摩 #3887295｜答案 D](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=11&popup=questionDialog&questionDialogID=3887295&questionDialogType=item) · [阿摩 #3889595｜答案 無官方正解](https://yamol.tw/search?kw=blotting&type=item&page=7&popup=questionDialog&questionDialogID=3889595&questionDialogType=item)
+
+</details>
+
+<h3>Western、抗體與蛋白質分析（59 題）</h3>
+<details>
+<summary>展開全部題目連結</summary>
+
+- [阿摩 #413698｜答案 D](https://yamol.tw/search?kw=blotting&type=item&popup=questionDialog&questionDialogID=413698&questionDialogType=item) · [阿摩 #670877｜答案 C](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&popup=questionDialog&questionDialogID=670877&questionDialogType=item) · [阿摩 #671754｜答案 C](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&popup=questionDialog&questionDialogID=671754&questionDialogType=item) · [阿摩 #672125｜答案 C](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&popup=questionDialog&questionDialogID=672125&questionDialogType=item) · [阿摩 #881123｜答案 B](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=2&popup=questionDialog&questionDialogID=881123&questionDialogType=item) · [阿摩 #904584｜答案 B](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=2&popup=questionDialog&questionDialogID=904584&questionDialogType=item) · [阿摩 #911836｜答案 C](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=2&popup=questionDialog&questionDialogID=911836&questionDialogType=item) · [阿摩 #924540｜答案 A](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=2&popup=questionDialog&questionDialogID=924540&questionDialogType=item)
+- [阿摩 #924561｜答案 B](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=2&popup=questionDialog&questionDialogID=924561&questionDialogType=item) · [阿摩 #927318｜答案 B](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=2&popup=questionDialog&questionDialogID=927318&questionDialogType=item) · [阿摩 #1025560｜答案 D](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=2&popup=questionDialog&questionDialogID=1025560&questionDialogType=item) · [阿摩 #1054414｜答案 B](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=2&popup=questionDialog&questionDialogID=1054414&questionDialogType=item) · [阿摩 #1125872｜答案 D](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=2&popup=questionDialog&questionDialogID=1125872&questionDialogType=item) · [阿摩 #1154713｜答案 C](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=3&popup=questionDialog&questionDialogID=1154713&questionDialogType=item) · [阿摩 #1167455｜答案 B](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=3&popup=questionDialog&questionDialogID=1167455&questionDialogType=item) · [阿摩 #1179530｜答案 C](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=3&popup=questionDialog&questionDialogID=1179530&questionDialogType=item)
+- [阿摩 #1557889｜答案 A](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=4&popup=questionDialog&questionDialogID=1557889&questionDialogType=item) · [阿摩 #1948037｜答案 A](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=6&popup=questionDialog&questionDialogID=1948037&questionDialogType=item) · [阿摩 #2003971｜答案 C](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=6&popup=questionDialog&questionDialogID=2003971&questionDialogType=item) · [阿摩 #2011877｜答案 B](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=6&popup=questionDialog&questionDialogID=2011877&questionDialogType=item) · [阿摩 #2043111｜答案 C](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=6&popup=questionDialog&questionDialogID=2043111&questionDialogType=item) · [阿摩 #2052896｜答案 B](https://yamol.tw/search?kw=blotting&type=item&page=2&popup=questionDialog&questionDialogID=2052896&questionDialogType=item) · [阿摩 #2148085｜答案 B,C,E](https://yamol.tw/search?kw=%E5%8D%B0%E6%BC%AC%E6%B3%95&type=item&popup=questionDialog&questionDialogID=2148085&questionDialogType=item) · [阿摩 #2181043｜答案 A](https://yamol.tw/search?kw=blotting&type=item&page=2&popup=questionDialog&questionDialogID=2181043&questionDialogType=item)
+- [阿摩 #2181489｜答案 B](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=7&popup=questionDialog&questionDialogID=2181489&questionDialogType=item) · [阿摩 #2181501｜答案 B](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=7&popup=questionDialog&questionDialogID=2181501&questionDialogType=item) · [阿摩 #2237105｜答案 C](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=7&popup=questionDialog&questionDialogID=2237105&questionDialogType=item) · [阿摩 #2363244｜答案 B](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=7&popup=questionDialog&questionDialogID=2363244&questionDialogType=item) · [阿摩 #2371801｜答案 B](https://yamol.tw/search?kw=blotting&type=item&page=2&popup=questionDialog&questionDialogID=2371801&questionDialogType=item) · [阿摩 #2371832｜答案 B](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=8&popup=questionDialog&questionDialogID=2371832&questionDialogType=item) · [阿摩 #2747902｜答案 B](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=9&popup=questionDialog&questionDialogID=2747902&questionDialogType=item) · [阿摩 #2773314｜答案 C](https://yamol.tw/search?kw=blotting&type=item&page=3&popup=questionDialog&questionDialogID=2773314&questionDialogType=item)
+- [阿摩 #2787580｜答案 A,C,E](https://yamol.tw/search?kw=blotting&type=item&page=3&popup=questionDialog&questionDialogID=2787580&questionDialogType=item) · [阿摩 #2788996｜答案 B](https://yamol.tw/search?kw=blotting&type=item&page=3&popup=questionDialog&questionDialogID=2788996&questionDialogType=item) · [阿摩 #2928484｜答案 B,C,E](https://yamol.tw/search?kw=%E5%8D%B0%E6%BC%AC%E6%B3%95&type=item&popup=questionDialog&questionDialogID=2928484&questionDialogType=item) · [阿摩 #2942990｜答案 A](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=9&popup=questionDialog&questionDialogID=2942990&questionDialogType=item) · [阿摩 #2963164｜答案 C](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=9&popup=questionDialog&questionDialogID=2963164&questionDialogType=item) · [阿摩 #2992212｜答案 A](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=9&popup=questionDialog&questionDialogID=2992212&questionDialogType=item) · [阿摩 #3187856｜答案 B](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=10&popup=questionDialog&questionDialogID=3187856&questionDialogType=item) · [阿摩 #3188906｜答案 C](https://yamol.tw/search?kw=blotting&type=item&page=4&popup=questionDialog&questionDialogID=3188906&questionDialogType=item)
+- [阿摩 #3198632｜答案 A](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=10&popup=questionDialog&questionDialogID=3198632&questionDialogType=item) · [阿摩 #3216497｜答案 B](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=10&popup=questionDialog&questionDialogID=3216497&questionDialogType=item) · [阿摩 #3260887｜答案 C](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=10&popup=questionDialog&questionDialogID=3260887&questionDialogType=item) · [阿摩 #3331971｜答案 D](https://yamol.tw/search?kw=blotting&type=item&page=5&popup=questionDialog&questionDialogID=3331971&questionDialogType=item) · [阿摩 #3380192｜答案 D](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=10&popup=questionDialog&questionDialogID=3380192&questionDialogType=item) · [阿摩 #3389187｜答案 A,C](https://yamol.tw/search?kw=blotting&type=item&page=5&popup=questionDialog&questionDialogID=3389187&questionDialogType=item) · [阿摩 #3389205｜答案 A,B,D,E](https://yamol.tw/search?kw=blotting&type=item&page=5&popup=questionDialog&questionDialogID=3389205&questionDialogType=item) · [阿摩 #3409608｜答案 A](https://yamol.tw/search?kw=blotting&type=item&page=6&popup=questionDialog&questionDialogID=3409608&questionDialogType=item)
+- [阿摩 #3409705｜答案 D](https://yamol.tw/search?kw=blotting&type=item&page=6&popup=questionDialog&questionDialogID=3409705&questionDialogType=item) · [阿摩 #3410010｜答案 C](https://yamol.tw/search?kw=blotting&type=item&page=6&popup=questionDialog&questionDialogID=3410010&questionDialogType=item) · [阿摩 #3418469｜答案 B,C](https://yamol.tw/search?kw=blotting&type=item&page=6&popup=questionDialog&questionDialogID=3418469&questionDialogType=item) · [阿摩 #3418483｜答案 A](https://yamol.tw/search?kw=blotting&type=item&page=6&popup=questionDialog&questionDialogID=3418483&questionDialogType=item) · [阿摩 #3420152｜答案 D](https://yamol.tw/search?kw=blotting&type=item&page=7&popup=questionDialog&questionDialogID=3420152&questionDialogType=item) · [阿摩 #3422980｜答案 A](https://yamol.tw/search?kw=blotting&type=item&page=7&popup=questionDialog&questionDialogID=3422980&questionDialogType=item) · [阿摩 #3425565｜答案 B,C](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=11&popup=questionDialog&questionDialogID=3425565&questionDialogType=item) · [阿摩 #3429873｜答案 D](https://yamol.tw/search?kw=blotting&type=item&page=7&popup=questionDialog&questionDialogID=3429873&questionDialogType=item)
+- [阿摩 #3468946｜答案 C,D,E](https://yamol.tw/search?kw=blotting&type=item&page=7&popup=questionDialog&questionDialogID=3468946&questionDialogType=item) · [阿摩 #3470612｜答案 C,D,E](https://yamol.tw/search?kw=blotting&type=item&page=7&popup=questionDialog&questionDialogID=3470612&questionDialogType=item) · [阿摩 #3898635｜答案 C](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=11&popup=questionDialog&questionDialogID=3898635&questionDialogType=item)
+
+</details>
+
+<h3>臨床、遺傳與實驗應用（58 題）</h3>
+<details>
+<summary>展開全部題目連結</summary>
+
+- [阿摩 #671247｜答案 D](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&popup=questionDialog&questionDialogID=671247&questionDialogType=item) · [阿摩 #671259｜答案 D](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&popup=questionDialog&questionDialogID=671259&questionDialogType=item) · [阿摩 #671277｜答案 D](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&popup=questionDialog&questionDialogID=671277&questionDialogType=item) · [阿摩 #687864｜答案 C](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&popup=questionDialog&questionDialogID=687864&questionDialogType=item) · [阿摩 #687865｜答案 C](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&popup=questionDialog&questionDialogID=687865&questionDialogType=item) · [阿摩 #781230｜答案 A](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&popup=questionDialog&questionDialogID=781230&questionDialogType=item) · [阿摩 #832966｜答案 C](https://yamol.tw/search?kw=blotting&type=item&popup=questionDialog&questionDialogID=832966&questionDialogType=item) · [阿摩 #903533｜答案 C](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=2&popup=questionDialog&questionDialogID=903533&questionDialogType=item)
+- [阿摩 #910448｜答案 A](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=2&popup=questionDialog&questionDialogID=910448&questionDialogType=item) · [阿摩 #911665｜答案 A](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=2&popup=questionDialog&questionDialogID=911665&questionDialogType=item) · [阿摩 #911867｜答案 A](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=2&popup=questionDialog&questionDialogID=911867&questionDialogType=item) · [阿摩 #911869｜答案 A](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=2&popup=questionDialog&questionDialogID=911869&questionDialogType=item) · [阿摩 #1067147｜答案 C](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=2&popup=questionDialog&questionDialogID=1067147&questionDialogType=item) · [阿摩 #1140353｜答案 C](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=3&popup=questionDialog&questionDialogID=1140353&questionDialogType=item) · [阿摩 #1154550｜答案 A](https://yamol.tw/search?kw=%E5%8D%97%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&popup=questionDialog&questionDialogID=1154550&questionDialogType=item) · [阿摩 #1154659｜答案 D](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=3&popup=questionDialog&questionDialogID=1154659&questionDialogType=item)
+- [阿摩 #1154697｜答案 D](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=3&popup=questionDialog&questionDialogID=1154697&questionDialogType=item) · [阿摩 #1177548｜答案 D](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=3&popup=questionDialog&questionDialogID=1177548&questionDialogType=item) · [阿摩 #1381318｜答案 C](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=3&popup=questionDialog&questionDialogID=1381318&questionDialogType=item) · [阿摩 #1544928｜答案 C](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=4&popup=questionDialog&questionDialogID=1544928&questionDialogType=item) · [阿摩 #1580887｜答案 A](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=4&popup=questionDialog&questionDialogID=1580887&questionDialogType=item) · [阿摩 #1601196｜答案 C](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=4&popup=questionDialog&questionDialogID=1601196&questionDialogType=item) · [阿摩 #1632324｜答案 B](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=4&popup=questionDialog&questionDialogID=1632324&questionDialogType=item) · [阿摩 #1649410｜答案 B](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=4&popup=questionDialog&questionDialogID=1649410&questionDialogType=item)
+- [阿摩 #1653421｜答案 B](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=4&popup=questionDialog&questionDialogID=1653421&questionDialogType=item) · [阿摩 #1840258｜答案 B](https://yamol.tw/search?kw=%E5%8D%97%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=3&popup=questionDialog&questionDialogID=1840258&questionDialogType=item) · [阿摩 #1840270｜答案 C](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=5&popup=questionDialog&questionDialogID=1840270&questionDialogType=item) · [阿摩 #1840335｜答案 A](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=5&popup=questionDialog&questionDialogID=1840335&questionDialogType=item) · [阿摩 #1840342｜答案 B](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=5&popup=questionDialog&questionDialogID=1840342&questionDialogType=item) · [阿摩 #2023373｜答案 A](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=6&popup=questionDialog&questionDialogID=2023373&questionDialogType=item) · [阿摩 #2042528｜答案 D](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=6&popup=questionDialog&questionDialogID=2042528&questionDialogType=item) · [阿摩 #2181990｜答案 C](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=7&popup=questionDialog&questionDialogID=2181990&questionDialogType=item)
+- [阿摩 #2182163｜答案 A](https://yamol.tw/search?kw=%E5%8D%97%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=3&popup=questionDialog&questionDialogID=2182163&questionDialogType=item) · [阿摩 #2238675｜答案 A](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=7&popup=questionDialog&questionDialogID=2238675&questionDialogType=item) · [阿摩 #2326927｜答案 B](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=7&popup=questionDialog&questionDialogID=2326927&questionDialogType=item) · [阿摩 #2363389｜答案 C](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=7&popup=questionDialog&questionDialogID=2363389&questionDialogType=item) · [阿摩 #2403837｜答案 D](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=8&popup=questionDialog&questionDialogID=2403837&questionDialogType=item) · [阿摩 #2626401｜答案 D](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=8&popup=questionDialog&questionDialogID=2626401&questionDialogType=item) · [阿摩 #2631355｜答案 D](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=8&popup=questionDialog&questionDialogID=2631355&questionDialogType=item) · [阿摩 #2631925｜答案 D](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=8&popup=questionDialog&questionDialogID=2631925&questionDialogType=item)
+- [阿摩 #2744760｜答案 C](https://yamol.tw/search?kw=%E5%8D%97%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=4&popup=questionDialog&questionDialogID=2744760&questionDialogType=item) · [阿摩 #2744761｜答案 C](https://yamol.tw/search?kw=%E5%8D%97%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=4&popup=questionDialog&questionDialogID=2744761&questionDialogType=item) · [阿摩 #2972689｜答案 D](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=9&popup=questionDialog&questionDialogID=2972689&questionDialogType=item) · [阿摩 #2972729｜答案 C](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=9&popup=questionDialog&questionDialogID=2972729&questionDialogType=item) · [阿摩 #2980024｜答案 A](https://yamol.tw/search?kw=%E5%8D%97%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=5&popup=questionDialog&questionDialogID=2980024&questionDialogType=item) · [阿摩 #2980487｜答案 C](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=9&popup=questionDialog&questionDialogID=2980487&questionDialogType=item) · [阿摩 #2986836｜答案 C](https://yamol.tw/search?kw=%E5%8D%97%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=5&popup=questionDialog&questionDialogID=2986836&questionDialogType=item) · [阿摩 #3064604｜答案 D](https://yamol.tw/search?kw=%E5%8D%97%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=5&popup=questionDialog&questionDialogID=3064604&questionDialogType=item)
+- [阿摩 #3196566｜答案 A](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=10&popup=questionDialog&questionDialogID=3196566&questionDialogType=item) · [阿摩 #3197457｜答案 B](https://yamol.tw/search?kw=%E5%8D%97%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=5&popup=questionDialog&questionDialogID=3197457&questionDialogType=item) · [阿摩 #3197484｜答案 B](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=10&popup=questionDialog&questionDialogID=3197484&questionDialogType=item) · [阿摩 #3208371｜答案 B](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=10&popup=questionDialog&questionDialogID=3208371&questionDialogType=item) · [阿摩 #3294295｜答案 C](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=10&popup=questionDialog&questionDialogID=3294295&questionDialogType=item) · [阿摩 #3386495｜答案 D](https://yamol.tw/search?kw=%E5%8D%97%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=5&popup=questionDialog&questionDialogID=3386495&questionDialogType=item) · [阿摩 #3489589｜答案 A](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=11&popup=questionDialog&questionDialogID=3489589&questionDialogType=item) · [阿摩 #3491344｜答案 D](https://yamol.tw/search?kw=%E5%8D%97%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=5&popup=questionDialog&questionDialogID=3491344&questionDialogType=item)
+- [阿摩 #3491828｜答案 B](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=11&popup=questionDialog&questionDialogID=3491828&questionDialogType=item) · [阿摩 #3496337｜答案 D](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=11&popup=questionDialog&questionDialogID=3496337&questionDialogType=item)
+
+</details>
+
+<h3>其他鑑別題（8 題）</h3>
+<details>
+<summary>展開全部題目連結</summary>
+
+- [阿摩 #898063｜答案 A](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=2&popup=questionDialog&questionDialogID=898063&questionDialogType=item) · [阿摩 #2222561｜答案 B](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=7&popup=questionDialog&questionDialogID=2222561&questionDialogType=item) · [阿摩 #2778733｜答案 B](https://yamol.tw/search?kw=%E5%8D%97%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=4&popup=questionDialog&questionDialogID=2778733&questionDialogType=item) · [阿摩 #2815968｜答案 B](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=9&popup=questionDialog&questionDialogID=2815968&questionDialogType=item) · [阿摩 #2918339｜答案 B](https://yamol.tw/search?kw=blotting&type=item&page=3&popup=questionDialog&questionDialogID=2918339&questionDialogType=item) · [阿摩 #3294294｜答案 B](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=10&popup=questionDialog&questionDialogID=3294294&questionDialogType=item) · [阿摩 #3388735｜答案 A](https://yamol.tw/search?kw=%E8%A5%BF%E6%96%B9%E5%A2%A8%E9%BB%9E&type=item&page=10&popup=questionDialog&questionDialogID=3388735&questionDialogType=item) · [阿摩 #3409683｜答案 C](https://yamol.tw/search?kw=blotting&type=item&page=6&popup=questionDialog&questionDialogID=3409683&questionDialogType=item)
+
+</details>
+  </section>
+
+  <section id="sec-figures">
+    <h2><span class="sec-num">10</span> 經典教科書原圖解析</h2>
+    <p>以下原書圖取自本頁引用段落所在章節，點擊圖片可全螢幕放大。</p>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Becker10e_Ch21_Fig21-4.png" alt="Becker Ch21 原書圖 1">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 1｜Becker Ch21</div>
+        <div class="figure-caption">南方印漬術。① 從不同類型的細胞（I、II 與 III）中萃取 DNA。將限制酶加入三份 DNA 樣本中以產生限制片段；② 再以電泳分離這些片段。③ 藉由提高 pH 值使凝膠上的 DNA 變性後，以印漬轉移方式將單股轉移到特殊紙膜上。④ 將與目標 DNA 互補的單股螢光 DNA 探針溶液加入印漬膜。洗去過量探針後，⑤ 使用影像系統掃描印漬膜以偵測螢光。接著便可擷取與探針進行鹼基配對之特定 DNA 條帶所對應的影像。</div>
+        <div class="figure-caption-en">Figure 21-4 Southern Blotting. 1 DNA is extracted from different types of cell (I, II, and III). A restriction enzyme is added to the three samples of DNA to produce restriction fragments, 2 which are separated by electrophoresis. 3 After the DNA on the gel is denatured by raising the pH, the single strands are transferred onto special paper by blotting. 4 A solution of single-stranded, fluorescent DNA probe is added to the blot that is complementary to the DNA of interest. After excess probe is rinsed off, 5 fluorescence is detected by scanning the blot on an imaging system. An image can then be captured corresponding to specific DNA bands that base-pair with the probe.</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/BrookerGenetics8e_Ch20_Fig20-15.png" alt="Brooker Genetics Ch20 原書圖 2">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 2｜Brooker Genetics Ch20</div>
+        <div class="figure-caption">從細胞樣本分離 mRNA，再以凝膠電泳分離。分離的帶轉漬到尼龍膜上，置於含有與原肌球蛋白 mRNA 互補之標記 DNA 探針的溶液中；互補的 mRNA 會呈現標記帶。</div>
+        <div class="figure-caption-en">FIGURE 20.15 The results of Northern blotting. mRNA is isolated from a sample of cells and then separated by gel electrophoresis. The separated bands are blotted onto a nylon membrane and then placed in a solution containing a labeled DNA probe that is complementary to tropomyosin mRNA. mRNA molecules that are complementary to the probe appear as labeled bands (shown in purple).</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/BrookerGenetics8e_Ch20_Fig20-16.png" alt="Brooker Genetics Ch20 原書圖 3">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 3｜Brooker Genetics Ch20</div>
+        <div class="figure-caption">（a）轉漬後加入可結合目標蛋白質的一級抗體，再加入結合一級抗體的二級抗體。本例二級抗體連接鹼性磷酸酶，可將 XP 轉成深紫色染料。（b）深紫色帶顯示一級抗體辨識 β-球蛋白多肽的位置。紅血球樣本有此帶，腦細胞與腸細胞樣本則無。</div>
+        <div class="figure-caption-en">FIGURE 20.16 Western blotting. (a) After blotting, a primary antibody is added that binds to the protein of interest. Then a secondary antibody is added that binds to the primary antibody. In this example, the secondary antibody is also attached to an enzyme called alkaline phosphatase. When the colorless compound XP (5-bromo-4-chloro-3-indolyl phosphate) is added, alkaline phosphatase converts it to a dark purple dye. (b) The dark purple band indicates where the primary antibody has recognized the protein of interest, in this case, the β-globin polypeptide. In lane 1, proteins were isolated from mouse red blood cells. As seen here, the β-globin polypeptide is made in these cells. By comparison, lanes 2 and 3 were samples of proteins from brain cells and intestinal cells, respectively, which do not synthesize β globin.</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Becker10e_Ch21_Fig21-3.png" alt="Becker Ch21 原書圖 4">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 4｜Becker Ch21</div>
+        <div class="figure-caption">在此假想例中，要判定一段 7.0 kb DNA 片段中 EcoRI 與 HaeIII 限制酶切位的位置。左側凝膠顯示 EcoRI 將 DNA 切成 2.5 kb 與 4.5 kb 兩片段，表示 DNA 在距一端 2.5 kb 處被切割；片段大小是與含已知大小 DNA 片段的梯狀標準品比較而估得。HaeIII 將 DNA 切成 1.5 kb 與 5.5 kb 兩片段，表示 DNA 在距一端 1.5 kb 處被切割。僅依此資訊可提出兩種可能的限制酶圖譜。若圖譜 A 正確，以 EcoRI 與 HaeIII 同時切割 DNA 應產生 3.0、2.5 與 1.5 kb 三個片段；若圖譜 B 正確，則應產生 4.5、1.5 與 1.0 kb 三個片段。實驗資料顯示圖譜 A 必定正確。</div>
+        <div class="figure-caption-en">Figure 21-3 Restriction Mapping. In this hypothetical example, the location of restriction sites for EcoRI and HaeIII is determined in a DNA fragment 7.0 kb long. The gel on the left shows that EcoRI cleaves the DNA into two fragments measuring 2.5 kb and 4.5 kb, indicating that DNA has been cleaved at a single point located 2.5 kb from one end. These fragment sizes were estimated by comparing their position in the gel to a ladder sample containing DNA fragments of known sizes. Treatment with HaeIII cleaves the DNA into two fragments measuring 1.5 kb and 5.5 kb, indicating that DNA has been cleaved at a single point located 1.5 kb from one end. Based on this information alone, two possible restriction maps can be proposed. If map A were correct, simultaneous digestion of the DNA with EcoRI and HaeIII should yield three fragments measuring 3.0 kb, 2.5 kb, and 1.5 kb. If map B were correct, simultaneous digestion of the DNA with EcoRI and HaeIII should yield three fragments measuring 4.5 kb, 1.5 kb, and 1.0 kb. The experimental data reveal that map A must be correct.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-sources">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+      <h2 style="margin:0;"><span class="sec-num">11</span> 經典教科書原始文獻考證（中英對照）</h2>
+      <button id="toggleEnBtn" class="ro-theme-btn" type="button" onclick="toggleEnglish()">精簡：隱藏英文原文</button>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Becker Ch21</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Another historically important way to characterize DNA is to use a nucleic acid probe, a single-stranded molecule of DNA that can identify a desired DNA sequence by base-pairing with it. Nucleic acid probes are labeled either with radioactivity or with some other chemical group (like a fluorescent tag) that allows the probe to be easily visualized by producing light that can expose X-ray film or be detected using an imaging scanner. The use of nucleic acid probes to study nucleic acids was originally developed for studying DNA by Edwin M. Southern, so the technique as applied to DNA is known as Southern blotting in his honor.</div>
+        <div class="quote-tw">另一種具有歷史重要性的 DNA 鑑定方法，是使用核酸探針；這是一種單股 DNA 分子，能藉由鹼基配對辨識所需 DNA 序列。核酸探針以放射性或其他化學基團（例如螢光標記）標記，使其可藉由發光而容易顯現；所發的光可使 X 光片曝光，或由影像掃描器偵測。使用核酸探針研究核酸的方法，最初由 Edwin M. Southern 為研究 DNA 而開發，因此應用於 DNA 時稱為 Southern blotting（南方印漬術），以紀念其貢獻。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Becker Ch21</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Modern Southern blotting involves several distinct steps (Figure 21-4). First, DNA is digested with a restriction enzyme. The resulting fragments are then separated from each other by gel electrophoresis. Because the DNA often contains many, many types of DNA fragments of different sizes, hundreds or thousands of bands might appear at this stage if all were made visible. Here is where Southern’s procedure comes in. A special kind of “blotter” paper (nitrocellulose or nylon) is pressed against the completed gel, allowing the separated DNA fragments to be transferred to the paper. Then a single-stranded, fluorescent nucleic acid probe is added to the blot. The bound probe is made visible by scanning the blot with a fluorescence imager. Southern blotting has in many cases been replaced by PCR-based techniques for studying DNA, but related techniques are still very important for analyzing RNAs.</div>
+        <div class="quote-tw">現代南方印漬術包含數個明確步驟（圖 21-4）。首先以限制酶切割 DNA，再以凝膠電泳分離所得片段。由於 DNA 常含許多不同大小的 DNA 片段，若全部顯現，此時可能出現數百或數千條帶。接著將特殊「吸墨紙」（硝化纖維或尼龍）壓在完成電泳的凝膠上，使已分離 DNA 片段轉移到紙上。再將單股螢光核酸探針加至印漬膜，以螢光影像儀掃描，顯現已結合的探針。研究 DNA 時，南方印漬術在許多情況下已由 PCR 技術取代，但相關技術對分析 RNA 仍非常重要。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Brooker Genetics Ch20</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Another approach, known as Northern blotting, is also used to identify a specific RNA within a mixture of many RNA molecules. Researchers employ Northern blotting to investigate the transcription of genes at the molecular level. This method can determine if a specific gene is transcribed in a particular cell type, such as nerve or muscle cells, or at a particular stage of development, such as in fetal or adult cells. Also, Northern blotting can reveal if a pre-mRNA transcript is alternatively spliced into two or more mRNAs of different sizes.</div>
+        <div class="quote-tw">北方印漬法可在許多 RNA 的混合物中鑑定特定 RNA，藉此研究分子層次的基因轉錄。它能判定特定基因是否在某種細胞或發育階段轉錄，也能揭示前 mRNA 是否經選擇式剪接形成兩種以上不同長度的 mRNA。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Brooker Genetics Ch20</span></div>
+      <div class="quote-block">
+        <div class="quote-en">To conduct a Northern blotting experiment, RNA is extracted and purified from living cells. This RNA can be isolated from a particular cell type under a given set of conditions or during a particular stage of development. Any particular cell produces thousands of different types of RNA molecules, because cells express many genes at any given time. After the RNA is extracted from cells and purified, it is loaded onto a gel that separates the RNA transcripts according to their size. The RNAs within the gel are then blotted onto a nylon membrane and probed with a labeled fragment of DNA from a cloned gene. RNAs that are complementary to the DNA probe are detected as labeled bands.</div>
+        <div class="quote-tw">實驗時先從活細胞抽取並純化 RNA，再以凝膠依大小分離 RNA 轉錄物，轉漬到尼龍膜上，並以來自選殖基因的標記 DNA 片段作探針。與探針互補的 RNA 會顯現為標記帶。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Brooker Genetics Ch20</span></div>
+      <div class="quote-block">
+        <div class="quote-en">A particular protein within a mixture of many different protein molecules can be identified by Western blotting. This method can determine if a specific protein is made in a particular cell type or at a particular stage of development. In a Western blotting experiment, proteins are extracted from living cells. After the proteins have been extracted from cells, they are loaded onto a gel that separates them by molecular mass. To perform the separation step, the proteins are first dissolved in sodium dodecyl sulfate (SDS), a detergent that denatures proteins and coats them with negative charges. The negatively charged proteins are then separated in a gel made of polyacrylamide. This method of separating proteins is called SDS-PAGE (polyacrylamide gel electrophoresis).</div>
+        <div class="quote-tw">西方印漬法可在許多蛋白質的混合物中鑑定特定蛋白質，判定它是否在某種細胞或發育階段製造。蛋白質先以 SDS 變性並帶負電，再以聚丙烯醯胺凝膠依分子量分離，此法稱為 SDS-PAGE。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Brooker Genetics Ch20</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Following SDS-PAGE, the proteins within the gel are blotted onto a nylon membrane. The next step is to use a probe that recognizes a specific protein of interest. An important difference between Western blotting and Northern blotting is that Western blotting uses an antibody as a probe, rather than a labeled DNA strand. Antibodies bind to sites known as epitopes. An epitope has a structure that is recognized by an antibody. The term antigen refers to any molecule that is recognized by an antibody. An antigen contains one or more epitopes. In the case of proteins, an epitope is a short sequence of amino acids. Because the amino acid sequence is a unique feature of each protein, any given antibody specifically recognizes a particular protein. In Western blotting, this antibody is called the primary antibody for that protein.</div>
+        <div class="quote-tw">蛋白質轉漬到尼龍膜後，以抗體作為辨識特定蛋白質的探針。抗體結合稱為抗原決定位的部位；抗原是任何可被抗體辨識的分子，包含一或多個抗原決定位。西方印漬法中，直接辨識目標蛋白質的抗體稱為一級抗體。</div>
+      </div>
+    </div>
+    <div class="callout"><div class="callout-title">🧭 證據邊界</div><ul>
+<li>「方括號表示其中的『氏』可以省略」是國家教育研究院學術名詞表的編輯符號解讀；正式書寫可採「南方印漬術」或「南方氏印漬術」。</li>
+<li>「墨點法」與「印漬法」是部分臺灣教材及譯本可見的異譯；本筆記依國家教育研究院名詞表，以「印漬術」作為正式定稿用詞。</li>
+<li>「Northern／Western 是仿照 Southern 所取的雙關名稱」屬分子生物學命名史常識；vault 教材明確支持 Southern 來自人名，但未另有段落完整敘述後兩者的命名史。</li>
+<li>「Northern 以 rRNA 或管家基因作 loading control」是常見實驗設計；vault 的 Weaver Ch05 直接支持「各泳道加入等量 RNA 才能比較」，但本次未找到完整討論 rRNA loading control 選擇原則的教材段落。</li>
+<li>「條帶倍數比較必須位於訊號線性範圍」屬定量通則；Weaver Ch05 直接示範 X 光底片飽和會低估高訊號，但並非專門討論 Western 化學冷光的技術規格。</li>
+<li>問答題 7 列出的 MLPA、RNA 定序等後續檢查，是依分析層次提出的延伸策略；vault 段落直接支持的是 dystrophin 可部分或完全缺失，以及單一抗體無訊號不等於沒有截短蛋白質。</li>
+</ul>
+<h3>C. 題目與教材的雙向連結</h3>
+<ul>
+<li>每一道精選選擇題與問答題都有自己的 <code>^blot-mcq-XX</code> 或 <code>^blot-qa-XX</code> 區塊錨點。</li>
+<li>題目下方的「知識庫背書」可直接跳到教材中的證據段落，而教材段落下方也已加入「相關題目」反向連結。</li>
+<li>阿摩連結代表考法來源；vault 區塊連結負責支持答案與解析。兩者功能不同，不互相取代。</li>
+</ul>
+<hr />
+<h1>四、阿摩題庫整理（2026-07-14）</h1>
+<div class="callout"><p>蒐集範圍：阿摩「選擇題」搜尋，關鍵字為 <code>blotting</code>、<code>南方墨點</code>、<code>北方墨點</code>、<code>西方墨點</code>、<code>印漬術</code>、<code>印漬法</code>。共讀取 28 個搜尋結果頁、550 筆搜尋結果；依阿摩 <code>questionDialogID</code> 去重後為 421 筆，再依題目可見文字排除與印漬術無關的搜尋誤命中，保留 <strong>270 題</strong>。</p>
+<p>題庫會持續新增或修正；以下是 <strong>2026-07-14</strong> 的搜尋快照。為避免整批重製題庫內容，本筆記收錄「題號＋阿摩答案＋原題連結」，題幹、選項、圖片與詳解請點連結查看。</p></div></div>
+  </section>
+
+  <section id="sec-teaching">
+    <h2><span class="sec-num">12</span> 教學提示與出題角度</h2>
+<ul>
+<li><strong>先問偵測對象</strong>：DNA → Southern；RNA → Northern；蛋白質 → Western。</li>
+<li><strong>再問辨識工具</strong>：互補核酸探針 → Southern 或 Northern；抗體 → Western。</li>
+<li><strong>常見陷阱</strong>：「Western blotting 使用核酸探針偵測蛋白質」是錯的；它使用抗體。</li>
+<li><strong>大小與含量</strong>：條帶位置通常反映分子大小，條帶訊號強弱可在適當控制下反映相對含量。</li>
+<li><strong>命名陷阱</strong>：Southern 是人名，不能因為 Northern／Western 是仿造名稱，就把 Southern 當成單純方位詞。</li>
+<li><strong>臺灣術語題</strong>：若題目要求「官方譯名」，答「印漬術」；「墨點法」可辨認，但不宜作為正式定稿用詞。</li>
+</ul>
+  </section>
+
+<!-- chapter-nav:start（build_chapter_index.py 產生，請勿手改） -->
+<nav class="bw-chapter-nav" aria-label="課本章節導覽">
+  <div class="bw-cn-head"><span class="bw-cn-title">📖 課本章節導覽</span><a class="bw-cn-pos" href="index.html#b1-ch4">龍騰 選修I 4-5｜4-5 生物科技：其他技術與應用（4-5.2 基因轉殖／4-5.3 PCR／4-5.4 人類基因體計畫）</a></div>
+  <div class="bw-cn-pn"><a class="prev" href="restriction-map-single-double.html"><small>← 上一篇 · 選修I 4-5.1</small>單酶切和雙酶切，電泳各會出現幾條帶？</a><a class="next" href="sars-cov-2-spike-mutation.html"><small>下一篇 · 選修I 4-5 →</small>新冠變異株為什麼可用限制酶區分？</a></div>
+  <div class="bw-cn-rel-title">相關章節的文章</div>
+  <div class="bw-cn-rel"><a href="restriction-blunt-vs-sticky-ends.html"><small>延伸自 必修 2-3</small>限制酶切口為什麼有平的，也有突出的？</a><a href="plant-gene-transfer-methods.html"><small>延伸自 必修 2-3</small>植物有細胞壁，基因要怎麼送進去？</a><a href="recombinant-dna-ligase.html"><small>延伸自 必修 2-3</small>雙酶切接入的片段，要用哪些酶切回來？</a><a href="recombinant-dna-bacterial-transformation.html"><small>延伸自 必修 2-3</small>重組 DNA 怎麼穿過細菌的細胞壁與細胞膜？</a><a href="cloning-and-rejuvenation.html"><small>延伸自 選修II 4-1</small>扦插苗和桃莉羊會繼承母體的年齡嗎？</a><a href="optogenetics-channelrhodopsin.html"><small>延伸自 選修III 4-1</small>光遺傳學怎麼用光控制神經元放電？</a></div>
+</nav>
+<!-- chapter-nav:end -->
+</main>
+
+<button class="ro-bottom-toc" type="button" onclick="roOpenDrawer('roTocDrawer')">📑 本篇段落導覽</button>
+<a class="ro-up-btn" href="#top" aria-label="回到頂部" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑</a>
+
+<script>
+  function roToggleTheme() {
+    var root = document.documentElement;
+    var current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    var next = current === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('biowiki-theme', next); } catch (e) {}
+    roUpdateThemeBtn();
+  }
+  function roUpdateThemeBtn() {
+    var btn = document.getElementById('roThemeBtn');
+    if (!btn) return;
+    var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    btn.innerHTML = isLight ? '🌙 深色' : '☀️ 亮色';
+    btn.setAttribute('aria-label', isLight ? '切換為深色閱讀模式' : '切換為亮色閱讀模式');
+  }
+  roUpdateThemeBtn();
+
+  function roOpenDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.add('open');
+  }
+  function roCloseDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.remove('open');
+  }
+  function openLightbox(src, alt) {
+    var lb = document.getElementById('roLightbox');
+    var img = document.getElementById('roLightboxImg');
+    if (lb && img) {
+      img.src = src;
+      img.alt = alt || '';
+      lb.classList.add('open');
+    }
+  }
+  function toggleEnglish() {
+    document.body.classList.toggle('hide-en');
+    var btn = document.getElementById('toggleEnBtn');
+    if (btn) {
+      btn.textContent = document.body.classList.contains('hide-en')
+        ? '完整：顯示英文原文'
+        : '精簡：隱藏英文原文';
+    }
+  }
+  function switchFigLang(btn, lang) {
+    var card = btn.closest('.figure-card');
+    if (!card) return;
+    card.querySelectorAll('.fig-lang-btn').forEach(function(b) {
+      b.classList.remove('active');
+    });
+    btn.classList.add('active');
+    var zhImg = card.querySelector('.fig-zh');
+    var enImg = card.querySelector('.fig-en');
+    if (zhImg && enImg) {
+      zhImg.classList.toggle('fig-hidden', lang !== 'zh');
+      enImg.classList.toggle('fig-hidden', lang !== 'en');
+    }
+  }
+  (function initReadingOutpostShell() {
+    var tocList = document.getElementById('roTocList');
+    var headings = document.querySelectorAll('h2');
+    if (tocList && headings.length) {
+      headings.forEach(function(h, idx) {
+        if (!h.id) h.id = 'ro-sec-' + (idx + 1);
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent.trim();
+        tocList.appendChild(a);
+      });
+    }
+    document.querySelectorAll('table').forEach(function(table) {
+      var headers = Array.from(table.querySelectorAll('thead th, tr:first-child th')).map(function(th) {
+        return th.innerText.trim().replace(/[\r\n\t ]+/g, ' ');
+      });
+      if (!headers.length) return;
+      table.classList.add('ro-resp-table');
+      table.querySelectorAll('tr').forEach(function(tr) {
+        if (tr.querySelector('th')) return;
+        Array.from(tr.children).forEach(function(td, idx) {
+          if (td.tagName === 'TD' && !td.getAttribute('data-label') && headers[idx]) {
+            td.setAttribute('data-label', headers[idx]);
+          }
+        });
+      });
+    });
+    document.querySelectorAll('main img').forEach(function(img) {
+      img.addEventListener('click', function() {
+        openLightbox(img.src, img.alt);
+      });
+    });
+  })();
+</script>
+<script src="site-nav.js?v=dc7ab526"></script>
+</body>
+</html>

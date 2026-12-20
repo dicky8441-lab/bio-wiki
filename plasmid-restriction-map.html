@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>質體限制圖怎麼從片段大小排出切位？｜Bio-Wiki</title>
+<script>
+  (function() {
+    try {
+      var saved = localStorage.getItem('biowiki-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root {
+    --bg-primary: #181614;
+    --bg-pillbar: #24201c;
+    --bg-card: #211e1a;
+    --bg-quote: #26221e;
+    --bg-tag: #2d2823;
+    --text-primary: #f6f1ea;
+    --text-body: #ddd5ca;
+    --text-secondary: #bfb5a8;
+    --text-muted: #9a8e80;
+    --primary: #5bc0eb;
+    --primary-light: rgba(91, 192, 235, 0.12);
+    --primary-border: rgba(91, 192, 235, 0.32);
+    --accent: #f4c44e;
+    --accent-light: rgba(244, 196, 78, 0.12);
+    --warn: #f87171;
+    --warn-bg: rgba(248, 113, 113, 0.10);
+    --border-color: rgba(246, 241, 234, 0.09);
+    --border-strong: rgba(246, 241, 234, 0.16);
+    --taupe-fab: rgba(104, 91, 78, 0.94);
+    --radius: 16px;
+    --radius-sm: 12px;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  html[data-theme="light"] {
+    --bg-primary: #fbf8f4;
+    --bg-pillbar: #f0ece3;
+    --bg-card: #ffffff;
+    --bg-quote: #f6f2ea;
+    --bg-tag: #eee8dd;
+    --text-primary: #2f2820;
+    --text-body: #4a3f35;
+    --text-secondary: #5e5043;
+    --text-muted: #756656;
+    --primary: #1b9dce;
+    --primary-light: rgba(27, 157, 206, 0.12);
+    --primary-border: rgba(27, 157, 206, 0.35);
+    --accent: #b86b11;
+    --accent-light: rgba(244, 196, 78, 0.22);
+    --warn: #dc2626;
+    --warn-bg: rgba(220, 38, 38, 0.08);
+    --border-color: rgba(74, 63, 53, 0.12);
+    --border-strong: rgba(74, 63, 53, 0.22);
+    --taupe-fab: rgba(105, 90, 74, 0.94);
+    --shadow: 0 4px 18px rgba(47, 40, 32, 0.08);
+    color-scheme: light;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+  }
+
+  body {
+    font-family: "Noto Sans TC", "PingFang TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-body);
+    font-size: 18px;
+    line-height: 1.78;
+    padding: 0 0 96px 0;
+    -webkit-font-smoothing: antialiased;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .ro-header-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 12px 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(180deg, var(--bg-primary) 70%, rgba(24, 22, 20, 0));
+  }
+
+  html[data-theme="light"] .ro-header-wrap {
+    background: linear-gradient(180deg, #fbf8f4 70%, rgba(251, 248, 244, 0));
+  }
+
+  .ro-pillbar {
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+
+  .ro-brand-group {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+
+  .ro-menu-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #5bc0eb;
+    color: #181614;
+    border: none;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  html[data-theme="light"] .ro-menu-circle {
+    background: #67c3eb;
+    color: #1f1a15;
+  }
+
+  .ro-menu-circle span {
+    display: block;
+    width: 16px;
+    height: 2.2px;
+    background: #181614;
+    border-radius: 2px;
+  }
+
+  .ro-brand-link {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    min-width: 0;
+  }
+
+  .ro-brand-zh {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-brand-en {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+
+  .ro-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .ro-theme-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .ro-cta-pill {
+    appearance: none;
+    background: #f4c44e;
+    color: #1c1814;
+    border: none;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  html[data-theme="light"] .ro-cta-pill {
+    background: #f6c84c;
+    color: #2f2820;
+  }
+
+  main.container {
+    max-width: 700px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 22px 0;
+  }
+
+  .hero {
+    text-align: left;
+    margin-bottom: 32px;
+    padding: 4px 0 20px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .meta-line {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .meta-pill, .meta-pill-muted {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--bg-tag);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+  }
+
+  .meta-pill {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: var(--primary-border);
+  }
+
+  h1 {
+    font-size: clamp(26px, 6.2vw, 34px);
+    line-height: 1.38;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.015em;
+    margin: 6px 0 14px;
+    text-align: left;
+  }
+
+  .subtitle {
+    font-size: 17px;
+    line-height: 1.68;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  section {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin-bottom: 42px;
+    scroll-margin-top: 84px;
+  }
+
+  h2 {
+    font-size: clamp(22px, 5.2vw, 27px);
+    line-height: 1.45;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 44px 0 18px;
+    padding: 0 0 10px 0;
+    border-bottom: 1px solid var(--border-color);
+    display: block;
+  }
+
+  h2 .sec-num {
+    color: var(--accent);
+    margin-right: 6px;
+    font-weight: 800;
+  }
+
+  h3 {
+    font-size: 20px;
+    line-height: 1.5;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 28px 0 12px;
+  }
+
+  p {
+    font-size: 18px;
+    line-height: 1.78;
+    color: var(--text-body);
+    margin-bottom: 18px;
+  }
+
+  ul, ol {
+    margin: 0 0 22px 24px;
+    color: var(--text-body);
+  }
+
+  li {
+    font-size: 18px;
+    line-height: 1.75;
+    margin-bottom: 10px;
+  }
+
+  strong {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.9em;
+    background: var(--bg-tag);
+    color: var(--accent);
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+
+  main a:not(.ro-cta-pill):not(.ro-brand-link) {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  .tldr-card, .source-card, .callout, .callout-warn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin: 20px 0;
+  }
+
+  .tldr-card {
+    border-left: 4px solid var(--accent);
+  }
+
+  .callout {
+    border-left: 4px solid var(--primary);
+  }
+
+  .callout-warn {
+    border-left: 4px solid var(--warn);
+    background: var(--warn-bg);
+  }
+
+  .tldr-label, .callout-title, .source-book {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .callout-warn .callout-title {
+    color: var(--warn);
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .timeline-step {
+    padding-left: 4px;
+    border-bottom: 1px dashed var(--border-color);
+    padding-bottom: 12px;
+  }
+
+  .timeline-step:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .timeline-step-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .timeline-step-title span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #181614;
+    font-size: 14px;
+    font-weight: 800;
+    margin-right: 8px;
+  }
+
+  .figure-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 24px 0;
+  }
+
+  .figure-img-wrap {
+    padding: 14px;
+    background: #f8fafc;
+    cursor: zoom-in;
+  }
+
+  .fig-lang-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--bg-pillbar);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .fig-lang-tabs {
+    display: inline-flex;
+    gap: 6px;
+  }
+
+  .fig-lang-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+
+  .fig-lang-btn.active {
+    background: var(--primary);
+    color: #181614;
+    border-color: var(--primary);
+  }
+
+  html[data-theme="light"] .fig-lang-btn.active {
+    color: #ffffff;
+  }
+
+  .fig-lang-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .figure-img-wrap img.fig-hidden {
+    display: none;
+  }
+
+  main img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    background: #ffffff;
+    padding: 8px;
+    margin: 0 auto;
+    cursor: zoom-in;
+  }
+
+  .zoom-hint {
+    display: block;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    padding: 6px 4px 0;
+  }
+
+  .figure-body {
+    padding: 14px 16px 16px;
+  }
+
+  .figure-title {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .figure-caption {
+    font-size: 15.5px;
+    line-height: 1.68;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+
+  .figure-caption-en {
+    font-size: 13.5px;
+    line-height: 1.58;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 10px;
+  }
+
+  .figure-guide {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--bg-quote);
+    border-left: 3px solid var(--accent);
+    font-size: 15px;
+    line-height: 1.68;
+    color: var(--text-body);
+  }
+
+  .figure-guide strong {
+    color: var(--accent);
+  }
+
+  .source-header {
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .source-loc {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  .quote-block {
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed var(--border-color);
+  }
+
+  .quote-block:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .quote-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .quote-en {
+    background: var(--bg-quote);
+    border-left: 3px solid var(--primary);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 15px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin: 10px 0 12px;
+    word-break: break-word;
+  }
+
+  body.hide-en .quote-en {
+    display: none;
+  }
+
+  .quote-tw {
+    font-size: 17.5px;
+    line-height: 1.78;
+    color: var(--text-body);
+  }
+
+  .quote-tw strong {
+    color: var(--accent);
+    background: rgba(244, 196, 78, 0.10);
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+
+  html[data-theme="light"] .quote-tw strong {
+    color: #8c4d06;
+    background: rgba(246, 200, 76, 0.28);
+  }
+
+  .toggle-en-btn {
+    appearance: none;
+    background: var(--bg-tag);
+    color: var(--accent);
+    border: 1px solid rgba(244, 196, 78, 0.35);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0 26px;
+    font-size: 16px;
+  }
+
+  th, td {
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+    vertical-align: top;
+    color: var(--text-body);
+  }
+
+  th {
+    background: var(--bg-pillbar);
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  @media (max-width: 680px) {
+    table.ro-resp-table,
+    table.ro-resp-table thead,
+    table.ro-resp-table tbody,
+    table.ro-resp-table th,
+    table.ro-resp-table td,
+    table.ro-resp-table tr {
+      display: block;
+      width: 100%;
+    }
+
+    table.ro-resp-table thead {
+      display: none;
+    }
+
+    table.ro-resp-table tr {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    table.ro-resp-table td {
+      border: none;
+      border-bottom: 1px dashed var(--border-color);
+      padding: 8px 0;
+      text-align: left !important;
+    }
+
+    table.ro-resp-table td:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    table.ro-resp-table td:first-child {
+      padding-top: 0;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    table.ro-resp-table td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+  }
+
+  .ro-bottom-toc {
+    position: fixed;
+    left: 16px;
+    bottom: 20px;
+    z-index: 95;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 9px 15px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    max-width: calc(100vw - 88px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-up-btn {
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    z-index: 95;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    text-decoration: none !important;
+  }
+
+  .ro-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 200;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .ro-drawer-backdrop.open {
+    display: flex;
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-backdrop {
+      align-items: center;
+      padding: 24px;
+    }
+  }
+
+  .ro-drawer-panel {
+    width: 100%;
+    max-width: 500px;
+    max-height: 78vh;
+    overflow-y: auto;
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-strong);
+    border-radius: 20px 20px 0 0;
+    padding: 18px 18px 28px;
+    box-shadow: var(--shadow);
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-panel {
+      border-radius: 18px;
+    }
+  }
+
+  .ro-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .ro-drawer-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .ro-drawer-close {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+
+  .ro-drawer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ro-drawer-list a {
+    display: block;
+    text-decoration: none !important;
+    color: var(--text-body) !important;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .ro-drawer-list a.active {
+    color: #181614 !important;
+    background: var(--accent);
+    border-color: var(--accent);
+    font-weight: 800;
+  }
+
+  .ro-lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 300;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    cursor: zoom-out;
+  }
+
+  .ro-lightbox.open {
+    display: flex;
+  }
+
+  .ro-lightbox img {
+    max-width: 100%;
+    max-height: 92vh;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 8px;
+  }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+</style>
+<link rel="stylesheet" href="site-common.css?v=fea672ed">
+</head>
+<body>
+
+<div class="ro-header-wrap">
+  <div class="ro-pillbar">
+    <div class="ro-brand-group">
+      <button class="ro-menu-circle" type="button" aria-label="開啟專題選單" onclick="roOpenDrawer('roSiteDrawer')">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="ro-brand-link" href="index.html">
+        <span class="ro-brand-zh">400X 的日常切片</span>
+        <span class="ro-brand-en">BIO-WIKI EVIDENCE</span>
+      </a>
+    </div>
+    <div class="ro-top-actions">
+      <button class="ro-theme-btn" id="roThemeBtn" type="button" onclick="roToggleTheme()">☀️ 亮色</button>
+      <button class="ro-cta-pill" type="button" onclick="roOpenDrawer('roSiteDrawer')">專題目錄</button>
+    </div>
+  </div>
+</div>
+
+<!-- Site-Wide Topics Drawer (dynamically populated by site-nav.js) -->
+<div class="ro-drawer-backdrop" id="roSiteDrawer" onclick="if(event.target===this)roCloseDrawer('roSiteDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📚 Bio-Wiki 全站專題</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roSiteDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list">
+      <a href="index.html">🏠 首頁：課本章節總覽</a>
+      <a href="plant-gene-transfer-methods.html" class="active">基改植物如何將目標基因送入植物細胞？</a>
+    </div>
+  </div>
+</div>
+
+<!-- In-Page TOC Drawer -->
+<div class="ro-drawer-backdrop" id="roTocDrawer" onclick="if(event.target===this)roCloseDrawer('roTocDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📑 本篇段落導覽</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roTocDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list" id="roTocList" onclick="roCloseDrawer('roTocDrawer')"></div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="ro-lightbox" id="roLightbox" onclick="this.classList.remove('open')">
+  <img id="roLightboxImg" alt="">
+</div>
+
+<main class="container" id="top">
+
+  <header class="hero">
+    <div class="meta-line">
+      <span class="meta-pill">遺傳與分子生物學</span>
+      <span class="meta-pill-muted">龍騰 選修I 4-5.1</span>
+      <span class="meta-pill-muted">3 部來源 · 4 張原圖</span>
+    </div>
+    <!-- hero-title:start（build_chapter_index.py 依筆記 frontmatter 產生，請勿手改） -->
+    <p class="hero-eyebrow">質體限制圖</p>
+    <h1>質體限制圖怎麼從片段大小排出切位？</h1>
+    <p class="subtitle"><strong>比較單酶切與雙酶切的片段大小。</strong>把雙酶切的片段拼回各單酶切的結果，就能定出每個切位在環狀質體上的相對位置。</p>
+    <!-- hero-title:end -->
+  </header>
+
+  <section id="sec-tldr">
+    <div class="tldr-card">
+      <div class="tldr-label">⚡ 一句話核心結論</div>
+      <p><strong>質體限制圖是標示環狀質體上各限制酶切位及相鄰距離的地圖；研究者比較單酶切與雙酶切產生的片段大小，就能反推每個切位在原始質體上的相對位置。</strong></p>
+    </div>
+  </section>
+
+  <section id="sec-1">
+    <h2><span class="sec-num">01</span> 專有名詞白話解析</h2>
+<ul>
+<li><strong>質體（plasmid）</strong>：常呈環狀的染色體外 DNA 分子；限制圖通常把它畫成圓圈。</li>
+<li><strong>限制酶（restriction enzyme）</strong>：辨識特定 DNA 序列並在特定位置切割的酵素。</li>
+<li><strong>限制酶切位（restriction site）</strong>：某種限制酶能辨識並切割的位置。</li>
+<li><strong>單酶切（single digest）</strong>：只用一種限制酶處理 DNA。</li>
+<li><strong>雙酶切（double digest）</strong>：同時使用兩種限制酶處理同一批 DNA。</li>
+<li><strong>瓊脂糖膠體電泳（agarose gel electrophoresis）</strong>：依 DNA 片段大小加以分離；較小片段通常移動得較遠。</li>
+</ul>
+  </section>
+
+  <section id="sec-2">
+    <h2><span class="sec-num">02</span> 它究竟在畫什麼？</h2>
+<p>質體限制圖不是基因功能圖，也不是把每個鹼基都畫出來。它只畫兩種資訊：</p>
+<ol>
+<li>哪一種限制酶會在哪裡切。</li>
+<li>相鄰切位之間相隔多少千鹼基對（kilobase, kb）。</li>
+</ol>
+<p>可以把環狀質體想成一條環形跑道，限制酶切位是跑道上的剪刀站，標示的 kb 數則是各剪刀站之間的弧長。</p>
+  </section>
+
+  <section id="sec-3">
+    <h2><span class="sec-num">03</span> 先掌握三條不會變的規則</h2>
+<ol>
+<li><strong>所有片段長度的總和必須等於質體總長。</strong> 20 kb 質體不論怎麼切，片段加總都必須是 20 kb。</li>
+<li><strong>環狀 DNA 有 n 個切位，就產生 n 個片段。</strong> 只有 1 個切位時，圓環被打開成一條線狀 DNA，所以仍只有 1 個全長片段。</li>
+<li><strong>雙酶切是在單酶切片段中再補上一刀。</strong> 觀察哪一個原片段消失、變成哪兩個較小片段，就能定位第二種酵素切位。</li>
+</ol>
+<div class="callout callout-warn"><p>⚠️ 線狀 DNA 不同：線狀 DNA 有 n 個切位會產生 n＋1 個片段。作答前一定先確認題目給的是環狀質體還是線狀 DNA。</p></div>
+  </section>
+
+  <section id="sec-4">
+    <h2><span class="sec-num">04</span> 用 20 kb 質體走一次</h2>
+<p>張瑜紋講義中的資料如下：</p>
+<table class="resp-table">
+<thead>
+<tr>
+<th style="text-align: left;">處理方式</th>
+<th style="text-align: left;">觀察到的片段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="處理方式" style="text-align: left;">EcoRI 單酶切</td>
+<td data-label="觀察到的片段" style="text-align: left;">20 kb</td>
+</tr>
+<tr>
+<td data-label="處理方式" style="text-align: left;">BamHI 單酶切</td>
+<td data-label="觀察到的片段" style="text-align: left;">2、6、12 kb</td>
+</tr>
+<tr>
+<td data-label="處理方式" style="text-align: left;">EcoRI＋BamHI 雙酶切</td>
+<td data-label="觀察到的片段" style="text-align: left;">2、4、6、8 kb</td>
+</tr>
+</tbody>
+</table>
+<p>推理順序：</p>
+<ol>
+<li>EcoRI 只得到 20 kb，表示環狀質體只有 1 個 EcoRI 切位。</li>
+<li>BamHI 得到 3 個片段，表示有 3 個 BamHI 切位；2＋6＋12 = 20 kb。</li>
+<li>雙酶切後，2 kb 與 6 kb 沒有改變，表示 EcoRI 不在這兩段中。</li>
+<li>原本的 12 kb 消失，改成 4 kb＋8 kb，因此 EcoRI 位於 BamHI 的 12 kb 片段內，並把它分成 4 kb 與 8 kb。</li>
+</ol>
+<p>一句話記憶：</p>
+<div class="callout"><p><strong>找出雙酶切時「哪個大段消失、換成哪兩個小段」，就找到新切位藏在哪一段。</strong></p></div>
+  </section>
+
+  <section id="sec-5">
+    <h2><span class="sec-num">05</span> 為什麼條帶數可能少於片段數？</h2>
+<p>大小相同的 DNA 片段在膠體中會移動到同一位置，形成一條較深的重疊條帶。例如產物為 8、6、3、3 kb 時，實際有 4 個片段，膠上可能只看到 3 個位置；其中 3 kb 條帶因含兩個等大片段而較深。</p>
+<p>因此，不能只用「看到幾條帶」直接推斷片段數，還要留意條帶亮度與題目給的片段總長。</p>
+  </section>
+
+  <section id="sec-figures">
+    <h2><span class="sec-num">06</span> 經典教科書原圖解析</h2>
+    <p>以下原書圖取自本頁引用段落所在章節，點擊圖片可全螢幕放大。</p>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Becker10e_Ch21_Fig21-3.png" alt="Becker 10e Ch21 原書圖 1">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 1｜Becker 10e Ch21</div>
+        <div class="figure-caption">在此假想例中，要判定一段 7.0 kb DNA 片段中 EcoRI 與 HaeIII 限制酶切位的位置。左側凝膠顯示 EcoRI 將 DNA 切成 2.5 kb 與 4.5 kb 兩片段，表示 DNA 在距一端 2.5 kb 處被切割；片段大小是與含已知大小 DNA 片段的梯狀標準品比較而估得。HaeIII 將 DNA 切成 1.5 kb 與 5.5 kb 兩片段，表示 DNA 在距一端 1.5 kb 處被切割。僅依此資訊可提出兩種可能的限制酶圖譜。若圖譜 A 正確，以 EcoRI 與 HaeIII 同時切割 DNA 應產生 3.0、2.5 與 1.5 kb 三個片段；若圖譜 B 正確，則應產生 4.5、1.5 與 1.0 kb 三個片段。實驗資料顯示圖譜 A 必定正確。</div>
+        <div class="figure-caption-en">Figure 21-3 Restriction Mapping. In this hypothetical example, the location of restriction sites for EcoRI and HaeIII is determined in a DNA fragment 7.0 kb long. The gel on the left shows that EcoRI cleaves the DNA into two fragments measuring 2.5 kb and 4.5 kb, indicating that DNA has been cleaved at a single point located 2.5 kb from one end. These fragment sizes were estimated by comparing their position in the gel to a ladder sample containing DNA fragments of known sizes. Treatment with HaeIII cleaves the DNA into two fragments measuring 1.5 kb and 5.5 kb, indicating that DNA has been cleaved at a single point located 1.5 kb from one end. Based on this information alone, two possible restriction maps can be proposed. If map A were correct, simultaneous digestion of the DNA with EcoRI and HaeIII should yield three fragments measuring 3.0 kb, 2.5 kb, and 1.5 kb. If map B were correct, simultaneous digestion of the DNA with EcoRI and HaeIII should yield three fragments measuring 4.5 kb, 1.5 kb, and 1.0 kb. The experimental data reveal that map A must be correct.</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Pierce7e_Ch20_Fig20-3.jpg" alt="Pierce 7e Ch20 原書圖 2">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 2｜Pierce 7e Ch20</div>
+        <div class="figure-caption">物理圖譜常用來確定選殖 DNA 片段的排列順序。此處所示為人類 Y 染色體一端一組重疊選殖 DNA 片段的部分物理圖譜。</div>
+        <div class="figure-caption-en">Physical maps are often used to determine the order of cloned DNA fragments. Shown here is a part of a physical map of a set of overlapping cloned DNA fragments from one end of the human Y chromosome.</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Becker10e_Ch21_Fig21A-2.png" alt="Becker 10e Ch21 原書圖 3">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 3｜Becker 10e Ch21</div>
+        <div class="figure-caption">PCR：三輪擴增循環。圖中框出的產物僅由標的序列組成。第一輪產生 2 個產物分子，第二輪產生 4 個產物分子，第三輪產生 8 個產物分子。</div>
+        <div class="figure-caption-en">Figure 21A-2 PCR: Three Cycles of Amplification. Products that consist of only the target sequence are outlined.</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Pierce7e_Ch20_Fig20-2.jpg" alt="Pierce 7e Ch20 原書圖 4">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 4｜Pierce 7e Ch20</div>
+        <div class="figure-caption">遺傳圖譜與物理圖譜在基因間的相對距離、甚至基因在染色體上的位置上都可能有差異。酵母菌第 III 號染色體的遺傳圖與物理圖便揭示了這類差異。</div>
+        <div class="figure-caption-en">Genetic and physical maps may differ in relative distances between, and even in the positions of, genes on a chromosome.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-sources">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+      <h2 style="margin:0;"><span class="sec-num">07</span> 經典教科書原始文獻考證（中英對照）</h2>
+      <button id="toggleEnBtn" class="ro-theme-btn" type="button" onclick="toggleEnglish()">精簡：隱藏英文原文</button>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Pierce 7e Ch20</span></div>
+      <div class="quote-block">
+        <div class="quote-en">One of the techniques that has been used in the past for creating physical maps is restriction mapping, which determines the positions of restriction sites in DNA. When a piece of DNA is cut (digested) with a restriction enzyme and the fragments are separated by gel electrophoresis, the number of restriction sites in the DNA and the distances between them can be determined by the number and positions of bands on the gel (see p. 578 in Chapter 19). However, this information does not tell us the order or the precise locations of the restriction sites. To map restriction sites, a sample of the DNA is cut with one restriction enzyme, and another sample of the same DNA is cut with a different restriction enzyme. A third sample is cut with both restriction enzymes together (a double digest). The DNA fragments produced by these restriction digests are then separated by gel electrophoresis, and their sizes are compared. Overlap in the sizes of the fragments produced by the digests can be used to position the restriction sites on the original DNA molecule (see the Worked Problem at the end of this chapter). Most restriction mapping is done with several restriction enzymes, used alone and in various combinations, producing many restriction fragments. With long pieces of DNA (greater than 30 kb), computer programs are used to determine the restriction maps, and restriction mapping may be facilitated by labeling one end of a large DNA fragment with a chemical tag or by identifying the end with the use of a probe.</div>
+        <div class="quote-tw">建構物理圖譜過去常用的技術之一是限制圖譜（restriction mapping），即確定 DNA 中限制性位點的位置。當一段 DNA 被限制酶切割後，再以凝膠電泳分離片段，即可根據條帶的數目與位置，確定 DNA 中限制性位點的數目及彼此距離（見第 19 章）。然而，這些資訊並無法直接告訴我們限制性位點的順序和確切位置。為了定位限制性位點，同一段 DNA 分別以一種限制酶切割，另一批以另一種限制酶切割，第三批則以兩種限制酶同時切割。各次切割產生的 DNA 片段以凝膠電泳分離並比較大小，片段大小的重疊可用來確定原始 DNA 分子上限制性位點的位置（見本章末尾的 Worked Problem）。大多數限制圖譜使用多種限制酶，單獨使用或各種組合使用，產生許多限制性片段。對於長段 DNA（超過 30 kb），通常以電腦程式確定限制圖譜；在長段 DNA 片段一端以化學標籤標記，或以探針辨識末端，也可以幫助建構限制圖譜。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Becker 10e Ch21</span></div>
+      <div class="quote-block">
+        <div class="quote-en">How does a researcher determine the order in which a set of restriction fragments is arranged in a DNA molecule? One approach involves treating the DNA with two or more restriction enzymes, alone and in combination, followed by gel electrophoresis to determine the size of the resulting DNA fragments. The sizes of the resulting fragments can be used to construct a restriction map of the molecule, which depicts the location of all the restriction sites in the original DNA. Figure 21-3 on page 648 shows how this process would work for a simple DNA molecule cleaved with the restriction enzymes EcoRI and HaeIII. In this example, each individual restriction enzyme cleaves the DNA into two fragments, indicating that the DNA contains one restriction site for each enzyme.</div>
+        <div class="quote-tw">研究者如何判定一組限制片段在 DNA 分子中的排列順序？一種方法是以兩種以上限制酶分別及合併處理 DNA，再以凝膠電泳判定所得 DNA 片段的大小。利用所得片段大小，可建構分子的限制酶圖譜，標示原始 DNA 中所有限制酶切位的位置。圖 21-3 顯示以限制酶 EcoRI 與 HaeIII 切割一個簡單 DNA 分子時，此過程如何進行。此例中，每種限制酶單獨作用都將 DNA 切成兩個片段，表示 DNA 各含一個相應酵素的限制酶切位。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">分生技術培訓</span></div>
+      <div class="quote-block">
+        <div class="quote-tw">限制酶切割後得到的片段大小，可以反推環狀質體上有幾個限制酶切位（restriction site）以及彼此距離，形成[[質體限制圖_由酶切片段定位切位|質體限制圖]]。解題時先確認片段總長是否等於質體全長，再比較單酶切（single digest）與雙酶切（double digest）結果，逐步定位各切位；圖上應標出質體名稱、總長度、限制酶名稱與相鄰切位之間的 kb 數。</div>
+      </div>
+    </div>
+    <div class="callout"><div class="callout-title">🧭 證據邊界</div><ul>
+<li>「環狀 DNA 有 n 個切位產生 n 個片段；線狀 DNA 則產生 n＋1 個片段」是由 DNA 拓樸直接推得的基本規則，所引 Vault 段落未以公式形式明寫。</li>
+<li>本卡處理的是教學題常見的小型質體手算。對很長的 DNA 或大量限制酶切位，Pierce Ch20 指出通常需使用電腦程式建圖。</li>
+<li>實際搜尋關鍵字：<code>質體限制圖</code>、<code>限制圖</code>、<code>restriction map</code>、<code>restriction mapping</code>、<code>單酶切</code>、<code>雙酶切</code>。</li>
+</ul></div>
+  </section>
+
+  <section id="sec-teaching">
+    <h2><span class="sec-num">08</span> 教學提示與出題角度</h2>
+<ul>
+<li><strong>切入點</strong>：先用「環形跑道＋剪刀站」建立圖像，再做片段加總，不要一開始就背步驟。</li>
+<li><strong>解題順序</strong>：確認總長 → 判斷環狀或線狀 → 看單酶切 → 用雙酶切找出被再切開的片段 → 畫圖回驗。</li>
+<li><strong>陷阱題</strong>：相同大小片段會重疊成一條較深的帶，因此條帶數不一定等於片段數。</li>
+<li><strong>自我檢查</strong>：畫完後沿圓圈走一周，每段長度加總應等於質體總長，且必須能重新產生所有單酶切與雙酶切結果。</li>
+</ul>
+  </section>
+
+<!-- chapter-nav:start（build_chapter_index.py 產生，請勿手改） -->
+<nav class="bw-chapter-nav" aria-label="課本章節導覽">
+  <div class="bw-cn-head"><span class="bw-cn-title">📖 課本章節導覽</span><a class="bw-cn-pos" href="index.html#b1-ch4">龍騰 選修I 4-5.1｜4-5.1 重組 DNA</a></div>
+  <div class="bw-cn-pn"><a class="prev" href="yeast-plasmids-2-micron.html"><small>← 上一篇 · 選修I 4-5.1</small>酵母菌是真核生物，為什麼也能用質體？</a><a class="next" href="rflp-gel-paternity.html"><small>下一篇 · 選修I 4-5.1 →</small>電泳圖上的條帶，怎麼判讀出基因型？</a></div>
+  <div class="bw-cn-rel-title">相關章節的文章</div>
+  <div class="bw-cn-rel"><a href="blue-white-screening.html"><small>同節 選修I 4-5.1</small>藍白篩選中，為什麼白色菌落才是要的？</a><a href="reverse-transcription-poly-dt.html"><small>同節 選修I 4-5.1</small>做 cDNA 時，為什麼用 poly-dT 當引子？</a><a href="restriction-cut-then-screen.html"><small>同節 選修I 4-5.1</small>限制酶怎麼知道目標基因在哪裡？</a><a href="dna-library.html"><small>同節 選修I 4-5.1</small>DNA 文庫是一條很長的 DNA 嗎？</a><a href="cdna-second-strand-synthesis.html"><small>同節 選修I 4-5.1</small>cDNA 第二股合成時，引子從哪裡來？</a><a href="functional-complementation.html"><small>同節 選修I 4-5.1</small>怎麼證明找到的基因就是突變缺失的那個？</a></div>
+</nav>
+<!-- chapter-nav:end -->
+</main>
+
+<button class="ro-bottom-toc" type="button" onclick="roOpenDrawer('roTocDrawer')">📑 本篇段落導覽</button>
+<a class="ro-up-btn" href="#top" aria-label="回到頂部" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑</a>
+
+<script>
+  function roToggleTheme() {
+    var root = document.documentElement;
+    var current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    var next = current === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('biowiki-theme', next); } catch (e) {}
+    roUpdateThemeBtn();
+  }
+  function roUpdateThemeBtn() {
+    var btn = document.getElementById('roThemeBtn');
+    if (!btn) return;
+    var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    btn.innerHTML = isLight ? '🌙 深色' : '☀️ 亮色';
+    btn.setAttribute('aria-label', isLight ? '切換為深色閱讀模式' : '切換為亮色閱讀模式');
+  }
+  roUpdateThemeBtn();
+
+  function roOpenDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.add('open');
+  }
+  function roCloseDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.remove('open');
+  }
+  function openLightbox(src, alt) {
+    var lb = document.getElementById('roLightbox');
+    var img = document.getElementById('roLightboxImg');
+    if (lb && img) {
+      img.src = src;
+      img.alt = alt || '';
+      lb.classList.add('open');
+    }
+  }
+  function toggleEnglish() {
+    document.body.classList.toggle('hide-en');
+    var btn = document.getElementById('toggleEnBtn');
+    if (btn) {
+      btn.textContent = document.body.classList.contains('hide-en')
+        ? '完整：顯示英文原文'
+        : '精簡：隱藏英文原文';
+    }
+  }
+  function switchFigLang(btn, lang) {
+    var card = btn.closest('.figure-card');
+    if (!card) return;
+    card.querySelectorAll('.fig-lang-btn').forEach(function(b) {
+      b.classList.remove('active');
+    });
+    btn.classList.add('active');
+    var zhImg = card.querySelector('.fig-zh');
+    var enImg = card.querySelector('.fig-en');
+    if (zhImg && enImg) {
+      zhImg.classList.toggle('fig-hidden', lang !== 'zh');
+      enImg.classList.toggle('fig-hidden', lang !== 'en');
+    }
+  }
+  (function initReadingOutpostShell() {
+    var tocList = document.getElementById('roTocList');
+    var headings = document.querySelectorAll('h2');
+    if (tocList && headings.length) {
+      headings.forEach(function(h, idx) {
+        if (!h.id) h.id = 'ro-sec-' + (idx + 1);
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent.trim();
+        tocList.appendChild(a);
+      });
+    }
+    document.querySelectorAll('table').forEach(function(table) {
+      var headers = Array.from(table.querySelectorAll('thead th, tr:first-child th')).map(function(th) {
+        return th.innerText.trim().replace(/[\r\n\t ]+/g, ' ');
+      });
+      if (!headers.length) return;
+      table.classList.add('ro-resp-table');
+      table.querySelectorAll('tr').forEach(function(tr) {
+        if (tr.querySelector('th')) return;
+        Array.from(tr.children).forEach(function(td, idx) {
+          if (td.tagName === 'TD' && !td.getAttribute('data-label') && headers[idx]) {
+            td.setAttribute('data-label', headers[idx]);
+          }
+        });
+      });
+    });
+    document.querySelectorAll('main img').forEach(function(img) {
+      img.addEventListener('click', function() {
+        openLightbox(img.src, img.alt);
+      });
+    });
+  })();
+</script>
+<script src="site-nav.js?v=dc7ab526"></script>
+</body>
+</html>

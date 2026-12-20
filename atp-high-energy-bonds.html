@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>ATP 真的有兩個「高能磷酸鍵」嗎？｜Bio-Wiki</title>
+<script>
+  (function() {
+    try {
+      var saved = localStorage.getItem('biowiki-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root {
+    --bg-primary: #181614;
+    --bg-pillbar: #24201c;
+    --bg-card: #211e1a;
+    --bg-quote: #26221e;
+    --bg-tag: #2d2823;
+    --text-primary: #f6f1ea;
+    --text-body: #ddd5ca;
+    --text-secondary: #bfb5a8;
+    --text-muted: #9a8e80;
+    --primary: #5bc0eb;
+    --primary-light: rgba(91, 192, 235, 0.12);
+    --primary-border: rgba(91, 192, 235, 0.32);
+    --accent: #f4c44e;
+    --accent-light: rgba(244, 196, 78, 0.12);
+    --warn: #f87171;
+    --warn-bg: rgba(248, 113, 113, 0.10);
+    --border-color: rgba(246, 241, 234, 0.09);
+    --border-strong: rgba(246, 241, 234, 0.16);
+    --taupe-fab: rgba(104, 91, 78, 0.94);
+    --radius: 16px;
+    --radius-sm: 12px;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  html[data-theme="light"] {
+    --bg-primary: #fbf8f4;
+    --bg-pillbar: #f0ece3;
+    --bg-card: #ffffff;
+    --bg-quote: #f6f2ea;
+    --bg-tag: #eee8dd;
+    --text-primary: #2f2820;
+    --text-body: #4a3f35;
+    --text-secondary: #5e5043;
+    --text-muted: #756656;
+    --primary: #1b9dce;
+    --primary-light: rgba(27, 157, 206, 0.12);
+    --primary-border: rgba(27, 157, 206, 0.35);
+    --accent: #b86b11;
+    --accent-light: rgba(244, 196, 78, 0.22);
+    --warn: #dc2626;
+    --warn-bg: rgba(220, 38, 38, 0.08);
+    --border-color: rgba(74, 63, 53, 0.12);
+    --border-strong: rgba(74, 63, 53, 0.22);
+    --taupe-fab: rgba(105, 90, 74, 0.94);
+    --shadow: 0 4px 18px rgba(47, 40, 32, 0.08);
+    color-scheme: light;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+  }
+
+  body {
+    font-family: "Noto Sans TC", "PingFang TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-body);
+    font-size: 18px;
+    line-height: 1.78;
+    padding: 0 0 96px 0;
+    -webkit-font-smoothing: antialiased;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .ro-header-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 12px 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(180deg, var(--bg-primary) 70%, rgba(24, 22, 20, 0));
+  }
+
+  html[data-theme="light"] .ro-header-wrap {
+    background: linear-gradient(180deg, #fbf8f4 70%, rgba(251, 248, 244, 0));
+  }
+
+  .ro-pillbar {
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+
+  .ro-brand-group {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+
+  .ro-menu-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #5bc0eb;
+    color: #181614;
+    border: none;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  html[data-theme="light"] .ro-menu-circle {
+    background: #67c3eb;
+    color: #1f1a15;
+  }
+
+  .ro-menu-circle span {
+    display: block;
+    width: 16px;
+    height: 2.2px;
+    background: #181614;
+    border-radius: 2px;
+  }
+
+  .ro-brand-link {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    min-width: 0;
+  }
+
+  .ro-brand-zh {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-brand-en {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+
+  .ro-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .ro-theme-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .ro-cta-pill {
+    appearance: none;
+    background: #f4c44e;
+    color: #1c1814;
+    border: none;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  html[data-theme="light"] .ro-cta-pill {
+    background: #f6c84c;
+    color: #2f2820;
+  }
+
+  main.container {
+    max-width: 700px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 22px 0;
+  }
+
+  .hero {
+    text-align: left;
+    margin-bottom: 32px;
+    padding: 4px 0 20px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .meta-line {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .meta-pill, .meta-pill-muted {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--bg-tag);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+  }
+
+  .meta-pill {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: var(--primary-border);
+  }
+
+  h1 {
+    font-size: clamp(26px, 6.2vw, 34px);
+    line-height: 1.38;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.015em;
+    margin: 6px 0 14px;
+    text-align: left;
+  }
+
+  .subtitle {
+    font-size: 17px;
+    line-height: 1.68;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  section {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin-bottom: 42px;
+    scroll-margin-top: 84px;
+  }
+
+  h2 {
+    font-size: clamp(22px, 5.2vw, 27px);
+    line-height: 1.45;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 44px 0 18px;
+    padding: 0 0 10px 0;
+    border-bottom: 1px solid var(--border-color);
+    display: block;
+  }
+
+  h2 .sec-num {
+    color: var(--accent);
+    margin-right: 6px;
+    font-weight: 800;
+  }
+
+  h3 {
+    font-size: 20px;
+    line-height: 1.5;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 28px 0 12px;
+  }
+
+  p {
+    font-size: 18px;
+    line-height: 1.78;
+    color: var(--text-body);
+    margin-bottom: 18px;
+  }
+
+  ul, ol {
+    margin: 0 0 22px 24px;
+    color: var(--text-body);
+  }
+
+  li {
+    font-size: 18px;
+    line-height: 1.75;
+    margin-bottom: 10px;
+  }
+
+  strong {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.9em;
+    background: var(--bg-tag);
+    color: var(--accent);
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+
+  main a:not(.ro-cta-pill):not(.ro-brand-link) {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  .tldr-card, .source-card, .callout, .callout-warn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin: 20px 0;
+  }
+
+  .tldr-card {
+    border-left: 4px solid var(--accent);
+  }
+
+  .callout {
+    border-left: 4px solid var(--primary);
+  }
+
+  .callout-warn {
+    border-left: 4px solid var(--warn);
+    background: var(--warn-bg);
+  }
+
+  .tldr-label, .callout-title, .source-book {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .callout-warn .callout-title {
+    color: var(--warn);
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .timeline-step {
+    padding-left: 4px;
+    border-bottom: 1px dashed var(--border-color);
+    padding-bottom: 12px;
+  }
+
+  .timeline-step:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .timeline-step-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .timeline-step-title span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #181614;
+    font-size: 14px;
+    font-weight: 800;
+    margin-right: 8px;
+  }
+
+  .figure-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 24px 0;
+  }
+
+  .figure-img-wrap {
+    padding: 14px;
+    background: #f8fafc;
+    cursor: zoom-in;
+  }
+
+  .fig-lang-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--bg-pillbar);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .fig-lang-tabs {
+    display: inline-flex;
+    gap: 6px;
+  }
+
+  .fig-lang-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+
+  .fig-lang-btn.active {
+    background: var(--primary);
+    color: #181614;
+    border-color: var(--primary);
+  }
+
+  html[data-theme="light"] .fig-lang-btn.active {
+    color: #ffffff;
+  }
+
+  .fig-lang-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .figure-img-wrap img.fig-hidden {
+    display: none;
+  }
+
+  main img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    background: #ffffff;
+    padding: 8px;
+    margin: 0 auto;
+    cursor: zoom-in;
+  }
+
+  .zoom-hint {
+    display: block;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    padding: 6px 4px 0;
+  }
+
+  .figure-body {
+    padding: 14px 16px 16px;
+  }
+
+  .figure-title {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .figure-caption {
+    font-size: 15.5px;
+    line-height: 1.68;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+
+  .figure-caption-en {
+    font-size: 13.5px;
+    line-height: 1.58;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 10px;
+  }
+
+  .figure-guide {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--bg-quote);
+    border-left: 3px solid var(--accent);
+    font-size: 15px;
+    line-height: 1.68;
+    color: var(--text-body);
+  }
+
+  .figure-guide strong {
+    color: var(--accent);
+  }
+
+  .source-header {
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .source-loc {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  .quote-block {
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed var(--border-color);
+  }
+
+  .quote-block:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .quote-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .quote-en {
+    background: var(--bg-quote);
+    border-left: 3px solid var(--primary);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 15px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin: 10px 0 12px;
+    word-break: break-word;
+  }
+
+  body.hide-en .quote-en {
+    display: none;
+  }
+
+  .quote-tw {
+    font-size: 17.5px;
+    line-height: 1.78;
+    color: var(--text-body);
+  }
+
+  .quote-tw strong {
+    color: var(--accent);
+    background: rgba(244, 196, 78, 0.10);
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+
+  html[data-theme="light"] .quote-tw strong {
+    color: #8c4d06;
+    background: rgba(246, 200, 76, 0.28);
+  }
+
+  .toggle-en-btn {
+    appearance: none;
+    background: var(--bg-tag);
+    color: var(--accent);
+    border: 1px solid rgba(244, 196, 78, 0.35);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0 26px;
+    font-size: 16px;
+  }
+
+  th, td {
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+    vertical-align: top;
+    color: var(--text-body);
+  }
+
+  th {
+    background: var(--bg-pillbar);
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  @media (max-width: 680px) {
+    table.ro-resp-table,
+    table.ro-resp-table thead,
+    table.ro-resp-table tbody,
+    table.ro-resp-table th,
+    table.ro-resp-table td,
+    table.ro-resp-table tr {
+      display: block;
+      width: 100%;
+    }
+
+    table.ro-resp-table thead {
+      display: none;
+    }
+
+    table.ro-resp-table tr {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    table.ro-resp-table td {
+      border: none;
+      border-bottom: 1px dashed var(--border-color);
+      padding: 8px 0;
+      text-align: left !important;
+    }
+
+    table.ro-resp-table td:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    table.ro-resp-table td:first-child {
+      padding-top: 0;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    table.ro-resp-table td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+  }
+
+  .ro-bottom-toc {
+    position: fixed;
+    left: 16px;
+    bottom: 20px;
+    z-index: 95;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 9px 15px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    max-width: calc(100vw - 88px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-up-btn {
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    z-index: 95;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    text-decoration: none !important;
+  }
+
+  .ro-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 200;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .ro-drawer-backdrop.open {
+    display: flex;
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-backdrop {
+      align-items: center;
+      padding: 24px;
+    }
+  }
+
+  .ro-drawer-panel {
+    width: 100%;
+    max-width: 500px;
+    max-height: 78vh;
+    overflow-y: auto;
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-strong);
+    border-radius: 20px 20px 0 0;
+    padding: 18px 18px 28px;
+    box-shadow: var(--shadow);
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-panel {
+      border-radius: 18px;
+    }
+  }
+
+  .ro-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .ro-drawer-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .ro-drawer-close {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+
+  .ro-drawer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ro-drawer-list a {
+    display: block;
+    text-decoration: none !important;
+    color: var(--text-body) !important;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .ro-drawer-list a.active {
+    color: #181614 !important;
+    background: var(--accent);
+    border-color: var(--accent);
+    font-weight: 800;
+  }
+
+  .ro-lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 300;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    cursor: zoom-out;
+  }
+
+  .ro-lightbox.open {
+    display: flex;
+  }
+
+  .ro-lightbox img {
+    max-width: 100%;
+    max-height: 92vh;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 8px;
+  }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+</style>
+<link rel="stylesheet" href="site-common.css?v=fea672ed">
+</head>
+<body>
+
+<div class="ro-header-wrap">
+  <div class="ro-pillbar">
+    <div class="ro-brand-group">
+      <button class="ro-menu-circle" type="button" aria-label="開啟專題選單" onclick="roOpenDrawer('roSiteDrawer')">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="ro-brand-link" href="index.html">
+        <span class="ro-brand-zh">400X 的日常切片</span>
+        <span class="ro-brand-en">BIO-WIKI EVIDENCE</span>
+      </a>
+    </div>
+    <div class="ro-top-actions">
+      <button class="ro-theme-btn" id="roThemeBtn" type="button" onclick="roToggleTheme()">☀️ 亮色</button>
+      <button class="ro-cta-pill" type="button" onclick="roOpenDrawer('roSiteDrawer')">專題目錄</button>
+    </div>
+  </div>
+</div>
+
+<!-- Site-Wide Topics Drawer (dynamically populated by site-nav.js) -->
+<div class="ro-drawer-backdrop" id="roSiteDrawer" onclick="if(event.target===this)roCloseDrawer('roSiteDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📚 Bio-Wiki 全站專題</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roSiteDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list">
+      <a href="index.html">🏠 首頁：課本章節總覽</a>
+      <a href="plant-gene-transfer-methods.html" class="active">基改植物如何將目標基因送入植物細胞？</a>
+    </div>
+  </div>
+</div>
+
+<!-- In-Page TOC Drawer -->
+<div class="ro-drawer-backdrop" id="roTocDrawer" onclick="if(event.target===this)roCloseDrawer('roTocDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📑 本篇段落導覽</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roTocDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list" id="roTocList" onclick="roCloseDrawer('roTocDrawer')"></div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="ro-lightbox" id="roLightbox" onclick="this.classList.remove('open')">
+  <img id="roLightboxImg" alt="">
+</div>
+
+<main class="container" id="top">
+
+  <header class="hero">
+    <div class="meta-line">
+      <span class="meta-pill">細胞與代謝</span>
+      <span class="meta-pill-muted">龍騰 選修I 2-1</span>
+      <span class="meta-pill-muted">3 部來源 · 4 張原圖</span>
+    </div>
+    <!-- hero-title:start（build_chapter_index.py 依筆記 frontmatter 產生，請勿手改） -->
+    <p class="hero-eyebrow">ATP 高能磷酸鍵</p>
+    <h1>ATP 真的有兩個「高能磷酸鍵」嗎？</h1>
+    <p class="subtitle"><strong>高中用語可以這樣說，但能量不是儲存在鍵裡。</strong>兩個磷酸酐鍵水解時釋放較多自由能，原因是產物較安定，不是斷鍵本身放能。</p>
+    <!-- hero-title:end -->
+  </header>
+
+  <section id="sec-tldr">
+    <div class="tldr-card">
+      <div class="tldr-label">⚡ 一句話核心結論</div>
+      <p><strong>在高中生物與傳統細胞生物學的語言中，此說法為「正確」；ATP 結構中含有 1 個普通的磷酸酯鍵與 2 個水解放能較高的磷酸酐鍵（即傳統稱高能磷酸鍵）。但現代化學／生化學正名為「磷酸酐鍵」與「高能化合物」，因為化學鍵本身並不儲存能量，能量來自水解反應整體產物的共振安定化、靜電排斥減輕與水合能。</strong></p>
+    </div>
+  </section>
+
+  <section id="sec-1">
+    <h2><span class="sec-num">01</span> 專有名詞白話解析</h2>
+<ul>
+<li><strong>[磷酸酐鍵 (Phosphoanhydride bond)]</strong>：</li>
+<li><strong>課本定義</strong>：連繫 ATP 分子中第一個（α）與第二個（β）、第二個（β）與第三個（γ）磷酸基團之間的共價鍵，化學結構上為兩個磷酸基縮合失去水分子形成的酸酐鍵。</li>
+<li><strong>白話解釋</strong>：傳統生物學所稱的「高能磷酸鍵（~）」。水解時因為鄰近負電荷互斥解除與產物共振穩定，會釋放較高的自由能（標準 ΔG°′ ≈ −7.3 kcal/mol）。</li>
+<li><strong>[磷酸酯鍵 (Phosphoester bond)]</strong>：</li>
+<li><strong>課本定義</strong>：連繫核糖 5 號碳原子與最內側（α）磷酸基團之間的共價鍵。</li>
+<li><strong>白話解釋</strong>：普通濃度的化學酯鍵，水解釋能較低（標準 ΔG°′ ≈ −3.6 kcal/mol），傳統上不歸類為高能鍵。</li>
+<li><strong>[高能化合物 (High-energy compound)]</strong>：</li>
+<li><strong>課本定義</strong>：指細胞內特定分子一個或多個鍵水解時，反應標準自由能變化 ΔG°′ 大於一定值（如 −7.3 kcal/mol）的分子（舊稱 high-energy bond 分子）。</li>
+<li><strong>白話解釋</strong>：現代生化學的精確講法——「高能」是該化合物參與水解反應時的整體放能特性，而非特定一根化學鍵儲存了熱能。</li>
+</ul>
+  </section>
+
+  <section id="sec-2">
+    <h2><span class="sec-num">02</span>  ATP 結構中兩類磷酸鍵的定義與比較</h2>
+<p>用對照表攤開 ATP 內部的化學鍵差異：</p>
+<table class="resp-table">
+<thead>
+<tr>
+<th style="text-align: left;">化學鍵類型</th>
+<th style="text-align: left;">磷酸酯鍵 (Phosphoester bond)</th>
+<th style="text-align: left;">磷酸酐鍵 (Phosphoanhydride bond)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="化學鍵類型" style="text-align: left;"><strong>位置</strong></td>
+<td data-label="磷酸酯鍵 (Phosphoester bond)" style="text-align: left;">核糖與第 1 個（α）磷酸基之間</td>
+<td data-label="磷酸酐鍵 (Phosphoanhydride bond)" style="text-align: left;">第 1（α）與第 2（β）、第 2（β）與第 3（γ）磷酸基之間</td>
+</tr>
+<tr>
+<td data-label="化學鍵類型" style="text-align: left;"><strong>ATP 內數量</strong></td>
+<td data-label="磷酸酯鍵 (Phosphoester bond)" style="text-align: left;">1 個</td>
+<td data-label="磷酸酐鍵 (Phosphoanhydride bond)" style="text-align: left;"><strong>2 個</strong>（傳統即稱 2 個高能磷酸鍵 <code>~</code>）</td>
+</tr>
+<tr>
+<td data-label="化學鍵類型" style="text-align: left;"><strong>水解標準自由能 (ΔG°′)</strong></td>
+<td data-label="磷酸酯鍵 (Phosphoester bond)" style="text-align: left;">約 −3.6 kcal/mol</td>
+<td data-label="磷酸酐鍵 (Phosphoanhydride bond)" style="text-align: left;">約 −7.3 kcal/mol（生理實際值可達 −12 ～ −15 kcal/mol）</td>
+</tr>
+<tr>
+<td data-label="化學鍵類型" style="text-align: left;"><strong>傳統稱呼與符號</strong></td>
+<td data-label="磷酸酯鍵 (Phosphoester bond)" style="text-align: left;">普通磷酸鍵</td>
+<td data-label="磷酸酐鍵 (Phosphoanhydride bond)" style="text-align: left;">高能磷酸鍵（以波浪符號 <code>~</code> 表示）</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-warn"><p>⚠️ 常見誤解：學生常因 ATP 含有 3 個磷酸基，而誤以為含有 3 個高能磷酸鍵。事實上最內側接在核糖上的是普通磷酸酯鍵，因此只有 2 個高能磷酸鍵。</p></div>
+  </section>
+
+  <section id="sec-3">
+    <h2><span class="sec-num">03</span>  能量釋放的三大微觀化學機制（迷思釐清）</h2>
+<p>為何水解磷酸酐鍵會釋放大量自由能？並非鍵本身「儲藏能量」，而是反應產物極為穩定：</p>
+<ol>
+<li><strong>靜電排斥減輕 (Charge Repulsion)</strong>：
+   在生理 pH（約 7.4）下，ATP 的三個磷酸基離域解離帶有 4 個負電荷（ATP⁴⁻）。相鄰負電荷緊擠互相排斥；水解切除末端磷酸（γ-P）形成 ADP 與 Pᵢ 能大幅解除負電荷互斥。</li>
+<li><strong>產物共振安定化 (Resonance Stabilization)</strong>：
+   游離的無機磷酸離子（Pᵢ）與 ADP 分子中的氧原子，比原先 ATP 的磷酸酐鍵擁有更多重的電子離域共振結構，狀態顯著比 ATP 更穩定。</li>
+<li><strong>水合作用與水合能 (Hydration &amp; Solvation Energy)</strong>：
+   ATP 水解拆解成較小的離子產物（ADP與游離 $P_i$）。帶負電的離子產物吸引周圍極性水分子的正電端（氫原子），在產物周圍形成高度有序且穩定的<strong>水合層 (hydration shell)</strong>。當水分子的正電端與離子產物的負電端結合形成強烈的水合作用力（氫鍵／離子-偶極作用力）時，會顯著降低產物的自由能（放能），進一步促成水解反應的放能特性。</li>
+<li><strong>熵增加 (Increased Entropy)</strong>：
+   一分子 ATP 拆解成 ADP 與游離 $P_i$，加上水解過程中質子（$\text{H}^+$）在溶液中的隨機分布，顯著增加了分子的空間亂度（熵 $\Delta S &gt; 0$），使反應更具放能性。</li>
+</ol>
+  </section>
+
+  <section id="sec-figures">
+    <h2><span class="sec-num">04</span> 經典教科書原圖解析</h2>
+    <p>以下原書圖取自本頁引用段落所在章節，點擊圖片可全螢幕放大。</p>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Hickman19e_Ch04_Fig4-7.jpg" alt="Hickman 19e Ch04 原書圖 1">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 1｜Hickman 19e Ch04</div>
+        <div class="figure-caption">**A**，ATP 的結構。**B**，ATP 由 ADP 和 AMP 形成。ATP：腺苷三磷酸；ADP：腺苷二磷酸；AMP：腺苷單磷酸。</div>
+        <div class="figure-caption-en">Figure 4.7 **A,** Structure of ATP. **B,** ATP formation from ADP and AMP. ATP: adenosine triphosphate; ADP: adenosine diphosphate; AMP: adenosine monophosphate.</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Hickman19e_Ch04_Fig4-6.jpg" alt="Hickman 19e Ch04 原書圖 2">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 2｜Hickman 19e Ch04</div>
+        <div class="figure-caption">酵素調控。**A**，在沒有活化因子的情況下，酵素的活性部位可能只能鬆散地貼合它的受質。**B**，當酵素的調節部位被一個活化因子佔據時，酵素就能結合受質，於是該部位變得具有催化活性。</div>
+        <div class="figure-caption-en">Figure 4.6 Enzyme regulation. **A,** The active site of an enzyme may only loosely fit its substrate in the absence of an activator. **B,** With the regulatory site of the enzyme occupied by an activator, the enzyme binds the substrate, and the site becomes catalytically active.</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Cox2e_Ch03_Fig3-29.jpg" alt="Cox 2e Ch03 原書圖 3">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 3｜Cox 2e Ch03</div>
+        <div class="figure-caption">圖 3-29　生物程序中的能量偶聯。左側的反應座標圖顯示了一個在能量上不利的生物合成反應。中間的圖顯示了一個有利的反應，例如 ATP 的水解。藉由將具有正（不利）$\Delta G$ 值的生物合成反應，與具有較大絕對值負 $\Delta G$ 的高能鍵斷裂相偶聯，整體反應的 $\Delta G$ 變為負值（如右側的圖所示）。在平衡狀態下，偶聯反應偏好該生物分子的合成而非其分解。</div>
+        <div class="figure-caption-en">FIGURE 3-29 Energy coupling in biological processes. The reaction coordinate diagram on the left shows an energetically unfavorable biosynthetic reaction. The middle diagram shows a favorable reaction such as the hydrolysis of ATP. By coupling biosynthetic reactions having a positive (unfavorable) 11G value with the breakage of high-energy bonds having a negative 11G of greater absolute value, the overall reaction has a negative 11G (shown in the diagram on the right). At equilibrium, the coupled reaction favors synthesis of the b iomolecule over its breakdown.</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Hickman19e_Ch04_Fig4-8.jpg" alt="Hickman 19e Ch04 原書圖 4">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 4｜Hickman 19e Ch04</div>
+        <div class="figure-caption">ATP 的空間填充模型。在這個模型中，碳以黑色表示、氮以藍色、氧以紅色、磷以橘色表示。</div>
+        <div class="figure-caption-en">Figure 4.8 Space-filling model of ATP. In this model, carbon is shown in black; nitrogen in blue; oxygen in red; and phosphorus in orange.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-sources">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+      <h2 style="margin:0;"><span class="sec-num">05</span> 經典教科書原始文獻考證（中英對照）</h2>
+      <button id="toggleEnBtn" class="ro-theme-btn" type="button" onclick="toggleEnglish()">精簡：隱藏英文原文</button>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Hickman 19e Ch04</span></div>
+      <div class="quote-block">
+        <div class="quote-en">An ATP molecule consists of adenosine (the purine adenine and the 5-carbon sugar ribose) and a triphosphate group. Most free energy in ATP resides in the triphosphate group, especially in two **phosphoanhydride bonds** between the phosphate groups called **&quot;high-energy bonds&quot;** (Figures 4.7 and 4.8). Usually, only the most exposed high-energy bond is hydrolyzed to release free energy when ATP is converted to adenosine diphosphate (ADP) and inorganic phosphate:</div>
+        <div class="quote-tw">一個 ATP 分子由腺苷（腺嘌呤這個嘌呤與五碳糖核糖）和一個三磷酸基組成。ATP 中大部分的自由能位於三磷酸基上，尤其是在磷酸基之間、被稱為「高能鍵」的兩個磷酸酐鍵（phosphoanhydride bonds）中（圖 4.7 和 4.8）。通常，當 ATP 轉換成腺苷二磷酸（ADP）和無機磷酸時，只有最外露的那個高能鍵被水解以釋放自由能：</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Becker 10e Ch09</span></div>
+      <div class="quote-block">
+        <div class="quote-en">What we really mean by energy-rich bond is that free energy is released when the bond is hydrolyzed by addition of water. During the hydrolysis of ATP, more energy is released when the new bonds are formed in the products ADP and Pᵢ than was required to break the bonds in ATP and H₂O. The energy is therefore a characteristic of the reaction the molecule is involved in and not of a particular bond within that molecule. Thus, calling ATP or any other molecule a high-energy compound or energy-rich compound should always be understood as a shorthand way of saying that the hydrolysis of one or more of its bonds is exergonic.</div>
+        <div class="quote-tw">我們真正所謂的富含能量鍵，是指該鍵加水水解時會釋放自由能。在 ATP 水解期間，產物 ADP 與 Pᵢ 形成新鍵所釋放的能量，多於打斷 ATP 與 H₂O 中化學鍵所需的能量。因此，能量是分子所參與之反應的特性，而不是該分子內某一特定化學鍵的特性。所以，將 ATP 或任何其他分子稱為高能化合物或富含能量化合物時，都應理解為一種簡稱，意指其一個或多個鍵的水解是放能反應。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Becker 10e Ch09 (水合與熵)</span></div>
+      <div class="quote-block">
+        <div class="quote-en">A third important factor contributing to the exergonic nature of ATP hydrolysis is the overall increase in entropy as a phosphate group is removed from ATP and is no longer fixed in position. This spatial randomization of the ADP and phosphate decreases their free energy and makes the reaction more exergonic. Although a water molecule is added during hydrolysis (a decrease of entropy), it loses a proton, which also has increased entropy as it is randomized in solution. In addition, the ADP and phosphate become more soluble because they are more highly hydrated—the increased interactions with water molecules lead to a decrease in free energy, adding to the exergonic nature of ATP hydrolysis.</div>
+        <div class="quote-tw">ATP 水解具有放能性質的第三項重要因素，是磷酸基從 ATP 移除、不再固定於原處時，整體熵會增加。ADP 與磷酸在空間中的隨機化會降低其自由能，使反應更具放能性。水解時雖然加入一個水分子（使熵降低），但它會失去一個質子，而質子在溶液中隨機分布時，熵也會增加。此外，ADP 與磷酸因水合程度提高而變得更易溶；與水分子間的交互作用增加會降低自由能，進一步促成 ATP 水解的放能性質。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Cox 2e Ch03</span></div>
+      <div class="quote-block">
+        <div class="quote-en">The free energy stored in the phosphodiester bonds of ATP is used to drive biosynthetic reactions of metabolism. Although energy is required for bond breaking in ATP, the products of the reaction (ADP and phosphate) form highly favorable interactions with water. Thus, hydration of the breakdown products of ATP more than makes up for the input energy necessary to break the bond in the first place, resulting in an overall energetically favorable process. Almost as soon as it is formed in concert with a coupled degradative reaction (or by photosynthesis), ATP is consumed by enzymes to provide the energy necessary to propel another reaction to completion. In this way, ATP functions as a transient vehicle of intracellular energy transfer (Highlight 3-2).</div>
+        <div class="quote-tw">由於在生理條件下磷酸二酯鍵的水解是放熱的，因此當 ATP 水解為 ADP 時會釋放能量。反過來，儲存在 ATP 磷酸二酯鍵中的自由能被用於驅動代謝的生物合成反應。儘管在 ATP 中斷裂化學鍵需要能量，但該反應的產物（ADP 和磷酸鹽）與水形成了非常有利的交互作用。因此，ATP 分解產物的水合作用遠遠補償了斷裂該化學鍵所需的輸入能量，從而產生了一個在整體上在能量上有利的程序。幾乎在與偶聯的降解反應（或光合作用）協同形成後，ATP 就被酶消耗，以提供推動另一個反應進行完全所需的能量。以這種方式，ATP 作為細胞內能量轉移的暫時性運載工具（見焦點 3-2）。</div>
+      </div>
+    </div>
+    <div class="callout"><div class="callout-title">🧭 證據邊界</div><ul>
+<li>「國教院生命科學名詞對應標註」—— <code>high-energy bond</code> 在 <code>200_Reference/學術名詞/生命科學名詞.tsv</code> 中明確標示為 <code>高能鍵 {舊名}</code>，正名為 <code>磷酸酐鍵</code>（phosphoanhydride bond）。</li>
+</ul></div>
+  </section>
+
+  <section id="sec-teaching">
+    <h2><span class="sec-num">06</span> 教學提示與出題角度</h2>
+<ul>
+<li><strong>切入點</strong>：考題若問「ATP 分子含有幾個高能磷酸鍵？」，答案務必選 <strong>2 個</strong>。</li>
+<li><strong>陷阱題</strong>：</li>
+<li>混淆磷酸酐鍵（2 個）與磷酸酯鍵（1 個）。</li>
+<li>題目若問「斷裂化學鍵是否釋放能量？」，要強調<strong>斷鍵必定吸能</strong>，ATP 水解「放能」是因為形成新鍵（與水分子形成水合層及產物共振穩定化）所釋放的能量大於打斷舊鍵所需的能量。</li>
+<li><strong>易錯用詞</strong>：國教院生命科學名詞已將 <code>high-energy bond</code> 標註為 <code>{舊名}</code>，講義或高階題宜正名為「磷酸酐鍵」與「高能化合物」。</li>
+</ul>
+  </section>
+
+<!-- chapter-nav:start（build_chapter_index.py 產生，請勿手改） -->
+<nav class="bw-chapter-nav" aria-label="課本章節導覽">
+  <div class="bw-cn-head"><span class="bw-cn-title">📖 課本章節導覽</span><a class="bw-cn-pos" href="index.html#b1-ch2">龍騰 選修I 2-1｜2-1 細胞的代謝作用</a></div>
+  <div class="bw-cn-pn"><a class="prev" href="anabolism-endergonic.html"><small>← 上一篇 · 選修I 2-1</small>斷鍵要吸能，同化作用為什麼也叫吸能反應？</a><a class="next" href="krebs-cycle-atp-or-gtp.html"><small>下一篇 · 選修I 2-2 →</small>克氏循環第 5 步產生 ATP 還是 GTP？</a></div>
+</nav>
+<!-- chapter-nav:end -->
+</main>
+
+<button class="ro-bottom-toc" type="button" onclick="roOpenDrawer('roTocDrawer')">📑 本篇段落導覽</button>
+<a class="ro-up-btn" href="#top" aria-label="回到頂部" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑</a>
+
+<script>
+  function roToggleTheme() {
+    var root = document.documentElement;
+    var current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    var next = current === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('biowiki-theme', next); } catch (e) {}
+    roUpdateThemeBtn();
+  }
+  function roUpdateThemeBtn() {
+    var btn = document.getElementById('roThemeBtn');
+    if (!btn) return;
+    var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    btn.innerHTML = isLight ? '🌙 深色' : '☀️ 亮色';
+    btn.setAttribute('aria-label', isLight ? '切換為深色閱讀模式' : '切換為亮色閱讀模式');
+  }
+  roUpdateThemeBtn();
+
+  function roOpenDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.add('open');
+  }
+  function roCloseDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.remove('open');
+  }
+  function openLightbox(src, alt) {
+    var lb = document.getElementById('roLightbox');
+    var img = document.getElementById('roLightboxImg');
+    if (lb && img) {
+      img.src = src;
+      img.alt = alt || '';
+      lb.classList.add('open');
+    }
+  }
+  function toggleEnglish() {
+    document.body.classList.toggle('hide-en');
+    var btn = document.getElementById('toggleEnBtn');
+    if (btn) {
+      btn.textContent = document.body.classList.contains('hide-en')
+        ? '完整：顯示英文原文'
+        : '精簡：隱藏英文原文';
+    }
+  }
+  function switchFigLang(btn, lang) {
+    var card = btn.closest('.figure-card');
+    if (!card) return;
+    card.querySelectorAll('.fig-lang-btn').forEach(function(b) {
+      b.classList.remove('active');
+    });
+    btn.classList.add('active');
+    var zhImg = card.querySelector('.fig-zh');
+    var enImg = card.querySelector('.fig-en');
+    if (zhImg && enImg) {
+      zhImg.classList.toggle('fig-hidden', lang !== 'zh');
+      enImg.classList.toggle('fig-hidden', lang !== 'en');
+    }
+  }
+  (function initReadingOutpostShell() {
+    var tocList = document.getElementById('roTocList');
+    var headings = document.querySelectorAll('h2');
+    if (tocList && headings.length) {
+      headings.forEach(function(h, idx) {
+        if (!h.id) h.id = 'ro-sec-' + (idx + 1);
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent.trim();
+        tocList.appendChild(a);
+      });
+    }
+    document.querySelectorAll('table').forEach(function(table) {
+      var headers = Array.from(table.querySelectorAll('thead th, tr:first-child th')).map(function(th) {
+        return th.innerText.trim().replace(/[\r\n\t ]+/g, ' ');
+      });
+      if (!headers.length) return;
+      table.classList.add('ro-resp-table');
+      table.querySelectorAll('tr').forEach(function(tr) {
+        if (tr.querySelector('th')) return;
+        Array.from(tr.children).forEach(function(td, idx) {
+          if (td.tagName === 'TD' && !td.getAttribute('data-label') && headers[idx]) {
+            td.setAttribute('data-label', headers[idx]);
+          }
+        });
+      });
+    });
+    document.querySelectorAll('main img').forEach(function(img) {
+      img.addEventListener('click', function() {
+        openLightbox(img.src, img.alt);
+      });
+    });
+  })();
+</script>
+<script src="site-nav.js?v=dc7ab526"></script>
+</body>
+</html>

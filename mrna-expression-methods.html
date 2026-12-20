@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>要看 mRNA 的量和位置，該用哪種技術？｜Bio-Wiki</title>
+<script>
+  (function() {
+    try {
+      var saved = localStorage.getItem('biowiki-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root {
+    --bg-primary: #181614;
+    --bg-pillbar: #24201c;
+    --bg-card: #211e1a;
+    --bg-quote: #26221e;
+    --bg-tag: #2d2823;
+    --text-primary: #f6f1ea;
+    --text-body: #ddd5ca;
+    --text-secondary: #bfb5a8;
+    --text-muted: #9a8e80;
+    --primary: #5bc0eb;
+    --primary-light: rgba(91, 192, 235, 0.12);
+    --primary-border: rgba(91, 192, 235, 0.32);
+    --accent: #f4c44e;
+    --accent-light: rgba(244, 196, 78, 0.12);
+    --warn: #f87171;
+    --warn-bg: rgba(248, 113, 113, 0.10);
+    --border-color: rgba(246, 241, 234, 0.09);
+    --border-strong: rgba(246, 241, 234, 0.16);
+    --taupe-fab: rgba(104, 91, 78, 0.94);
+    --radius: 16px;
+    --radius-sm: 12px;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  html[data-theme="light"] {
+    --bg-primary: #fbf8f4;
+    --bg-pillbar: #f0ece3;
+    --bg-card: #ffffff;
+    --bg-quote: #f6f2ea;
+    --bg-tag: #eee8dd;
+    --text-primary: #2f2820;
+    --text-body: #4a3f35;
+    --text-secondary: #5e5043;
+    --text-muted: #756656;
+    --primary: #1b9dce;
+    --primary-light: rgba(27, 157, 206, 0.12);
+    --primary-border: rgba(27, 157, 206, 0.35);
+    --accent: #b86b11;
+    --accent-light: rgba(244, 196, 78, 0.22);
+    --warn: #dc2626;
+    --warn-bg: rgba(220, 38, 38, 0.08);
+    --border-color: rgba(74, 63, 53, 0.12);
+    --border-strong: rgba(74, 63, 53, 0.22);
+    --taupe-fab: rgba(105, 90, 74, 0.94);
+    --shadow: 0 4px 18px rgba(47, 40, 32, 0.08);
+    color-scheme: light;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+  }
+
+  body {
+    font-family: "Noto Sans TC", "PingFang TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-body);
+    font-size: 18px;
+    line-height: 1.78;
+    padding: 0 0 96px 0;
+    -webkit-font-smoothing: antialiased;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .ro-header-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 12px 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(180deg, var(--bg-primary) 70%, rgba(24, 22, 20, 0));
+  }
+
+  html[data-theme="light"] .ro-header-wrap {
+    background: linear-gradient(180deg, #fbf8f4 70%, rgba(251, 248, 244, 0));
+  }
+
+  .ro-pillbar {
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+
+  .ro-brand-group {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+
+  .ro-menu-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #5bc0eb;
+    color: #181614;
+    border: none;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  html[data-theme="light"] .ro-menu-circle {
+    background: #67c3eb;
+    color: #1f1a15;
+  }
+
+  .ro-menu-circle span {
+    display: block;
+    width: 16px;
+    height: 2.2px;
+    background: #181614;
+    border-radius: 2px;
+  }
+
+  .ro-brand-link {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    min-width: 0;
+  }
+
+  .ro-brand-zh {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-brand-en {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+
+  .ro-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .ro-theme-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .ro-cta-pill {
+    appearance: none;
+    background: #f4c44e;
+    color: #1c1814;
+    border: none;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  html[data-theme="light"] .ro-cta-pill {
+    background: #f6c84c;
+    color: #2f2820;
+  }
+
+  main.container {
+    max-width: 700px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 22px 0;
+  }
+
+  .hero {
+    text-align: left;
+    margin-bottom: 32px;
+    padding: 4px 0 20px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .meta-line {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .meta-pill, .meta-pill-muted {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--bg-tag);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+  }
+
+  .meta-pill {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: var(--primary-border);
+  }
+
+  h1 {
+    font-size: clamp(26px, 6.2vw, 34px);
+    line-height: 1.38;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.015em;
+    margin: 6px 0 14px;
+    text-align: left;
+  }
+
+  .subtitle {
+    font-size: 17px;
+    line-height: 1.68;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  section {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin-bottom: 42px;
+    scroll-margin-top: 84px;
+  }
+
+  h2 {
+    font-size: clamp(22px, 5.2vw, 27px);
+    line-height: 1.45;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 44px 0 18px;
+    padding: 0 0 10px 0;
+    border-bottom: 1px solid var(--border-color);
+    display: block;
+  }
+
+  h2 .sec-num {
+    color: var(--accent);
+    margin-right: 6px;
+    font-weight: 800;
+  }
+
+  h3 {
+    font-size: 20px;
+    line-height: 1.5;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 28px 0 12px;
+  }
+
+  p {
+    font-size: 18px;
+    line-height: 1.78;
+    color: var(--text-body);
+    margin-bottom: 18px;
+  }
+
+  ul, ol {
+    margin: 0 0 22px 24px;
+    color: var(--text-body);
+  }
+
+  li {
+    font-size: 18px;
+    line-height: 1.75;
+    margin-bottom: 10px;
+  }
+
+  strong {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.9em;
+    background: var(--bg-tag);
+    color: var(--accent);
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+
+  main a:not(.ro-cta-pill):not(.ro-brand-link) {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  .tldr-card, .source-card, .callout, .callout-warn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin: 20px 0;
+  }
+
+  .tldr-card {
+    border-left: 4px solid var(--accent);
+  }
+
+  .callout {
+    border-left: 4px solid var(--primary);
+  }
+
+  .callout-warn {
+    border-left: 4px solid var(--warn);
+    background: var(--warn-bg);
+  }
+
+  .tldr-label, .callout-title, .source-book {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .callout-warn .callout-title {
+    color: var(--warn);
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .timeline-step {
+    padding-left: 4px;
+    border-bottom: 1px dashed var(--border-color);
+    padding-bottom: 12px;
+  }
+
+  .timeline-step:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .timeline-step-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .timeline-step-title span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #181614;
+    font-size: 14px;
+    font-weight: 800;
+    margin-right: 8px;
+  }
+
+  .figure-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 24px 0;
+  }
+
+  .figure-img-wrap {
+    padding: 14px;
+    background: #f8fafc;
+    cursor: zoom-in;
+  }
+
+  .fig-lang-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--bg-pillbar);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .fig-lang-tabs {
+    display: inline-flex;
+    gap: 6px;
+  }
+
+  .fig-lang-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+
+  .fig-lang-btn.active {
+    background: var(--primary);
+    color: #181614;
+    border-color: var(--primary);
+  }
+
+  html[data-theme="light"] .fig-lang-btn.active {
+    color: #ffffff;
+  }
+
+  .fig-lang-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .figure-img-wrap img.fig-hidden {
+    display: none;
+  }
+
+  main img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    background: #ffffff;
+    padding: 8px;
+    margin: 0 auto;
+    cursor: zoom-in;
+  }
+
+  .zoom-hint {
+    display: block;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    padding: 6px 4px 0;
+  }
+
+  .figure-body {
+    padding: 14px 16px 16px;
+  }
+
+  .figure-title {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .figure-caption {
+    font-size: 15.5px;
+    line-height: 1.68;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+
+  .figure-caption-en {
+    font-size: 13.5px;
+    line-height: 1.58;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 10px;
+  }
+
+  .figure-guide {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--bg-quote);
+    border-left: 3px solid var(--accent);
+    font-size: 15px;
+    line-height: 1.68;
+    color: var(--text-body);
+  }
+
+  .figure-guide strong {
+    color: var(--accent);
+  }
+
+  .source-header {
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .source-loc {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  .quote-block {
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed var(--border-color);
+  }
+
+  .quote-block:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .quote-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .quote-en {
+    background: var(--bg-quote);
+    border-left: 3px solid var(--primary);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 15px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin: 10px 0 12px;
+    word-break: break-word;
+  }
+
+  body.hide-en .quote-en {
+    display: none;
+  }
+
+  .quote-tw {
+    font-size: 17.5px;
+    line-height: 1.78;
+    color: var(--text-body);
+  }
+
+  .quote-tw strong {
+    color: var(--accent);
+    background: rgba(244, 196, 78, 0.10);
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+
+  html[data-theme="light"] .quote-tw strong {
+    color: #8c4d06;
+    background: rgba(246, 200, 76, 0.28);
+  }
+
+  .toggle-en-btn {
+    appearance: none;
+    background: var(--bg-tag);
+    color: var(--accent);
+    border: 1px solid rgba(244, 196, 78, 0.35);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0 26px;
+    font-size: 16px;
+  }
+
+  th, td {
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+    vertical-align: top;
+    color: var(--text-body);
+  }
+
+  th {
+    background: var(--bg-pillbar);
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  @media (max-width: 680px) {
+    table.ro-resp-table,
+    table.ro-resp-table thead,
+    table.ro-resp-table tbody,
+    table.ro-resp-table th,
+    table.ro-resp-table td,
+    table.ro-resp-table tr {
+      display: block;
+      width: 100%;
+    }
+
+    table.ro-resp-table thead {
+      display: none;
+    }
+
+    table.ro-resp-table tr {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    table.ro-resp-table td {
+      border: none;
+      border-bottom: 1px dashed var(--border-color);
+      padding: 8px 0;
+      text-align: left !important;
+    }
+
+    table.ro-resp-table td:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    table.ro-resp-table td:first-child {
+      padding-top: 0;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    table.ro-resp-table td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+  }
+
+  .ro-bottom-toc {
+    position: fixed;
+    left: 16px;
+    bottom: 20px;
+    z-index: 95;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 9px 15px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    max-width: calc(100vw - 88px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-up-btn {
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    z-index: 95;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    text-decoration: none !important;
+  }
+
+  .ro-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 200;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .ro-drawer-backdrop.open {
+    display: flex;
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-backdrop {
+      align-items: center;
+      padding: 24px;
+    }
+  }
+
+  .ro-drawer-panel {
+    width: 100%;
+    max-width: 500px;
+    max-height: 78vh;
+    overflow-y: auto;
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-strong);
+    border-radius: 20px 20px 0 0;
+    padding: 18px 18px 28px;
+    box-shadow: var(--shadow);
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-panel {
+      border-radius: 18px;
+    }
+  }
+
+  .ro-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .ro-drawer-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .ro-drawer-close {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+
+  .ro-drawer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ro-drawer-list a {
+    display: block;
+    text-decoration: none !important;
+    color: var(--text-body) !important;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .ro-drawer-list a.active {
+    color: #181614 !important;
+    background: var(--accent);
+    border-color: var(--accent);
+    font-weight: 800;
+  }
+
+  .ro-lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 300;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    cursor: zoom-out;
+  }
+
+  .ro-lightbox.open {
+    display: flex;
+  }
+
+  .ro-lightbox img {
+    max-width: 100%;
+    max-height: 92vh;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 8px;
+  }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+</style>
+<link rel="stylesheet" href="site-common.css?v=fea672ed">
+</head>
+<body>
+
+<div class="ro-header-wrap">
+  <div class="ro-pillbar">
+    <div class="ro-brand-group">
+      <button class="ro-menu-circle" type="button" aria-label="開啟專題選單" onclick="roOpenDrawer('roSiteDrawer')">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="ro-brand-link" href="index.html">
+        <span class="ro-brand-zh">400X 的日常切片</span>
+        <span class="ro-brand-en">BIO-WIKI EVIDENCE</span>
+      </a>
+    </div>
+    <div class="ro-top-actions">
+      <button class="ro-theme-btn" id="roThemeBtn" type="button" onclick="roToggleTheme()">☀️ 亮色</button>
+      <button class="ro-cta-pill" type="button" onclick="roOpenDrawer('roSiteDrawer')">專題目錄</button>
+    </div>
+  </div>
+</div>
+
+<!-- Site-Wide Topics Drawer (dynamically populated by site-nav.js) -->
+<div class="ro-drawer-backdrop" id="roSiteDrawer" onclick="if(event.target===this)roCloseDrawer('roSiteDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📚 Bio-Wiki 全站專題</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roSiteDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list">
+      <a href="index.html">🏠 首頁：課本章節總覽</a>
+      <a href="plant-gene-transfer-methods.html" class="active">基改植物如何將目標基因送入植物細胞？</a>
+    </div>
+  </div>
+</div>
+
+<!-- In-Page TOC Drawer -->
+<div class="ro-drawer-backdrop" id="roTocDrawer" onclick="if(event.target===this)roCloseDrawer('roTocDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📑 本篇段落導覽</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roTocDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list" id="roTocList" onclick="roCloseDrawer('roTocDrawer')"></div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="ro-lightbox" id="roLightbox" onclick="this.classList.remove('open')">
+  <img id="roLightboxImg" alt="">
+</div>
+
+<main class="container" id="top">
+
+  <header class="hero">
+    <div class="meta-line">
+      <span class="meta-pill">遺傳與分子生物學</span>
+      <span class="meta-pill-muted">龍騰 選修I 4-5</span>
+      <span class="meta-pill-muted">4 部來源 · 4 張原圖</span>
+    </div>
+    <!-- hero-title:start（build_chapter_index.py 依筆記 frontmatter 產生，請勿手改） -->
+    <p class="hero-eyebrow">遺傳與分子生物學</p>
+    <h1>要看 mRNA 的量和位置，該用哪種技術？</h1>
+    <p class="subtitle"><strong>量與大小用北方印漬術，組織中的位置用原位雜交。</strong>南方印漬術測 DNA，EMSA 測蛋白質與核酸的結合，免疫沉澱則用來分離蛋白質。</p>
+    <!-- hero-title:end -->
+  </header>
+
+  <section id="sec-tldr">
+    <div class="tldr-card">
+      <div class="tldr-label">⚡ 一句話核心結論</div>
+      <p><strong>分析 mRNA 轉錄表現涵蓋「定量與大小（Northern blot）」與「空間時空定位（In situ hybridization）」兩大面向；Southern blot 測 DNA，EMSA 測蛋白質-核酸結合，單純 IP 則用於分離純化蛋白質。</strong></p>
+    </div>
+  </section>
+
+  <section id="sec-1">
+    <h2><span class="sec-num">01</span> 專有名詞白話解析</h2>
+<ul>
+<li><strong>北方雜交（Northern blot / Northern 印漬術）</strong>：</li>
+<li><strong>課本定義</strong>：將細胞或組織分離出之 RNA 經變性凝膠電泳按分子量大小分離後，轉漬移至硝化纖維素膜或尼龍膜上，以特異性標記探針互補雜交，進行檢測。</li>
+<li><strong>白話解釋</strong>：把細胞內所有 RNA 按大小排排站拉開，再拿帶標籤的「偵測探針」去找目標 mRNA。條帶越深代表表現量越高，位置越高代表 RNA 分子量越大。</li>
+<li><strong>原位雜交法（In situ hybridization, ISH / FISH）</strong>：</li>
+<li><strong>課本定義</strong>：使用標記之單股核酸探針，直接施加於固定之細胞或組織切片（或胚胎整體），與原位細胞內之特定 mRNA 進行專一性互補雜交。</li>
+<li><strong>白話解釋</strong>：不用把 RNA 抽出來打碎，而是直接把探針「滴在組織切片或胚胎上」，看看目標 mRNA 究竟是在心臟細胞、神經細胞還是發育的頭端表現（看見 mRNA 的空間地圖）。</li>
+<li><strong>南氏雜交（Southern blot / Southern 印漬術）</strong>：</li>
+<li><strong>課本定義</strong>：利用限制酶切割基因組 DNA，經凝膠電泳分離、鹼變性後轉漬至膜上，使用特異性探針雜交以鑑定特定 DNA 片段。</li>
+<li><strong>白話解釋</strong>：專門看 DNA 序列與基因拷貝數的技術。因為分析的是基因組 DNA 本身，無法反映該基因是否有轉錄成 mRNA 或其表現量。</li>
+<li><strong>凝膠阻滯分析（Electrophoretic Mobility Shift Assay, EMSA）</strong>：</li>
+<li><strong>課本定義</strong>：利用小分子 DNA 或 RNA 在凝膠電泳中之遷移率於結合蛋白質後顯著降低（移動變慢）之現象，分析蛋白質與核酸間之特異性結合。</li>
+<li><strong>白話解釋</strong>：測試「轉錄因子有沒有抓住這段 DNA/RNA」。抓住了質量變大、跑得慢（膠阻滯），用來研究基因調控機制，而不是用來量 mRNA 表現量。</li>
+<li><strong>免疫沉澱法（Immunoprecipitation, IP）</strong>：</li>
+<li><strong>課本定義</strong>：利用專一性抗體結合混合物中之目標蛋白質，並藉由偶聯樹脂珠粒或磁珠離心沉澱，以分離純化特定蛋白質。</li>
+<li><strong>白話解釋</strong>：用抗體像釣魚一樣把目標「蛋白質」釣出來沉澱。主要針對蛋白質層面進行分析，非直接量測 mRNA。</li>
+</ul>
+  </section>
+
+  <section id="sec-2">
+    <h2><span class="sec-num">02</span> 分析 mRNA 轉錄表現的兩大核心技術（定義與對照）</h2>
+<p>測量基因在轉錄層面（mRNA）的表現，主要回答兩個核心問題：</p>
+<table class="resp-table">
+<thead>
+<tr>
+<th style="text-align: left;">分析維度</th>
+<th style="text-align: left;">代表實驗技術</th>
+<th style="text-align: left;">關鍵輸出資訊</th>
+<th style="text-align: left;">適用時機與特性</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="分析維度" style="text-align: left;"><strong>定量與分子量分析</strong></td>
+<td data-label="代表實驗技術" style="text-align: left;"><strong>北方雜交<br><em>(Northern blot)</em></strong></td>
+<td data-label="關鍵輸出資訊" style="text-align: left;">mRNA 相對表現量（豐度）、轉錄本長度大小、剪接變異體 (splice variants)</td>
+<td data-label="適用時機與特性" style="text-align: left;">需抽取組織總 RNA，無法知道個別細胞的空間位置。</td>
+</tr>
+<tr>
+<td data-label="分析維度" style="text-align: left;"><strong>空間與時空定位分析</strong></td>
+<td data-label="代表實驗技術" style="text-align: left;"><strong>原位雜交法<br><em>(In situ hybridization)</em></strong></td>
+<td data-label="關鍵輸出資訊" style="text-align: left;">mRNA 在特定細胞類型、組織切片或發育胚胎中的空間分佈位置（Spatiotemporal pattern）</td>
+<td data-label="適用時機與特性" style="text-align: left;">保留細胞與組織完整結構，可原位觀察基因在哪裡開關。</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-warn"><p>⚠️ 常見誤解：學生常誤以為 Northern blot 只能看 RNA 有無，忽視了它也能透過密度計（densitometer）分析條帶深淺來進行「相對定量」，且能同時確認 mRNA 的分子量大小。</p></div>
+  </section>
+
+  <section id="sec-3">
+    <h2><span class="sec-num">03</span> 五大實驗技術完整機制與分歧點</h2>
+<h3>1. 檢測對象與實驗技術對照矩陣</h3>
+<table class="resp-table">
+<thead>
+<tr>
+<th style="text-align: left;">實驗技術</th>
+<th style="text-align: left;">分析對象（分子）</th>
+<th style="text-align: left;">訊號讀值與表現形式</th>
+<th style="text-align: left;">是否與 mRNA 表現相關</th>
+<th style="text-align: left;">判定理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="實驗技術" style="text-align: left;"><strong>(甲) 南氏雜交</strong> <em>(Southern blot)</em></td>
+<td data-label="分析對象（分子）" style="text-align: left;"><strong>DNA</strong></td>
+<td data-label="訊號讀值與表現形式" style="text-align: left;">X 光底片/螢光條帶 (DNA 片段)</td>
+<td data-label="是否與 mRNA 表現相關" style="text-align: left;">❌ <strong>無關</strong></td>
+<td data-label="判定理由" style="text-align: left;">分析 DNA 限制片段（RFLP）與基因拷貝數，非轉錄表現。</td>
+</tr>
+<tr>
+<td data-label="實驗技術" style="text-align: left;"><strong>(乙) 北方雜交</strong> <em>(Northern blot)</em></td>
+<td data-label="分析對象（分子）" style="text-align: left;"><strong>RNA (mRNA)</strong></td>
+<td data-label="訊號讀值與表現形式" style="text-align: left;">X 光底片/螢光條帶 (mRNA 豐度與大小)</td>
+<td data-label="是否與 mRNA 表現相關" style="text-align: left;">✅ <strong>直接相關</strong></td>
+<td data-label="判定理由" style="text-align: left;"><strong>直接分析特定 mRNA 之轉錄表現量</strong>與分子長度。</td>
+</tr>
+<tr>
+<td data-label="實驗技術" style="text-align: left;"><strong>(丙) 凝膠阻滯分析</strong> <em>(EMSA)</em></td>
+<td data-label="分析對象（分子）" style="text-align: left;"><strong>蛋白質-核酸複合物</strong></td>
+<td data-label="訊號讀值與表現形式" style="text-align: left;">電泳條帶位移（阻滯帶 / Supershift）</td>
+<td data-label="是否與 mRNA 表現相關" style="text-align: left;">❌ <strong>無關</strong></td>
+<td data-label="判定理由" style="text-align: left;">檢測轉錄因子與 DNA/RNA 的結合活性，研究調控機制。</td>
+</tr>
+<tr>
+<td data-label="實驗技術" style="text-align: left;"><strong>(丁) 原位雜交法</strong> <em>(In situ ISH/FISH)</em></td>
+<td data-label="分析對象（分子）" style="text-align: left;"><strong>組織切片中的 RNA</strong></td>
+<td data-label="訊號讀值與表現形式" style="text-align: left;">顯微鏡下螢光/呈色訊號（時空位置）</td>
+<td data-label="是否與 mRNA 表現相關" style="text-align: left;">✅ <strong>直接相關</strong></td>
+<td data-label="判定理由" style="text-align: left;"><strong>觀察特定 mRNA 在細胞/胚胎組織原位之表現位置</strong>。</td>
+</tr>
+<tr>
+<td data-label="實驗技術" style="text-align: left;"><strong>(戊) 免疫沉澱法</strong> <em>(IP)</em></td>
+<td data-label="分析對象（分子）" style="text-align: left;"><strong>蛋白質</strong></td>
+<td data-label="訊號讀值與表現形式" style="text-align: left;">Western blot 條帶 / 質譜儀數據</td>
+<td data-label="是否與 mRNA 表現相關" style="text-align: left;">❌ <strong>無關</strong></td>
+<td data-label="判定理由" style="text-align: left;">利用抗體分離純化目標蛋白質，針對蛋白質層面。</td>
+</tr>
+</tbody>
+</table>
+  </section>
+
+  <section id="sec-figures">
+    <h2><span class="sec-num">04</span> 經典教科書原圖解析</h2>
+    <p>以下原書圖取自本頁引用段落所在章節，點擊圖片可全螢幕放大。</p>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Weaver5e_Ch05_Fig5-36.png" alt="Weaver 5e Ch05 原書圖 1">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 1｜Weaver 5e Ch05</div>
+        <div class="figure-caption">膠體游動率變動分析。將純的標記 DNA 或 DNA-蛋白質複合體進行膠體電泳，然後對膠體進行放射顯影以檢測 DNA 和複合體。泳道 1 顯示裸露 DNA 的高游動率。泳道 2 顯示將蛋白質（紅色）與 DNA 結合時發生的游動率變動（阻滯）。泳道 3 顯示藉由將第二種蛋白質（黃色）與 DNA-蛋白質複合體結合而引起的超阻滯（supershift）。DNA 末端的橘色點表示末端標記。</div>
+        <div class="figure-caption-en">Figure 5.36 Gel mobility shift assay. Subject pure, labeled DNA or DNA–protein complexes to gel electrophoresis, then autoradiograph the gel to detect the DNAs and complexes. Lane 1 shows the high mobility of bare DNA. Lane 2 shows the mobility shift that occurs on binding a protein (red) to the DNA. Lane 3 shows the supershift caused by binding a second protein (yellow) to the DNA–protein complex. The orange dots at the ends of the DNAs represent terminal labels.</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Weaver5e_Ch05_Fig5-26.png" alt="Weaver 5e Ch05 原書圖 2">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 2｜Weaver 5e Ch05</div>
+        <div class="figure-caption">Northern 轉漬分析。從頂部所示的大鼠組織中分離出細胞質 mRNA，然後將來自每個組織的等量 RNA 進行電泳和 Northern 轉漬。將轉漬膜上的 RNA 與針對大鼠甘油醛-3-磷酸去氫酶（G3PDH）基因的標記探針雜交，然後將轉漬膜暴露於 X 光底片上。條帶代表 G3PDH mRNA，其強度指示了每個組織中該 mRNA 的含量。</div>
+        <div class="figure-caption-en">Figure 5.26 A Northern blot. Cytoplasmic mRNA was isolated from the rat tissues indicated at the top, then equal amounts of RNA from each tissue were electrophoresed and Northern blotted. The RNAs on the blot were hybridized to a labeled probe for the rat glyceraldehyde-3-phosphate dehydrogenase (G3PDH) gene, and the blot was then exposed to x-ray film. The bands represent the G3PDH mRNA, and their intensities are indicative of the amounts of this mRNA in each tissue. (Source: Courtesy Clontech.)</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Becker10e_Ch21_Fig21-4.png" alt="Becker 10e Ch21 原書圖 3">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 3｜Becker 10e Ch21</div>
+        <div class="figure-caption">南方印漬術。① 從不同類型的細胞（I、II 與 III）中萃取 DNA。將限制酶加入三份 DNA 樣本中以產生限制片段；② 再以電泳分離這些片段。③ 藉由提高 pH 值使凝膠上的 DNA 變性後，以印漬轉移方式將單股轉移到特殊紙膜上。④ 將與目標 DNA 互補的單股螢光 DNA 探針溶液加入印漬膜。洗去過量探針後，⑤ 使用影像系統掃描印漬膜以偵測螢光。接著便可擷取與探針進行鹼基配對之特定 DNA 條帶所對應的影像。</div>
+        <div class="figure-caption-en">Figure 21-4 Southern Blotting. 1 DNA is extracted from different types of cell (I, II, and III). A restriction enzyme is added to the three samples of DNA to produce restriction fragments, 2 which are separated by electrophoresis. 3 After the DNA on the gel is denatured by raising the pH, the single strands are transferred onto special paper by blotting. 4 A solution of single-stranded, fluorescent DNA probe is added to the blot that is complementary to the DNA of interest. After excess probe is rinsed off, 5 fluorescence is detected by scanning the blot on an imaging system. An image can then be captured corresponding to specific DNA bands that base-pair with the probe.</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Weaver5e_Ch05_Fig5-35.png" alt="Weaver 5e Ch05 原書圖 4">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 4｜Weaver 5e Ch05</div>
+        <div class="figure-caption">硝化纖維素濾膜結合分析。(a) 雙股 DNA。對雙股 DNA（紅色）進行末端標記，並使其通過硝化纖模。然後藉由液體閃爍計數監測濾膜上和濾液中的放射性。沒有放射性黏附在濾膜上，表明雙股 DNA 不會與硝化纖維素結合。另一方面，單股 DNA 結合緊密。(b) 蛋白質。標記一個蛋白質（綠色），並將其通過硝化纖維素過濾。蛋白質結合在濾膜上。(c) 雙股 DNA-蛋白質複合體。將末端標記的雙股 DNA（紅色）與它能結合的未標記蛋白質（綠色）混合，以形成 DNA-蛋白質複合體。然後將該複合體通過硝化纖維素過濾。由於與蛋白質的締合，標記的 DNA 現在結合在濾膜上。因此，雙股 DNA-蛋白質複合體會結合到硝化纖維素上，為 DNA 與蛋白質之間的締合提供了一種便利的分析方法。</div>
+        <div class="figure-caption-en">Figure 5.35 Nitrocellulose filter-binding assay. (a) Double-stranded DNA. End-label double-stranded DNA (red), and pass it through a nitrocellulose filter. Then monitor the radioactivity on the filter and in the filtrate by liquid scintillation counting. None of the radioactivity sticks to the filter, indicating that double-stranded DNA does not bind to nitrocellulose. Single-stranded DNA, on the other hand, binds tightly. (b) Protein. Label a protein (green), and filter it through nitrocellulose. The protein binds to the filter. (c) Double-stranded DNA–protein complex. Mix an end-labeled double-stranded DNA (red) with an unlabeled protein (green) to which it binds to form a DNA–protein complex. Then filter the complex through nitrocellulose. The labeled DNA now binds to the filter because of its association with the protein. Thus, double-stranded DNA–protein complexes bind to nitrocellulose, providing a convenient assay for association between DNA and protein.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-sources">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+      <h2 style="margin:0;"><span class="sec-num">05</span> 經典教科書原始文獻考證（中英對照）</h2>
+      <button id="toggleEnBtn" class="ro-theme-btn" type="button" onclick="toggleEnglish()">精簡：隱藏英文原文</button>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Weaver 5e Ch05</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Furthermore, the Northern blot tells you how abundant the gene X transcript is. The more RNA the band contains, the more probe it will bind and the darker the band will be on the film. You can quantify this darkness by measuring the amount of light it absorbs in a densitometer. Or you can quantify the amount of label in the band directly by phosphorimaging. Figure 5.26 shows a Northern blot of RNA from eight different rat tissues, hybridized to a probe for a gene encoding G3PDH (glyceraldehyde-3-phosphate dehydrogenase), which is involved in sugar metabolism. Clearly, transcripts of this gene are most abundant in the heart and skeletal muscle, and least abundant in the lung.</div>
+        <div class="quote-tw">此外，Northern 轉漬法還能告訴你基因 X 轉錄本的豐度。條帶中包含的 RNA 越多，它結合的探針就越多，底片上的條帶就越深。你可以藉由在光密度計（densitometer）中測量它吸收的光量來定量這種深淺度。或者，你可以藉由磷光顯影直接定量條帶中的標記量。圖 5.26 顯示了來自八種不同大鼠組織的 RNA 的 Northern 轉漬分析，其與編碼 G3PDH（甘油醛-3-磷酸去氫酶，參與糖類代謝）基因的探針進行雜交。顯然，該基因的轉錄本在心臟和骨骼肌中豐度最高，在肺中豐度最低。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Becker 10e Ch21</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Another historically important way to characterize DNA is to use a nucleic acid probe, a single-stranded molecule of DNA that can identify a desired DNA sequence by base-pairing with it. Nucleic acid probes are labeled either with radioactivity or with some other chemical group (like a fluorescent tag) that allows the probe to be easily visualized by producing light that can expose X-ray film or be detected using an imaging scanner. The use of nucleic acid probes to study nucleic acids was originally developed for studying DNA by Edwin M. Southern, so the technique as applied to DNA is known as Southern blotting in his honor.</div>
+        <div class="quote-tw">另一種具有歷史重要性的 DNA 鑑定方法，是使用核酸探針；這是一種單股 DNA 分子，能藉由鹼基配對辨識所需 DNA 序列。核酸探針以放射性或其他化學基團（例如螢光標記）標記，使其可藉由發光而容易顯現；所發的光可使 X 光片曝光，或由影像掃描器偵測。使用核酸探針研究核酸的方法，最初由 Edwin M. Southern 為研究 DNA 而開發，因此應用於 DNA 時稱為 Southern blotting（南方印漬術），以紀念其貢獻。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Campbell 13e Ch20</span></div>
+      <div class="quote-block">
+        <div class="quote-tw">「由於這技術讓我們能在完整生物體中『就地』（in situ，拉丁文）看到 mRNA，故稱為原位雜交（in situ hybridization）⋯⋯原位雜交讓我們看到基因表現的時空模式⋯⋯」</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Weaver 5e Ch05</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Figure 5.36 shows the electrophoretic mobilities of three different species. Lane 1 contains naked DNA, which has a very high mobility because of its small size. Recall from earlier in this chapter that DNA electropherograms are conventionally depicted with their origins at the top, so high-mobility DNAs are found near the bottom, as shown here. Lane 2 contains the same DNA bound to a protein, and its mobility is greatly reduced. This is the origin of the name for this technique: gel mobility shift assay or electrophoretic mobility shift assay (EMSA). Lane 3 depicts the behavior of the same DNA bound to two proteins. The mobility is reduced still further because of the greater mass of protein clinging to the DNA. This is called a supershift. The protein could be another DNA-binding protein, or a second protein that binds to the first one. It can even be an antibody that specifically binds to the first protein.</div>
+        <div class="quote-tw">圖 5.36 顯示了三種不同物種的電泳游動率。泳道 1 包含裸露的 DNA（naked DNA），由於其分子小，它具有非常高的游動率。回顧本章前面的內容，DNA 電泳圖傳統上被描繪為起點在頂部，因此高游動率的 DNA 位於底部附近，如圖所示。泳道 2 包含與蛋白質結合的相同 DNA，其游動率大大降低。這就是該技術名稱的由來：膠體游動率變動分析（gel mobility shift assay）或電泳游動率變動分析（electrophoretic mobility shift assay, EMSA，或稱凝膠電泳阻滯分析）。泳道 3 描繪了與兩個蛋白質結合的相同 DNA 的行為。由於附著在 DNA 上的蛋白質質量更大，游動率進一步降低。這被稱為超阻滯（supershift，或超變動）。該蛋白質可以是另一種 DNA 結合蛋白，或者是與第一種蛋白質結合的第二種蛋白質。它甚至可以是一級特異性結合第一種蛋白質的抗體。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Solomon 11e Ch04</span></div>
+      <div class="quote-block">
+        <div class="quote-tw">「免疫沉澱法利用抗體，從細胞分離物中的複雜蛋白質混合物裡，分離並純化某種特定蛋白質⋯⋯」</div>
+      </div>
+    </div>
+    <div class="callout"><div class="callout-title">🧭 證據邊界</div><ul>
+<li>本筆記所引用之技術原理與分類，已全數獲得 Vault 內 Weaver 5e、Campbell 13e、Becker 10e 及 Solomon 11e 等經典原文書翻譯之白紙黑字考證支持，無查無補充項。</li>
+</ul></div>
+  </section>
+
+  <section id="sec-teaching">
+    <h2><span class="sec-num">06</span> 教學提示與出題角度</h2>
+<ul>
+<li><strong>經典分子生物學印漬術口訣（SNoW Drop）</strong>：</li>
+<li><strong>S</strong>outhern $\rightarrow$ <strong>D</strong>NA</li>
+<li><strong>N</strong>orthern $\rightarrow$ <strong>R</strong>NA (mRNA)</li>
+<li><strong>W</strong>estern $\rightarrow$ <strong>P</strong>rotein</li>
+<li><strong>教甄命題陷阱與切入點</strong>：</li>
+<li><strong>陷阱 1：Southern vs. Northern</strong> $\rightarrow$ 題目若問「基因組中是否有該基因」選 Southern；若問「該基因是否有表達（轉錄）」則選 Northern。</li>
+<li><strong>陷阱 2：Northern vs. RT-qPCR / RNA-seq</strong> $\rightarrow$ Northern blot 是經典的 RNA 定量與大小分析法；雖然現代多用 RT-qPCR，但在經典教甄題中，Northern blot 仍為代表性選項。</li>
+<li><strong>陷阱 3：EMSA vs. Northern</strong> $\rightarrow$ EMSA 分析的是「蛋白質與 DNA/RNA 的結合行為」（如轉錄因子與 promoter 結合），屬機制研究而非表現量分析。</li>
+<li><strong>陷阱 4：IP vs. RIP / ChIP</strong> $\rightarrow$ 單純的 IP（Immunoprecipitation）是分離蛋白質；若延伸為 RIP (RNA Immunoprecipitation) 才是分析 RNA-蛋白質複合物，題目寫 IP 時應視為蛋白質層面技術。</li>
+</ul>
+  </section>
+
+<!-- chapter-nav:start（build_chapter_index.py 產生，請勿手改） -->
+<nav class="bw-chapter-nav" aria-label="課本章節導覽">
+  <div class="bw-cn-head"><span class="bw-cn-title">📖 課本章節導覽</span><a class="bw-cn-pos" href="index.html#b1-ch4">龍騰 選修I 4-5｜4-5 生物科技：其他技術與應用（4-5.2 基因轉殖／4-5.3 PCR／4-5.4 人類基因體計畫）</a></div>
+  <div class="bw-cn-pn"><a class="prev" href="sars-cov-2-spike-mutation.html"><small>← 上一篇 · 選修I 4-5</small>新冠變異株為什麼可用限制酶區分？</a><a class="next" href="endosymbiosis.html"><small>下一篇 · 選修II 1-3 →</small>內共生的宿主是原核還是真核？</a></div>
+  <div class="bw-cn-rel-title">相關章節的文章</div>
+  <div class="bw-cn-rel"><a href="restriction-blunt-vs-sticky-ends.html"><small>延伸自 必修 2-3</small>限制酶切口為什麼有平的，也有突出的？</a><a href="plant-gene-transfer-methods.html"><small>延伸自 必修 2-3</small>植物有細胞壁，基因要怎麼送進去？</a><a href="recombinant-dna-ligase.html"><small>延伸自 必修 2-3</small>雙酶切接入的片段，要用哪些酶切回來？</a><a href="recombinant-dna-bacterial-transformation.html"><small>延伸自 必修 2-3</small>重組 DNA 怎麼穿過細菌的細胞壁與細胞膜？</a><a href="cloning-and-rejuvenation.html"><small>延伸自 選修II 4-1</small>扦插苗和桃莉羊會繼承母體的年齡嗎？</a><a href="optogenetics-channelrhodopsin.html"><small>延伸自 選修III 4-1</small>光遺傳學怎麼用光控制神經元放電？</a></div>
+</nav>
+<!-- chapter-nav:end -->
+</main>
+
+<button class="ro-bottom-toc" type="button" onclick="roOpenDrawer('roTocDrawer')">📑 本篇段落導覽</button>
+<a class="ro-up-btn" href="#top" aria-label="回到頂部" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑</a>
+
+<script>
+  function roToggleTheme() {
+    var root = document.documentElement;
+    var current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    var next = current === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('biowiki-theme', next); } catch (e) {}
+    roUpdateThemeBtn();
+  }
+  function roUpdateThemeBtn() {
+    var btn = document.getElementById('roThemeBtn');
+    if (!btn) return;
+    var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    btn.innerHTML = isLight ? '🌙 深色' : '☀️ 亮色';
+    btn.setAttribute('aria-label', isLight ? '切換為深色閱讀模式' : '切換為亮色閱讀模式');
+  }
+  roUpdateThemeBtn();
+
+  function roOpenDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.add('open');
+  }
+  function roCloseDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.remove('open');
+  }
+  function openLightbox(src, alt) {
+    var lb = document.getElementById('roLightbox');
+    var img = document.getElementById('roLightboxImg');
+    if (lb && img) {
+      img.src = src;
+      img.alt = alt || '';
+      lb.classList.add('open');
+    }
+  }
+  function toggleEnglish() {
+    document.body.classList.toggle('hide-en');
+    var btn = document.getElementById('toggleEnBtn');
+    if (btn) {
+      btn.textContent = document.body.classList.contains('hide-en')
+        ? '完整：顯示英文原文'
+        : '精簡：隱藏英文原文';
+    }
+  }
+  function switchFigLang(btn, lang) {
+    var card = btn.closest('.figure-card');
+    if (!card) return;
+    card.querySelectorAll('.fig-lang-btn').forEach(function(b) {
+      b.classList.remove('active');
+    });
+    btn.classList.add('active');
+    var zhImg = card.querySelector('.fig-zh');
+    var enImg = card.querySelector('.fig-en');
+    if (zhImg && enImg) {
+      zhImg.classList.toggle('fig-hidden', lang !== 'zh');
+      enImg.classList.toggle('fig-hidden', lang !== 'en');
+    }
+  }
+  (function initReadingOutpostShell() {
+    var tocList = document.getElementById('roTocList');
+    var headings = document.querySelectorAll('h2');
+    if (tocList && headings.length) {
+      headings.forEach(function(h, idx) {
+        if (!h.id) h.id = 'ro-sec-' + (idx + 1);
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent.trim();
+        tocList.appendChild(a);
+      });
+    }
+    document.querySelectorAll('table').forEach(function(table) {
+      var headers = Array.from(table.querySelectorAll('thead th, tr:first-child th')).map(function(th) {
+        return th.innerText.trim().replace(/[\r\n\t ]+/g, ' ');
+      });
+      if (!headers.length) return;
+      table.classList.add('ro-resp-table');
+      table.querySelectorAll('tr').forEach(function(tr) {
+        if (tr.querySelector('th')) return;
+        Array.from(tr.children).forEach(function(td, idx) {
+          if (td.tagName === 'TD' && !td.getAttribute('data-label') && headers[idx]) {
+            td.setAttribute('data-label', headers[idx]);
+          }
+        });
+      });
+    });
+    document.querySelectorAll('main img').forEach(function(img) {
+      img.addEventListener('click', function() {
+        openLightbox(img.src, img.alt);
+      });
+    });
+  })();
+</script>
+<script src="site-nav.js?v=dc7ab526"></script>
+</body>
+</html>

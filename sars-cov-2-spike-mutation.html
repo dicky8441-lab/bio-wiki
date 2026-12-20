@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>新冠變異株為什麼可用限制酶區分？｜Bio-Wiki</title>
+<script>
+  (function() {
+    try {
+      var saved = localStorage.getItem('biowiki-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root {
+    --bg-primary: #181614;
+    --bg-pillbar: #24201c;
+    --bg-card: #211e1a;
+    --bg-quote: #26221e;
+    --bg-tag: #2d2823;
+    --text-primary: #f6f1ea;
+    --text-body: #ddd5ca;
+    --text-secondary: #bfb5a8;
+    --text-muted: #9a8e80;
+    --primary: #5bc0eb;
+    --primary-light: rgba(91, 192, 235, 0.12);
+    --primary-border: rgba(91, 192, 235, 0.32);
+    --accent: #f4c44e;
+    --accent-light: rgba(244, 196, 78, 0.12);
+    --warn: #f87171;
+    --warn-bg: rgba(248, 113, 113, 0.10);
+    --border-color: rgba(246, 241, 234, 0.09);
+    --border-strong: rgba(246, 241, 234, 0.16);
+    --taupe-fab: rgba(104, 91, 78, 0.94);
+    --radius: 16px;
+    --radius-sm: 12px;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  html[data-theme="light"] {
+    --bg-primary: #fbf8f4;
+    --bg-pillbar: #f0ece3;
+    --bg-card: #ffffff;
+    --bg-quote: #f6f2ea;
+    --bg-tag: #eee8dd;
+    --text-primary: #2f2820;
+    --text-body: #4a3f35;
+    --text-secondary: #5e5043;
+    --text-muted: #756656;
+    --primary: #1b9dce;
+    --primary-light: rgba(27, 157, 206, 0.12);
+    --primary-border: rgba(27, 157, 206, 0.35);
+    --accent: #b86b11;
+    --accent-light: rgba(244, 196, 78, 0.22);
+    --warn: #dc2626;
+    --warn-bg: rgba(220, 38, 38, 0.08);
+    --border-color: rgba(74, 63, 53, 0.12);
+    --border-strong: rgba(74, 63, 53, 0.22);
+    --taupe-fab: rgba(105, 90, 74, 0.94);
+    --shadow: 0 4px 18px rgba(47, 40, 32, 0.08);
+    color-scheme: light;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+  }
+
+  body {
+    font-family: "Noto Sans TC", "PingFang TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-body);
+    font-size: 18px;
+    line-height: 1.78;
+    padding: 0 0 96px 0;
+    -webkit-font-smoothing: antialiased;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .ro-header-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 12px 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(180deg, var(--bg-primary) 70%, rgba(24, 22, 20, 0));
+  }
+
+  html[data-theme="light"] .ro-header-wrap {
+    background: linear-gradient(180deg, #fbf8f4 70%, rgba(251, 248, 244, 0));
+  }
+
+  .ro-pillbar {
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+
+  .ro-brand-group {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+
+  .ro-menu-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #5bc0eb;
+    color: #181614;
+    border: none;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  html[data-theme="light"] .ro-menu-circle {
+    background: #67c3eb;
+    color: #1f1a15;
+  }
+
+  .ro-menu-circle span {
+    display: block;
+    width: 16px;
+    height: 2.2px;
+    background: #181614;
+    border-radius: 2px;
+  }
+
+  .ro-brand-link {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    min-width: 0;
+  }
+
+  .ro-brand-zh {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-brand-en {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+
+  .ro-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .ro-theme-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .ro-cta-pill {
+    appearance: none;
+    background: #f4c44e;
+    color: #1c1814;
+    border: none;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  html[data-theme="light"] .ro-cta-pill {
+    background: #f6c84c;
+    color: #2f2820;
+  }
+
+  main.container {
+    max-width: 700px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 22px 0;
+  }
+
+  .hero {
+    text-align: left;
+    margin-bottom: 32px;
+    padding: 4px 0 20px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .meta-line {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .meta-pill, .meta-pill-muted {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--bg-tag);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+  }
+
+  .meta-pill {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: var(--primary-border);
+  }
+
+  h1 {
+    font-size: clamp(26px, 6.2vw, 34px);
+    line-height: 1.38;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.015em;
+    margin: 6px 0 14px;
+    text-align: left;
+  }
+
+  .subtitle {
+    font-size: 17px;
+    line-height: 1.68;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  section {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin-bottom: 42px;
+    scroll-margin-top: 84px;
+  }
+
+  h2 {
+    font-size: clamp(22px, 5.2vw, 27px);
+    line-height: 1.45;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 44px 0 18px;
+    padding: 0 0 10px 0;
+    border-bottom: 1px solid var(--border-color);
+    display: block;
+  }
+
+  h2 .sec-num {
+    color: var(--accent);
+    margin-right: 6px;
+    font-weight: 800;
+  }
+
+  h3 {
+    font-size: 20px;
+    line-height: 1.5;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 28px 0 12px;
+  }
+
+  p {
+    font-size: 18px;
+    line-height: 1.78;
+    color: var(--text-body);
+    margin-bottom: 18px;
+  }
+
+  ul, ol {
+    margin: 0 0 22px 24px;
+    color: var(--text-body);
+  }
+
+  li {
+    font-size: 18px;
+    line-height: 1.75;
+    margin-bottom: 10px;
+  }
+
+  strong {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.9em;
+    background: var(--bg-tag);
+    color: var(--accent);
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+
+  main a:not(.ro-cta-pill):not(.ro-brand-link) {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  .tldr-card, .source-card, .callout, .callout-warn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin: 20px 0;
+  }
+
+  .tldr-card {
+    border-left: 4px solid var(--accent);
+  }
+
+  .callout {
+    border-left: 4px solid var(--primary);
+  }
+
+  .callout-warn {
+    border-left: 4px solid var(--warn);
+    background: var(--warn-bg);
+  }
+
+  .tldr-label, .callout-title, .source-book {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .callout-warn .callout-title {
+    color: var(--warn);
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .timeline-step {
+    padding-left: 4px;
+    border-bottom: 1px dashed var(--border-color);
+    padding-bottom: 12px;
+  }
+
+  .timeline-step:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .timeline-step-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .timeline-step-title span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #181614;
+    font-size: 14px;
+    font-weight: 800;
+    margin-right: 8px;
+  }
+
+  .figure-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 24px 0;
+  }
+
+  .figure-img-wrap {
+    padding: 14px;
+    background: #f8fafc;
+    cursor: zoom-in;
+  }
+
+  .fig-lang-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--bg-pillbar);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .fig-lang-tabs {
+    display: inline-flex;
+    gap: 6px;
+  }
+
+  .fig-lang-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+
+  .fig-lang-btn.active {
+    background: var(--primary);
+    color: #181614;
+    border-color: var(--primary);
+  }
+
+  html[data-theme="light"] .fig-lang-btn.active {
+    color: #ffffff;
+  }
+
+  .fig-lang-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .figure-img-wrap img.fig-hidden {
+    display: none;
+  }
+
+  main img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    background: #ffffff;
+    padding: 8px;
+    margin: 0 auto;
+    cursor: zoom-in;
+  }
+
+  .zoom-hint {
+    display: block;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    padding: 6px 4px 0;
+  }
+
+  .figure-body {
+    padding: 14px 16px 16px;
+  }
+
+  .figure-title {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .figure-caption {
+    font-size: 15.5px;
+    line-height: 1.68;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+
+  .figure-caption-en {
+    font-size: 13.5px;
+    line-height: 1.58;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 10px;
+  }
+
+  .figure-guide {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--bg-quote);
+    border-left: 3px solid var(--accent);
+    font-size: 15px;
+    line-height: 1.68;
+    color: var(--text-body);
+  }
+
+  .figure-guide strong {
+    color: var(--accent);
+  }
+
+  .source-header {
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .source-loc {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  .quote-block {
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed var(--border-color);
+  }
+
+  .quote-block:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .quote-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .quote-en {
+    background: var(--bg-quote);
+    border-left: 3px solid var(--primary);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 15px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin: 10px 0 12px;
+    word-break: break-word;
+  }
+
+  body.hide-en .quote-en {
+    display: none;
+  }
+
+  .quote-tw {
+    font-size: 17.5px;
+    line-height: 1.78;
+    color: var(--text-body);
+  }
+
+  .quote-tw strong {
+    color: var(--accent);
+    background: rgba(244, 196, 78, 0.10);
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+
+  html[data-theme="light"] .quote-tw strong {
+    color: #8c4d06;
+    background: rgba(246, 200, 76, 0.28);
+  }
+
+  .toggle-en-btn {
+    appearance: none;
+    background: var(--bg-tag);
+    color: var(--accent);
+    border: 1px solid rgba(244, 196, 78, 0.35);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0 26px;
+    font-size: 16px;
+  }
+
+  th, td {
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+    vertical-align: top;
+    color: var(--text-body);
+  }
+
+  th {
+    background: var(--bg-pillbar);
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  @media (max-width: 680px) {
+    table.ro-resp-table,
+    table.ro-resp-table thead,
+    table.ro-resp-table tbody,
+    table.ro-resp-table th,
+    table.ro-resp-table td,
+    table.ro-resp-table tr {
+      display: block;
+      width: 100%;
+    }
+
+    table.ro-resp-table thead {
+      display: none;
+    }
+
+    table.ro-resp-table tr {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    table.ro-resp-table td {
+      border: none;
+      border-bottom: 1px dashed var(--border-color);
+      padding: 8px 0;
+      text-align: left !important;
+    }
+
+    table.ro-resp-table td:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    table.ro-resp-table td:first-child {
+      padding-top: 0;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    table.ro-resp-table td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+  }
+
+  .ro-bottom-toc {
+    position: fixed;
+    left: 16px;
+    bottom: 20px;
+    z-index: 95;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 9px 15px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    max-width: calc(100vw - 88px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-up-btn {
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    z-index: 95;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    text-decoration: none !important;
+  }
+
+  .ro-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 200;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .ro-drawer-backdrop.open {
+    display: flex;
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-backdrop {
+      align-items: center;
+      padding: 24px;
+    }
+  }
+
+  .ro-drawer-panel {
+    width: 100%;
+    max-width: 500px;
+    max-height: 78vh;
+    overflow-y: auto;
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-strong);
+    border-radius: 20px 20px 0 0;
+    padding: 18px 18px 28px;
+    box-shadow: var(--shadow);
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-panel {
+      border-radius: 18px;
+    }
+  }
+
+  .ro-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .ro-drawer-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .ro-drawer-close {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+
+  .ro-drawer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ro-drawer-list a {
+    display: block;
+    text-decoration: none !important;
+    color: var(--text-body) !important;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .ro-drawer-list a.active {
+    color: #181614 !important;
+    background: var(--accent);
+    border-color: var(--accent);
+    font-weight: 800;
+  }
+
+  .ro-lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 300;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    cursor: zoom-out;
+  }
+
+  .ro-lightbox.open {
+    display: flex;
+  }
+
+  .ro-lightbox img {
+    max-width: 100%;
+    max-height: 92vh;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 8px;
+  }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+</style>
+<link rel="stylesheet" href="site-common.css?v=fea672ed">
+</head>
+<body>
+
+<div class="ro-header-wrap">
+  <div class="ro-pillbar">
+    <div class="ro-brand-group">
+      <button class="ro-menu-circle" type="button" aria-label="開啟專題選單" onclick="roOpenDrawer('roSiteDrawer')">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="ro-brand-link" href="index.html">
+        <span class="ro-brand-zh">400X 的日常切片</span>
+        <span class="ro-brand-en">BIO-WIKI EVIDENCE</span>
+      </a>
+    </div>
+    <div class="ro-top-actions">
+      <button class="ro-theme-btn" id="roThemeBtn" type="button" onclick="roToggleTheme()">☀️ 亮色</button>
+      <button class="ro-cta-pill" type="button" onclick="roOpenDrawer('roSiteDrawer')">專題目錄</button>
+    </div>
+  </div>
+</div>
+
+<!-- Site-Wide Topics Drawer (dynamically populated by site-nav.js) -->
+<div class="ro-drawer-backdrop" id="roSiteDrawer" onclick="if(event.target===this)roCloseDrawer('roSiteDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📚 Bio-Wiki 全站專題</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roSiteDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list">
+      <a href="index.html">🏠 首頁：課本章節總覽</a>
+      <a href="plant-gene-transfer-methods.html" class="active">基改植物如何將目標基因送入植物細胞？</a>
+    </div>
+  </div>
+</div>
+
+<!-- In-Page TOC Drawer -->
+<div class="ro-drawer-backdrop" id="roTocDrawer" onclick="if(event.target===this)roCloseDrawer('roTocDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📑 本篇段落導覽</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roTocDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list" id="roTocList" onclick="roCloseDrawer('roTocDrawer')"></div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="ro-lightbox" id="roLightbox" onclick="this.classList.remove('open')">
+  <img id="roLightboxImg" alt="">
+</div>
+
+<main class="container" id="top">
+
+  <header class="hero">
+    <div class="meta-line">
+      <span class="meta-pill">遺傳與分子生物學</span>
+      <span class="meta-pill-muted">龍騰 選修I 4-5</span>
+      <span class="meta-pill-muted">4 部來源 · 3 張原圖</span>
+    </div>
+    <!-- hero-title:start（build_chapter_index.py 依筆記 frontmatter 產生，請勿手改） -->
+    <p class="hero-eyebrow">新冠棘蛋白突變與重組蛋白</p>
+    <h1>新冠變異株為什麼可用限制酶區分？</h1>
+    <p class="subtitle"><strong>突變若產生或消除限制酶切位，切後的電泳帶型就不同。</strong>表面胺基酸電荷改變，還可能影響棘蛋白與 ACE2 的結合及抗體辨識。</p>
+    <!-- hero-title:end -->
+  </header>
+
+  <section id="sec-tldr">
+    <div class="tldr-card">
+      <div class="tldr-label">⚡ 一句話核心結論</div>
+      <p><strong>多一個限制酶切位 → 用該酶切了跑電泳，變種型會多切一刀、帶型不同（RFLP）；表面帶電胺基酸電荷反轉 → 同時可能改變棘蛋白與 ACE2 受體的結合、以及被抗體辨識的能力；量產的重組棘蛋白 → 拿來當疫苗抗原、診斷抗原與製備抗體。</strong></p>
+    </div>
+  </section>
+
+  <section id="sec-1">
+    <h2><span class="sec-num">01</span> 專有名詞白話解析</h2>
+<ul>
+<li><strong>限制酶切位（restriction site）</strong>：</li>
+<li><strong>課本定義</strong>：限制酶只在雙股 DNA 遇到特定辨認序列時切割，該序列稱為限制酶切位，通常長 4、6、8 個核苷酸；同一種酶總是以相同、可預測的方式切出可重現的片段。</li>
+<li><strong>白話解釋</strong>：限制酶像一把「只認得某段密碼才動手」的剪刀。DNA 上有幾個這種密碼，它就剪幾刀；序列變了、密碼多一個或少一個，剪出來的段數和長度就跟著變。</li>
+<li><strong>RFLP（限制片段長度多型性，Restriction Fragment Length Polymorphism）</strong>：</li>
+<li><strong>課本定義</strong>：個體間 DNA 序列的微小差異有時會改變限制酶產生的片段長度，這種差異稱為 RFLP，可用凝膠電泳分離分析。</li>
+<li><strong>白話解釋</strong>：兩份 DNA 只差幾個字母，但那幾個字母剛好動到剪刀的密碼，剪出來的碎片長度就不一樣；把碎片拿去跑膠，看「帶子排的樣子」就能分辨誰是誰。</li>
+<li><strong>棘蛋白（spike protein，S 蛋白）</strong>：</li>
+<li><strong>課本定義</strong>：位於 SARS-CoV-2 表面、刺激最強免疫反應的抗原，同時參與結合宿主細胞上的 ACE2 受體。</li>
+<li><strong>白話解釋</strong>：病毒表面的「鑰匙兼門把」。它一手當鑰匙插進細胞的 ACE2 鎖孔讓病毒進門，一手又是免疫系統最愛盯上的靶。</li>
+<li><strong>次單位（重組蛋白）疫苗（subunit / recombinant protein vaccine）</strong>：</li>
+<li><strong>課本定義</strong>：只由病原體的單一蛋白質（或其一部分）組成、當作抗原刺激免疫反應的疫苗；該蛋白以重組 DNA 技術製造。</li>
+<li><strong>白話解釋</strong>：不放整隻病毒，只放病毒身上最顯眼的那塊零件（棘蛋白）當「通緝照片」，讓免疫系統先認臉、真病毒來了就抓得到。</li>
+</ul>
+  </section>
+
+  <section id="sec-2">
+    <h2><span class="sec-num">02</span> (1) 怎麼區別變種型 vs 野生型：多一個切位就跑電泳（RFLP）</h2>
+<p>題目設定：突變讓棘蛋白基因<strong>多出一個限制酶 X 的辨識位</strong>。所以在這段基因上——</p>
+<table class="resp-table">
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: left;">野生型質體</th>
+<th style="text-align: left;">變種型質體</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="項目" style="text-align: left;">對限制酶 X 而言</td>
+<td data-label="野生型質體" style="text-align: left;">此處<strong>沒有</strong> X 切位</td>
+<td data-label="變種型質體" style="text-align: left;">此處<strong>新增一個</strong> X 切位</td>
+</tr>
+<tr>
+<td data-label="項目" style="text-align: left;">用 X 消化後</td>
+<td data-label="野生型質體" style="text-align: left;">該區<strong>不被 X 切</strong> → 維持一整段長片段</td>
+<td data-label="變種型質體" style="text-align: left;">該區<strong>被 X 多切一刀</strong> → 一長段變兩短段</td>
+</tr>
+<tr>
+<td data-label="項目" style="text-align: left;">凝膠電泳帶型</td>
+<td data-label="野生型質體" style="text-align: left;">少一次切割 → 片段數較少、帶子較大</td>
+<td data-label="變種型質體" style="text-align: left;">多一次切割 → 片段數多一條、原大帶消失換成兩條較小帶</td>
+</tr>
+</tbody>
+</table>
+<p><strong>操作步驟</strong>：分別取變種型與野生型的質體 → 各自用<strong>限制酶 X</strong> 切割 → 併排跑<strong>凝膠電泳</strong>（DNA 帶負電往陽極跑、短片段跑得快）→ 比較兩道帶型。<strong>變種型會比野生型多一刀</strong>，帶型不同就分得出來。搭配 DNA 大小標記（marker）與質體上已知的其他切位（限制圖），還能算出切位落在哪裡。</p>
+<div class="callout callout-warn"><p>⚠️ 這正是 <strong>RFLP</strong> 的原理：序列差異（多／少一個切位）→ 限制片段長度不同 → 電泳分辨。課本的經典反例是鐮形血球貧血症——點突變<strong>移除</strong>一個 DdeI 切位使帶型改變；本題方向相反（<strong>新增</strong>切位），但原理完全一樣。</p>
+<p>⚠️ 常見誤解：以為要「定序」才知道差別。其實只要突變剛好落在限制酶切位上，用「切＋跑膠」這種便宜快速的方法就能分型，不必定序。</p></div>
+  </section>
+
+  <section id="sec-3">
+    <h2><span class="sec-num">03</span> (2) 表面帶電胺基酸電荷反轉：同時動到「結合受體」與「被抗體認出」</h2>
+<p>一顆<strong>帶電荷</strong>的胺基酸，其側鏈（R 基）多半露在蛋白質表面，靠靜電（正負相吸／同性相斥）與其他分子互動。電荷從正變負（或反過來），等於把棘蛋白表面某個「磁極」對調，會牽動兩件事：</p>
+<p><strong>A. 與宿主 ACE2 受體的結合改變 → 感染／傳染力可能改變。</strong>
+棘蛋白靠與細胞表面 <a href="ace-ace2-receptor.html">ACE2 受體</a>結合才能入侵。若這顆帶電胺基酸位在棘蛋白與 ACE2 的<strong>結合界面</strong>，電荷反轉會改變兩者間的靜電吸引或排斥：</p>
+<ul>
+<li>若變成更match（吸引增強）→ 結合更緊、<strong>親和力上升 → 感染力／傳染力可能增強</strong>。</li>
+<li>若變成互斥或錯位 → 結合變差、<strong>感染力可能下降</strong>。</li>
+</ul>
+<p><strong>B. 被抗體辨識的能力改變 → 免疫逃脫。</strong>
+若這顆胺基酸落在棘蛋白的<strong>抗原決定位（epitope）</strong>上，表面電荷一變，原本針對野生型棘蛋白產生的<strong>中和抗體</strong>（來自疫苗或先前感染）可能就「認不出」新表面 → 保護力下降，也就是<strong>免疫逃脫（immune escape）</strong>。這也是為什麼變異株常需要更新疫苗。</p>
+<div class="callout callout-warn"><p>⚠️ 出題方向常要學生答「二選一」，但完整答案是<strong>兩條路都要提</strong>：改變的是「病毒黏不黏得住宿主細胞（感染力）」與「免疫系統認不認得出病毒（抗原性／免疫逃脫）」。至於實際變強或變弱，取決於這顆胺基酸落在<strong>結合界面</strong>還是<strong>抗原決定位</strong>、以及電荷反轉後是更相吸還是相斥——答題時講清楚「視位置而定」即可，不必咬定方向。</p></div>
+  </section>
+
+  <section id="sec-4">
+    <h2><span class="sec-num">04</span> (3) 量產的重組棘蛋白，醫學上拿來做什麼</h2>
+<p>把棘蛋白基因送進大腸桿菌大量表現，得到純化的<strong>重組棘蛋白</strong>，主要三類用途：</p>
+<ol>
+<li><strong>疫苗抗原（次單位／重組蛋白疫苗）</strong>：純棘蛋白本身就是最強抗原，直接當疫苗成分注入人體，刺激免疫系統產生對抗棘蛋白的抗體與記憶細胞——真病毒來了就能被中和。</li>
+<li><strong>診斷試劑（抗原）</strong>：重組棘蛋白可鋪在檢測盤上做血清學檢測（<strong>ELISA／免疫測定</strong>），偵測受檢者體內有沒有抗棘蛋白抗體（判斷是否感染過或疫苗是否有反應）；也用於研發抗原快篩。</li>
+<li><strong>製備與篩選抗體</strong>：用重組棘蛋白當「靶」，篩選、製造<strong>單株中和抗體</strong>，可作治療用藥或快篩試劑的辨識元件；並供研究棘蛋白–ACE2 結合、篩選阻斷藥物。</li>
+</ol>
+<div class="callout"><p>大方向對照：「用細菌大量生產人類需要的蛋白質」這條路，最經典的醫療產品就是<strong>重組胰島素</strong>——把人類胰島素基因送進大腸桿菌量產。重組棘蛋白只是同一套基因工程思路用在疫苗與診斷上。</p></div>
+  </section>
+
+  <section id="sec-figures">
+    <h2><span class="sec-num">05</span> 經典教科書原圖解析</h2>
+    <p>以下原書圖取自本頁引用段落所在章節，點擊圖片可全螢幕放大。</p>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Becker10e_Ch21_Fig21-14.png" alt="Becker 10e Ch21 原書圖 1">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 1｜Becker 10e Ch21</div>
+        <div class="figure-caption">（a）兩個等位基因除一個單核苷酸多型性（SNP）外完全相同；SNP 改變 EcoRI 限制酶切位序列。EcoRI 在等位基因 1 的三處切割，形成 5.1 與 4.2 kb 兩個小片段；等位基因 2 缺少切位 2，故形成單一片段。（b）β-球蛋白基因的 SNP 將 βA 等位基因突變為 βS（鐮形血球）等位基因，並移除 DdeI 切位，造成可由 Southern 印漬術偵測的 RFLP。</div>
+        <div class="figure-caption-en">Figure 21-14 Restriction Fragment Length Polymorphism (RFLP) Analysis. (a) In this example, two alleles are identical except for a single nucleotide polymorphism (SNP). The SNP changes the sequence of a restriction site for EcoRI. EcoRI cuts allele #1 at three sites (1, 2, and 3) and forms two small restriction fragments of 5.1 and 4.2 kb. Allele #2 eliminates restriction site 2, resulting in one restriction fragment. (b) A SNP in the β-globin gene DNA sequence mutates the βA allele to the βS (sickle-cell) allele and also removes a DdeI restriction site, leading to an RFLP variation that is detected by Southern blot analysis.</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Lodish9e_Ch03_Fig3-8.jpg" alt="Lodish 9e Ch03 原書圖 2">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 2｜Lodish 9e Ch03</div>
+        <div class="figure-caption">圖 3-8　蛋白質摺疊的油滴模型。一條多肽鏈的疏水殘基與親水殘基，可以散布在其整條線性序列中，如未摺疊蛋白質（上方）所示。色階由最親水的殘基（藍色）漸變到最疏水的殘基（黃色）。當蛋白質摺疊時（左下），親水（帶電荷與不帶電荷的極性）側鏈往往會暴露在蛋白質表面，在那裡能與周圍的水及離子形成穩定作用。相對地，疏水殘基傾向聚集在內核，有點像水溶液中的油滴，被疏水效應趕離含水的環境（見第 2 章）。把幾個表面殘基移除後（右下），這些核心殘基會更容易看見。</div>
+        <div class="figure-caption-en">FIGURE 3-8 The oil drop model of protein folding. The hydrophobic and hydrophilic residues of a polypeptide chain can be distributed throughout its linear sequence as illustrated in the unfolded protein (top). The color scale denotes the most hydrophilic residues (blue) to the most hydrophobic (yellow). When the protein folds (bottom left), hydrophilic (charged and uncharged polar) side chains will often be exposed on the protein&#x27;s surface, where they can form stabilizing interactions with surrounding water and ions. In contrast, the hydrophobic residues tend to cluster together in the inner core, somewhat like drops of oil in an aqueous liquid, driven away from the aqueous surroundings by the hydrophobic effect (see Chapter 2). These core residues are more easily seen when several surface residues are removed (bottom right).</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Lodish9e_Ch03_Fig3-7.jpg" alt="Lodish 9e Ch03 原書圖 3">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 3｜Lodish 9e Ch03</div>
+        <div class="figure-caption">圖 3-7　蛋白質二級結構的模體。(a) 這個平行、雙股的捲曲螺旋（coiled-coil）模體（左）的特徵，是兩條 α 螺旋彼此纏繞。殘基的主鏈以緞帶表示（如圖 3-4 所示），只有部分側鏈的原子以球表示。螺旋之間的堆疊，靠的是沿每條股規律間隔分布、且位於兩條交纏螺旋接縫處的疏水側鏈（紅色與藍色）之間的交互作用來穩定。每條 α 螺旋都展現出特徵性的七肽重複序列，疏水殘基往往（但不一定）位於第 1 與第 4 個位置，如圖中所示。這種結構模體的捲曲螺旋特性，在含有許多此類序列模體的長捲曲螺旋中更為明顯（右）。(b) EF 手（EF hand）是一種螺旋-環-螺旋（helix-loop-helix）模體，由兩條螺旋以特定構形透過一段短環相連而成。殘基的主鏈以緞帶表示，只有部分側鏈以球（原子）與棍（鍵）表示。這種結構模體在許多蛋白質中都很常見，包括許多鈣結合與 DNA 結合的調節蛋白質。在如鈣調素（calmodulin）這類鈣結合蛋白質中，來自富含麩胺酸與天門冬胺酸之酸性環上五個殘基的氧原子，以及一個水分子，會與一個大型的 Ca²⁺ 離子（綠色）形成離子鍵。(c) 鋅指（zinc-finger）模體存在於許多協助調控轉錄的 DNA 結合蛋白質中。一個 Zn²⁺ 離子由一對半胱胺酸殘基與一對組胺酸殘基，固定在一對 β 股（藍色）與單一 α 螺旋（紅色）之間。在這個 25 個殘基的模體中，兩個不變的半胱胺酸殘基通常位於第 3 與第 6 位，兩個不變的組胺酸殘基則位於第 20 與第 24 位。</div>
+        <div class="figure-caption-en">FIGURE 3-7 Motifs of protein secondary structure. (a) This parallel, two-stranded coiled-coil motif (left) is characterized by two α helices wound around each other. The backbone of the residues is represented as a ribbon, as illustrated in Figure 3-4, with atoms of only some of the side chains represented as balls. Helix packing is stabilized by interactions between hydrophobic side chains (red and blue) present at regular intervals along each strand and found along the seam of the intertwined helices. Each α helix exhibits a characteristic heptad repeat sequence with a hydrophobic residue often, but not always, at positions 1 and 4, as indicated. The coiled-coil nature of this structural motif is more apparent in long coiled coils containing many such sequence motifs (right). (b) An EF hand, a type of helix-loop-helix motif, consists of two helices connected by a short loop in a specific conformation. The backbone of the residues is represented as a ribbon with only some of the side chains represented as balls (atoms) and sticks (bonds). This structural motif is common to many proteins, including many calcium-binding and DNA-binding regulatory proteins. In calcium-binding proteins such as calmodulin, oxygen atoms from five residues in the acidic glutamate- and aspartate-rich loop and one water molecule form ionic bonds with a large Ca2+ ion (green). (c) The zinc-finger motif is present in many DNA-binding proteins that help regulate transcription. A Zn2+ ion is held between a pair of β strands (blue) and a single α helix (red) by a pair of cysteine residues and a pair of histidine residues. The two invariant cysteine residues are usually at positions 3 and 6, and the two invariant histidine residues are at positions 20 and 24 in this 25-residue motif.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-sources">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+      <h2 style="margin:0;"><span class="sec-num">06</span> 經典教科書原始文獻考證（中英對照）</h2>
+      <button id="toggleEnBtn" class="ro-theme-btn" type="button" onclick="toggleEnglish()">精簡：隱藏英文原文</button>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Becker 10e Ch21</span></div>
+      <div class="quote-block">
+        <div class="quote-en">The cutting action of a restriction enzyme generates a specific set of DNA pieces called restriction fragments. Each restriction enzyme cleaves double-stranded DNA only in places where it encounters a specific recognition sequence, called a restriction site, that is usually four, six, or eight (or more) nucleotides long. For example, here is the restriction site recognized by the widely used Escherichia coli restriction enzyme called EcoRI:</div>
+        <div class="quote-tw">限制酶的切割作用會產生一組特定的 DNA 片段，稱為限制片段。每一種限制酶只會在雙股 DNA 遇到特定辨認序列時切割；該序列稱為限制酶切位，通常長 4、6、8 個（或更多）核苷酸。例如，廣泛使用、來自大腸桿菌的限制酶 EcoRI 所辨認的切位如下：</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Becker 10e Ch21</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Analysis of the fragment patterns produced when DNA is digested with restriction enzymes has been exploited for a variety of purposes, ranging from research into genome organization to practical applications such as diagnosing genetic diseases and solving violent crimes. These practical applications are based on the fact that no two people (other than identical twins) have the same exact set of DNA base sequences. Although the differences in DNA sequence between any two people are quite small, they sometimes alter the lengths of DNA fragments produced by restriction enzymes. These differences in fragment length are called restriction fragment length polymorphisms (RFLPs) (Figure 21-14). Once cut, these fragments can be separated and analyzed by gel electrophoresis (Figure 21-14a). One use of RFLP analysis is to diagnose the presence of the specific mutation in the β-globin gene that causes sickle-cell anemia. In this case, the point mutation that leads to the sickle-cell trait removes a restriction site for the enzyme DdeI. When the DNA of individuals with normal hemoglobin and those who are carriers for the sickle-cell trait (that is, heterozygous individuals) is analyzed, the resulting Southern blot yields a different pattern of fragments (Figure 21-14b). In practice, RFLP analysis for detecting specific polymorphisms associated with disease is performed in a way that examines only a small, selected subset of restriction fragments.</div>
+        <div class="quote-tw">限制酶切割 DNA 後的片段圖樣可用於研究基因體組織、診斷遺傳病及偵破犯罪。除同卵雙胞胎外，沒有人具有完全相同的 DNA 序列；差異雖小，有時會改變限制酶產生的片段長度，稱為限制片段長度多型性（RFLP）。片段可用凝膠電泳分離分析。RFLP 也可診斷 β-球蛋白基因中造成鐮形血球貧血症的突變；此點突變移除 DdeI 切位，因此正常個體與帶因者的 Southern 印漬術片段圖樣不同。實務上只檢查少量經選定的限制片段。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Lodish 9e Ch03</span></div>
+      <div class="quote-block">
+        <div class="quote-en">The chemical properties of amino acid side chains help define tertiary structure. In some proteins — for example, those that are secreted from cells or are cell-surface proteins that face the extracellular environment — disulfide bonds form between the side chains of cysteine residues. Disulfide bonds can covalently link regions of the proteins, thus restricting the proteins&#x27; flexibility and increasing the stability of their tertiary structures. Amino acids with charged hydrophilic polar side chains tend to be on the outer surfaces of water-soluble proteins; by interacting with water, they increase the protein&#x27;s solubility in water. Moreover, these polar side chains can form noncovalent interactions with other water-soluble molecules, including other proteins. In contrast, amino acids with hydrophobic nonpolar side chains are usually sequestered away from the water-facing surfaces of a protein, in many cases forming a water-insoluble central core. This observation led to what&#x27;s known as the oil drop model of protein conformation because the core of a protein is relatively hydrophobic, or oily (Figure 3-8). Hydrophilic polar side chains that are uncharged are found both on the surface and in the inner core of water-soluble proteins.</div>
+        <div class="quote-tw">胺基酸側鏈的化學性質有助於決定三級結構。在某些蛋白質中——例如從細胞分泌出去的蛋白質，或是面向細胞外環境的細胞表面蛋白質——半胱胺酸殘基的側鏈之間會形成雙硫鍵。雙硫鍵能以共價鍵把蛋白質的不同區域連接起來，因而限制蛋白質的柔軟度，並提高其三級結構的穩定性。帶電荷、親水的極性側鏈胺基酸傾向分布在水溶性蛋白質的外表面；藉由與水的交互作用，它們提高了蛋白質在水中的溶解度。此外，這些極性側鏈還能與其他水溶性分子（包括其他蛋白質）形成非共價交互作用。相對地，帶有疏水、非極性側鏈的胺基酸通常會被隔離在蛋白質朝向水的表面之外，許多情況下會聚成一個不溶於水的中心核。由於蛋白質的核心相對疏水、帶油性，這個觀察結果催生了所謂的蛋白質構形「油滴模型」（oil drop model）（圖 3-8）。至於不帶電荷的親水極性側鏈，則在水溶性蛋白質的表面與內核都能找到。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Raven 13e Ch17</span></div>
+      <div class="quote-block">
+        <div class="quote-en">We will use vaccines against SARS-CoV-2 to illustrate how these technologies work. It was known from work on SARS that the antigen that stimulated the strongest immune response was the spike (S) protein found on the surface of the virus, which is also involved in binding to the ACE2 receptor protein on cells. The DNA and mRNA vaccines both encode this S protein and are intended to enter cells and cause the production of S protein, which will then stimulate the immune system. Subunit vaccines skip this step and consist of just the S protein, or the S protein attached to the surface of a nanoparticle. Lastly, the viral vector vaccines consist of other innocuous human viruses that contain the gene for the S protein. These are usually the same virus vectors that are used in gene therapy experiments. All of these vaccine types have been in development for a number of years, but very few have received regulatory approval for use in humans. By the end of 2020, there were almost 200 candidate vaccines based on these technologies being developed for SARS-CoV-2.</div>
+        <div class="quote-tw">以下以對抗 SARS-CoV-2 的疫苗說明這些技術如何運作。從 SARS 的研究已知，能刺激最強免疫反應的抗原是位於病毒表面的棘蛋白（S 蛋白質）；此蛋白質也參與和細胞上的 ACE2 受體蛋白質結合。DNA 與 mRNA 疫苗都編碼這種 S 蛋白質，設計目的是進入細胞並促使細胞製造 S 蛋白質，接著刺激免疫系統。次單元疫苗跳過這一步，只由 S 蛋白質，或附著於奈米粒子表面的 S 蛋白質組成。最後，病毒載體疫苗由其他無害的人類病毒組成，其中含有 S 蛋白質的基因。這些病毒通常就是基因療法實驗所使用的病毒載體。所有這些疫苗類型都已開發多年，但只有很少數獲得法規核准用於人類。截至 2020 年底，針對 SARS-CoV-2 已有近 200 種以這些技術為基礎的候選疫苗正在開發。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Brooker Genetics 8e Ch21</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Because it has an amino acid sequence that is different from any human protein, the spike glycoprotein is recognized as a foreign antigen. This activates the immune system, which produces antibodies against the spike glycoprotein. Antibody-producing cells are derived from immune system cells that are called B cells. Those B cells that happen to recognize the spike glycoprotein will greatly increase in number when a person is vaccinated against or infected with SARS-CoV-2. Most of these B cells will differentiate into plasma cells that will produce antibodies against the spike glycoprotein. Such antibodies have the ability to kill virally infected cells and neutralize virus that is circulating in the body.</div>
+        <div class="quote-tw">由於棘狀醣蛋白的胺基酸序列與任何人類蛋白質都不同，因此會被辨識為外來抗原，活化免疫系統並產生對抗棘狀醣蛋白的抗體。產生抗體的細胞源自稱為 B 細胞的免疫系統細胞。當人接種 SARS-CoV-2 疫苗或感染 SARS-CoV-2 時，恰好能辨識棘狀醣蛋白的 B 細胞數量會大幅增加。這些 B 細胞大多會分化成漿細胞，產生對抗棘狀醣蛋白的抗體。這些抗體能殺死受病毒感染的細胞，並中和在體內循環的病毒。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Brooker Genetics 8e Ch21</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Proteins. As mentioned, a subunit vaccine against a virus may contain a viral spike glycoprotein. In some therapeutic cancer vaccines, the vaccine contains proteins that are produced by cancer cells. Such proteins can be made by using recombinant DNA technology, as discussed in Chapter 20. Exposure to these proteins can bolster the immune system to kill the cancer cells.</div>
+        <div class="quote-tw">蛋白質。 如前所述，對抗病毒的次單位疫苗可能含有病毒棘狀醣蛋白。在某些治療性癌症疫苗中，疫苗含有癌細胞產生的蛋白質。這類蛋白質可利用第 20 章所述的重組 DNA 技術製造。接觸這些蛋白質可增強免疫系統殺死癌細胞的能力。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Raven 13e Ch17</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Diseases that are due to the body’s inability to produce a specific protein can be treated by providing the missing protein. Traditionally, these are isolated from animal tissues, but recombinant DNA allows us to express proteins in bacteria and other systems. The first medical product to be produced via recombinant DNA was insulin, which is normally produced in the pancreas, then transported via the bloodstream. Insulin is one of the hormones involved in regulating glucose levels (see chapters 44 and 46), and low levels of insulin cause blood sugar to rise. High blood sugar is a symptom of type I diabetes, which can be managed with daily insulin injections. The production of insulin using recombinant DNA is instructive because it shows both the promise of this technology, and also the challenges.</div>
+        <div class="quote-tw">因身體無法產生特定蛋白質而引起的疾病，可藉由補充缺少的蛋白質來治療。傳統上，這些蛋白質是從動物組織分離而得；重組 DNA 則讓我們能在細菌與其他系統中表現蛋白質。第一種透過重組 DNA 生產的醫療產品是胰島素；胰島素通常由胰臟製造，再由血流運送。胰島素是參與調節葡萄糖濃度的荷爾蒙之一（見第 44 與 46 章），胰島素濃度過低會使血糖升高。高血糖是第一型糖尿病的症狀，可透過每天注射胰島素加以控制。利用重組 DNA 生產胰島素很具啟發性，因為它同時呈現這項技術的前景與挑戰。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Raven 13e Ch17</span></div>
+      <div class="quote-block">
+        <div class="quote-tw">免疫測定法利用抗體對抗原的專一性捕捉檢體中的病毒或抗病毒抗體，再以接合酵素所產生的顏色反應呈現結果。第四代 HIV 檢測同時偵測病毒蛋白質與宿主抗體，有助於快速而低成本地診斷感染。</div>
+      </div>
+    </div>
+    <div class="callout"><div class="callout-title">🧭 證據邊界</div><ul>
+<li><strong>「棘蛋白某胺基酸電荷反轉 → 改變與 ACE2 結合親和力／改變抗原決定位造成免疫逃脫」的具體因果</strong>：全 vault 查無直接原文（grep <code>免疫逃脫</code>／<code>抗原表位</code>／<code>epitope</code>／<code>結合親和力</code> 於棘蛋白脈絡皆無）。本卡第二節是把 vault 既有的兩個事實<strong>接起來的推論</strong>：①「帶電側鏈在表面、參與非共價交互作用」（Lodish Ch03，A③）＋②「棘蛋白靠結合 ACE2 入侵、且是主要抗原」（Raven／Brooker／ACE2 筆記，A④⑤⑨）。若要用於正式講義或出題，建議再核一份病毒學／免疫學正典（如變異株 RBD 突變與中和逃脫的專文）確認方向與案例。</li>
+<li><strong>「用凝膠電泳分離不同大小片段、短片段跑得快」的圖解</strong>：Becker Ch21 圖 21-2 有（<code>圖 21-2……較短片段比大型片段遷移得快</code>），但該圖說段尚未建錨點，本卡以 RFLP 主段（A②）涵蓋電泳分離即可。</li>
+<li><strong>重組棘蛋白「製備／篩選單株中和抗體」的用途</strong>：屬教科書常識與臨床實務（治療性中和抗體、快篩抗體元件），vault 未見專段，列於此標界線。</li>
+</ul></div>
+  </section>
+
+  <section id="sec-teaching">
+    <h2><span class="sec-num">07</span> 教學提示與出題角度</h2>
+<ul>
+<li><strong>(1) 切入點</strong>：看到「突變產生／消除一個限制酶切位」＝ RFLP 反射動作，答「切＋跑膠比帶型」，別扯到定序。強調「多一個切位＝多切一刀＝多一條帶」。</li>
+<li><strong>(2) 陷阱</strong>：只答「影響感染力」或只答「免疫逃脫」都不完整——帶電胺基酸在表面，<strong>受體結合</strong>與<strong>抗原辨識</strong>兩者都可能被牽動，要看突變位置。「電荷正負相反」是提示它動到的是靜電交互作用。</li>
+<li><strong>(3) 易漏點</strong>：重組蛋白用途容易只寫「做疫苗」，記得補<strong>診斷</strong>與<strong>製備抗體</strong>兩項，層次才完整。</li>
+<li><strong>易錯用詞</strong>：限制酶「切位／辨識序列」不要寫成「限制點」；epitope 用臺灣審定的「抗原決定位」。</li>
+</ul>
+  </section>
+
+<!-- chapter-nav:start（build_chapter_index.py 產生，請勿手改） -->
+<nav class="bw-chapter-nav" aria-label="課本章節導覽">
+  <div class="bw-cn-head"><span class="bw-cn-title">📖 課本章節導覽</span><a class="bw-cn-pos" href="index.html#b1-ch4">龍騰 選修I 4-5｜4-5 生物科技：其他技術與應用（4-5.2 基因轉殖／4-5.3 PCR／4-5.4 人類基因體計畫）</a></div>
+  <div class="bw-cn-pn"><a class="prev" href="blotting-southern-northern-western.html"><small>← 上一篇 · 選修I 4-5</small>南方、北方、西方印漬術各在偵測什麼？</a><a class="next" href="mrna-expression-methods.html"><small>下一篇 · 選修I 4-5 →</small>要看 mRNA 的量和位置，該用哪種技術？</a></div>
+  <div class="bw-cn-rel-title">相關章節的文章</div>
+  <div class="bw-cn-rel"><a href="restriction-blunt-vs-sticky-ends.html"><small>延伸自 必修 2-3</small>限制酶切口為什麼有平的，也有突出的？</a><a href="plant-gene-transfer-methods.html"><small>延伸自 必修 2-3</small>植物有細胞壁，基因要怎麼送進去？</a><a href="recombinant-dna-ligase.html"><small>延伸自 必修 2-3</small>雙酶切接入的片段，要用哪些酶切回來？</a><a href="recombinant-dna-bacterial-transformation.html"><small>延伸自 必修 2-3</small>重組 DNA 怎麼穿過細菌的細胞壁與細胞膜？</a><a href="chromosome-breakage-cri-du-chat.html"><small>相關：選修I 4-4.2</small>沒照 X 光，染色體也會斷嗎？</a><a href="cloning-and-rejuvenation.html"><small>延伸自 選修II 4-1</small>扦插苗和桃莉羊會繼承母體的年齡嗎？</a></div>
+</nav>
+<!-- chapter-nav:end -->
+</main>
+
+<button class="ro-bottom-toc" type="button" onclick="roOpenDrawer('roTocDrawer')">📑 本篇段落導覽</button>
+<a class="ro-up-btn" href="#top" aria-label="回到頂部" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑</a>
+
+<script>
+  function roToggleTheme() {
+    var root = document.documentElement;
+    var current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    var next = current === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('biowiki-theme', next); } catch (e) {}
+    roUpdateThemeBtn();
+  }
+  function roUpdateThemeBtn() {
+    var btn = document.getElementById('roThemeBtn');
+    if (!btn) return;
+    var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    btn.innerHTML = isLight ? '🌙 深色' : '☀️ 亮色';
+    btn.setAttribute('aria-label', isLight ? '切換為深色閱讀模式' : '切換為亮色閱讀模式');
+  }
+  roUpdateThemeBtn();
+
+  function roOpenDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.add('open');
+  }
+  function roCloseDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.remove('open');
+  }
+  function openLightbox(src, alt) {
+    var lb = document.getElementById('roLightbox');
+    var img = document.getElementById('roLightboxImg');
+    if (lb && img) {
+      img.src = src;
+      img.alt = alt || '';
+      lb.classList.add('open');
+    }
+  }
+  function toggleEnglish() {
+    document.body.classList.toggle('hide-en');
+    var btn = document.getElementById('toggleEnBtn');
+    if (btn) {
+      btn.textContent = document.body.classList.contains('hide-en')
+        ? '完整：顯示英文原文'
+        : '精簡：隱藏英文原文';
+    }
+  }
+  function switchFigLang(btn, lang) {
+    var card = btn.closest('.figure-card');
+    if (!card) return;
+    card.querySelectorAll('.fig-lang-btn').forEach(function(b) {
+      b.classList.remove('active');
+    });
+    btn.classList.add('active');
+    var zhImg = card.querySelector('.fig-zh');
+    var enImg = card.querySelector('.fig-en');
+    if (zhImg && enImg) {
+      zhImg.classList.toggle('fig-hidden', lang !== 'zh');
+      enImg.classList.toggle('fig-hidden', lang !== 'en');
+    }
+  }
+  (function initReadingOutpostShell() {
+    var tocList = document.getElementById('roTocList');
+    var headings = document.querySelectorAll('h2');
+    if (tocList && headings.length) {
+      headings.forEach(function(h, idx) {
+        if (!h.id) h.id = 'ro-sec-' + (idx + 1);
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent.trim();
+        tocList.appendChild(a);
+      });
+    }
+    document.querySelectorAll('table').forEach(function(table) {
+      var headers = Array.from(table.querySelectorAll('thead th, tr:first-child th')).map(function(th) {
+        return th.innerText.trim().replace(/[\r\n\t ]+/g, ' ');
+      });
+      if (!headers.length) return;
+      table.classList.add('ro-resp-table');
+      table.querySelectorAll('tr').forEach(function(tr) {
+        if (tr.querySelector('th')) return;
+        Array.from(tr.children).forEach(function(td, idx) {
+          if (td.tagName === 'TD' && !td.getAttribute('data-label') && headers[idx]) {
+            td.setAttribute('data-label', headers[idx]);
+          }
+        });
+      });
+    });
+    document.querySelectorAll('main img').forEach(function(img) {
+      img.addEventListener('click', function() {
+        openLightbox(img.src, img.alt);
+      });
+    });
+  })();
+</script>
+<script src="site-nav.js?v=dc7ab526"></script>
+</body>
+</html>

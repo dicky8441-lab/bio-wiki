@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>聲音的振動，是在耳朵哪裡變成神經訊號？｜Bio-Wiki</title>
+<script>
+  (function() {
+    try {
+      var saved = localStorage.getItem('biowiki-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root {
+    --bg-primary: #181614;
+    --bg-pillbar: #24201c;
+    --bg-card: #211e1a;
+    --bg-quote: #26221e;
+    --bg-tag: #2d2823;
+    --text-primary: #f6f1ea;
+    --text-body: #ddd5ca;
+    --text-secondary: #bfb5a8;
+    --text-muted: #9a8e80;
+    --primary: #5bc0eb;
+    --primary-light: rgba(91, 192, 235, 0.12);
+    --primary-border: rgba(91, 192, 235, 0.32);
+    --accent: #f4c44e;
+    --accent-light: rgba(244, 196, 78, 0.12);
+    --warn: #f87171;
+    --warn-bg: rgba(248, 113, 113, 0.10);
+    --border-color: rgba(246, 241, 234, 0.09);
+    --border-strong: rgba(246, 241, 234, 0.16);
+    --taupe-fab: rgba(104, 91, 78, 0.94);
+    --radius: 16px;
+    --radius-sm: 12px;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  html[data-theme="light"] {
+    --bg-primary: #fbf8f4;
+    --bg-pillbar: #f0ece3;
+    --bg-card: #ffffff;
+    --bg-quote: #f6f2ea;
+    --bg-tag: #eee8dd;
+    --text-primary: #2f2820;
+    --text-body: #4a3f35;
+    --text-secondary: #5e5043;
+    --text-muted: #756656;
+    --primary: #1b9dce;
+    --primary-light: rgba(27, 157, 206, 0.12);
+    --primary-border: rgba(27, 157, 206, 0.35);
+    --accent: #b86b11;
+    --accent-light: rgba(244, 196, 78, 0.22);
+    --warn: #dc2626;
+    --warn-bg: rgba(220, 38, 38, 0.08);
+    --border-color: rgba(74, 63, 53, 0.12);
+    --border-strong: rgba(74, 63, 53, 0.22);
+    --taupe-fab: rgba(105, 90, 74, 0.94);
+    --shadow: 0 4px 18px rgba(47, 40, 32, 0.08);
+    color-scheme: light;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+  }
+
+  body {
+    font-family: "Noto Sans TC", "PingFang TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-body);
+    font-size: 18px;
+    line-height: 1.78;
+    padding: 0 0 96px 0;
+    -webkit-font-smoothing: antialiased;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .ro-header-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 12px 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(180deg, var(--bg-primary) 70%, rgba(24, 22, 20, 0));
+  }
+
+  html[data-theme="light"] .ro-header-wrap {
+    background: linear-gradient(180deg, #fbf8f4 70%, rgba(251, 248, 244, 0));
+  }
+
+  .ro-pillbar {
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+
+  .ro-brand-group {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+
+  .ro-menu-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #5bc0eb;
+    color: #181614;
+    border: none;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  html[data-theme="light"] .ro-menu-circle {
+    background: #67c3eb;
+    color: #1f1a15;
+  }
+
+  .ro-menu-circle span {
+    display: block;
+    width: 16px;
+    height: 2.2px;
+    background: #181614;
+    border-radius: 2px;
+  }
+
+  .ro-brand-link {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    min-width: 0;
+  }
+
+  .ro-brand-zh {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-brand-en {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+
+  .ro-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .ro-theme-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .ro-cta-pill {
+    appearance: none;
+    background: #f4c44e;
+    color: #1c1814;
+    border: none;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  html[data-theme="light"] .ro-cta-pill {
+    background: #f6c84c;
+    color: #2f2820;
+  }
+
+  main.container {
+    max-width: 700px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 22px 0;
+  }
+
+  .hero {
+    text-align: left;
+    margin-bottom: 32px;
+    padding: 4px 0 20px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .meta-line {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .meta-pill, .meta-pill-muted {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--bg-tag);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+  }
+
+  .meta-pill {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: var(--primary-border);
+  }
+
+  h1 {
+    font-size: clamp(26px, 6.2vw, 34px);
+    line-height: 1.38;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.015em;
+    margin: 6px 0 14px;
+    text-align: left;
+  }
+
+  .subtitle {
+    font-size: 17px;
+    line-height: 1.68;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  section {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin-bottom: 42px;
+    scroll-margin-top: 84px;
+  }
+
+  h2 {
+    font-size: clamp(22px, 5.2vw, 27px);
+    line-height: 1.45;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 44px 0 18px;
+    padding: 0 0 10px 0;
+    border-bottom: 1px solid var(--border-color);
+    display: block;
+  }
+
+  h2 .sec-num {
+    color: var(--accent);
+    margin-right: 6px;
+    font-weight: 800;
+  }
+
+  h3 {
+    font-size: 20px;
+    line-height: 1.5;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 28px 0 12px;
+  }
+
+  p {
+    font-size: 18px;
+    line-height: 1.78;
+    color: var(--text-body);
+    margin-bottom: 18px;
+  }
+
+  ul, ol {
+    margin: 0 0 22px 24px;
+    color: var(--text-body);
+  }
+
+  li {
+    font-size: 18px;
+    line-height: 1.75;
+    margin-bottom: 10px;
+  }
+
+  strong {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.9em;
+    background: var(--bg-tag);
+    color: var(--accent);
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+
+  main a:not(.ro-cta-pill):not(.ro-brand-link) {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  .tldr-card, .source-card, .callout, .callout-warn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin: 20px 0;
+  }
+
+  .tldr-card {
+    border-left: 4px solid var(--accent);
+  }
+
+  .callout {
+    border-left: 4px solid var(--primary);
+  }
+
+  .callout-warn {
+    border-left: 4px solid var(--warn);
+    background: var(--warn-bg);
+  }
+
+  .tldr-label, .callout-title, .source-book {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .callout-warn .callout-title {
+    color: var(--warn);
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .timeline-step {
+    padding-left: 4px;
+    border-bottom: 1px dashed var(--border-color);
+    padding-bottom: 12px;
+  }
+
+  .timeline-step:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .timeline-step-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .timeline-step-title span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #181614;
+    font-size: 14px;
+    font-weight: 800;
+    margin-right: 8px;
+  }
+
+  .figure-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 24px 0;
+  }
+
+  .figure-img-wrap {
+    padding: 14px;
+    background: #f8fafc;
+    cursor: zoom-in;
+  }
+
+  .fig-lang-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--bg-pillbar);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .fig-lang-tabs {
+    display: inline-flex;
+    gap: 6px;
+  }
+
+  .fig-lang-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+
+  .fig-lang-btn.active {
+    background: var(--primary);
+    color: #181614;
+    border-color: var(--primary);
+  }
+
+  html[data-theme="light"] .fig-lang-btn.active {
+    color: #ffffff;
+  }
+
+  .fig-lang-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .figure-img-wrap img.fig-hidden {
+    display: none;
+  }
+
+  main img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    background: #ffffff;
+    padding: 8px;
+    margin: 0 auto;
+    cursor: zoom-in;
+  }
+
+  .zoom-hint {
+    display: block;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    padding: 6px 4px 0;
+  }
+
+  .figure-body {
+    padding: 14px 16px 16px;
+  }
+
+  .figure-title {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .figure-caption {
+    font-size: 15.5px;
+    line-height: 1.68;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+
+  .figure-caption-en {
+    font-size: 13.5px;
+    line-height: 1.58;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 10px;
+  }
+
+  .figure-guide {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--bg-quote);
+    border-left: 3px solid var(--accent);
+    font-size: 15px;
+    line-height: 1.68;
+    color: var(--text-body);
+  }
+
+  .figure-guide strong {
+    color: var(--accent);
+  }
+
+  .source-header {
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .source-loc {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  .quote-block {
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed var(--border-color);
+  }
+
+  .quote-block:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .quote-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .quote-en {
+    background: var(--bg-quote);
+    border-left: 3px solid var(--primary);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 15px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin: 10px 0 12px;
+    word-break: break-word;
+  }
+
+  body.hide-en .quote-en {
+    display: none;
+  }
+
+  .quote-tw {
+    font-size: 17.5px;
+    line-height: 1.78;
+    color: var(--text-body);
+  }
+
+  .quote-tw strong {
+    color: var(--accent);
+    background: rgba(244, 196, 78, 0.10);
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+
+  html[data-theme="light"] .quote-tw strong {
+    color: #8c4d06;
+    background: rgba(246, 200, 76, 0.28);
+  }
+
+  .toggle-en-btn {
+    appearance: none;
+    background: var(--bg-tag);
+    color: var(--accent);
+    border: 1px solid rgba(244, 196, 78, 0.35);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0 26px;
+    font-size: 16px;
+  }
+
+  th, td {
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+    vertical-align: top;
+    color: var(--text-body);
+  }
+
+  th {
+    background: var(--bg-pillbar);
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  @media (max-width: 680px) {
+    table.ro-resp-table,
+    table.ro-resp-table thead,
+    table.ro-resp-table tbody,
+    table.ro-resp-table th,
+    table.ro-resp-table td,
+    table.ro-resp-table tr {
+      display: block;
+      width: 100%;
+    }
+
+    table.ro-resp-table thead {
+      display: none;
+    }
+
+    table.ro-resp-table tr {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    table.ro-resp-table td {
+      border: none;
+      border-bottom: 1px dashed var(--border-color);
+      padding: 8px 0;
+      text-align: left !important;
+    }
+
+    table.ro-resp-table td:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    table.ro-resp-table td:first-child {
+      padding-top: 0;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    table.ro-resp-table td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+  }
+
+  .ro-bottom-toc {
+    position: fixed;
+    left: 16px;
+    bottom: 20px;
+    z-index: 95;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 9px 15px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    max-width: calc(100vw - 88px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-up-btn {
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    z-index: 95;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    text-decoration: none !important;
+  }
+
+  .ro-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 200;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .ro-drawer-backdrop.open {
+    display: flex;
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-backdrop {
+      align-items: center;
+      padding: 24px;
+    }
+  }
+
+  .ro-drawer-panel {
+    width: 100%;
+    max-width: 500px;
+    max-height: 78vh;
+    overflow-y: auto;
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-strong);
+    border-radius: 20px 20px 0 0;
+    padding: 18px 18px 28px;
+    box-shadow: var(--shadow);
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-panel {
+      border-radius: 18px;
+    }
+  }
+
+  .ro-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .ro-drawer-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .ro-drawer-close {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+
+  .ro-drawer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ro-drawer-list a {
+    display: block;
+    text-decoration: none !important;
+    color: var(--text-body) !important;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .ro-drawer-list a.active {
+    color: #181614 !important;
+    background: var(--accent);
+    border-color: var(--accent);
+    font-weight: 800;
+  }
+
+  .ro-lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 300;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    cursor: zoom-out;
+  }
+
+  .ro-lightbox.open {
+    display: flex;
+  }
+
+  .ro-lightbox img {
+    max-width: 100%;
+    max-height: 92vh;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 8px;
+  }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+</style>
+<link rel="stylesheet" href="site-common.css?v=fea672ed">
+</head>
+<body>
+
+<div class="ro-header-wrap">
+  <div class="ro-pillbar">
+    <div class="ro-brand-group">
+      <button class="ro-menu-circle" type="button" aria-label="開啟專題選單" onclick="roOpenDrawer('roSiteDrawer')">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="ro-brand-link" href="index.html">
+        <span class="ro-brand-zh">400X 的日常切片</span>
+        <span class="ro-brand-en">BIO-WIKI EVIDENCE</span>
+      </a>
+    </div>
+    <div class="ro-top-actions">
+      <button class="ro-theme-btn" id="roThemeBtn" type="button" onclick="roToggleTheme()">☀️ 亮色</button>
+      <button class="ro-cta-pill" type="button" onclick="roOpenDrawer('roSiteDrawer')">專題目錄</button>
+    </div>
+  </div>
+</div>
+
+<!-- Site-Wide Topics Drawer (dynamically populated by site-nav.js) -->
+<div class="ro-drawer-backdrop" id="roSiteDrawer" onclick="if(event.target===this)roCloseDrawer('roSiteDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📚 Bio-Wiki 全站專題</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roSiteDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list">
+      <a href="index.html">🏠 首頁：課本章節總覽</a>
+      <a href="plant-gene-transfer-methods.html" class="active">基改植物如何將目標基因送入植物細胞？</a>
+    </div>
+  </div>
+</div>
+
+<!-- In-Page TOC Drawer -->
+<div class="ro-drawer-backdrop" id="roTocDrawer" onclick="if(event.target===this)roCloseDrawer('roTocDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📑 本篇段落導覽</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roTocDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list" id="roTocList" onclick="roCloseDrawer('roTocDrawer')"></div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="ro-lightbox" id="roLightbox" onclick="this.classList.remove('open')">
+  <img id="roLightboxImg" alt="">
+</div>
+
+<main class="container" id="top">
+
+  <header class="hero">
+    <div class="meta-line">
+      <span class="meta-pill">動物的構造與功能</span>
+      <span class="meta-pill-muted">龍騰 選修III 4-1</span>
+      <span class="meta-pill-muted">3 部來源 · 4 張原圖</span>
+    </div>
+    <!-- hero-title:start（build_chapter_index.py 依筆記 frontmatter 產生，請勿手改） -->
+    <p class="hero-eyebrow">感覺受器與聽覺受器</p>
+    <h1>聲音的振動，是在耳朵哪裡變成神經訊號？</h1>
+    <p class="subtitle"><strong>在耳蝸裡的毛細胞。</strong>基底膜振動使毛細胞的纖毛彎曲、開啟陽離子通道而去極化；鼓膜與聽小骨只負責傳遞並放大振動。</p>
+    <!-- hero-title:end -->
+  </header>
+
+  <section id="sec-tldr">
+    <div class="tldr-card">
+      <div class="tldr-label">⚡ 一句話核心結論</div>
+      <p><strong>感覺受器把刺激能量轉成膜電位變化（受器電位），再以動作電位的數量與頻率把資訊送往腦；聽覺中，鼓膜與聽小骨只傳遞並放大振動，真正把機械振動轉成電訊號的是耳蝸基底膜上的毛細胞。</strong></p>
+    </div>
+  </section>
+
+  <section id="sec-1">
+    <h2><span class="sec-num">01</span> 專有名詞白話解析</h2>
+<ul>
+<li><strong>感覺轉導（sensory transduction）</strong>：</li>
+<li><strong>課本定義</strong>：受器細胞將光、聲波、壓力、化學分子等刺激轉換成神經訊號；第一步是受器細胞的膜電位改變（Sadava Ch44）。</li>
+<li><strong>白話解釋</strong>：把外界各種「能量形式」翻譯成神經系統唯一聽得懂的語言——膜電位變化。</li>
+<li><strong>受器電位（receptor potential）</strong>：</li>
+<li><strong>課本定義</strong>：受器細胞的膜電位因刺激產生的變化，屬於只能擴散短距離的階梯性電位。</li>
+<li><strong>白話解釋</strong>：刺激越強，受器電位越大；但它走不遠，必須再轉成動作電位才能長距離送到腦。</li>
+<li><strong>毛細胞（hair cell）</strong>：</li>
+<li><strong>課本定義</strong>：位於耳蝸柯帝氏器上的機械受器，頂端有一束靜纖毛（stereocilia）伸入覆膜。</li>
+<li><strong>白話解釋</strong>：纖毛被推彎時，纖毛之間的細絲把通道「拉開」，細胞就去極化。所以它是耳朵裡唯一真正的「麥克風」。</li>
+</ul>
+  </section>
+
+  <section id="sec-2">
+    <h2><span class="sec-num">02</span> 感覺受器做的事：轉導，而不是「感覺」</h2>
+<table class="resp-table">
+<thead>
+<tr>
+<th style="text-align: left;">步驟</th>
+<th style="text-align: left;">發生在哪裡</th>
+<th style="text-align: left;">訊號形式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="步驟" style="text-align: left;">刺激作用於受器蛋白，開關離子通道</td>
+<td data-label="發生在哪裡" style="text-align: left;">受器細胞</td>
+<td data-label="訊號形式" style="text-align: left;">受器電位（階梯性、會衰減）</td>
+</tr>
+<tr>
+<td data-label="步驟" style="text-align: left;">受器電位觸發動作電位，或使受器細胞釋放神經傳遞物</td>
+<td data-label="發生在哪裡" style="text-align: left;">受器細胞／感覺神經元</td>
+<td data-label="訊號形式" style="text-align: left;">動作電位（全有或全無）</td>
+</tr>
+<tr>
+<td data-label="步驟" style="text-align: left;">資訊編碼為動作電位的<strong>數量與頻率</strong>，沿特定神經路徑送腦</td>
+<td data-label="發生在哪裡" style="text-align: left;">感覺神經</td>
+<td data-label="訊號形式" style="text-align: left;">頻率碼</td>
+</tr>
+<tr>
+<td data-label="步驟" style="text-align: left;">腦依「哪一條路徑傳來」詮釋為光、聲或痛</td>
+<td data-label="發生在哪裡" style="text-align: left;">大腦皮質</td>
+<td data-label="訊號形式" style="text-align: left;">知覺</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>每種受器只回應特定形式的能量，因此感測範圍有限：人只偵測可見光，昆蟲與部分齧齒動物還能偵測紫外光。</li>
+<li>「感覺」是腦對訊號的詮釋，不是外界刺激的全貌。</li>
+</ul>
+<div class="callout callout-warn"><p>⚠️ 常見誤解：「受器把聲音傳到腦」。受器傳出去的不是聲音，而是動作電位；同樣的動作電位，送到聽覺皮質就被解讀為聲音。</p></div>
+  </section>
+
+  <section id="sec-3">
+    <h2><span class="sec-num">03</span> 聽覺路徑：誰傳遞、誰轉導</h2>
+<ol>
+<li><strong>外耳</strong>：耳殼收集聲波，經聽道（外耳道）導向鼓膜。</li>
+<li><strong>中耳</strong>：鼓膜振動經錘骨、砧骨、鐙骨（聽小骨）傳到卵圓窗；聽小骨的槓桿作用與鼓膜、卵圓窗的面積差，使傳到卵圓窗的壓力放大 20 倍以上。</li>
+<li><strong>內耳</strong>：卵圓窗推動耳蝸內的淋巴液形成壓力波，使基底膜上下振動。</li>
+<li><strong>轉導</strong>：柯帝氏器的毛細胞纖毛被推向覆膜而彎曲 → 纖毛尖端的陽離子通道開啟 → 去極化 → 釋放神經傳遞物。</li>
+<li><strong>傳導與詮釋</strong>：聽神經把動作電位送到大腦皮質產生聽覺；放電的毛細胞數量與頻率代表音量，基底膜振動最強的位置代表音高。</li>
+</ol>
+<div class="callout callout-warn"><p>⚠️ 高中課本把路徑簡化成「聲波 → 耳蝸淋巴振動 → 毛細胞」，省略了鼓膜與聽小骨。教學時要補上：中耳不是可有可無，它解決「空氣中的聲波推不動液體」的阻抗問題。</p></div>
+  </section>
+
+  <section id="sec-4">
+    <h2><span class="sec-num">04</span> 毛細胞受損為何常是永久性的</h2>
+<ul>
+<li>巨大聲響使基底膜大幅運動，可能扯斷靜纖毛的精細末端。</li>
+<li>中度暴露造成的聽力下降可能是暫時的，因為靜纖毛末端可以再生；但聲音過大或持續過久，<strong>毛細胞本身會死亡且無法被取代</strong>，造成永久性（感音性）聽力喪失，並常伴隨耳鳴。</li>
+</ul>
+  </section>
+
+  <section id="sec-figures">
+    <h2><span class="sec-num">05</span> 經典教科書原圖解析</h2>
+    <p>以下原書圖取自本頁引用段落所在章節，點擊圖片可全螢幕放大。</p>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Vander16e_Ch07_Fig7-41.png" alt="Vander 16e Ch07 原書圖 1">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 1｜Vander 16e Ch07</div>
+        <div class="figure-caption">聽覺系統毛細胞釋放神經傳遞物的機制。（a）單一外毛細胞頂端一束靜纖毛的掃描式電子顯微鏡照片（約放大 20,000 倍；覆膜已移除）。（b）靜纖毛向一側彎曲會使細胞去極化並刺激神經傳遞物釋放。（c）向相反方向彎曲則使細胞再極化並停止釋放。（a）Dr. David Furness, Keele University／Science Source；（c）Ed Reschke。</div>
+        <div class="figure-caption-en">Mechanism for neurotransmitter release in a hair cell of the auditory system. (a) Scanning electron micrograph (approximate magnification 20,000×) of a bundle of outer hair cell stereocilia at the top of a single hair cell (tectorial membrane removed). (b) Bending stereocilia in one direction depolarizes the cell and stimulates neurotransmitter release. (c) Bending in the opposite direction repolarizes the cell and stops the release. (a) Dr. David Furness, Keele University/Science Source; (c) Ed Reschke</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Sadava12e_Ch44_Fig44-8.png" alt="Sadava 12e Ch44 原書圖 2">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 2｜Sadava 12e Ch44</div>
+        <div class="figure-caption">毛細胞具有由細絲彼此相連的靜纖毛。一根纖毛往一個方向彎曲時，細絲會開啟相鄰纖毛尖端的陽離子通道，使膜電位去極化。去極化時，毛細胞會把神經傳遞物釋放到感覺神經元上。毛細胞往相反方向移動會關閉陽離子通道，使細胞過極化，並減少神經傳遞物釋放。</div>
+        
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Sadava12e_Ch44_Fig44-9.png" alt="Sadava 12e Ch44 原書圖 3">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 3｜Sadava 12e Ch44</div>
+        <div class="figure-caption">（A）耳廓把聲波沿聽道導向鼓膜。鼓膜以機械方式把這些壓力波傳成中耳聽小骨的移動。（B）聽小骨在卵圓窗把移動傳成耳蝸液中的壓力波。（C）耳蝸分成充滿液體的管道；聽小骨所產生的壓力波使管道間的膜彎曲。（D）基底膜彎曲會使柯帝氏器毛細胞上的靜纖毛彎曲。</div>
+        
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Sadava12e_Ch44_Fig44-1.png" alt="Sadava 12e Ch44 原書圖 4">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 4｜Sadava 12e Ch44</div>
+        <div class="figure-caption">研究人員可在拉伸由螯蝦伸張受器神經元支配的肌肉時，測量該神經元不同位置的膜電位，以研究伸張受器中的訊號轉導。</div>
+        
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-sources">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+      <h2 style="margin:0;"><span class="sec-num">06</span> 經典教科書原始文獻考證（中英對照）</h2>
+      <button id="toggleEnBtn" class="ro-theme-btn" type="button" onclick="toggleEnglish()">精簡：隱藏英文原文</button>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Sadava 12e Ch44</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Sensory receptor cells, usually called sensors or receptors, transduce (convert) physical and chemical stimuli such as light and sound waves, pressure (e.g., touch), and odorant and taste molecules into neuronal signals. These signals are then transmitted to the central nervous system (CNS) for processing and interpretation. The first step in this process of sensory transduction is a change in the membrane potential of the receptor cell in response to a specific type of stimulus.</div>
+        <div class="quote-tw">感覺受器細胞（sensory receptor cells）通常稱為感測器或受器，能將光與聲波、壓力（例如觸覺）、氣味分子及味覺分子等物理與化學刺激轉導（transduce；轉換）成神經訊號。這些訊號接著會傳到中樞神經系統（CNS）接受處理與解讀。這種感覺轉導過程的第一步，是受器細胞的膜電位回應特定類型刺激而改變。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Sadava 12e Ch44</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Sensory transduction involves changes in membrane potentials Sensory transduction typically begins with a receptor protein that opens or closes ion channels in response to a specific stimulus such as heat, light, chemicals, mechanical force, or electric fields. The resulting change in membrane permeability to ions alters the receptor cell’s membrane potential. A change in the membrane potential of a receptor cell in response to a stimulus is a receptor potential. Receptor potentials are graded membrane potentials that spread over only short distances. To signal over long distances in the nervous system, receptor potentials must generate action potentials, which they can do in two ways:</div>
+        <div class="quote-tw">感覺轉導通常始於受器蛋白；它會回應熱、光、化學物質、機械力或電場等特定刺激，開啟或關閉離子通道。膜通透性隨之改變，進而改變受器細胞的膜電位。受器細胞的膜電位因刺激而產生的變化稱為受器電位（receptor potential）。受器電位是只能擴散短距離的階梯性膜電位。若要在神經系統中進行長距離傳訊，受器電位就必須以下列兩種方式之一產生動作電位：</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Starr 14e Ch33</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Information from sensory receptors becomes encoded in the number and frequency of action potentials sent to the brain along particular nerve pathways.</div>
+        <div class="quote-tw">感覺受器取得的資訊，會編碼在沿特定神經路徑送往腦部之動作電位的數量與頻率中。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Starr 14e Ch33</span></div>
+      <div class="quote-block">
+        <div class="quote-en">**Photoreceptors** detect light energy. Humans detect only visible light, but insects and some other animals, including rodents, also respond to ultraviolet light. Some flowers have UV-absorbing pigments arranged in patterns that are invisible to us, but draw the attention of the insects that pollinate them.</div>
+        <div class="quote-tw">感光受器會偵測光能。人類只能偵測可見光，但昆蟲及包括齧齒動物在內的其他一些動物，也會對紫外光產生反應。有些花朵具有能吸收紫外光的色素，排列成我們看不見、卻能吸引授粉昆蟲注意的圖案。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Sadava 12e Ch44</span></div>
+      <div class="quote-block">
+        <div class="quote-en">OUTER EAR The outer ear consists of the pinna (plural pinnae) and the auditory canal. The pinnae collect sound waves and direct them into the auditory canals; watch a dog change the orientation of its ears to focus on a particular sound to get the idea of the role pinnae play in hearing. Covering the end of the auditory canal is the tympanic membrane (commonly called the eardrum), which vibrates in response to pressure waves traveling down the canal, thus converting the pressure waves to physical forces in the middle ear.</div>
+        <div class="quote-tw">外耳　外耳由耳廓與聽道（auditory canal；外耳道）組成。耳廓收集聲波並把它導入聽道；觀察狗改變耳朵方向以聚焦特定聲音，便能理解耳廓在聽覺中的作用。聽道末端覆有鼓膜（俗稱耳膜），會回應沿聽道傳來的壓力波而振動，因而把壓力波轉成中耳的物理力。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Sadava 12e Ch44</span></div>
+      <div class="quote-block">
+        <div class="quote-en">The middle ear contains the ossicles, three delicate bones individually named the malleus (“hammer”), incus (“anvil”), and stapes (“stirrup”) (see Figure 44.9B). The ossicles transmit the vibrations of the tympanic membrane to another flexible membrane, the oval window. The ossicles act as a lever (like a hammer pulling out a nail), translating a large movement of the tympanic membrane into a smaller movement of the oval window, but a movement of greater force. Because the oval window is much smaller than the tympanic membrane, the pressure the stapes transmits to the oval window is more than 20 times greater than the pressure exerted by a sound wave on the tympanic membrane. Behind the oval window lies the fluid-filled inner ear. Movements of the oval window impart pressure changes to that enclosed fluid. These pressure waves are transduced into action potentials.</div>
+        <div class="quote-tw">中耳含有聽小骨，也就是分別稱為錘骨、砧骨與鐙骨的 3 塊精細骨骼（見圖 44.9B）。聽小骨把鼓膜振動傳到另一片有彈性的膜——卵圓窗。聽小骨如槓桿般作用（就像鐵鎚拔釘子），把鼓膜的大幅移動轉換成卵圓窗幅度較小、力量卻更大的移動。由於卵圓窗比鼓膜小得多，鐙骨傳到卵圓窗的壓力，是聲波施加於鼓膜壓力的 20 倍以上。卵圓窗後方是充滿液體的內耳；卵圓窗移動會使封閉液體產生壓力變化，這些壓力波會被轉導成動作電位。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Starr 14e Ch33</span></div>
+      <div class="quote-block">
+        <div class="quote-en">The inner ear includes structures involved in hearing and in balance. We discuss the sense of balance in the next section; here, we focus on the role of the sound-detecting cochlea, a pea-sized, fluid-filled structure that resembles a coiled snail shell (the Greek koklias means snail). Membranes divide the interior of the cochlea into three fluid-filled ducts 3. When sound waves make the three tiny bones of the middle ear vibrate, the stirrup pushes against the oval window. With each pulse of the sound wave, the oval window bows inward. This movement creates a pressure wave in the fluid inside the cochlea. These waves travel through the fluid, causing the lower wall of the cochlear duct (the basilar membrane) to vibrate up and down. The organ of Corti, an acoustical organ with arrays of hair cells, sits on top of this membrane 4. Each hair cell is a mechanoreceptor with a tuft of modified cilia at one end. The cilia project into a tectorial membrane that drapes over them. When the basilar membrane moves, it pushes the cilia against the tectorial membrane and bends them 5. The bending causes the hair cells to undergo action potentials that travel along an auditory nerve to the brain.</div>
+        <div class="quote-tw">內耳包含參與聽覺與平衡的構造。下一節會討論平衡感；這裡先聚焦於偵測聲音的耳蝸。耳蝸約豌豆大小、內部充滿液體，外形像盤繞的蝸牛殼（希臘文 *koklias* 的意思是蝸牛）。膜把耳蝸內部分成三條充滿液體的管道。聲波使中耳的三塊小骨振動時，鐙骨會推壓卵圓窗。聲波每傳來一次脈衝，卵圓窗就會向內彎曲，並在耳蝸內的液體中形成壓力波。壓力波在液體中傳播，使耳蝸管下壁，也就是基底膜，上下振動。柯帝氏器位在基底膜上，是由成排毛細胞構成的聽覺器官。每個毛細胞都是機械受器，其中一端有一束特化的纖毛；纖毛伸入覆蓋在上方的覆膜。基底膜移動時，會把纖毛推向覆膜，使纖毛彎曲。彎曲會使毛細胞產生動作電位，再沿聽神經傳到腦部。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Sadava 12e 圖 44.8</span></div>
+      <div class="quote-block">
+        <div class="quote-en">**Original caption**: Figure 44.8 Hair Cells Have Mechanosensors on Their Stereocilia Hair cells have stereocilia that are connected to each other by small filaments. When a cilium is bent in one direction, the filament opens a cation channel at the tip of the neighboring cilium, resulting in depolarization of membrane potential. When depolarized, the hair cell releases neurotransmitter onto a sensory neuron. Movement of the hair cell in the opposite direction closes the cation channel and the cell hyperpolarizes, causing a reduction in its release of neurotransmitter.</div>
+        <div class="quote-tw">圖說：毛細胞具有由細絲彼此相連的靜纖毛。一根纖毛往一個方向彎曲時，細絲會開啟相鄰纖毛尖端的陽離子通道，使膜電位去極化。去極化時，毛細胞會把神經傳遞物釋放到感覺神經元上。毛細胞往相反方向移動會關閉陽離子通道，使細胞過極化，並減少神經傳遞物釋放。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Starr 14e Ch33</span></div>
+      <div class="quote-block">
+        <div class="quote-en">The number of hair cells that fire and the frequency of their signals inform the brain about the volume of a sound. The louder the sound, the more action potentials flow along the auditory nerve to the brain.</div>
+        <div class="quote-tw">產生動作電位的毛細胞數量與訊號頻率，會向腦部提供聲音音量的資訊。聲音愈大，沿聽神經傳到腦部的動作電位就愈多。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Vander 16e Ch07</span></div>
+      <div class="quote-block">
+        <div class="quote-en">In addition to the protective reflexes involving the tensor tympani and stapedius muscles, efferent nerve fibers from the brainstem regulate the activity of outer hair cells and dampen their response, which also protects them. Despite these protective mechanisms, the hair cells are easily damaged or even destroyed by exposure to high-intensity sounds such as those generated by concert speakers, jet plane engines, and construction equipment. Lesser noise levels also cause damage if exposure is prolonged. The general mechanism of loud-sound-induced hair cell damage is thought to be due to breakage of the delicate tips of stereocilia caused by high-amplitude movements of the basilar membrane. Hearing impairment may be temporary at intermediate levels of exposure, because stereocilia tips can regenerate. However, if the sound is excessively loud or prolonged, the hair cells themselves die and are not replaced. In either temporary or permanent hearing loss, it is common for a person to experience tinnitus, or “ringing in the ears,” from persistent, inappropriate activation of afferent cochlear neurons following hair cell damage or loss. Table 7.2 lists the volume level of common sounds and their effects on hearing.</div>
+        <div class="quote-tw">除了鼓膜張肌與鐙骨肌所參與的保護性反射外，來自腦幹的傳出神經纖維會調節外毛細胞的活動、降低其反應，也能保護毛細胞。儘管有這些保護機制，毛細胞仍很容易因演唱會揚聲器、噴射機引擎與施工設備等高強度聲音而受損甚至被破壞；即使噪音強度較低，長時間暴露也會造成傷害。巨大聲音造成毛細胞損傷的一般機制，可能是基底膜的大幅運動使靜纖毛精細的末端斷裂。中等程度暴露造成的聽力受損可能只是暫時的，因為靜纖毛末端可以再生；但若聲音過大或持續過久，毛細胞本身會死亡且無法被取代。不論是暫時或永久性聽力喪失，毛細胞受傷或消失後，耳蝸傳入神經元持續受到不當活化，常使人出現耳鳴。表 [[Ch07_感覺生理學#表 7.2　常見聲音的分貝值及影響（Decibel Levels of Common Sounds and Their Effects）|7.2]] 列出常見聲音的音量及其對聽力的影響。</div>
+      </div>
+    </div>
+    <div class="callout"><div class="callout-title">🧭 證據邊界</div><ul>
+<li>「中耳解決空氣—液體阻抗不匹配」的說法為生理學常識；vault 原文只寫到壓力放大 20 倍以上（⑥）。</li>
+<li>狗可聽到約 40 kHz 以上超音波的具體數值未在本次引用段落中查到；教學時以「感測範圍因物種而異」帶過即可。</li>
+<li>原筆記的高中課本出處（選修生物下第 9 章）未逐句核對；本卡以正典原文為準。</li>
+</ul></div>
+  </section>
+
+  <section id="sec-teaching">
+    <h2><span class="sec-num">07</span> 教學提示與出題角度</h2>
+<ul>
+<li><strong>切入點</strong>：問學生「聽覺路徑上哪一個構造是受器？」——答案只有毛細胞；鼓膜、聽小骨、淋巴液都是傳遞者。</li>
+<li><strong>陷阱題</strong>：「聲音越大，動作電位振幅越大」✗；應為放電的毛細胞越多、頻率越高。</li>
+<li><strong>延伸討論</strong>：狗能聽到人聽不到的超音波、昆蟲能看紫外光——感測範圍取決於受器，連結演化適應。</li>
+<li><strong>生活連結</strong>：耳機音量與演唱會後的耳鳴；人工耳蝸繞過受損毛細胞、直接以電極刺激聽神經。</li>
+</ul>
+  </section>
+
+<!-- chapter-nav:start（build_chapter_index.py 產生，請勿手改） -->
+<nav class="bw-chapter-nav" aria-label="課本章節導覽">
+  <div class="bw-cn-head"><span class="bw-cn-title">📖 課本章節導覽</span><a class="bw-cn-pos" href="index.html#b3-ch4">龍騰 選修III 4-1｜4-1 神經系統</a></div>
+  <div class="bw-cn-pn"><a class="prev" href="freediving-physiology.html"><small>← 上一篇 · 選修III 3-1</small>憋氣的極限是缺氧，還是二氧化碳？</a><a class="next" href="membrane-potential-signaling.html"><small>下一篇 · 選修III 4-1 →</small>刺激越強，動作電位會越大嗎？</a></div>
+  <div class="bw-cn-rel-title">相關章節的文章</div>
+  <div class="bw-cn-rel"><a href="optogenetics-channelrhodopsin.html"><small>同節 選修III 4-1</small>光遺傳學怎麼用光控制神經元放電？</a></div>
+</nav>
+<!-- chapter-nav:end -->
+</main>
+
+<button class="ro-bottom-toc" type="button" onclick="roOpenDrawer('roTocDrawer')">📑 本篇段落導覽</button>
+<a class="ro-up-btn" href="#top" aria-label="回到頂部" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑</a>
+
+<script>
+  function roToggleTheme() {
+    var root = document.documentElement;
+    var current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    var next = current === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('biowiki-theme', next); } catch (e) {}
+    roUpdateThemeBtn();
+  }
+  function roUpdateThemeBtn() {
+    var btn = document.getElementById('roThemeBtn');
+    if (!btn) return;
+    var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    btn.innerHTML = isLight ? '🌙 深色' : '☀️ 亮色';
+    btn.setAttribute('aria-label', isLight ? '切換為深色閱讀模式' : '切換為亮色閱讀模式');
+  }
+  roUpdateThemeBtn();
+
+  function roOpenDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.add('open');
+  }
+  function roCloseDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.remove('open');
+  }
+  function openLightbox(src, alt) {
+    var lb = document.getElementById('roLightbox');
+    var img = document.getElementById('roLightboxImg');
+    if (lb && img) {
+      img.src = src;
+      img.alt = alt || '';
+      lb.classList.add('open');
+    }
+  }
+  function toggleEnglish() {
+    document.body.classList.toggle('hide-en');
+    var btn = document.getElementById('toggleEnBtn');
+    if (btn) {
+      btn.textContent = document.body.classList.contains('hide-en')
+        ? '完整：顯示英文原文'
+        : '精簡：隱藏英文原文';
+    }
+  }
+  function switchFigLang(btn, lang) {
+    var card = btn.closest('.figure-card');
+    if (!card) return;
+    card.querySelectorAll('.fig-lang-btn').forEach(function(b) {
+      b.classList.remove('active');
+    });
+    btn.classList.add('active');
+    var zhImg = card.querySelector('.fig-zh');
+    var enImg = card.querySelector('.fig-en');
+    if (zhImg && enImg) {
+      zhImg.classList.toggle('fig-hidden', lang !== 'zh');
+      enImg.classList.toggle('fig-hidden', lang !== 'en');
+    }
+  }
+  (function initReadingOutpostShell() {
+    var tocList = document.getElementById('roTocList');
+    var headings = document.querySelectorAll('h2');
+    if (tocList && headings.length) {
+      headings.forEach(function(h, idx) {
+        if (!h.id) h.id = 'ro-sec-' + (idx + 1);
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent.trim();
+        tocList.appendChild(a);
+      });
+    }
+    document.querySelectorAll('table').forEach(function(table) {
+      var headers = Array.from(table.querySelectorAll('thead th, tr:first-child th')).map(function(th) {
+        return th.innerText.trim().replace(/[\r\n\t ]+/g, ' ');
+      });
+      if (!headers.length) return;
+      table.classList.add('ro-resp-table');
+      table.querySelectorAll('tr').forEach(function(tr) {
+        if (tr.querySelector('th')) return;
+        Array.from(tr.children).forEach(function(td, idx) {
+          if (td.tagName === 'TD' && !td.getAttribute('data-label') && headers[idx]) {
+            td.setAttribute('data-label', headers[idx]);
+          }
+        });
+      });
+    });
+    document.querySelectorAll('main img').forEach(function(img) {
+      img.addEventListener('click', function() {
+        openLightbox(img.src, img.alt);
+      });
+    });
+  })();
+</script>
+<script src="site-nav.js?v=dc7ab526"></script>
+</body>
+</html>

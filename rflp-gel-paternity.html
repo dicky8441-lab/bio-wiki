@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>電泳圖上的條帶，怎麼判讀出基因型？｜Bio-Wiki</title>
+<script>
+  (function() {
+    try {
+      var saved = localStorage.getItem('biowiki-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root {
+    --bg-primary: #181614;
+    --bg-pillbar: #24201c;
+    --bg-card: #211e1a;
+    --bg-quote: #26221e;
+    --bg-tag: #2d2823;
+    --text-primary: #f6f1ea;
+    --text-body: #ddd5ca;
+    --text-secondary: #bfb5a8;
+    --text-muted: #9a8e80;
+    --primary: #5bc0eb;
+    --primary-light: rgba(91, 192, 235, 0.12);
+    --primary-border: rgba(91, 192, 235, 0.32);
+    --accent: #f4c44e;
+    --accent-light: rgba(244, 196, 78, 0.12);
+    --warn: #f87171;
+    --warn-bg: rgba(248, 113, 113, 0.10);
+    --border-color: rgba(246, 241, 234, 0.09);
+    --border-strong: rgba(246, 241, 234, 0.16);
+    --taupe-fab: rgba(104, 91, 78, 0.94);
+    --radius: 16px;
+    --radius-sm: 12px;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  html[data-theme="light"] {
+    --bg-primary: #fbf8f4;
+    --bg-pillbar: #f0ece3;
+    --bg-card: #ffffff;
+    --bg-quote: #f6f2ea;
+    --bg-tag: #eee8dd;
+    --text-primary: #2f2820;
+    --text-body: #4a3f35;
+    --text-secondary: #5e5043;
+    --text-muted: #756656;
+    --primary: #1b9dce;
+    --primary-light: rgba(27, 157, 206, 0.12);
+    --primary-border: rgba(27, 157, 206, 0.35);
+    --accent: #b86b11;
+    --accent-light: rgba(244, 196, 78, 0.22);
+    --warn: #dc2626;
+    --warn-bg: rgba(220, 38, 38, 0.08);
+    --border-color: rgba(74, 63, 53, 0.12);
+    --border-strong: rgba(74, 63, 53, 0.22);
+    --taupe-fab: rgba(105, 90, 74, 0.94);
+    --shadow: 0 4px 18px rgba(47, 40, 32, 0.08);
+    color-scheme: light;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+  }
+
+  body {
+    font-family: "Noto Sans TC", "PingFang TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-body);
+    font-size: 18px;
+    line-height: 1.78;
+    padding: 0 0 96px 0;
+    -webkit-font-smoothing: antialiased;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .ro-header-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 12px 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(180deg, var(--bg-primary) 70%, rgba(24, 22, 20, 0));
+  }
+
+  html[data-theme="light"] .ro-header-wrap {
+    background: linear-gradient(180deg, #fbf8f4 70%, rgba(251, 248, 244, 0));
+  }
+
+  .ro-pillbar {
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+
+  .ro-brand-group {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+
+  .ro-menu-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #5bc0eb;
+    color: #181614;
+    border: none;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  html[data-theme="light"] .ro-menu-circle {
+    background: #67c3eb;
+    color: #1f1a15;
+  }
+
+  .ro-menu-circle span {
+    display: block;
+    width: 16px;
+    height: 2.2px;
+    background: #181614;
+    border-radius: 2px;
+  }
+
+  .ro-brand-link {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    min-width: 0;
+  }
+
+  .ro-brand-zh {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-brand-en {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+
+  .ro-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .ro-theme-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .ro-cta-pill {
+    appearance: none;
+    background: #f4c44e;
+    color: #1c1814;
+    border: none;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  html[data-theme="light"] .ro-cta-pill {
+    background: #f6c84c;
+    color: #2f2820;
+  }
+
+  main.container {
+    max-width: 700px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 22px 0;
+  }
+
+  .hero {
+    text-align: left;
+    margin-bottom: 32px;
+    padding: 4px 0 20px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .meta-line {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .meta-pill, .meta-pill-muted {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--bg-tag);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+  }
+
+  .meta-pill {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: var(--primary-border);
+  }
+
+  h1 {
+    font-size: clamp(26px, 6.2vw, 34px);
+    line-height: 1.38;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.015em;
+    margin: 6px 0 14px;
+    text-align: left;
+  }
+
+  .subtitle {
+    font-size: 17px;
+    line-height: 1.68;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  section {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin-bottom: 42px;
+    scroll-margin-top: 84px;
+  }
+
+  h2 {
+    font-size: clamp(22px, 5.2vw, 27px);
+    line-height: 1.45;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 44px 0 18px;
+    padding: 0 0 10px 0;
+    border-bottom: 1px solid var(--border-color);
+    display: block;
+  }
+
+  h2 .sec-num {
+    color: var(--accent);
+    margin-right: 6px;
+    font-weight: 800;
+  }
+
+  h3 {
+    font-size: 20px;
+    line-height: 1.5;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 28px 0 12px;
+  }
+
+  p {
+    font-size: 18px;
+    line-height: 1.78;
+    color: var(--text-body);
+    margin-bottom: 18px;
+  }
+
+  ul, ol {
+    margin: 0 0 22px 24px;
+    color: var(--text-body);
+  }
+
+  li {
+    font-size: 18px;
+    line-height: 1.75;
+    margin-bottom: 10px;
+  }
+
+  strong {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.9em;
+    background: var(--bg-tag);
+    color: var(--accent);
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+
+  main a:not(.ro-cta-pill):not(.ro-brand-link) {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  .tldr-card, .source-card, .callout, .callout-warn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin: 20px 0;
+  }
+
+  .tldr-card {
+    border-left: 4px solid var(--accent);
+  }
+
+  .callout {
+    border-left: 4px solid var(--primary);
+  }
+
+  .callout-warn {
+    border-left: 4px solid var(--warn);
+    background: var(--warn-bg);
+  }
+
+  .tldr-label, .callout-title, .source-book {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .callout-warn .callout-title {
+    color: var(--warn);
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .timeline-step {
+    padding-left: 4px;
+    border-bottom: 1px dashed var(--border-color);
+    padding-bottom: 12px;
+  }
+
+  .timeline-step:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .timeline-step-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .timeline-step-title span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #181614;
+    font-size: 14px;
+    font-weight: 800;
+    margin-right: 8px;
+  }
+
+  .figure-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 24px 0;
+  }
+
+  .figure-img-wrap {
+    padding: 14px;
+    background: #f8fafc;
+    cursor: zoom-in;
+  }
+
+  .fig-lang-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--bg-pillbar);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .fig-lang-tabs {
+    display: inline-flex;
+    gap: 6px;
+  }
+
+  .fig-lang-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+
+  .fig-lang-btn.active {
+    background: var(--primary);
+    color: #181614;
+    border-color: var(--primary);
+  }
+
+  html[data-theme="light"] .fig-lang-btn.active {
+    color: #ffffff;
+  }
+
+  .fig-lang-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .figure-img-wrap img.fig-hidden {
+    display: none;
+  }
+
+  main img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    background: #ffffff;
+    padding: 8px;
+    margin: 0 auto;
+    cursor: zoom-in;
+  }
+
+  .zoom-hint {
+    display: block;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    padding: 6px 4px 0;
+  }
+
+  .figure-body {
+    padding: 14px 16px 16px;
+  }
+
+  .figure-title {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .figure-caption {
+    font-size: 15.5px;
+    line-height: 1.68;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+
+  .figure-caption-en {
+    font-size: 13.5px;
+    line-height: 1.58;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 10px;
+  }
+
+  .figure-guide {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--bg-quote);
+    border-left: 3px solid var(--accent);
+    font-size: 15px;
+    line-height: 1.68;
+    color: var(--text-body);
+  }
+
+  .figure-guide strong {
+    color: var(--accent);
+  }
+
+  .source-header {
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .source-loc {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  .quote-block {
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed var(--border-color);
+  }
+
+  .quote-block:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .quote-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .quote-en {
+    background: var(--bg-quote);
+    border-left: 3px solid var(--primary);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 15px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin: 10px 0 12px;
+    word-break: break-word;
+  }
+
+  body.hide-en .quote-en {
+    display: none;
+  }
+
+  .quote-tw {
+    font-size: 17.5px;
+    line-height: 1.78;
+    color: var(--text-body);
+  }
+
+  .quote-tw strong {
+    color: var(--accent);
+    background: rgba(244, 196, 78, 0.10);
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+
+  html[data-theme="light"] .quote-tw strong {
+    color: #8c4d06;
+    background: rgba(246, 200, 76, 0.28);
+  }
+
+  .toggle-en-btn {
+    appearance: none;
+    background: var(--bg-tag);
+    color: var(--accent);
+    border: 1px solid rgba(244, 196, 78, 0.35);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0 26px;
+    font-size: 16px;
+  }
+
+  th, td {
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+    vertical-align: top;
+    color: var(--text-body);
+  }
+
+  th {
+    background: var(--bg-pillbar);
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  @media (max-width: 680px) {
+    table.ro-resp-table,
+    table.ro-resp-table thead,
+    table.ro-resp-table tbody,
+    table.ro-resp-table th,
+    table.ro-resp-table td,
+    table.ro-resp-table tr {
+      display: block;
+      width: 100%;
+    }
+
+    table.ro-resp-table thead {
+      display: none;
+    }
+
+    table.ro-resp-table tr {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    table.ro-resp-table td {
+      border: none;
+      border-bottom: 1px dashed var(--border-color);
+      padding: 8px 0;
+      text-align: left !important;
+    }
+
+    table.ro-resp-table td:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    table.ro-resp-table td:first-child {
+      padding-top: 0;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    table.ro-resp-table td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+  }
+
+  .ro-bottom-toc {
+    position: fixed;
+    left: 16px;
+    bottom: 20px;
+    z-index: 95;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 9px 15px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    max-width: calc(100vw - 88px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-up-btn {
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    z-index: 95;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    text-decoration: none !important;
+  }
+
+  .ro-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 200;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .ro-drawer-backdrop.open {
+    display: flex;
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-backdrop {
+      align-items: center;
+      padding: 24px;
+    }
+  }
+
+  .ro-drawer-panel {
+    width: 100%;
+    max-width: 500px;
+    max-height: 78vh;
+    overflow-y: auto;
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-strong);
+    border-radius: 20px 20px 0 0;
+    padding: 18px 18px 28px;
+    box-shadow: var(--shadow);
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-panel {
+      border-radius: 18px;
+    }
+  }
+
+  .ro-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .ro-drawer-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .ro-drawer-close {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+
+  .ro-drawer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ro-drawer-list a {
+    display: block;
+    text-decoration: none !important;
+    color: var(--text-body) !important;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .ro-drawer-list a.active {
+    color: #181614 !important;
+    background: var(--accent);
+    border-color: var(--accent);
+    font-weight: 800;
+  }
+
+  .ro-lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 300;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    cursor: zoom-out;
+  }
+
+  .ro-lightbox.open {
+    display: flex;
+  }
+
+  .ro-lightbox img {
+    max-width: 100%;
+    max-height: 92vh;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 8px;
+  }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+</style>
+<link rel="stylesheet" href="site-common.css?v=fea672ed">
+</head>
+<body>
+
+<div class="ro-header-wrap">
+  <div class="ro-pillbar">
+    <div class="ro-brand-group">
+      <button class="ro-menu-circle" type="button" aria-label="開啟專題選單" onclick="roOpenDrawer('roSiteDrawer')">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="ro-brand-link" href="index.html">
+        <span class="ro-brand-zh">400X 的日常切片</span>
+        <span class="ro-brand-en">BIO-WIKI EVIDENCE</span>
+      </a>
+    </div>
+    <div class="ro-top-actions">
+      <button class="ro-theme-btn" id="roThemeBtn" type="button" onclick="roToggleTheme()">☀️ 亮色</button>
+      <button class="ro-cta-pill" type="button" onclick="roOpenDrawer('roSiteDrawer')">專題目錄</button>
+    </div>
+  </div>
+</div>
+
+<!-- Site-Wide Topics Drawer (dynamically populated by site-nav.js) -->
+<div class="ro-drawer-backdrop" id="roSiteDrawer" onclick="if(event.target===this)roCloseDrawer('roSiteDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📚 Bio-Wiki 全站專題</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roSiteDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list">
+      <a href="index.html">🏠 首頁：課本章節總覽</a>
+      <a href="plant-gene-transfer-methods.html" class="active">基改植物如何將目標基因送入植物細胞？</a>
+    </div>
+  </div>
+</div>
+
+<!-- In-Page TOC Drawer -->
+<div class="ro-drawer-backdrop" id="roTocDrawer" onclick="if(event.target===this)roCloseDrawer('roTocDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📑 本篇段落導覽</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roTocDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list" id="roTocList" onclick="roCloseDrawer('roTocDrawer')"></div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="ro-lightbox" id="roLightbox" onclick="this.classList.remove('open')">
+  <img id="roLightboxImg" alt="">
+</div>
+
+<main class="container" id="top">
+
+  <header class="hero">
+    <div class="meta-line">
+      <span class="meta-pill">遺傳與分子生物學</span>
+      <span class="meta-pill-muted">龍騰 選修I 4-5.1</span>
+      <span class="meta-pill-muted">5 部來源 · 4 張原圖</span>
+    </div>
+    <!-- hero-title:start（build_chapter_index.py 依筆記 frontmatter 產生，請勿手改） -->
+    <p class="hero-eyebrow">限制酶 RFLP 與電泳判讀</p>
+    <h1>電泳圖上的條帶，怎麼判讀出基因型？</h1>
+    <p class="subtitle"><strong>等位基因差在限制酶切位的有無。</strong>切位越多，片段越多越短；兩個等位基因的片段疊加起來就是個人帶型，可用於親子鑑定。</p>
+    <!-- hero-title:end -->
+  </header>
+
+  <section id="sec-tldr">
+    <div class="tldr-card">
+      <div class="tldr-label">⚡ 一句話核心結論</div>
+      <p><strong>同一基因座的不同等位基因，差別在「限制酶切位的有無」；切位越多 → 切出的片段越多越短。電泳圖上每一條帶都是一段固定長度的片段，兩條等位基因的片段疊加起來，就是那個人的「基因型條碼」。</strong></p>
+    </div>
+  </section>
+
+  <section id="sec-1">
+    <h2><span class="sec-num">01</span> 專有名詞白話解析</h2>
+<ul>
+<li><strong>限制酶（restriction enzyme）</strong>：</li>
+<li><strong>課本定義</strong>：能辨認一段特定短 DNA 序列（限制位點），並在此位點內精確位置切斷兩條 DNA 股的酵素。</li>
+<li><strong>白話解釋</strong>：一把「認得特定密碼才下刀」的分子剪刀。只要 DNA 上出現它認得的那串鹼基，它就在那裡剪一刀；密碼不出現就不剪。</li>
+<li><strong>迴文序列（palindrome）</strong>：</li>
+<li><strong>課本定義</strong>：雙股 DNA 中，兩股各自以 5′→3′ 方向讀時序列相同的一段序列。</li>
+<li><strong>白話解釋</strong>：像「上排由左讀」和「下排由左讀」剛好一模一樣。限制酶的辨識序列多半是迴文，這樣它在兩股同一位置對稱下刀。EcoRI 的 GAATTC 就是典型例子。</li>
+<li><strong>凝膠電泳（gel electrophoresis）</strong>：</li>
+<li><strong>課本定義</strong>：利用 DNA 磷酸根帶負電，在電場中往正極遷移，並以凝膠孔隙依分子大小分離的技術。</li>
+<li><strong>白話解釋</strong>：把 DNA 放進果凍狀的膠、通電。DNA 帶負電往正極跑，小片段鑽得快跑得遠，大片段卡在後面，於是不同長度的片段就分層排開。</li>
+<li><strong>限制片段長度多型性（RFLP, restriction fragment length polymorphism）</strong>：</li>
+<li><strong>課本定義</strong>：因 DNA 突變產生或破壞特定限制酶切位，使不同等位基因被同一酶切出長度不同片段的現象。</li>
+<li><strong>白話解釋</strong>：同一段 DNA，因為某人多一個切位、某人少一個，切出來的片段長度不一樣。這個「長度差異」可當遺傳指紋，用來分辨等位基因、做親子與族群分析。</li>
+</ul>
+  </section>
+
+  <section id="sec-2">
+    <h2><span class="sec-num">02</span> 反推三個等位基因的切位地圖（第 2 小題核心）</h2>
+<p>先把各等位基因的切割結果攤開，反推切點位置（距左端 bp）：</p>
+<table class="resp-table">
+<thead>
+<tr>
+<th style="text-align: left;">等位基因</th>
+<th style="text-align: left;">切割產物 (bp)</th>
+<th style="text-align: left;">切點數</th>
+<th style="text-align: left;">切位位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="等位基因" style="text-align: left;">A</td>
+<td data-label="切割產物 (bp)" style="text-align: left;">144、96</td>
+<td data-label="切點數" style="text-align: left;">1</td>
+<td data-label="切位位置" style="text-align: left;">144（基準切位）</td>
+</tr>
+<tr>
+<td data-label="等位基因" style="text-align: left;">B</td>
+<td data-label="切割產物 (bp)" style="text-align: left;">144、48、48</td>
+<td data-label="切點數" style="text-align: left;">2</td>
+<td data-label="切位位置" style="text-align: left;">144、192</td>
+</tr>
+<tr>
+<td data-label="等位基因" style="text-align: left;">C</td>
+<td data-label="切割產物 (bp)" style="text-align: left;">72、72、48、48</td>
+<td data-label="切點數" style="text-align: left;">3</td>
+<td data-label="切位位置" style="text-align: left;">72、144、192</td>
+</tr>
+</tbody>
+</table>
+<p><strong>推理鑰匙</strong>：144 這段在 A、B、C 三者都完整存在 → 表示「144 | 96」這個切位是三者共有的<strong>基準切位</strong>；B 比 A 多一刀（把 96 切成 48＋48，切位在 192）；C 又比 B 多一刀（把 144 切成 72＋72，切位在 72）。所以題目說的<strong>兩個序列變異切位分別在 72 與 192</strong>——A 兩個都沒有、B 只有 192、C 兩個都有。</p>
+<pre class="ro-pre"><code>位置:  0        72        144       192       240
+       ├─────────┼─────────┼─────────┼─────────┤
+                (變異)   (基準)    (變異)
+
+  A:   ├───────────────────┼───────────────────┤   → 144 | 96
+                          144
+  B:   ├───────────────────┼─────────┼─────────┤   → 144 | 48 | 48
+                          144       192
+  C:   ├─────────┼─────────┼─────────┼─────────┤   → 72 | 72 | 48 | 48
+                 72       144       192
+</code></pre>
+<div class="callout callout-warn"><p>⚠️ 常見誤解：以為「有幾個片段就有幾個切位」。正確是 <strong>n 個切位 → n＋1 個片段</strong>（線狀 DNA）；且要先找出「三者共有的那一刀」當定位錨，才排得出剩下兩個變異切位的位置。</p></div>
+  </section>
+
+  <section id="sec-3">
+    <h2><span class="sec-num">03</span> 電泳讀基因型（第 1、3、4 小題）</h2>
+<h3>第 1 小題：正負極</h3>
+<p><strong>上方（加樣孔端）＝負極（−）；下方（小片段端）＝正極（+）。</strong> DNA 骨架的磷酸根帶負電，整條淨帶負電，在電場中往正極（陽極）跑；片段越小受膠阻力越小、跑得越快越遠。圖中片段由上往下變小，故上 −、下 +。</p>
+<h3>各等位基因的「片段條碼」</h3>
+<ul>
+<li>A → 144、96　　B → 144、48　　C → 72、48</li>
+</ul>
+<p>二倍體個體的電泳條帶＝兩條等位基因片段疊加。<strong>同型合子只出現 2 種大小的條帶；異型合子出現 3～4 種。</strong></p>
+<table class="resp-table">
+<thead>
+<tr>
+<th style="text-align: left;">個體</th>
+<th style="text-align: left;">條帶 (bp)</th>
+<th style="text-align: left;">基因型</th>
+<th style="text-align: left;">判定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="個體" style="text-align: left;">1</td>
+<td data-label="條帶 (bp)" style="text-align: left;">144, 96, 72, 48</td>
+<td data-label="基因型" style="text-align: left;"><strong>AC</strong></td>
+<td data-label="判定" style="text-align: left;">異型合子</td>
+</tr>
+<tr>
+<td data-label="個體" style="text-align: left;">2</td>
+<td data-label="條帶 (bp)" style="text-align: left;">144, 96, 48</td>
+<td data-label="基因型" style="text-align: left;"><strong>AB</strong></td>
+<td data-label="判定" style="text-align: left;">異型合子</td>
+</tr>
+<tr>
+<td data-label="個體" style="text-align: left;">3</td>
+<td data-label="條帶 (bp)" style="text-align: left;">144, 72, 48</td>
+<td data-label="基因型" style="text-align: left;"><strong>BC</strong></td>
+<td data-label="判定" style="text-align: left;">異型合子</td>
+</tr>
+<tr>
+<td data-label="個體" style="text-align: left;">4</td>
+<td data-label="條帶 (bp)" style="text-align: left;">144, 96</td>
+<td data-label="基因型" style="text-align: left;"><strong>AA</strong></td>
+<td data-label="判定" style="text-align: left;">✅ 同型合子</td>
+</tr>
+<tr>
+<td data-label="個體" style="text-align: left;">5</td>
+<td data-label="條帶 (bp)" style="text-align: left;">144, 48</td>
+<td data-label="基因型" style="text-align: left;"><strong>BB</strong></td>
+<td data-label="判定" style="text-align: left;">✅ 同型合子</td>
+</tr>
+<tr>
+<td data-label="個體" style="text-align: left;">6</td>
+<td data-label="條帶 (bp)" style="text-align: left;">72, 48</td>
+<td data-label="基因型" style="text-align: left;"><strong>CC</strong></td>
+<td data-label="判定" style="text-align: left;">✅ 同型合子</td>
+</tr>
+</tbody>
+</table>
+<h3>第 3 小題答案</h3>
+<p>同型合子為<strong>個體 4（AA）、5（BB）、6（CC）</strong>。</p>
+<h3>第 4 小題：個體 1（AC）× 個體 3（BC）</h3>
+<table class="resp-table">
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: left;">父給 A</th>
+<th style="text-align: left;">父給 C</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="項目" style="text-align: left;"><strong>母給 B</strong></td>
+<td data-label="父給 A" style="text-align: left;">AB</td>
+<td data-label="父給 C" style="text-align: left;">BC</td>
+</tr>
+<tr>
+<td data-label="項目" style="text-align: left;"><strong>母給 C</strong></td>
+<td data-label="父給 A" style="text-align: left;">AC</td>
+<td data-label="父給 C" style="text-align: left;">CC</td>
+</tr>
+</tbody>
+</table>
+<p>孩子可能基因型：<strong>AB、AC、BC、CC</strong>（1:1:1:1）。在六人中比對（排除父母本身 1、3）：<strong>個體 2（AB）與個體 6（CC）</strong> 符合。個體 4（AA）、5（BB）需要「兩邊都給 A／都給 B」，AC×BC 給不出，故排除。</p>
+<div class="callout callout-warn"><p>⚠️ 判基因型時，先看「有幾種大小的帶」快速分同型／異型合子，再逐一對應片段大小回推等位基因，比硬記快很多。</p></div>
+  </section>
+
+  <section id="sec-4">
+    <h2><span class="sec-num">04</span> 迴文辨識與切割頻率（第 5、6 小題）</h2>
+<h3>第 5 小題：哪個是限制酶 Y 的辨識序列？</h3>
+<p>「兩股自同一方向讀相同」＝迴文，即序列等於自己的<strong>反向互補序列</strong>：</p>
+<ul>
+<li>(A) GGAATT → 反向互補 = AATTCC ✗</li>
+<li><strong>(B) GAATTC → 反向互補 = GAATTC ✅（正是 EcoRI 的辨識位）</strong></li>
+<li>(C) TAGCAT → 反向互補 = ATGCTA ✗</li>
+<li>(D) TTGCTT → 反向互補 = AAGCAA ✗</li>
+</ul>
+<p><strong>答：(B) GAATTC。</strong> 判法：把序列反過來寫、再逐鹼基取互補，若與原序列相同即為迴文。</p>
+<h3>第 6 小題：平均片段長度</h3>
+<p>辨識序列長 6 bp、四種鹼基隨機等機率（各 1/4）。任一位置正好是該序列的機率 =（1/4)⁶ = 1/4096 → 平均每 4096 bp 出現一個切位。</p>
+<p><strong>答：(D) 4000 個鹼基對</strong>（最接近 4096）。口訣：<strong>n bp 辨識序列 → 平均每 4ⁿ bp 切一次</strong>（4 bp→256、6 bp→4096、8 bp→65536＝稀有切割者）。</p>
+  </section>
+
+  <section id="sec-figures">
+    <h2><span class="sec-num">05</span> 經典教科書原圖解析</h2>
+    <p>以下原書圖取自本頁引用段落所在章節，點擊圖片可全螢幕放大。</p>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Brooker4e_Ch18_Fig18-5.png" alt="Brooker 4e Ch18 原書圖 1">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 1｜Brooker 4e Ch18</div>
+        <div class="figure-caption">圖 18.5　凝膠電泳分離分子。含有許多 DNA 片段的樣品加入凝膠頂端的樣品孔，再以電流使片段朝凝膠底端的正電極移動。片段依質量分離，較小的 DNA 片段位於凝膠底端附近。</div>
+        <div class="figure-caption-en">Figure 18.5 Separation of molecules by gel electrophoresis. In this example, samples containing many fragments of DNA are loaded into wells at the top of the gel and then subjected to an electric current that causes the fragments to move toward the positively charged electrode at the bottom of the gel. This separates the fragments according to their masses, with the smaller DNA fragments near the bottom of the gel.</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Becker10e_Ch21_Fig21-2.png" alt="Becker 10e Ch21 原書圖 2">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 2｜Becker 10e Ch21</div>
+        <div class="figure-caption">（a）六支試管含有 DNA 與不同限制酶培養後所產生的 DNA 片段混合物（藍色）；第七支（藍綠色）含有分子量標準品。將各樣本的一小部分加入水平凝膠的膠孔中，再施加數百伏特的電位差。這會使 DNA 片段朝陽極遷移，且較短片段比大型片段遷移得快。待片段有足夠時間彼此分離後，取出凝膠，並以溴化乙錠等染劑染色；此染劑會與 DNA 片段結合，使其在紫外光下發出螢光。（b）以紫外光照射經溴化乙錠染色的瓊脂糖膠，可顯現 DNA。</div>
+        <div class="figure-caption-en">Figure 21-2 Gel Electrophoresis of DNA. (a) Six test tubes contain mixtures of DNA fragments produced by incubating DNA with different restriction enzymes (blue). A seventh (teal) contains molecular weight standards. A small sample of each is applied to the wells of a horizontal gel, and an electrical potential of several hundred volts is applied. This causes the DNA fragments to migrate toward the anode, with shorter fragments migrating faster than larger ones. After allowing time for the fragments to separate, the gel is removed and stained with a dye such as ethidium bromide, which binds to the DNA fragments and causes them to fluoresce under ultraviolet light. (b) An ethidium bromide–stained agarose gel exposed to ultraviolet light reveals the DNA.</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Brooker4e_Ch18_Fig18-1.png" alt="Brooker 4e Ch18 原書圖 3">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 3｜Brooker 4e Ch18</div>
+        <div class="figure-caption">圖 18.1　基因選殖總覽。基因選殖可用來大量產生某個基因或其蛋白質產物。</div>
+        <div class="figure-caption-en">Figure 18.1 Overview of gene cloning. The process of gene cloning is used to produce large amounts of a gene or its protein product.</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Brooker4e_Ch18_Fig18-4.png" alt="Brooker 4e Ch18 原書圖 4">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 4｜Brooker 4e Ch18</div>
+        <div class="figure-caption">圖 18.4　DNA 文庫。DNA 文庫中的每個菌落都含有一個帶有不同染色體 DNA 片段的載體。</div>
+        <div class="figure-caption-en">Figure 18.4 A DNA library. Each colony in a DNA library contains a vector with a different piece of chromosomal DNA.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-sources">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+      <h2 style="margin:0;"><span class="sec-num">06</span> 經典教科書原始文獻考證（中英對照）</h2>
+      <button id="toggleEnBtn" class="ro-theme-btn" type="button" onclick="toggleEnglish()">精簡：隱藏英文原文</button>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Solomon 11e Ch15</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Discovering restriction enzymes was a breakthrough in developing recombinant DNA technology. Today, large numbers of different types of restriction enzymes, each with its own characteristics, are readily available to researchers. For example, a restriction enzyme known as HindIII searches a DNA molecule for the restriction site 5′—AAGCTT—3′, and when it finds that site, it cuts the DNA. (A restriction site is a DNA sequence containing the cleavage site that is cut by a particular restriction enzyme.) The sequence 5′—GAATTC—3′ is cut by another restriction enzyme known as EcoRI. The names of restriction enzymes are generally derived from the names of the bacteria from which they were originally isolated. Thus, HindIII and EcoRI are derived from Hemophilus influenzae and E. coli, respectively.</div>
+        <div class="quote-tw">限制酶的發現，是重組 DNA 科技發展過程中的一項突破。今日，研究者很容易取得大量不同類型、各具特性的限制酶。例如，一種稱為 HindIII 的限制酶會在 DNA 分子中尋找限制位點 5′—AAGCTT—3′，找到後便切割 DNA。（限制位點〔restriction site〕是含有切割位點的 DNA 序列，會被特定限制酶切開。）另一種稱為 EcoRI 的限制酶則會切割序列 5′—GAATTC—3′。限制酶的名稱通常源自最初分離出該酵素的細菌名稱。因此，HindIII 與 EcoRI 分別來自流感嗜血桿菌（*Hemophilus influenzae*）與大腸桿菌。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Solomon 11e Ch15</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Restriction enzymes enable scientists to cut DNA from chromosomes into shorter fragments in a controlled way. Many of the restriction enzymes used for recombinant DNA studies cut palindromic sequences, which means that the base sequence of one strand reads the same as its complement when both are read in the 5′→3′ direction. Thus, in our HindIII example, both strands read 5′—AAGCTT—3′, which as a double-stranded molecule is diagrammed as follows:</div>
+        <div class="quote-tw">限制酶使科學家能以受控制的方式，把染色體中的 DNA 切成較短片段。許多用於重組 DNA 研究的限制酶會切割迴文序列（palindromic sequence）；這表示當兩股 DNA 都以 5′→3′ 方向讀取時，其中一股的鹼基序列與其互補股的讀法相同。因此，在 HindIII 的例子中，兩股皆讀作 5′—AAGCTT—3′；其雙股分子如下所示：</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Brooker 4e Ch18</span></div>
+      <div class="quote-block">
+        <div class="quote-en">The restriction enzymes used in cloning experiments bind to a specific base sequence and then cleave the DNA backbone at two defined locations, one in each strand. Most restriction enzymes recognize sequences that are palindromic, which means a sequence is identical when read in the opposite directions on the two strands (**Table 18.1**). For example, the sequence recognized by the restriction enzyme *Eco*RI is 5′−GAATTC−3′ in the top strand shown in Table 18.1. Read in the opposite direction in the bottom (complementary) strand, this sequence is the same: 5′−GAATTC−3′. Certain restriction enzymes are useful in cloning because they digest DNA into fragments with single-stranded ends (termed sticky ends) that hydrogen-bond to other DNA fragments that are cut with the same enzyme and thus have complementary sequences.</div>
+        <div class="quote-tw">選殖實驗所用的限制酶會結合特定鹼基序列，再於 DNA 兩股各一個確定位置切開骨架。多數限制酶辨識迴文序列，也就是在兩股上以相反方向讀時序列相同（表 18.1）。例如，EcoRI 辨識的上股序列是 5′–GAATTC–3′；從相反方向讀下方互補股，仍是 5′–GAATTC–3′。某些限制酶會把 DNA 切成具有單股黏性末端的片段；這些末端能與同一種酵素切出的互補末端形成氫鍵。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Raven 13e Ch17</span></div>
+      <div class="quote-block">
+        <div class="quote-en">The gel, which is made of either agarose or polyacrylamide and spread thinly on supporting material, provides a three-dimensional matrix that separates molecules based on size (figure 17.2). The gel is submerged in a buffer solution containing ions that can carry current and is subjected to an electrical field. The strong negative charges from the phosphate groups in the DNA backbone cause it to migrate toward the positive pole. The gel acts as a sieve to separate DNA molecules based on size: the larger the molecule, the more slowly it will move through the gel matrix. Over a given period, smaller molecules migrate farther than larger ones. The DNA in gels can be visualized using a fluorescent dye that binds to DNA. Gels can be made that are used solely to analyze the sizes of DNA fragments, or so that individual fragments of DNA can be cut from the gel, purified, and prepared for further use.</div>
+        <div class="quote-tw">凝膠由瓊脂糖或聚丙烯醯胺製成，薄薄鋪在支撐材料上，形成可依大小分離分子的三維基質（圖 17.2）。凝膠浸在含有可傳導電流之離子的緩衝液中，再施加電場。DNA 骨架磷酸基的強負電荷，使 DNA 朝正極移動。凝膠像篩子一樣依大小分開 DNA 分子：分子越大，在凝膠基質中移動得越慢；經過相同時間後，小分子會比大分子移動得更遠。凝膠中的 DNA 可用會與 DNA 結合的螢光染劑顯現。凝膠可只用來分析 DNA 片段的大小，也可讓研究者從凝膠切下個別 DNA 片段，予以純化並準備供後續使用。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Brooker 4e Ch18</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Gel electrophoresis can separate molecules based on their charge, size/length, and mass. In the example shown in **Figure 18.5**, gel electrophoresis is used to separate different fragments of chromosomal DNA based on their masses. The flat slab of semisolid gel has depressions at the top called wells, where samples are added. Electrodes are located at each end of the gel. An electric current is applied to the gel, which causes charged molecules, either proteins or nucleic acids, to migrate from the top of the gel toward the bottom—a process called electrophoresis. DNA is negatively charged and moves toward the positively charged electrode, which is at the bottom in this figure.</div>
+        <div class="quote-tw">凝膠電泳可依電荷、大小／長度與質量分離分子。圖 18.5 依質量分離不同染色體 DNA 片段。扁平的半固體凝膠頂端有加入樣品的凹槽，稱為樣品孔；凝膠兩端有電極。施加電流後，帶電的蛋白質或核酸由凝膠頂端向底端遷移，這個過程就是電泳。DNA 帶負電，會移向圖中底端的正電極。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Solomon 11e Ch15</span></div>
+      <div class="quote-block">
+        <div class="quote-en">A RFLP is caused by a mutation in the DNA that creates (or destroys) a specific restriction enzyme site within a gene. When the genomic DNA is cut with that specific enzyme, different lengths of DNA fragments are produced from alleles that differ in their restriction sites. To identify individuals who might have a mutant allele of the affected gene, a sample of their genomic DNA is digested with that enzyme, and the fragments are separated by gel electrophoresis. The locations and sizes of the fragments separated on the gel are then detected by methods that involve the hybridization of radioactively labeled DNA probes made from cloned DNA sequences.</div>
+        <div class="quote-tw">RFLP 是由 DNA 突變造成；這種突變會在基因內產生（或破壞）特定的限制酶切位。當基因體 DNA 被該特定酵素切割時，限制酶切位不同的等位基因會產生長度不同的 DNA 片段。若要找出可能帶有受影響基因之突變等位基因的個體，可用該限制酶切割其基因體 DNA 樣本，再以凝膠電泳分離片段。接著，以選殖 DNA 序列製成的放射性標記 DNA 探針進行雜交，偵測凝膠中已分離片段的位置與大小。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Becker 10e Ch21</span></div>
+      <div class="quote-block">
+        <div class="quote-en">The frequency with which any particular restriction site is likely to occur within a DNA molecule can be predicted statistically. For example, in a DNA molecule containing equal amounts of the four bases (A, T, C, and G), we can predict that, on average, a recognition site with four nucleotide pairs will occur once every 256 (that is, 4⁴) nucleotide pairs, whereas the likely frequency of a six-nucleotide sequence is once every 4096 (that is, 4⁶) nucleotide pairs. Restriction enzymes therefore tend to cleave DNA into fragments that typically vary in length from several hundred to a few thousand nucleotide pairs—gene-sized pieces, essentially. Because each restriction enzyme cleaves only a single, specific nucleotide sequence, it will always cut a given DNA molecule in the same predictable manner, generating a reproducible set of restriction fragments. This property makes restriction enzymes powerful tools for generating manageable-sized pieces of DNA for further study.</div>
+        <div class="quote-tw">任何特定限制酶切位在 DNA 分子中可能出現的頻率，都能以統計方法預測。例如，若 DNA 分子含等量的四種鹼基（A、T、C 與 G），平均而言，由四個核苷酸對組成的辨認切位每 256（即 4⁴）個核苷酸對會出現一次；六核苷酸序列則可能每 4096（即 4⁶）個核苷酸對出現一次。因此，限制酶往往會將 DNA 切成通常長數百至數千核苷酸對的片段——本質上就是基因大小的片段。由於每一種限制酶只切割單一特定核苷酸序列，它總會以相同且可預測的方式切割特定 DNA 分子，產生一組可重現的限制片段。這項特性使限制酶成為產生大小易於操作之 DNA 片段、以供進一步研究的強大工具。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Weaver 5e Ch04</span></div>
+      <div class="quote-block">
+        <div class="quote-en">and cuts both DNA strands at the points shown by the arrows. Py stands for either of the pyrimidines (T or C), and Pu stands for either purine (A or G). Wherever this sequence occurs, and only when this sequence occurs, HindII will make a cut. Happily for molecular biologists, HindII turned out to be only one of hundreds of restriction enzymes, each with its own specific recognition sequence. Table 4.1 lists the sources and recognition sequences for several popular restriction enzymes. Note that some of these enzymes recognize 4-bp sequences instead of the more common 6-bp sequences. As a result, they cut much more frequently. This is because a given sequence of 4 bp will occur about once in every 4⁴ = 256 bp, whereas a sequence of 6 bp will occur only about once in every 4⁶ = 4096 bp. Thus, a 6-bp cutter will yield DNA fragments of average length about 4000 bp, or 4 kilobases (4 kb). Some restriction enzymes, such as NotI, recognize 8-bp sequences, so they cut much less frequently (once in 4⁸ ≈ 65,000 bp); they are therefore called rare cutters. In fact, NotI cuts even less frequently than you would expect in mammalian DNA, because its recognition sequence includes two copies of the rare dinucleotide CG. Notice also that the recognition sequences for SmaI and XmaI are identical, although the cutting sites within these sequences are different. We call such enzymes that recognize different sites in identical sequences heteroschizomers (Greek: hetero, meaning different; schizo, meaning split) or neoschizomers (Greek: neo, meaning new). We call enzymes that cut at the same site in the same sequence isoschizomers (Greek: iso, meaning equal).</div>
+        <div class="quote-tw">它會在箭頭所指的位置切開兩條 DNA 股。Py 代表任一種嘧啶（T 或 C），Pu 代表任一種嘌呤（A 或 G）。只要出現這個序列——而且只有出現這個序列時——HindII 才會進行切割。對分子生物學家來說很幸運的是，HindII 只是數百種限制酶當中的一種，每一種都有自己專一的辨識序列。表 4.1 列出了幾種常用限制酶的來源與辨識序列。請注意，其中有些酵素辨識的是 4 個鹼基對的序列，而不是較常見的 6 個鹼基對序列。因此，它們切割的頻率高得多。這是因為某個特定的 4 bp 序列大約每 4⁴＝256 bp 就會出現一次，而 6 bp 的序列大約每 4⁶＝4096 bp 才出現一次。因此，一個「6 bp 切割者」產生的 DNA 片段，平均長度約為 4000 bp，也就是 4 千鹼基（4 kilobase，4 kb）。有些限制酶，例如 NotI，辨識 8 bp 的序列，所以切割頻率低得多（每 4⁸≈65,000 bp 才切一次）；因此它們被稱為稀有切割者（rare cutter）。事實上，NotI 在哺乳類 DNA 中切割的頻率比你預期的還要低，因為它的辨識序列包含兩個稀有雙核苷酸 CG。也請注意，SmaI 和 XmaI 的辨識序列完全相同，但這兩個序列內部的切割位點卻不一樣。我們把這種辨識相同序列但切在不同位點的酵素稱為異裂酶（heteroschizomer，希臘文 *hetero* 意為不同；*schizo* 意為切開）或新裂酶（neoschizomer，希臘文 *neo* 意為新）。而把切在相同序列相同位點的酵素稱為同裂酶（isoschizomer，希臘文 *iso* 意為相等）。</div>
+      </div>
+    </div>
+    <div class="callout"><div class="callout-title">🧭 證據邊界</div><ul>
+<li>「用三個以上等位基因的 RFLP 條碼做<strong>同型合子判定＋親子基因型推算</strong>」這個綜合操作——vault 教科書講到 RFLP 原理與電泳分離，但沒有這種「多等位基因族群電泳圖 → 逐個體讀基因型 → 反推子代」的整合例題（grep <code>親子</code>／<code>同型合子</code>／<code>族群</code>＋<code>RFLP</code>／<code>電泳</code> 皆無對應例題）。本卡是把課本的分子原理（A 層 ①–⑧）接上孟德爾遺傳的親子分析，屬解題整合。</li>
+<li>電泳圖各泳道基因型的判讀，依「片段大小對照分子量標記（M）」而定；本卡採用與六小題彼此自洽的判讀結果（同型合子＝4、5、6；1×3 之子＝2、6）。實際作答仍應以考卷所附電泳照片逐帶比對標記為準。</li>
+<li>若要用於正式講義或命題，切割頻率的推導假設「四種鹼基隨機且等機率分布」，真實基因體有 GC 含量偏差與 CpG 稀有等因素（Weaver Ch04 提到 NotI 因辨識序列含 CG 而切得更少），估算值僅為理想化近似。</li>
+</ul></div>
+  </section>
+
+  <section id="sec-teaching">
+    <h2><span class="sec-num">07</span> 教學提示與出題角度</h2>
+<ul>
+<li><strong>切入點</strong>：整題其實只考一個核心——「切位的有無決定片段的長短」。抓住這句，六小題全部串得起來。</li>
+<li><strong>地圖題（第 2 小題）</strong>：教學生先找「三者共有的那一刀」當錨，再排變異切位；不要一開始就想把四個片段亂湊。</li>
+<li><strong>陷阱題</strong>：① 正負極反了（忘記 DNA 帶負電往正極）；② 把「片段數」當「切位數」；③ 迴文判斷只看「有沒有 AATT」而沒真的做反向互補（例如 GGAATT 看起來很像卻不是迴文）。</li>
+<li><strong>易錯用詞</strong>：臺灣審定用「<strong>限制酶</strong>」（不用「限制酵素」）、「<strong>等位基因</strong>」（不用中國用語「等位基因型」混稱）、「洋菜膠／瓊脂糖膠電泳」。</li>
+</ul>
+  </section>
+
+<!-- chapter-nav:start（build_chapter_index.py 產生，請勿手改） -->
+<nav class="bw-chapter-nav" aria-label="課本章節導覽">
+  <div class="bw-cn-head"><span class="bw-cn-title">📖 課本章節導覽</span><a class="bw-cn-pos" href="index.html#b1-ch4">龍騰 選修I 4-5.1｜4-5.1 重組 DNA</a></div>
+  <div class="bw-cn-pn"><a class="prev" href="plasmid-restriction-map.html"><small>← 上一篇 · 選修I 4-5.1</small>質體限制圖怎麼從片段大小排出切位？</a><a class="next" href="restriction-map-single-double.html"><small>下一篇 · 選修I 4-5.1 →</small>單酶切和雙酶切，電泳各會出現幾條帶？</a></div>
+  <div class="bw-cn-rel-title">相關章節的文章</div>
+  <div class="bw-cn-rel"><a href="blue-white-screening.html"><small>同節 選修I 4-5.1</small>藍白篩選中，為什麼白色菌落才是要的？</a><a href="reverse-transcription-poly-dt.html"><small>同節 選修I 4-5.1</small>做 cDNA 時，為什麼用 poly-dT 當引子？</a><a href="restriction-cut-then-screen.html"><small>同節 選修I 4-5.1</small>限制酶怎麼知道目標基因在哪裡？</a><a href="dna-library.html"><small>同節 選修I 4-5.1</small>DNA 文庫是一條很長的 DNA 嗎？</a><a href="cdna-second-strand-synthesis.html"><small>同節 選修I 4-5.1</small>cDNA 第二股合成時，引子從哪裡來？</a><a href="functional-complementation.html"><small>同節 選修I 4-5.1</small>怎麼證明找到的基因就是突變缺失的那個？</a></div>
+</nav>
+<!-- chapter-nav:end -->
+</main>
+
+<button class="ro-bottom-toc" type="button" onclick="roOpenDrawer('roTocDrawer')">📑 本篇段落導覽</button>
+<a class="ro-up-btn" href="#top" aria-label="回到頂部" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑</a>
+
+<script>
+  function roToggleTheme() {
+    var root = document.documentElement;
+    var current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    var next = current === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('biowiki-theme', next); } catch (e) {}
+    roUpdateThemeBtn();
+  }
+  function roUpdateThemeBtn() {
+    var btn = document.getElementById('roThemeBtn');
+    if (!btn) return;
+    var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    btn.innerHTML = isLight ? '🌙 深色' : '☀️ 亮色';
+    btn.setAttribute('aria-label', isLight ? '切換為深色閱讀模式' : '切換為亮色閱讀模式');
+  }
+  roUpdateThemeBtn();
+
+  function roOpenDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.add('open');
+  }
+  function roCloseDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.remove('open');
+  }
+  function openLightbox(src, alt) {
+    var lb = document.getElementById('roLightbox');
+    var img = document.getElementById('roLightboxImg');
+    if (lb && img) {
+      img.src = src;
+      img.alt = alt || '';
+      lb.classList.add('open');
+    }
+  }
+  function toggleEnglish() {
+    document.body.classList.toggle('hide-en');
+    var btn = document.getElementById('toggleEnBtn');
+    if (btn) {
+      btn.textContent = document.body.classList.contains('hide-en')
+        ? '完整：顯示英文原文'
+        : '精簡：隱藏英文原文';
+    }
+  }
+  function switchFigLang(btn, lang) {
+    var card = btn.closest('.figure-card');
+    if (!card) return;
+    card.querySelectorAll('.fig-lang-btn').forEach(function(b) {
+      b.classList.remove('active');
+    });
+    btn.classList.add('active');
+    var zhImg = card.querySelector('.fig-zh');
+    var enImg = card.querySelector('.fig-en');
+    if (zhImg && enImg) {
+      zhImg.classList.toggle('fig-hidden', lang !== 'zh');
+      enImg.classList.toggle('fig-hidden', lang !== 'en');
+    }
+  }
+  (function initReadingOutpostShell() {
+    var tocList = document.getElementById('roTocList');
+    var headings = document.querySelectorAll('h2');
+    if (tocList && headings.length) {
+      headings.forEach(function(h, idx) {
+        if (!h.id) h.id = 'ro-sec-' + (idx + 1);
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent.trim();
+        tocList.appendChild(a);
+      });
+    }
+    document.querySelectorAll('table').forEach(function(table) {
+      var headers = Array.from(table.querySelectorAll('thead th, tr:first-child th')).map(function(th) {
+        return th.innerText.trim().replace(/[\r\n\t ]+/g, ' ');
+      });
+      if (!headers.length) return;
+      table.classList.add('ro-resp-table');
+      table.querySelectorAll('tr').forEach(function(tr) {
+        if (tr.querySelector('th')) return;
+        Array.from(tr.children).forEach(function(td, idx) {
+          if (td.tagName === 'TD' && !td.getAttribute('data-label') && headers[idx]) {
+            td.setAttribute('data-label', headers[idx]);
+          }
+        });
+      });
+    });
+    document.querySelectorAll('main img').forEach(function(img) {
+      img.addEventListener('click', function() {
+        openLightbox(img.src, img.alt);
+      });
+    });
+  })();
+</script>
+<script src="site-nav.js?v=dc7ab526"></script>
+</body>
+</html>

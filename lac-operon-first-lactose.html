@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>乳糖還沒進來，第一批通透酶從哪裡來？｜Bio-Wiki</title>
+<script>
+  (function() {
+    try {
+      var saved = localStorage.getItem('biowiki-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root {
+    --bg-primary: #181614;
+    --bg-pillbar: #24201c;
+    --bg-card: #211e1a;
+    --bg-quote: #26221e;
+    --bg-tag: #2d2823;
+    --text-primary: #f6f1ea;
+    --text-body: #ddd5ca;
+    --text-secondary: #bfb5a8;
+    --text-muted: #9a8e80;
+    --primary: #5bc0eb;
+    --primary-light: rgba(91, 192, 235, 0.12);
+    --primary-border: rgba(91, 192, 235, 0.32);
+    --accent: #f4c44e;
+    --accent-light: rgba(244, 196, 78, 0.12);
+    --warn: #f87171;
+    --warn-bg: rgba(248, 113, 113, 0.10);
+    --border-color: rgba(246, 241, 234, 0.09);
+    --border-strong: rgba(246, 241, 234, 0.16);
+    --taupe-fab: rgba(104, 91, 78, 0.94);
+    --radius: 16px;
+    --radius-sm: 12px;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  html[data-theme="light"] {
+    --bg-primary: #fbf8f4;
+    --bg-pillbar: #f0ece3;
+    --bg-card: #ffffff;
+    --bg-quote: #f6f2ea;
+    --bg-tag: #eee8dd;
+    --text-primary: #2f2820;
+    --text-body: #4a3f35;
+    --text-secondary: #5e5043;
+    --text-muted: #756656;
+    --primary: #1b9dce;
+    --primary-light: rgba(27, 157, 206, 0.12);
+    --primary-border: rgba(27, 157, 206, 0.35);
+    --accent: #b86b11;
+    --accent-light: rgba(244, 196, 78, 0.22);
+    --warn: #dc2626;
+    --warn-bg: rgba(220, 38, 38, 0.08);
+    --border-color: rgba(74, 63, 53, 0.12);
+    --border-strong: rgba(74, 63, 53, 0.22);
+    --taupe-fab: rgba(105, 90, 74, 0.94);
+    --shadow: 0 4px 18px rgba(47, 40, 32, 0.08);
+    color-scheme: light;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+  }
+
+  body {
+    font-family: "Noto Sans TC", "PingFang TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-body);
+    font-size: 18px;
+    line-height: 1.78;
+    padding: 0 0 96px 0;
+    -webkit-font-smoothing: antialiased;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .ro-header-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 12px 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(180deg, var(--bg-primary) 70%, rgba(24, 22, 20, 0));
+  }
+
+  html[data-theme="light"] .ro-header-wrap {
+    background: linear-gradient(180deg, #fbf8f4 70%, rgba(251, 248, 244, 0));
+  }
+
+  .ro-pillbar {
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+
+  .ro-brand-group {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+
+  .ro-menu-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #5bc0eb;
+    color: #181614;
+    border: none;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  html[data-theme="light"] .ro-menu-circle {
+    background: #67c3eb;
+    color: #1f1a15;
+  }
+
+  .ro-menu-circle span {
+    display: block;
+    width: 16px;
+    height: 2.2px;
+    background: #181614;
+    border-radius: 2px;
+  }
+
+  .ro-brand-link {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    min-width: 0;
+  }
+
+  .ro-brand-zh {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-brand-en {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+
+  .ro-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .ro-theme-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .ro-cta-pill {
+    appearance: none;
+    background: #f4c44e;
+    color: #1c1814;
+    border: none;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  html[data-theme="light"] .ro-cta-pill {
+    background: #f6c84c;
+    color: #2f2820;
+  }
+
+  main.container {
+    max-width: 700px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 22px 0;
+  }
+
+  .hero {
+    text-align: left;
+    margin-bottom: 32px;
+    padding: 4px 0 20px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .meta-line {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .meta-pill, .meta-pill-muted {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--bg-tag);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+  }
+
+  .meta-pill {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: var(--primary-border);
+  }
+
+  h1 {
+    font-size: clamp(26px, 6.2vw, 34px);
+    line-height: 1.38;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.015em;
+    margin: 6px 0 14px;
+    text-align: left;
+  }
+
+  .subtitle {
+    font-size: 17px;
+    line-height: 1.68;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  section {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin-bottom: 42px;
+    scroll-margin-top: 84px;
+  }
+
+  h2 {
+    font-size: clamp(22px, 5.2vw, 27px);
+    line-height: 1.45;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 44px 0 18px;
+    padding: 0 0 10px 0;
+    border-bottom: 1px solid var(--border-color);
+    display: block;
+  }
+
+  h2 .sec-num {
+    color: var(--accent);
+    margin-right: 6px;
+    font-weight: 800;
+  }
+
+  h3 {
+    font-size: 20px;
+    line-height: 1.5;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 28px 0 12px;
+  }
+
+  p {
+    font-size: 18px;
+    line-height: 1.78;
+    color: var(--text-body);
+    margin-bottom: 18px;
+  }
+
+  ul, ol {
+    margin: 0 0 22px 24px;
+    color: var(--text-body);
+  }
+
+  li {
+    font-size: 18px;
+    line-height: 1.75;
+    margin-bottom: 10px;
+  }
+
+  strong {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.9em;
+    background: var(--bg-tag);
+    color: var(--accent);
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+
+  main a:not(.ro-cta-pill):not(.ro-brand-link) {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  .tldr-card, .source-card, .callout, .callout-warn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin: 20px 0;
+  }
+
+  .tldr-card {
+    border-left: 4px solid var(--accent);
+  }
+
+  .callout {
+    border-left: 4px solid var(--primary);
+  }
+
+  .callout-warn {
+    border-left: 4px solid var(--warn);
+    background: var(--warn-bg);
+  }
+
+  .tldr-label, .callout-title, .source-book {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .callout-warn .callout-title {
+    color: var(--warn);
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .timeline-step {
+    padding-left: 4px;
+    border-bottom: 1px dashed var(--border-color);
+    padding-bottom: 12px;
+  }
+
+  .timeline-step:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .timeline-step-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .timeline-step-title span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #181614;
+    font-size: 14px;
+    font-weight: 800;
+    margin-right: 8px;
+  }
+
+  .figure-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 24px 0;
+  }
+
+  .figure-img-wrap {
+    padding: 14px;
+    background: #f8fafc;
+    cursor: zoom-in;
+  }
+
+  .fig-lang-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--bg-pillbar);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .fig-lang-tabs {
+    display: inline-flex;
+    gap: 6px;
+  }
+
+  .fig-lang-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+
+  .fig-lang-btn.active {
+    background: var(--primary);
+    color: #181614;
+    border-color: var(--primary);
+  }
+
+  html[data-theme="light"] .fig-lang-btn.active {
+    color: #ffffff;
+  }
+
+  .fig-lang-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .figure-img-wrap img.fig-hidden {
+    display: none;
+  }
+
+  main img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    background: #ffffff;
+    padding: 8px;
+    margin: 0 auto;
+    cursor: zoom-in;
+  }
+
+  .zoom-hint {
+    display: block;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    padding: 6px 4px 0;
+  }
+
+  .figure-body {
+    padding: 14px 16px 16px;
+  }
+
+  .figure-title {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .figure-caption {
+    font-size: 15.5px;
+    line-height: 1.68;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+
+  .figure-caption-en {
+    font-size: 13.5px;
+    line-height: 1.58;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 10px;
+  }
+
+  .figure-guide {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--bg-quote);
+    border-left: 3px solid var(--accent);
+    font-size: 15px;
+    line-height: 1.68;
+    color: var(--text-body);
+  }
+
+  .figure-guide strong {
+    color: var(--accent);
+  }
+
+  .source-header {
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .source-loc {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  .quote-block {
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed var(--border-color);
+  }
+
+  .quote-block:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .quote-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .quote-en {
+    background: var(--bg-quote);
+    border-left: 3px solid var(--primary);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 15px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin: 10px 0 12px;
+    word-break: break-word;
+  }
+
+  body.hide-en .quote-en {
+    display: none;
+  }
+
+  .quote-tw {
+    font-size: 17.5px;
+    line-height: 1.78;
+    color: var(--text-body);
+  }
+
+  .quote-tw strong {
+    color: var(--accent);
+    background: rgba(244, 196, 78, 0.10);
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+
+  html[data-theme="light"] .quote-tw strong {
+    color: #8c4d06;
+    background: rgba(246, 200, 76, 0.28);
+  }
+
+  .toggle-en-btn {
+    appearance: none;
+    background: var(--bg-tag);
+    color: var(--accent);
+    border: 1px solid rgba(244, 196, 78, 0.35);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0 26px;
+    font-size: 16px;
+  }
+
+  th, td {
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+    vertical-align: top;
+    color: var(--text-body);
+  }
+
+  th {
+    background: var(--bg-pillbar);
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  @media (max-width: 680px) {
+    table.ro-resp-table,
+    table.ro-resp-table thead,
+    table.ro-resp-table tbody,
+    table.ro-resp-table th,
+    table.ro-resp-table td,
+    table.ro-resp-table tr {
+      display: block;
+      width: 100%;
+    }
+
+    table.ro-resp-table thead {
+      display: none;
+    }
+
+    table.ro-resp-table tr {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    table.ro-resp-table td {
+      border: none;
+      border-bottom: 1px dashed var(--border-color);
+      padding: 8px 0;
+      text-align: left !important;
+    }
+
+    table.ro-resp-table td:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    table.ro-resp-table td:first-child {
+      padding-top: 0;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    table.ro-resp-table td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+  }
+
+  .ro-bottom-toc {
+    position: fixed;
+    left: 16px;
+    bottom: 20px;
+    z-index: 95;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 9px 15px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    max-width: calc(100vw - 88px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-up-btn {
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    z-index: 95;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    text-decoration: none !important;
+  }
+
+  .ro-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 200;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .ro-drawer-backdrop.open {
+    display: flex;
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-backdrop {
+      align-items: center;
+      padding: 24px;
+    }
+  }
+
+  .ro-drawer-panel {
+    width: 100%;
+    max-width: 500px;
+    max-height: 78vh;
+    overflow-y: auto;
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-strong);
+    border-radius: 20px 20px 0 0;
+    padding: 18px 18px 28px;
+    box-shadow: var(--shadow);
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-panel {
+      border-radius: 18px;
+    }
+  }
+
+  .ro-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .ro-drawer-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .ro-drawer-close {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+
+  .ro-drawer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ro-drawer-list a {
+    display: block;
+    text-decoration: none !important;
+    color: var(--text-body) !important;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .ro-drawer-list a.active {
+    color: #181614 !important;
+    background: var(--accent);
+    border-color: var(--accent);
+    font-weight: 800;
+  }
+
+  .ro-lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 300;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    cursor: zoom-out;
+  }
+
+  .ro-lightbox.open {
+    display: flex;
+  }
+
+  .ro-lightbox img {
+    max-width: 100%;
+    max-height: 92vh;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 8px;
+  }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+</style>
+<link rel="stylesheet" href="site-common.css?v=fea672ed">
+</head>
+<body>
+
+<div class="ro-header-wrap">
+  <div class="ro-pillbar">
+    <div class="ro-brand-group">
+      <button class="ro-menu-circle" type="button" aria-label="開啟專題選單" onclick="roOpenDrawer('roSiteDrawer')">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="ro-brand-link" href="index.html">
+        <span class="ro-brand-zh">400X 的日常切片</span>
+        <span class="ro-brand-en">BIO-WIKI EVIDENCE</span>
+      </a>
+    </div>
+    <div class="ro-top-actions">
+      <button class="ro-theme-btn" id="roThemeBtn" type="button" onclick="roToggleTheme()">☀️ 亮色</button>
+      <button class="ro-cta-pill" type="button" onclick="roOpenDrawer('roSiteDrawer')">專題目錄</button>
+    </div>
+  </div>
+</div>
+
+<!-- Site-Wide Topics Drawer (dynamically populated by site-nav.js) -->
+<div class="ro-drawer-backdrop" id="roSiteDrawer" onclick="if(event.target===this)roCloseDrawer('roSiteDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📚 Bio-Wiki 全站專題</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roSiteDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list">
+      <a href="index.html">🏠 首頁：課本章節總覽</a>
+      <a href="plant-gene-transfer-methods.html" class="active">基改植物如何將目標基因送入植物細胞？</a>
+    </div>
+  </div>
+</div>
+
+<!-- In-Page TOC Drawer -->
+<div class="ro-drawer-backdrop" id="roTocDrawer" onclick="if(event.target===this)roCloseDrawer('roTocDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📑 本篇段落導覽</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roTocDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list" id="roTocList" onclick="roCloseDrawer('roTocDrawer')"></div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="ro-lightbox" id="roLightbox" onclick="this.classList.remove('open')">
+  <img id="roLightboxImg" alt="">
+</div>
+
+<main class="container" id="top">
+
+  <header class="hero">
+    <div class="meta-line">
+      <span class="meta-pill">遺傳與分子生物學</span>
+      <span class="meta-pill-muted">龍騰 選修I 4-3</span>
+      <span class="meta-pill-muted">11 部來源 · 4 張原圖</span>
+    </div>
+    <!-- hero-title:start（build_chapter_index.py 依筆記 frontmatter 產生，請勿手改） -->
+    <p class="hero-eyebrow">乳糖操縱組</p>
+    <h1>乳糖還沒進來，第一批通透酶從哪裡來？</h1>
+    <p class="subtitle"><strong>操縱組平時就有微量的基礎表現。</strong>少量通透酶先運入乳糖，β-半乳糖苷酶把部分轉成異乳糖；真正解除抑制的是異乳糖。</p>
+    <!-- hero-title:end -->
+  </header>
+
+  <section id="sec-tldr">
+    <div class="tldr-card">
+      <div class="tldr-label">⚡ 一句話核心結論</div>
+      <p><strong>沒有乳糖時，lac 操縱組仍有微量的基礎表現，細胞裡早有少量通透酶與 β-半乳糖苷酶；第一批乳糖靠它們運入並轉成異乳糖，真正與抑制蛋白結合、解除抑制的是異乳糖，再由正回饋放大表現。</strong></p>
+    </div>
+  </section>
+
+  <section id="sec-1">
+    <h2><span class="sec-num">01</span> 乳糖還沒出現時，為什麼已經有少量酵素？</h2>
+<p>Campbell 描述了一個值得向學生追問的觀察：在沒有乳糖的環境中生長的大腸桿菌，細胞中仍有少數 β-半乳糖苷酶分子。Raven 則直接點出，這時 <em>lac</em> 操縱組仍有極低程度的基因表現。這種在誘導前就存在的微量表現，稱為<strong>基礎表現</strong>。Campbell 13e，第 18 章、Raven 13e，第 16 章</p>
+<p>要解釋這個觀察，可以把兩本書的描述接起來看。Starr 的圖示把重點放在 DNA 上：抑制蛋白可以同時結合兩個<strong>操作子</strong>（operator，即供抑制蛋白辨識的 DNA 序列），讓中間含啟動子的 DNA 形成環，妨礙轉錄。Solomon 補上時間上的細節：操作子大部分時間被占據，偶爾也會短暫空出。RNA 聚合酶可在這段時間轉錄出少量訊息 RNA（mRNA），細胞再據以製造蛋白質。Solomon 也提到，大腸桿菌的 mRNA 半衰期約 2–4 分鐘，這些訊息很快就會被分解。Starr 14e，第 10 章、Solomon 11e，第 14 章</p>
+  </section>
+
+  <section id="sec-2">
+    <h2><span class="sec-num">02</span> 第一批乳糖進來之後，誰解除抑制？</h2>
+<p>Freeman 圖 18.6 特別把細胞膜和通透酶畫出來。乳糖在細胞外，少量原本就在膜上的<strong>乳糖通透酶</strong>（LacY）能先把它運進細胞質。接下來由另一個蛋白質接手。<strong>β-半乳糖苷酶</strong>（LacZ）可以把乳糖水解成葡萄糖和半乳糖，也可以把一部分乳糖轉成<strong>異乳糖</strong>（allolactose）。因此，同樣是乳糖進入細胞，一部分可供代謝，一部分成為調控訊號。Freeman 8e，圖 18.6、Brooker 4e，第 12 章、Campbell 13e，圖 18.4 說明</p>
+<p>異乳糖與抑制蛋白結合後，蛋白質的形狀改變，對操作子的結合能力降低。RNA 聚合酶於是能更常轉錄 <em>lacZ</em>、<em>lacY</em>、<em>lacA</em>。細胞製造出更多 β-半乳糖苷酶和通透酶，因而能運入並利用更多乳糖。課堂上說「加入乳糖會誘導基因表現」，描述的是實驗操作；若追問「哪個分子直接結合抑制蛋白」，答案是異乳糖。Campbell 13e，第 18 章、Brooker 4e，第 12 章</p>
+  </section>
+
+  <section id="sec-3">
+    <h2><span class="sec-num">03</span> 有乳糖時，轉錄一定會很強嗎？</h2>
+<p>還要看葡萄糖。當乳糖可用、葡萄糖稀少時，細胞內的環腺苷單磷酸（cAMP）濃度上升。cAMP 與活化蛋白 CAP（也稱 CRP）結合後，這個複合體能結合到啟動子上游，幫助 RNA 聚合酶結合啟動子，轉錄速率因而提高。葡萄糖充足時，這項促進作用較弱。Raven 還補了一步：葡萄糖的運入也會抑制乳糖通透酶的運輸作用，使進入細胞的乳糖減少，連帶限制異乳糖的形成。前者影響轉錄效率，後者影響誘導物能否在細胞內累積。Campbell 13e，CAP 如何促進轉錄、Campbell 13e，葡萄糖充足時的轉錄、Raven 13e，葡萄糖對乳糖運入的影響</p>
+  </section>
+
+  <section id="sec-4">
+    <h2><span class="sec-num">04</span> 乳糖用完後，什麼先降下來？</h2>
+<p>隨著乳糖耗用，細胞內的異乳糖也減少，抑制蛋白便能重新結合操作子。此時轉錄回到很低的基礎程度，先前製造的酵素仍留在細胞中。Solomon 11e，圖 14-2 後的說明、Raven 13e，第 16 章</p>
+<p><strong>Sadava 圖 16.2 怎麼讀？</strong> 兩圖的橫軸都是時間。先看右圖 B，加入乳糖後，<em>lac</em> mRNA 的量先上升；再看左圖 A，β-半乳糖苷酶的量隔了一小段時間才增加。移除乳糖後，右圖的 mRNA 很快下降，左圖的酵素量在圖示期間仍維持高值。這張圖把「細胞減少轉錄」和「細胞裡已經有多少酵素」兩件事分開量給學生看。Sadava 12e，第 16 章，圖 16.2 課文</p>
+<div class="callout"><p>[!question] 課堂上可以這樣問
+如果只測 β-半乳糖苷酶的量，移除乳糖後看到它仍然很高，能據此判定操縱組還在大量轉錄嗎？</p>
+<p>不能。測到的酵素包含先前已經製造的分子。比較同一段時間的 <em>lac</em> mRNA，才能看出細胞對乳糖移除的反應。</p></div>
+  </section>
+
+  <section id="sec-5">
+    <h2><span class="sec-num">05</span> 原筆記的逐書比較表</h2>
+<p>下表照錄自原有的乳糖操縱組比較筆記。它評的是各書如何解釋「第一批乳糖」，表內的套數以原筆記的 8 個版本計算。上面的整合正文使用館藏中 7 個書系的最新譯本，Campbell 採第 13 版。</p>
+<table class="resp-table">
+<thead>
+<tr>
+<th style="text-align: left;">處理深度分級</th>
+<th style="text-align: left;">書名與版次</th>
+<th style="text-align: left;">課本實際敘述方式</th>
+<th style="text-align: left;">備課引用評價</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="處理深度分級" style="text-align: left;"><strong>✅ 完整解釋機制</strong>（3 套）</td>
+<td data-label="書名與版次" style="text-align: left;"><strong>Brooker 4e</strong>（Ch12）</td>
+<td data-label="課本實際敘述方式" style="text-align: left;">明講抑制蛋白只是「大致上阻止」RNA 聚合酶越過操作子，因此無乳糖時仍製造少量通透酶、β-半乳糖苷酶與轉乙醯酶；接著第 1 步明寫「少量乳糖經由乳糖通透酶運進細胞質，β-半乳糖苷酶把其中一些轉換成異乳糖」</td>
+<td data-label="備課引用評價" style="text-align: left;"><strong>因果鏈最完整</strong>，通透酶＋β-半乳糖苷酶一次串通</td>
+</tr>
+<tr>
+<td data-label="處理深度分級" style="text-align: left;"><strong>✅ 完整解釋機制</strong></td>
+<td data-label="書名與版次" style="text-align: left;"><strong>Solomon 11e</strong>（Ch14）</td>
+<td data-label="課本實際敘述方式" style="text-align: left;">解釋操作子「幾乎總是」被抑制蛋白占據，但<strong>短暫沒有抑制蛋白時會合成少量 mRNA</strong>（因 mRNA 半衰期僅 2–4 分鐘，故只合成極少數酵素分子）；培養基有乳糖時，少數乳糖進入細胞並由原有的少數 β-半乳糖苷酶轉成異乳糖</td>
+<td data-label="備課引用評價" style="text-align: left;"><strong>漏轉錄機制寫得最生動</strong>，連 mRNA 半衰期都交代了</td>
+</tr>
+<tr>
+<td data-label="處理深度分級" style="text-align: left;"><strong>✅ 完整解釋機制</strong>（簡化異乳糖）</td>
+<td data-label="書名與版次" style="text-align: left;"><strong>Freeman 8e</strong>（Ch18）</td>
+<td data-label="課本實際敘述方式" style="text-align: left;">於圖 18.6 圖說直球點破：「<strong><em>lac</em> 基因的抑制從不完全，因此總會有一些半乳糖苷通透酶把乳糖運入細胞</strong>，開始誘導基因表現。」（作者註明為簡化說明，暫把乳糖本身當誘導物）</td>
+<td data-label="備課引用評價" style="text-align: left;"><strong>一句話最直白好背</strong>，適合高中課堂直接引用</td>
+</tr>
+<tr>
+<td data-label="處理深度分級" style="text-align: left;"><strong>⚠️ 有提線索但未點破因果</strong>（4 套）</td>
+<td data-label="書名與版次" style="text-align: left;"><strong>Raven 13e</strong>（Ch16）</td>
+<td data-label="課本實際敘述方式" style="text-align: left;">寫出「即使沒有乳糖，<em>lac</em> 操縱組仍會以極低程度表現」，下一句寫「乳糖出現時會被運入細胞並產生足夠的異乳糖」</td>
+<td data-label="備課引用評價" style="text-align: left;">最接近完整，但兩句之間未明講「為何會極低表現」及因果連結</td>
+</tr>
+<tr>
+<td data-label="處理深度分級" style="text-align: left;"><strong>⚠️ 有提線索但未點破因果</strong></td>
+<td data-label="書名與版次" style="text-align: left;"><strong>Campbell 12e</strong>（Ch18）</td>
+<td data-label="課本實際敘述方式" style="text-align: left;">寫「沒有乳糖時只含有少數這種酵素分子（β-半乳糖苷酶）」，後段寫「異乳糖由進入細胞的乳糖少量形成」</td>
+<td data-label="備課引用評價" style="text-align: left;">未在 <em>lac</em> 段點破為何有少數酵素，也未解釋最初乳糖靠基礎通透酶進門</td>
+</tr>
+<tr>
+<td data-label="處理深度分級" style="text-align: left;"><strong>⚠️ 有提線索但未點破因果</strong></td>
+<td data-label="書名與版次" style="text-align: left;"><strong>Campbell 13e</strong>（Ch18）</td>
+<td data-label="課本實際敘述方式" style="text-align: left;">與 12e 幾乎相同：提及「只含有少數幾個這種酵素分子」與「由進入細胞的乳糖少量轉變而成的異乳糖」</td>
+<td data-label="備課引用評價" style="text-align: left;">同上；教學若只照 Campbell 講，容易被細心學生問倒</td>
+</tr>
+<tr>
+<td data-label="處理深度分級" style="text-align: left;"><strong>⚠️ 有提線索但未點破因果</strong></td>
+<td data-label="書名與版次" style="text-align: left;"><strong>Sadava 12e</strong>（Ch16）</td>
+<td data-label="課本實際敘述方式" style="text-align: left;">提及有葡萄糖時「只有少量 β-半乳糖苷酶分子（另外兩種酵素也是如此）」、「不需要這些酵素時 mRNA 合成量非常低」</td>
+<td data-label="備課引用評價" style="text-align: left;">誘導段只寫「乳糖進入細胞後形成異乳糖」，未串起前後因果</td>
+</tr>
+<tr>
+<td data-label="處理深度分級" style="text-align: left;"><strong>❌ 直接跳過</strong>（1 套）</td>
+<td data-label="書名與版次" style="text-align: left;"><strong>Starr 14e</strong>（Ch10）</td>
+<td data-label="課本實際敘述方式" style="text-align: left;">直接寫「乳糖不存在時基因無法轉錄；乳糖存在時，其中一些會轉換成另一種糖（連異乳糖名字都略過）與抑制蛋白結合」</td>
+<td data-label="備課引用評價" style="text-align: left;">簡化版寫法，完全沒處理「先有雞還是先有蛋」問題</td>
+</tr>
+</tbody>
+</table>
+<div class="callout"><p>[!example]- 查看當時的比較表截圖
+</p></div>
+  </section>
+
+  <section id="sec-figures">
+    <h2><span class="sec-num">06</span> 經典教科書原圖解析</h2>
+    <p>以下原書圖取自本頁引用段落所在章節，點擊圖片可全螢幕放大。</p>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Freeman8e_Ch18_Fig18-6.png" alt="Freeman 8e，圖 18.6 原書圖 1">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 1｜Freeman 8e，圖 18.6</div>
+        <div class="figure-caption">圖 18.6　乳糖代謝相關基因受負調控。圖中畫出細胞膜與半乳糖苷通透酶，以提醒乳糖來自細胞外。*lac* 基因的抑制從不完全，因此總會有一些半乳糖苷通透酶把乳糖運入細胞，開始誘導基因表現。</div>
+        <div class="figure-caption-en">Figure 18.6 Genes Involved in Lactose Metabolism Are under Negative Control. The plasma membrane and galactoside permease are shown as a reminder that lactose comes from outside the cell. Repression of lac genes is never complete, so there is always some galactoside permease to transport lactose into the cell and begin induction of gene expression.</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Campbell13e_p370_img6_aa60300e750559551cb2b6a32272ea6a.jpg" alt="Campbell 13e，第 18 章 原書圖 2">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 2｜Campbell 13e，第 18 章</div>
+        <div class="figure-caption">cAMP 受體蛋白（CRP）對 lac 操縱組（operon）的正調控。只有當 CRP 結合於啟動子（promoter）上游端的某個 DNA 位點時，RNA 聚合酶才對 lac 啟動子有高親和力。而 CRP 本身也唯有在與環腺苷單磷酸（cyclic AMP, cAMP）結合時，才會附著到它的 DNA 位點上；cAMP 在細胞中的濃度會在葡萄糖濃度下降時升高。因此，當葡萄糖存在時，即使也有乳糖可用，細胞仍會優先分解葡萄糖，並只製造極低量的乳糖利用酵素。</div>
+        <div class="figure-caption-en">Positive control of the lac operon by cAMP receptor protein (CRP). RNA polymerase has high affinity for the lac promoter only when CRP is bound to a DNA site at the upstream end of the promoter. CRP, in turn, attaches to its DNA site only when associated with cyclic AMP (cAMP), whose concentration in the cell rises when the glucose concentration falls. Thus, when glucose is present, even if lactose is also available, the cell preferentially catabolizes glucose and makes very low levels of the enzymes for using lactose.</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Campbell13e_p370_img4_secs-campbell-lac-operon-ecoli.jpg" alt="Campbell 13e，第 18 章 原書圖 3">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 3｜Campbell 13e，第 18 章</div>
+        <div class="figure-caption">大腸桿菌（E. coli）的 lac 操縱組（operon）：可誘導型酵素的調控性合成。大腸桿菌用三種酵素來攝取並代謝乳糖（lactose），其基因群集於 lac 操縱組中。第一個基因 lacZ 編碼 β-半乳糖苷酶（β-galactosidase），可將乳糖水解為葡萄糖與半乳糖。第二個基因 lacY 編碼通透酶（permease），即把乳糖運送進細胞內的膜蛋白。第三個基因 lacA 編碼轉乙醯酶（transacetylase），這種酵素可解除其他經由通透酶進入細胞之分子的毒性。不尋常的是，編碼 lac 抑制蛋白（repressor）的基因 lacI 緊鄰 lac 操縱組。啟動子（promoter）內青色（teal）區域的功能將於圖 18.5 中揭曉。</div>
+        <div class="figure-caption-en">The lac operon in E. coli: regulated synthesis of inducible enzymes. E. coli uses three enzymes to take up and metabolize lactose, the genes for which are clustered in the lac operon. The first gene, lacZ, codes for β -galactosidase, which hydrolyzes lactose to glucose and galactose. The second, lacY, codes for a permease, the membrane protein that transports lactose into the cell. The third, lacA, codes for transacetylase, an enzyme that detoxifies other molecules entering the cell via the permease. Unusually, the gene for the lac repressor, lacI, is adjacent to the lac operon. The function of the teal region within the promoter will be revealed in Figure 18.5.</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Brooker4e_Ch12_Fig12-6.png" alt="Brooker 4e，第 12 章 原書圖 4">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 4｜Brooker 4e，第 12 章</div>
+        <div class="figure-caption">圖 12.6　lac 操縱組。(a) 此圖描繪大腸桿菌染色體中含有 *lacI* 基因與相鄰 lac 操縱組的一段區域，也顯示由該操縱組轉錄出的多順反子 mRNA。此 mRNA 會被轉譯成三種蛋白質：β-半乳糖苷酶、乳糖通透酶與半乳糖苷轉乙醯酶。(b) 乳糖通透酶將 H⁺ 與乳糖共同運輸。細菌會在細胞膜兩側維持 H⁺ 電化學梯度，驅動乳糖主動運輸進入細胞質。β-半乳糖苷酶將乳糖切成半乳糖與葡萄糖；在側反應中，它也可將乳糖轉換成異乳糖。</div>
+        <div class="figure-caption-en">Figure 12.6 The lac operon. (a) This diagram depicts a region of the E. coli chromosome that contains the lacI gene and the adjacent lac operon, and also shows the polycistronic mRNA transcribed from the operon. The mRNA is translated into three proteins: β-galactosidase, lactose permease, and galactoside transacetylase. (b) Lactose permease cotransports H+ with lactose. Bacteria maintain an H+ electrochemical gradient across their cytoplasmic membrane that drives the active transport of lactose into the cytoplasm. β-galactosidase cleaves lactose into galactose and glucose. As a side reaction, it can also convert lactose into allolactose.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-sources">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+      <h2 style="margin:0;"><span class="sec-num">07</span> 經典教科書原始文獻考證（中英對照）</h2>
+      <button id="toggleEnBtn" class="ro-theme-btn" type="button" onclick="toggleEnglish()">精簡：隱藏英文原文</button>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Solomon 11e，第 14 章</span></div>
+      <div class="quote-block">
+        <div class="quote-en">The repressor protein binds specifically to the lac operator sequence. When cells grow in the absence of lactose, a repressor molecule nearly always occupies the operator site. When the operator site is briefly free of the repressor, the cell synthesizes a small amount of mRNA. However, the cell synthesizes very few enzyme molecules because E. coli mRNA is degraded rapidly (it has a half-life of about 2 to 4 minutes).</div>
+        <div class="quote-tw">抑制蛋白會專一性地與 lac 操作子序列結合。細胞在缺乏乳糖的環境中生長時，操作子位置幾乎總是被抑制蛋白分子占據。當操作子位置短暫沒有抑制蛋白時，細胞會合成少量 mRNA。然而，由於大腸桿菌的 mRNA 會迅速降解（半衰期約 2 至 4 分鐘），細胞只能合成極少數的酵素分子。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Brooker 4e，第 12 章</span></div>
+      <div class="quote-block">
+        <div class="quote-en">1. A small amount of lactose is transported into the cytoplasm via lactose permease, and β-galactosidase converts some of it to allolactose.</div>
+        <div class="quote-tw">1. 少量乳糖經由乳糖通透酶被運輸進細胞質，β-半乳糖苷酶把其中一些轉換成異乳糖。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Campbell 13e，第 18 章</span></div>
+      <div class="quote-block">
+        <div class="quote-en">For the lac operon, the inducer is allolactose, an isomer of lactose formed in small amounts from lactose that enters the cell. In the absence of lactose (and therefore allolactose), the lac repressor is in its active shape and binds to the operator; thus, the genes of the lac operon are silenced (Figure 18.4a). If lactose is added to the cell’s surroundings, allolactose binds to the lac repressor and alters its shape so the repressor can no longer bind to the operator. Without the lac repressor bound, the lac operon is transcribed into mRNA, and the enzymes for using lactose are made (Figure 18.4b).</div>
+        <div class="quote-tw">對 lac 操縱組而言，誘導物是異乳糖（allolactose），它是由進入細胞的乳糖少量轉變而成的乳糖異構物。在沒有乳糖（因而也沒有異乳糖）的情況下，lac 抑制蛋白處於活性構形並結合操作子；於是 lac 操縱組的基因被靜默（圖 18.4a）。如果把乳糖加入細胞周遭環境，異乳糖便結合 lac 抑制蛋白並改變其構形，使抑制蛋白不再能結合操作子。在沒有 lac 抑制蛋白結合的情況下，lac 操縱組被轉錄成 mRNA，利用乳糖所需的酵素於是被製造出來（圖 18.4b）。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Campbell 13e，第 18 章</span></div>
+      <div class="quote-block">
+        <div class="quote-en">The disaccharide lactose (milk sugar) is available to E. coli when the bacterium is in contact with any dairy product. Lactose metabolism by E. coli begins with hydrolysis of the disaccharide into its component monosaccharides (glucose and galactose), a reaction catalyzed by the enzyme β -galactosidase. Only a few molecules of this enzyme are present in an E. coli cell growing in the absence of lactose. If lactose is added to the bacterium’s environment, however, the number of β -galactosidase molecules in the cell increases 1,000 -fold within about 15 minutes. How can a cell ramp up enzyme production this quickly?</div>
+        <div class="quote-tw">當大腸桿菌接觸到任何乳製品時，便能取得雙醣乳糖（lactose，乳汁中的糖）。大腸桿菌對乳糖的代謝，始於把這個雙醣水解成其組成單醣（葡萄糖與半乳糖），此反應由酵素 β-半乳糖苷酶（β-galactosidase）催化。在沒有乳糖的環境中生長的大腸桿菌細胞，只含有少數幾個這種酵素分子。然而，若把乳糖加入細菌的環境中，細胞內 β-半乳糖苷酶的分子數會在約 15 分鐘內增加為 1,000 倍。細胞是如何能這麼快地提升酵素生產的呢？</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Raven 13e，第 16 章</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Even in the absence of lactose, the lac operon is expressed at a very low level. When lactose becomes available, it is transported into the cell and enough allolactose is produced that induction of the operon can occur.</div>
+        <div class="quote-tw">即使沒有乳糖，*lac* 操縱組仍會以極低程度表現。乳糖出現時會被運入細胞，並產生足夠的異乳糖，使操縱組得以誘導。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Starr 14e，第 10 章</span></div>
+      <div class="quote-block">
+        <div class="quote-en">One gene in the lac operon encodes an active transport protein (Section 5.7) that brings lactose across the plasma membrane into the cell. Another encodes an enzyme (β-galactosidase) that breaks the bond between lactose’s two monosaccharide monomers, glucose and galactose. The third gene encodes an enzyme whose function is still being investigated. Bacteria make these three proteins only when lactose is present. When lactose is not present, a repressor binds to the two operators and twists the region of DNA with the promoter into a loop 2. RNA polymerase cannot bind to the twisted-up promoter, so the lac operon’s genes cannot be transcribed. When lactose is present, some of it is converted to another sugar that binds to the repressor and changes its shape. The altered repressor releases the operators and the looped DNA unwinds. The promoter is now accessible to RNA polymerase, and transcription of lactose-metabolizing genes begins 3.</div>
+        <div class="quote-tw">lac 操縱組中的一個基因會編碼主動運輸蛋白（第 5.7 節），把乳糖跨越細胞膜送入細胞。另一個基因編碼一種酵素，也就是 β半乳糖苷酶；它會打斷乳糖兩個單醣單體──葡萄糖與半乳糖──之間的鍵。第三個基因編碼另一種酵素，其功能目前仍在研究中。細菌只有在乳糖存在時，才會製造這三種蛋白質。乳糖不存在時，抑制蛋白會與兩個操作子結合，並把含有啟動子的 DNA 區域扭成一個環 2。RNA 聚合酶無法與扭轉的啟動子結合，因此 lac 操縱組的基因無法轉錄。乳糖存在時，其中一些會轉換成另一種糖，與抑制蛋白結合並改變其形狀。改變後的抑制蛋白會離開操作子，環狀 DNA 也會解開。RNA 聚合酶此時可以接觸啟動子，並開始轉錄乳糖代謝基因 3。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Freeman 8e，圖 18.6</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Figure 18.6 Genes Involved in Lactose Metabolism Are under Negative Control. The plasma membrane and galactoside permease are shown as a reminder that lactose comes from outside the cell. Repression of lac genes is never complete, so there is always some galactoside permease to transport lactose into the cell and begin induction of gene expression.</div>
+        <div class="quote-tw">圖說：圖 18.6　乳糖代謝相關基因受負調控。圖中畫出細胞膜與半乳糖苷通透酶，以提醒乳糖來自細胞外。*lac* 基因的抑制從不完全，因此總會有一些半乳糖苷通透酶把乳糖運入細胞，開始誘導基因表現。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Campbell 13e，圖 18.4 說明</span></div>
+      <div class="quote-block">
+        <div class="quote-en">E. coli uses three enzymes to take up and metabolize lactose, the genes for which are clustered in the lac operon. The first gene, lacZ, codes for β -galactosidase, which hydrolyzes lactose to glucose and galactose. The second, lacY, codes for a permease, the membrane protein that transports lactose into the cell. The third, lacA, codes for transacetylase, an enzyme that detoxifies other molecules entering the cell via the permease. Unusually, the gene for the lac repressor, lacI, is adjacent to the lac operon. The function of the teal region within the promoter will be revealed in Figure 18.5.</div>
+        <div class="quote-tw">大腸桿菌用三種酵素來攝取並代謝乳糖，其基因群集於 lac 操縱組中。第一個基因 lacZ 編碼 β-半乳糖苷酶，將乳糖水解為葡萄糖與半乳糖。第二個基因 lacY 編碼通透酶（permease），即把乳糖運送進細胞內的膜蛋白。第三個基因 lacA 編碼轉乙醯酶（transacetylase），這種酵素可解除其他經由通透酶進入細胞之分子的毒性。不尋常的是，編碼 lac 抑制蛋白的基因 lacI 緊鄰 lac 操縱組。啟動子內青色（teal）區域的功能將於圖 18.5 中揭曉。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Brooker 4e，第 12 章</span></div>
+      <div class="quote-block">
+        <div class="quote-en">The first mechanism of regulation that Jacob and Monod discovered involved lac repressor, which binds to the sequence of nucleotides found at the lac operator. Once bound, lac repressor prevents RNA polymerase from transcribing the lacZ, lacY, and lacA genes (Figure 12.7a). RNA polymerase can bind to the promoter when lac repressor is bound to the operator but is largely prevented from moving past the operator to transcribe the lacZ, lacY, and lacA genes. Therefore, if E. coli does not have lactose in its environment, only small amounts of lactose permease, β-galactosidase, and transacetylase are made.</div>
+        <div class="quote-tw">Jacob 與 Monod 發現的第一個調控機制牽涉 lac 抑制子，它會結合到 lac 操作子上的核苷酸序列。一旦結合，lac 抑制子便阻止 RNA 聚合酶轉錄 *lacZ*、*lacY* 與 *lacA* 基因（圖 12.7a）。當 lac 抑制子結合在操作子上時，RNA 聚合酶仍可結合啟動子，但大致上被阻止越過操作子去轉錄 *lacZ*、*lacY* 與 *lacA* 基因。因此，如果大腸桿菌的環境中沒有乳糖，就只會製造少量的乳糖通透酶、β-半乳糖苷酶與轉乙醯酶。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Campbell 13e，CAP 如何促進轉錄</span></div>
+      <div class="quote-block">
+        <div class="quote-en">How does the E. coli cell sense the glucose concentration and relay this information to the lac operon? Again, the mechanism depends on the interaction of an allosteric regulatory protein with a small organic molecule, cyclic AMP (cAMP) in this case, which accumulates when glucose is scarce (see Figure 11.11 for the structure of cAMP). The regulatory protein, called cAMP receptor protein (CRP), is an activator, a protein that binds to DNA and stimulates transcription of a gene. (CRP is also called catabolite activator protein, or CAP.) When cAMP binds to this regulatory protein, CRP assumes its active shape and can attach to a specific site at the upstream end of the lac promoter (Figure 18.5a). This attachment increases the affinity of RNA polymerase for the lac promoter, which is actually rather low even when no lac repressor is bound to the operator. By facilitating the binding of RNA polymerase to the promoter and thereby increasing the rate of transcription of the lac operon, the attachment of CRP to the promoter directly stimulates gene expression. Therefore, this mechanism qualifies as positive regulation.</div>
+        <div class="quote-tw">大腸桿菌細胞是如何感測葡萄糖濃度，並把這個訊息傳遞給 lac 操縱組的呢？這個機制同樣仰賴一個異位調節蛋白與一個有機小分子的互動，在此例中該小分子是環腺苷單磷酸（cyclic AMP, cAMP），它會在葡萄糖稀少時累積（cAMP 的結構見圖 11.11）。這個稱為 cAMP 受體蛋白（cAMP receptor protein, CRP）的調節蛋白是一個活化子（activator）——一種結合 DNA 並刺激基因轉錄的蛋白質。（CRP 也稱為分解代謝物活化蛋白，catabolite activator protein，或 CAP。）當 cAMP 結合到這個調節蛋白上時，CRP 便採取其活性構形，並能附著到 lac 啟動子上游端的一個特定位點（圖 18.5a）。即使在沒有 lac 抑制蛋白結合操作子時，RNA 聚合酶對 lac 啟動子的親和力其實也相當低，而這個附著會提高該親和力。藉由促進 RNA 聚合酶與啟動子的結合、從而提高 lac 操縱組的轉錄速率，CRP 附著到啟動子上的動作直接刺激了基因表現。因此，這個機制符合正向調控的定義。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Campbell 13e，葡萄糖充足時的轉錄</span></div>
+      <div class="quote-block">
+        <div class="quote-en">If the amount of glucose in the cell increases, the cAMP concentration falls, and without cAMP, CRP detaches from the lac operon. Because CRP is inactive, RNA polymerase binds less efficiently to the promoter, and transcription of the lac operon proceeds only at a low level, even when lactose is present (Figure 18.5b). Thus, the lac operon is under dual control: negative control by the lac repressor and positive control by CRP. Whether or not transcription occurs is controlled by allolactose: Without allolactose, the lac repressor is active and the operon is off (transcription does not occur; see Figure 18.4a); with allolactose, the lac repressor is inactive and the operon is on (transcription occurs; see Figure 18.4b). The rate of transcription is controlled by whether CRP has cAMP bound to it: With bound cAMP, the rate is high; without it, the rate is low. It is as though the operon has both an on-off switch and a volume control.</div>
+        <div class="quote-tw">如果細胞內的葡萄糖量增加，cAMP 濃度便下降，而少了 cAMP，CRP 就會從 lac 操縱組上脫離。由於 CRP 呈非活性，RNA 聚合酶與啟動子的結合效率降低，於是即使有乳糖存在，lac 操縱組的轉錄也只以低水準進行（圖 18.5b）。因此，lac 操縱組受到雙重控制：由 lac 抑制蛋白進行的負調控，以及由 CRP 進行的正向控制。轉錄是否發生，由異乳糖控制：沒有異乳糖時，lac 抑制蛋白為活性，操縱組關閉（轉錄不發生；見圖 18.4a）；有異乳糖時，lac 抑制蛋白為非活性，操縱組開啟（轉錄發生；見圖 18.4b）。轉錄的速率則由 CRP 是否結合有 cAMP 控制：結合有 cAMP 時，速率高；沒有時，速率低。這就好像操縱組同時擁有一個開—關開關和一個音量旋鈕。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Raven 13e，葡萄糖對乳糖運入的影響</span></div>
+      <div class="quote-block">
+        <div class="quote-en">The CAP–cAMP system was long thought to be the sole mechanism of glucose repression. But more recent research has indicated that the presence of glucose inhibits the transport of lactose into the cell. This deprives the cell of the lac operon inducer, allolactose, allowing the repressor to bind to the operator. This mechanism, called inducer exclusion, is now thought to be the main form of glucose repression of the lac operon.</div>
+        <div class="quote-tw">長期以來，CAP–cAMP 系統被認為是葡萄糖抑制的唯一機制。但較新的研究指出，葡萄糖會抑制乳糖進入細胞，使細胞無法取得 *lac* 操縱組的誘導物異乳糖，因而讓抑制蛋白結合操作子。這項稱為誘導物排除的機制，現被認為是 *lac* 操縱組葡萄糖抑制的主要形式。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Sadava 12e，第 16 章，圖 16.2 課文</span></div>
+      <div class="quote-block">
+        <div class="quote-en">What’s behind this dramatic increase? An important clue comes from measuring the amount of mRNA for β-galactosidase. The mRNA level increases during the lag period after lactose is added to the medium, and this mRNA is translated into protein (Figure 16.2B). Moreover, the high mRNA level depends on the presence of lactose, because if the lactose is removed, the mRNA level goes down. The response of the bacterial cell to lactose is clearly at the level of transcription. Compounds such as lactose that stimulate the synthesis of a protein are called inducers. The proteins that are produced are called inducible proteins, whereas proteins that are made all the time at a constant rate are called constitutive proteins.</div>
+        <div class="quote-tw">這種劇烈增加的原因是什麼？測量 β-半乳糖苷酶 mRNA 的含量提供了重要線索。乳糖加入培養基後，mRNA 的濃度在延遲期內升高，接著這些 mRNA 被轉譯成蛋白質（圖 16.2B）。此外，高 mRNA 濃度取決於乳糖是否存在，因為一旦移除乳糖，mRNA 濃度便會下降。細菌細胞對乳糖的反應，顯然發生在轉錄層次。像乳糖這樣會促進蛋白質合成的化合物，稱為誘導物（inducer）。因而產生的蛋白質稱為可誘導蛋白質（inducible protein）；相較之下，一直以固定速率製造的蛋白質，稱為組成型蛋白質（constitutive protein）。</div>
+      </div>
+    </div>
+    <div class="callout"><div class="callout-title">🧭 證據邊界</div><ul>
+<li>本卡內容均有 vault 原文支持；「正回饋放大表現」為依通透酶增加→運入更多乳糖的推論整理。</li>
+</ul></div>
+  </section>
+
+<!-- chapter-nav:start（build_chapter_index.py 產生，請勿手改） -->
+<nav class="bw-chapter-nav" aria-label="課本章節導覽">
+  <div class="bw-cn-head"><span class="bw-cn-title">📖 課本章節導覽</span><a class="bw-cn-pos" href="index.html#b1-ch4">龍騰 選修I 4-3｜4-3 基因表現的調控</a></div>
+  <div class="bw-cn-pn"><a class="prev" href="cistron-polycistronic.html"><small>← 上一篇 · 選修I 4-3</small>「順反子」是指轉錄方向有順有反嗎？</a><a class="next" href="lac-operon-sugar-sensing.html"><small>下一篇 · 選修I 4-3 →</small>大腸桿菌怎麼知道環境裡有沒有葡萄糖與乳糖？</a></div>
+  <div class="bw-cn-rel-title">相關章節的文章</div>
+  <div class="bw-cn-rel"><a href="environment-phenotype-vs-gene-regulation.html"><small>延伸自 必修 2-2.4</small>環境改變表現型，就是基因調控嗎？</a><a href="plant-photoreceptor-photoperiodism.html"><small>延伸自 選修II 4-4.2</small>沒有眼睛和鼻子，生物怎麼感知環境？</a><a href="prokaryotic-eukaryotic-gene-regulation.html"><small>同節 選修I 4-3</small>細菌只在轉錄層次調控基因嗎？</a><a href="structural-and-regulatory-genes.html"><small>同節 選修I 4-3</small>lacI 也會轉錄轉譯，為什麼叫調節基因？</a><a href="promoter-tata-box.html"><small>同節 選修I 4-3</small>啟動子容易解開，是因為沒被甲基化嗎？</a><a href="operator-transcription-translation.html"><small>同節 選修I 4-3</small>操作子會被轉錄、轉譯出抑制蛋白嗎？</a></div>
+</nav>
+<!-- chapter-nav:end -->
+</main>
+
+<button class="ro-bottom-toc" type="button" onclick="roOpenDrawer('roTocDrawer')">📑 本篇段落導覽</button>
+<a class="ro-up-btn" href="#top" aria-label="回到頂部" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑</a>
+
+<script>
+  function roToggleTheme() {
+    var root = document.documentElement;
+    var current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    var next = current === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('biowiki-theme', next); } catch (e) {}
+    roUpdateThemeBtn();
+  }
+  function roUpdateThemeBtn() {
+    var btn = document.getElementById('roThemeBtn');
+    if (!btn) return;
+    var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    btn.innerHTML = isLight ? '🌙 深色' : '☀️ 亮色';
+    btn.setAttribute('aria-label', isLight ? '切換為深色閱讀模式' : '切換為亮色閱讀模式');
+  }
+  roUpdateThemeBtn();
+
+  function roOpenDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.add('open');
+  }
+  function roCloseDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.remove('open');
+  }
+  function openLightbox(src, alt) {
+    var lb = document.getElementById('roLightbox');
+    var img = document.getElementById('roLightboxImg');
+    if (lb && img) {
+      img.src = src;
+      img.alt = alt || '';
+      lb.classList.add('open');
+    }
+  }
+  function toggleEnglish() {
+    document.body.classList.toggle('hide-en');
+    var btn = document.getElementById('toggleEnBtn');
+    if (btn) {
+      btn.textContent = document.body.classList.contains('hide-en')
+        ? '完整：顯示英文原文'
+        : '精簡：隱藏英文原文';
+    }
+  }
+  function switchFigLang(btn, lang) {
+    var card = btn.closest('.figure-card');
+    if (!card) return;
+    card.querySelectorAll('.fig-lang-btn').forEach(function(b) {
+      b.classList.remove('active');
+    });
+    btn.classList.add('active');
+    var zhImg = card.querySelector('.fig-zh');
+    var enImg = card.querySelector('.fig-en');
+    if (zhImg && enImg) {
+      zhImg.classList.toggle('fig-hidden', lang !== 'zh');
+      enImg.classList.toggle('fig-hidden', lang !== 'en');
+    }
+  }
+  (function initReadingOutpostShell() {
+    var tocList = document.getElementById('roTocList');
+    var headings = document.querySelectorAll('h2');
+    if (tocList && headings.length) {
+      headings.forEach(function(h, idx) {
+        if (!h.id) h.id = 'ro-sec-' + (idx + 1);
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent.trim();
+        tocList.appendChild(a);
+      });
+    }
+    document.querySelectorAll('table').forEach(function(table) {
+      var headers = Array.from(table.querySelectorAll('thead th, tr:first-child th')).map(function(th) {
+        return th.innerText.trim().replace(/[\r\n\t ]+/g, ' ');
+      });
+      if (!headers.length) return;
+      table.classList.add('ro-resp-table');
+      table.querySelectorAll('tr').forEach(function(tr) {
+        if (tr.querySelector('th')) return;
+        Array.from(tr.children).forEach(function(td, idx) {
+          if (td.tagName === 'TD' && !td.getAttribute('data-label') && headers[idx]) {
+            td.setAttribute('data-label', headers[idx]);
+          }
+        });
+      });
+    });
+    document.querySelectorAll('main img').forEach(function(img) {
+      img.addEventListener('click', function() {
+        openLightbox(img.src, img.alt);
+      });
+    });
+  })();
+</script>
+<script src="site-nav.js?v=dc7ab526"></script>
+</body>
+</html>

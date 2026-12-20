@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>細菌會進行有絲分裂嗎？｜Bio-Wiki</title>
+<script>
+  (function() {
+    try {
+      var saved = localStorage.getItem('biowiki-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root {
+    --bg-primary: #181614;
+    --bg-pillbar: #24201c;
+    --bg-card: #211e1a;
+    --bg-quote: #26221e;
+    --bg-tag: #2d2823;
+    --text-primary: #f6f1ea;
+    --text-body: #ddd5ca;
+    --text-secondary: #bfb5a8;
+    --text-muted: #9a8e80;
+    --primary: #5bc0eb;
+    --primary-light: rgba(91, 192, 235, 0.12);
+    --primary-border: rgba(91, 192, 235, 0.32);
+    --accent: #f4c44e;
+    --accent-light: rgba(244, 196, 78, 0.12);
+    --warn: #f87171;
+    --warn-bg: rgba(248, 113, 113, 0.10);
+    --border-color: rgba(246, 241, 234, 0.09);
+    --border-strong: rgba(246, 241, 234, 0.16);
+    --taupe-fab: rgba(104, 91, 78, 0.94);
+    --radius: 16px;
+    --radius-sm: 12px;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  html[data-theme="light"] {
+    --bg-primary: #fbf8f4;
+    --bg-pillbar: #f0ece3;
+    --bg-card: #ffffff;
+    --bg-quote: #f6f2ea;
+    --bg-tag: #eee8dd;
+    --text-primary: #2f2820;
+    --text-body: #4a3f35;
+    --text-secondary: #5e5043;
+    --text-muted: #756656;
+    --primary: #1b9dce;
+    --primary-light: rgba(27, 157, 206, 0.12);
+    --primary-border: rgba(27, 157, 206, 0.35);
+    --accent: #b86b11;
+    --accent-light: rgba(244, 196, 78, 0.22);
+    --warn: #dc2626;
+    --warn-bg: rgba(220, 38, 38, 0.08);
+    --border-color: rgba(74, 63, 53, 0.12);
+    --border-strong: rgba(74, 63, 53, 0.22);
+    --taupe-fab: rgba(105, 90, 74, 0.94);
+    --shadow: 0 4px 18px rgba(47, 40, 32, 0.08);
+    color-scheme: light;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+  }
+
+  body {
+    font-family: "Noto Sans TC", "PingFang TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-body);
+    font-size: 18px;
+    line-height: 1.78;
+    padding: 0 0 96px 0;
+    -webkit-font-smoothing: antialiased;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .ro-header-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 12px 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(180deg, var(--bg-primary) 70%, rgba(24, 22, 20, 0));
+  }
+
+  html[data-theme="light"] .ro-header-wrap {
+    background: linear-gradient(180deg, #fbf8f4 70%, rgba(251, 248, 244, 0));
+  }
+
+  .ro-pillbar {
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+
+  .ro-brand-group {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+
+  .ro-menu-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #5bc0eb;
+    color: #181614;
+    border: none;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  html[data-theme="light"] .ro-menu-circle {
+    background: #67c3eb;
+    color: #1f1a15;
+  }
+
+  .ro-menu-circle span {
+    display: block;
+    width: 16px;
+    height: 2.2px;
+    background: #181614;
+    border-radius: 2px;
+  }
+
+  .ro-brand-link {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    min-width: 0;
+  }
+
+  .ro-brand-zh {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-brand-en {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+
+  .ro-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .ro-theme-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .ro-cta-pill {
+    appearance: none;
+    background: #f4c44e;
+    color: #1c1814;
+    border: none;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  html[data-theme="light"] .ro-cta-pill {
+    background: #f6c84c;
+    color: #2f2820;
+  }
+
+  main.container {
+    max-width: 700px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 22px 0;
+  }
+
+  .hero {
+    text-align: left;
+    margin-bottom: 32px;
+    padding: 4px 0 20px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .meta-line {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .meta-pill, .meta-pill-muted {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--bg-tag);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+  }
+
+  .meta-pill {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: var(--primary-border);
+  }
+
+  h1 {
+    font-size: clamp(26px, 6.2vw, 34px);
+    line-height: 1.38;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.015em;
+    margin: 6px 0 14px;
+    text-align: left;
+  }
+
+  .subtitle {
+    font-size: 17px;
+    line-height: 1.68;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  section {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin-bottom: 42px;
+    scroll-margin-top: 84px;
+  }
+
+  h2 {
+    font-size: clamp(22px, 5.2vw, 27px);
+    line-height: 1.45;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 44px 0 18px;
+    padding: 0 0 10px 0;
+    border-bottom: 1px solid var(--border-color);
+    display: block;
+  }
+
+  h2 .sec-num {
+    color: var(--accent);
+    margin-right: 6px;
+    font-weight: 800;
+  }
+
+  h3 {
+    font-size: 20px;
+    line-height: 1.5;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 28px 0 12px;
+  }
+
+  p {
+    font-size: 18px;
+    line-height: 1.78;
+    color: var(--text-body);
+    margin-bottom: 18px;
+  }
+
+  ul, ol {
+    margin: 0 0 22px 24px;
+    color: var(--text-body);
+  }
+
+  li {
+    font-size: 18px;
+    line-height: 1.75;
+    margin-bottom: 10px;
+  }
+
+  strong {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.9em;
+    background: var(--bg-tag);
+    color: var(--accent);
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+
+  main a:not(.ro-cta-pill):not(.ro-brand-link) {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  .tldr-card, .source-card, .callout, .callout-warn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin: 20px 0;
+  }
+
+  .tldr-card {
+    border-left: 4px solid var(--accent);
+  }
+
+  .callout {
+    border-left: 4px solid var(--primary);
+  }
+
+  .callout-warn {
+    border-left: 4px solid var(--warn);
+    background: var(--warn-bg);
+  }
+
+  .tldr-label, .callout-title, .source-book {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .callout-warn .callout-title {
+    color: var(--warn);
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .timeline-step {
+    padding-left: 4px;
+    border-bottom: 1px dashed var(--border-color);
+    padding-bottom: 12px;
+  }
+
+  .timeline-step:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .timeline-step-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .timeline-step-title span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #181614;
+    font-size: 14px;
+    font-weight: 800;
+    margin-right: 8px;
+  }
+
+  .figure-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 24px 0;
+  }
+
+  .figure-img-wrap {
+    padding: 14px;
+    background: #f8fafc;
+    cursor: zoom-in;
+  }
+
+  .fig-lang-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--bg-pillbar);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .fig-lang-tabs {
+    display: inline-flex;
+    gap: 6px;
+  }
+
+  .fig-lang-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+
+  .fig-lang-btn.active {
+    background: var(--primary);
+    color: #181614;
+    border-color: var(--primary);
+  }
+
+  html[data-theme="light"] .fig-lang-btn.active {
+    color: #ffffff;
+  }
+
+  .fig-lang-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .figure-img-wrap img.fig-hidden {
+    display: none;
+  }
+
+  main img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    background: #ffffff;
+    padding: 8px;
+    margin: 0 auto;
+    cursor: zoom-in;
+  }
+
+  .zoom-hint {
+    display: block;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    padding: 6px 4px 0;
+  }
+
+  .figure-body {
+    padding: 14px 16px 16px;
+  }
+
+  .figure-title {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .figure-caption {
+    font-size: 15.5px;
+    line-height: 1.68;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+
+  .figure-caption-en {
+    font-size: 13.5px;
+    line-height: 1.58;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 10px;
+  }
+
+  .figure-guide {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--bg-quote);
+    border-left: 3px solid var(--accent);
+    font-size: 15px;
+    line-height: 1.68;
+    color: var(--text-body);
+  }
+
+  .figure-guide strong {
+    color: var(--accent);
+  }
+
+  .source-header {
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .source-loc {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  .quote-block {
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed var(--border-color);
+  }
+
+  .quote-block:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .quote-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .quote-en {
+    background: var(--bg-quote);
+    border-left: 3px solid var(--primary);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 15px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin: 10px 0 12px;
+    word-break: break-word;
+  }
+
+  body.hide-en .quote-en {
+    display: none;
+  }
+
+  .quote-tw {
+    font-size: 17.5px;
+    line-height: 1.78;
+    color: var(--text-body);
+  }
+
+  .quote-tw strong {
+    color: var(--accent);
+    background: rgba(244, 196, 78, 0.10);
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+
+  html[data-theme="light"] .quote-tw strong {
+    color: #8c4d06;
+    background: rgba(246, 200, 76, 0.28);
+  }
+
+  .toggle-en-btn {
+    appearance: none;
+    background: var(--bg-tag);
+    color: var(--accent);
+    border: 1px solid rgba(244, 196, 78, 0.35);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0 26px;
+    font-size: 16px;
+  }
+
+  th, td {
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+    vertical-align: top;
+    color: var(--text-body);
+  }
+
+  th {
+    background: var(--bg-pillbar);
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  @media (max-width: 680px) {
+    table.ro-resp-table,
+    table.ro-resp-table thead,
+    table.ro-resp-table tbody,
+    table.ro-resp-table th,
+    table.ro-resp-table td,
+    table.ro-resp-table tr {
+      display: block;
+      width: 100%;
+    }
+
+    table.ro-resp-table thead {
+      display: none;
+    }
+
+    table.ro-resp-table tr {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    table.ro-resp-table td {
+      border: none;
+      border-bottom: 1px dashed var(--border-color);
+      padding: 8px 0;
+      text-align: left !important;
+    }
+
+    table.ro-resp-table td:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    table.ro-resp-table td:first-child {
+      padding-top: 0;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    table.ro-resp-table td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+  }
+
+  .ro-bottom-toc {
+    position: fixed;
+    left: 16px;
+    bottom: 20px;
+    z-index: 95;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 9px 15px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    max-width: calc(100vw - 88px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-up-btn {
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    z-index: 95;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    text-decoration: none !important;
+  }
+
+  .ro-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 200;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .ro-drawer-backdrop.open {
+    display: flex;
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-backdrop {
+      align-items: center;
+      padding: 24px;
+    }
+  }
+
+  .ro-drawer-panel {
+    width: 100%;
+    max-width: 500px;
+    max-height: 78vh;
+    overflow-y: auto;
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-strong);
+    border-radius: 20px 20px 0 0;
+    padding: 18px 18px 28px;
+    box-shadow: var(--shadow);
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-panel {
+      border-radius: 18px;
+    }
+  }
+
+  .ro-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .ro-drawer-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .ro-drawer-close {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+
+  .ro-drawer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ro-drawer-list a {
+    display: block;
+    text-decoration: none !important;
+    color: var(--text-body) !important;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .ro-drawer-list a.active {
+    color: #181614 !important;
+    background: var(--accent);
+    border-color: var(--accent);
+    font-weight: 800;
+  }
+
+  .ro-lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 300;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    cursor: zoom-out;
+  }
+
+  .ro-lightbox.open {
+    display: flex;
+  }
+
+  .ro-lightbox img {
+    max-width: 100%;
+    max-height: 92vh;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 8px;
+  }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+</style>
+<link rel="stylesheet" href="site-common.css?v=fea672ed">
+</head>
+<body>
+
+<div class="ro-header-wrap">
+  <div class="ro-pillbar">
+    <div class="ro-brand-group">
+      <button class="ro-menu-circle" type="button" aria-label="開啟專題選單" onclick="roOpenDrawer('roSiteDrawer')">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="ro-brand-link" href="index.html">
+        <span class="ro-brand-zh">400X 的日常切片</span>
+        <span class="ro-brand-en">BIO-WIKI EVIDENCE</span>
+      </a>
+    </div>
+    <div class="ro-top-actions">
+      <button class="ro-theme-btn" id="roThemeBtn" type="button" onclick="roToggleTheme()">☀️ 亮色</button>
+      <button class="ro-cta-pill" type="button" onclick="roOpenDrawer('roSiteDrawer')">專題目錄</button>
+    </div>
+  </div>
+</div>
+
+<!-- Site-Wide Topics Drawer (dynamically populated by site-nav.js) -->
+<div class="ro-drawer-backdrop" id="roSiteDrawer" onclick="if(event.target===this)roCloseDrawer('roSiteDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📚 Bio-Wiki 全站專題</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roSiteDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list">
+      <a href="index.html">🏠 首頁：課本章節總覽</a>
+      <a href="plant-gene-transfer-methods.html" class="active">基改植物如何將目標基因送入植物細胞？</a>
+    </div>
+  </div>
+</div>
+
+<!-- In-Page TOC Drawer -->
+<div class="ro-drawer-backdrop" id="roTocDrawer" onclick="if(event.target===this)roCloseDrawer('roTocDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📑 本篇段落導覽</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roTocDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list" id="roTocList" onclick="roCloseDrawer('roTocDrawer')"></div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="ro-lightbox" id="roLightbox" onclick="this.classList.remove('open')">
+  <img id="roLightboxImg" alt="">
+</div>
+
+<main class="container" id="top">
+
+  <header class="hero">
+    <div class="meta-line">
+      <span class="meta-pill">細胞與代謝</span>
+      <span class="meta-pill-muted">龍騰 必修 1-3.2</span>
+      <span class="meta-pill-muted">7 部來源 · 4 張原圖</span>
+    </div>
+    <!-- hero-title:start（build_chapter_index.py 依筆記 frontmatter 產生，請勿手改） -->
+    <p class="hero-eyebrow">原核生物細胞分裂</p>
+    <h1>細菌會進行有絲分裂嗎？</h1>
+    <p class="subtitle"><strong>不會，細菌以二分裂繁殖。</strong>沒有核膜與紡錘體，由 FtsZ 組成的 Z 環收縮分隔細胞；基因重組則靠轉形、轉導與接合。</p>
+    <!-- hero-title:end -->
+  </header>
+
+  <section id="sec-tldr">
+    <div class="tldr-card">
+      <div class="tldr-label">⚡ 一句話核心結論</div>
+      <p><strong>原核生物完全不進行有絲分裂與減數分裂：無核膜解體重建需求、無組蛋白八聚體組裝之典型染色體，亦缺乏微管構成之紡錘體牽引著絲點。原核生物以「二分裂（Binary Fission）」進行無性繁殖（由 FtsZ 組裝 Z 環收縮隔膜），並藉由「水平基因轉移（轉型、轉導、接合）」達成基因重組與遺傳多樣性。</strong></p>
+    </div>
+  </section>
+
+  <section id="sec-1">
+    <h2><span class="sec-num">01</span> 專有名詞白話解析</h2>
+<ul>
+<li><strong>二分裂 (Binary Fission)</strong>（⚠️ <strong>臺灣審定術語規範</strong>）：</li>
+<li><strong>課本定義</strong>：單細胞生物增殖的主要無性生殖方式（官方審定名詞為「二分裂」或「二分裂生殖」，俗稱「二元分裂」非正式學術名詞）。細胞體積生長至約兩倍大，單一環狀染色體完成雙向複製並向細胞兩極分開，隨後由細胞中央向內凹陷形成隔膜，分裂為兩個基因組成完全相同的子細胞。</li>
+<li><strong>白話解釋</strong>：細菌最直接的「對半分身術」。不需要複雜的拆核膜與搭紡錘體鷹架，複製完 DNA 就直接從中間收縮掐成兩個。</li>
+<li><strong>有絲分裂 (Mitosis)</strong>：</li>
+<li><strong>課本定義</strong>：真核細胞將細胞核中已複製的遺傳物質精確均等分配至兩個子核的過程，依序歷經前期、前中期、中期、後期與末期，伴隨核膜崩解重建與紡錘體牽引染色體分離。</li>
+<li><strong>白話解釋</strong>：真核細胞的「精密核分裂大典」。專門用來生長與組織修復，把每一條已複製的染色分體毫釐不差地扯開分給兩個新細胞核。</li>
+<li><strong>減數分裂 (Meiosis)</strong>：</li>
+<li><strong>課本定義</strong>：真核生物進行有性生殖形成配子（或孢子）的特化細胞分裂方式，連續進行兩次分裂但 DNA 僅複製一次，使產生的子細胞染色體數目減半（2n $\rightarrow$ n），並透過同源染色體聯會互換與獨立分配增加遺傳變異。</li>
+<li><strong>白話解釋</strong>：真核生物專為「製造精卵/孢子」設計的減半重組大招，原核生物完全沒有這套機制。</li>
+<li><strong>著絲點 (Kinetochore) 與 中節 (Centromere)</strong>（⚠️ <strong>臺灣審定術語規範</strong>）：</li>
+<li><strong>課本定義</strong>：<strong>中節（centromere）</strong>為真核染色體上由特定 DNA 序列界定之狹縮區域；<strong>著絲點（kinetochore）</strong>為前期在中節上組裝而成之多層蛋白質複合板，專門提供著絲點微管（紡錘絲）附著並感測拉力。</li>
+<li><strong>白話解釋</strong>：中節是染色體上的「地基錨點」，著絲點則是組裝在地基上的「微管纜繩吊扣」。原核生物不具備此種構造。</li>
+<li><strong>水平基因轉移 (Horizontal Gene Transfer, HGT)</strong>：</li>
+<li><strong>課本定義</strong>：遺傳物質在非親代與子代（非垂直遺傳）之個體或不同物種細胞之間轉移並發生重組的現象，包含轉型、轉導與接合三大途徑。</li>
+<li><strong>白話解釋</strong>：細菌的「橫向技能交換網」。不靠有性生殖或減數分裂，就能在同儕之間直接互傳質體或抗藥基因。</li>
+</ul>
+  </section>
+
+  <section id="sec-2">
+    <h2><span class="sec-num">02</span> 原核細胞（二分裂）vs 真核細胞（有絲／減數分裂）全方位對照</h2>
+<table class="resp-table">
+<thead>
+<tr>
+<th style="text-align: left;">比較項目</th>
+<th style="text-align: left;">原核生物：二分裂 (Binary Fission)</th>
+<th style="text-align: left;">真核生物：有絲分裂 (Mitosis)</th>
+<th style="text-align: left;">真核生物：減數分裂 (Meiosis)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="比較項目" style="text-align: left;"><strong>主要發生生物</strong></td>
+<td data-label="原核生物：二分裂 (Binary Fission)" style="text-align: left;">細菌域（Bacteria）、古菌域（Archaea）</td>
+<td data-label="真核生物：有絲分裂 (Mitosis)" style="text-align: left;">所有真核生物體細胞（多細胞）或無性生殖單細胞</td>
+<td data-label="真核生物：減數分裂 (Meiosis)" style="text-align: left;">真核生物之生殖母細胞（產生配子或孢子）</td>
+</tr>
+<tr>
+<td data-label="比較項目" style="text-align: left;"><strong>細胞核膜參與</strong></td>
+<td data-label="原核生物：二分裂 (Binary Fission)" style="text-align: left;"><strong>無核膜</strong>（遺傳物質位於核樣體區，無需崩解與重建）</td>
+<td data-label="真核生物：有絲分裂 (Mitosis)" style="text-align: left;"><strong>有核膜</strong>（前中期崩解、末期於兩極重新組裝）</td>
+<td data-label="真核生物：減數分裂 (Meiosis)" style="text-align: left;"><strong>有核膜</strong>（兩次分裂期間依序崩解與重組）</td>
+</tr>
+<tr>
+<td data-label="比較項目" style="text-align: left;"><strong>染色體結構</strong></td>
+<td data-label="原核生物：二分裂 (Binary Fission)" style="text-align: left;">通常為單一環狀雙股 DNA（無真核典型組蛋白八聚體）</td>
+<td data-label="真核生物：有絲分裂 (Mitosis)" style="text-align: left;">多條線性雙股 DNA，緊密纏繞組蛋白形成染色質</td>
+<td data-label="真核生物：減數分裂 (Meiosis)" style="text-align: left;">多條線性雙股 DNA，同源染色體成對存在</td>
+</tr>
+<tr>
+<td data-label="比較項目" style="text-align: left;"><strong>紡錘體與著絲點</strong></td>
+<td data-label="原核生物：二分裂 (Binary Fission)" style="text-align: left;"><strong>無紡錘絲、無著絲點</strong></td>
+<td data-label="真核生物：有絲分裂 (Mitosis)" style="text-align: left;"><strong>具微管紡錘體</strong>，微管附著於<strong>著絲點 (kinetochore)</strong></td>
+<td data-label="真核生物：減數分裂 (Meiosis)" style="text-align: left;"><strong>具微管紡錘體</strong>，微管牽引同源對與染色分體</td>
+</tr>
+<tr>
+<td data-label="比較項目" style="text-align: left;"><strong>染色體分離動力</strong></td>
+<td data-label="原核生物：二分裂 (Binary Fission)" style="text-align: left;">類肌動蛋白（MreB/ParA 接力）拉動複製起點至兩極</td>
+<td data-label="真核生物：有絲分裂 (Mitosis)" style="text-align: left;">著絲點微管動態縮短＋分子馬達（Kinesin-13/Dynein）</td>
+<td data-label="真核生物：減數分裂 (Meiosis)" style="text-align: left;">第一次同源分離、第二次姊妹染色分體分離</td>
+</tr>
+<tr>
+<td data-label="比較項目" style="text-align: left;"><strong>胞質分裂收縮環</strong></td>
+<td data-label="原核生物：二分裂 (Binary Fission)" style="text-align: left;"><strong>FtsZ 蛋白</strong>（微管蛋白同源物）組裝成 <strong>Z 環 (Z-ring)</strong></td>
+<td data-label="真核生物：有絲分裂 (Mitosis)" style="text-align: left;"><strong>肌動蛋白（Actin）＋肌球蛋白</strong>組裝之收縮環</td>
+<td data-label="真核生物：減數分裂 (Meiosis)" style="text-align: left;">肌動蛋白收縮環（動物）或細胞板（植物）</td>
+</tr>
+<tr>
+<td data-label="比較項目" style="text-align: left;"><strong>主要生理目的</strong></td>
+<td data-label="原核生物：二分裂 (Binary Fission)" style="text-align: left;">個體繁殖（無性生殖產生基因相同子代）</td>
+<td data-label="真核生物：有絲分裂 (Mitosis)" style="text-align: left;">組織生長、修復、無性繁殖</td>
+<td data-label="真核生物：減數分裂 (Meiosis)" style="text-align: left;">產生單套配子/孢子，維持世代染色體數恆定</td>
+</tr>
+<tr>
+<td data-label="比較項目" style="text-align: left;"><strong>遺傳多樣性來源</strong></td>
+<td data-label="原核生物：二分裂 (Binary Fission)" style="text-align: left;">基因突變 ＋ 水平基因轉移（轉型、轉導、接合）</td>
+<td data-label="真核生物：有絲分裂 (Mitosis)" style="text-align: left;">僅來自複製突變（子細胞遺傳組成理論相同）</td>
+<td data-label="真核生物：減數分裂 (Meiosis)" style="text-align: left;">同源染色體聯會互換（前期 I）＋ 獨立排列組合（中期 I）</td>
+</tr>
+</tbody>
+</table>
+  </section>
+
+  <section id="sec-3">
+    <h2><span class="sec-num">03</span> 原核生物二分裂的分子機制</h2>
+<p>原核細胞雖然沒有真核細胞的紡錘絲，但其 DNA 分配絕非隨機對切，而是高度精密受控的分子過程：</p>
+<pre class="ro-pre"><code>[複製起始 oriC] ──&gt; [雙向複製 + 起點移向兩極 (ParAB/parS 系統)] ──&gt; [Min系統與SlmA排除定位] ──&gt; [FtsZ 組裝成 Z 環] ──&gt; [合成肽聚糖隔膜並切開]
+</code></pre>
+<ol>
+<li><strong>DNA 複製與起點分離</strong>：
+   - 複製從染色體上的單一<strong>複製起點（<em>oriC</em>）</strong>啟動，組裝複製體（replisome）進行雙向複製。
+   - 新生起點藉由類肌動蛋白蛋白質或 <strong>ParA/ParB/parS</strong> 分配複合體以接力方式主動推向細胞兩極。</li>
+<li><strong>分裂位置判定（Min 系統與核樣體排斥）</strong>：
+   - <strong>MinC/MinD/MinE 系統</strong>在細胞兩極振盪，抑制兩極處的 FtsZ 聚合，強迫分裂位置鎖定於細胞正中央。
+   - <strong>核樣體排斥（Nucleoid occlusion, SlmA 蛋白）</strong>：包覆在染色體上的 SlmA 會阻礙 FtsZ，直到兩套複製完成的核樣體完全移向兩極、細胞中央清空後，Z 環才得以組裝。</li>
+<li><strong>Z 環（Z-ring）組裝與胞質分裂</strong>：
+   - 類微管蛋白 <strong>FtsZ</strong> 在細胞膜內側聚合成動態 Z 環，招募分裂體（divisome，逾 30 種蛋白質）。
+   - 協同轉肽酶（TPase）與轉糖基酶（GTase）在中央合成肽聚糖橫壁（隔膜 septum），伴隨 Z 環縮小，將母細胞均等分割為二。</li>
+</ol>
+  </section>
+
+  <section id="sec-4">
+    <h2><span class="sec-num">04</span> 沒有減數分裂，原核生物如何進行基因重組？</h2>
+<p>原核生物不具備減數分裂中的「同源染色體互換」與「受精作用」，其遺傳多樣性主要依賴<strong>水平基因轉移（HGT）</strong>三大機制：</p>
+<ol>
+<li><strong>轉型（Transformation）</strong>：
+   - 細菌處於感受態（competence）時，直接從周圍環境中攝取外源游離 DNA 片段，經由 RecA 介導同源重組整合至染色體。</li>
+<li><strong>轉導（Transduction）</strong>：
+   - 噬菌體在感染細菌並進行包裝時，誤將宿主細菌的 DNA 片段包入病毒衣殼中，並在感染下一個受體菌時將 DNA 注入，造成基因轉移。</li>
+<li><strong>接合（Conjugation）</strong>：
+   - 供體菌（如 $\text{F}^+$ 或 Hfr）利用<strong>性線毛（sex pilus）</strong>與受體菌（$\text{F}^-$）建立接合橋，以滾環複製（rolling circle replication）單向傳遞質體（如 F 質體、抗藥 R 質體）或部分染色體 DNA。</li>
+</ol>
+  </section>
+
+  <section id="sec-5">
+    <h2><span class="sec-num">05</span> 教學提示與教甄高頻陷阱</h2>
+<ul>
+<li><strong>教學切入點（破除雙重命名混淆）</strong>：</li>
+<li>⚠️ <strong>單細胞真核生物的「二分裂」$\neq$ 原核生物的「二分裂」</strong>：<ul>
+<li>草履蟲、變形蟲、裸藻等單細胞真核生物進行無性生殖時，課本亦常稱之為「二分裂（binary fission）」，但其<strong>內部必定先經歷真核細胞的有絲分裂（包含微管紡錘絲牽引）</strong>，才完成細胞質分裂。</li>
+<li>細菌與古菌的二分裂<strong>完全不具備任何有絲分裂過程</strong>。</li>
+</ul>
+</li>
+<li><strong>名詞審定標準（絕不混淆審定術語）</strong>：</li>
+<li><strong>binary fission 官方審定名詞為「二分裂」或「二分裂[生殖]」</strong>（臺灣高中生物課本與大考唯一標準譯名；民間常見的「二元分裂」為非審定俗稱）。</li>
+<li><strong>kinetochore 官方審定名詞為「著絲點」</strong>（臺灣高中生物課本與大考唯一標準譯名；早期非正式譯名「動原體」、中國用語「動粒」切勿使用於高中教學與教甄答題）。</li>
+<li><strong>centromere 官方審定名詞為「中節」</strong>（中國用語「著絲粒」切勿使用）。</li>
+<li><strong>細胞骨架同源演化考點</strong>：</li>
+<li>細菌的 <strong>FtsZ</strong> 是真核生物<strong>微管蛋白（$\alpha/\beta$-tubulin）</strong>的同源蛋白；細菌的 <strong>MreB</strong> 是真核生物<strong>肌動蛋白（actin）</strong>的同源蛋白。這證實了真核細胞骨架起源於原核祖先的細胞分裂與形態維持機器。</li>
+</ul>
+  </section>
+
+  <section id="sec-figures">
+    <h2><span class="sec-num">06</span> 經典教科書原圖解析</h2>
+    <p>以下原書圖取自本頁引用段落所在章節，點擊圖片可全螢幕放大。</p>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Lodish9e_Ch18_Fig18-42.jpg" alt="Lodish 9e Ch18 原書圖 1">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 1｜Lodish 9e Ch18</div>
+        <div class="figure-caption">哺乳類著絲點的結構。哺乳類著絲點的示意圖與電子顯微照片。箭頭標示插入著絲點的微管末端。</div>
+        <div class="figure-caption-en">FIGURE 18-42 The structure of a mammalian kinetochore. Diagram and electron micrograph of a mammalian kinetochore. The arrows indicate the ends of microtubules that insert into the kinetochore.</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Campbell13e_p242_img26_3aaa254da24a3f53797cdca04355c277.jpg" alt="Campbell 13e Ch12 原書圖 2">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 2｜Campbell 13e Ch12</div>
+        <div class="figure-caption">細菌透過二分裂進行細胞分裂。此處所示的大腸桿菌（*E. coli*）只有一條環狀染色體。</div>
+        <div class="figure-caption-en">Bacterial cell division by binary fission. The bacterium E. coli, shown here, has a single, circular chromosome.</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Lodish9e_Ch18_Fig18-41.jpg" alt="Lodish 9e Ch18 原書圖 3">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 3｜Lodish 9e Ch18</div>
+        <div class="figure-caption">有絲分裂時微管動態性增加，源自一種穩定型 MAP 的喪失。(a) 這三格畫面顯示中心體在不同條件下組裝微管的能力：只加純微管蛋白（左）；加入微管蛋白與具解穩定作用的蛋白 kinesin-13（中）；以及加入微管蛋白、kinesin-13 與具穩定作用的蛋白 XMAP215（Xenopus 的 215 kDa MAP）（右）。進一步分析顯示，XMAP215 的主要作用是抑制由 kinesin-13 所誘發的災變。(b) 有絲分裂時微管動態性的增加，是由於 XMAP215 因磷酸化而失去活性所致。(c) 比較間期與有絲分裂時微管穩定性的示意圖。請注意，除了有絲分裂時穩定性下降之外，微管組織中心（MTOC）成核微管的能力在有絲分裂時也大幅增加。</div>
+        <div class="figure-caption-en">EXPERIMENTAL FIGURE 18-41 Microtubule dynamics increase in mitosis due to loss of a stabilizing MAP. (a) These three panels reveal the ability of centrosomes to assemble microtubules under various conditions: with pure tubulin (left); with tubulin and the destabilizing protein kinesin-13 (middle); and with tubulin, kinesin-13, and the stabilizing protein XMAP215 (Xenopus MAP of 215 kDa) (right). Further analysis shows that the major effect of XMAP215 is to suppress catastrophes induced by kinesin-13. (b) The increased dynamics of microtubules in mitosis is due to the inactivation of XMAP215 by phosphorylation. (c) Diagram comparing the stabilities of microtubules in interphase and in mitosis. Note that in addition to the decrease in stability in mitosis, the ability of MTOCs to nucleate microtubules increases dramatically in mitosis. [Part (a) Republished with permission from AAAS, from K. Kinoshita et al., 2001, &quot;Reconstitution of Physiological Microtubule Dynamics Using Purified Components,&quot; Science 294(5545):1340–1343. Part (b) Data from K. Kinoshita, B. Habermann, and A. A. Hyman, 2002, Trends Cell Biol. 12(6):267–273.]</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Hickman19e_Ch03_Fig3-4.jpg" alt="Hickman 19e Ch03 原書圖 4">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 4｜Hickman 19e Ch03</div>
+        <div class="figure-caption">一個含主要胞器的一般化細胞，如同在電子顯微鏡下可能見到的樣子。</div>
+        <div class="figure-caption-en">Figure 3.4 Generalized cell with principal organelles, as might be seen with the electron microscope.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-sources">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+      <h2 style="margin:0;"><span class="sec-num">07</span> 經典教科書原始文獻考證（中英對照）</h2>
+      <button id="toggleEnBtn" class="ro-theme-btn" type="button" onclick="toggleEnglish()">精簡：隱藏英文原文</button>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Campbell 13e Ch12</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Prokaryotic organisms (in both Bacteria and Archaea) can undergo a type of reproduction in which the cell grows to roughly double its size and then divides to form two cells. The term binary fission, meaning “division in half,” refers to this process and to the asexual reproduction of single-celled eukaryotes, such as the amoeba in Figure 12.2a. However, the process in eukaryotes involves mitosis, while that in prokaryotic organisms does not.</div>
+        <div class="quote-tw">原核生物（細菌域和古菌域）能進行一種繁殖方式：細胞生長到約兩倍大後分裂為兩個細胞。這個過程稱為二分裂（binary fission，意為「對半分裂」），同樣的術語也用於單細胞真核生物（如圖 12.2a 的變形蟲）的無性生殖，但後者涉及有絲分裂，而前者並不涉及。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Campbell 13e Ch12</span></div>
+      <div class="quote-block">
+        <div class="quote-tw">細菌二分裂的關鍵在於兩個機制的協調：（1）類肌動蛋白蛋白質驅動複製原點向細胞兩端移動（類似真核細胞染色體移向兩極），（2）類管蛋白蛋白質（如 FtsZ）促進細胞膜向內收縮完成分裂。這兩個蛋白質的真核類似物正是驅動有絲分裂的肌動蛋白和管蛋白，揭示了演化上的連續性。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Campbell 13e Ch27</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Although new mutations are a major source of variation in prokaryotic populations, additional diversity arises from genetic recombination, the combining of DNA from two sources. In eukaryotes, the sexual processes of meiosis and fertilization combine DNA from two individuals in a single zygote. But meiosis and fertilization do not occur in prokaryotic organisms. Instead, three other mechanisms—transformation, transduction, and conjugation—can bring together prokaryotic DNA from different individuals (that is, different cells). When the individuals are members of different species, this movement of genes from one organism to another is called horizontal gene transfer. Scientists have found evidence that each of these mechanisms can transfer DNA within and between species in both domain Bacteria and domain Archaea. To date, however, most of our knowledge comes from research on bacteria.</div>
+        <div class="quote-tw">雖然新突變是原核生物族群變異的主要來源，但額外的多樣性來自遺傳重組（genetic recombination）——也就是把來自兩個來源的 DNA 結合起來。在真核生物中，減數分裂與受精這兩個有性過程，把來自兩個個體的 DNA 結合到單一個合子中。但減數分裂與受精不會發生在原核生物身上。取而代之的是另外三種機制——轉形（transformation）、轉導（transduction）與接合（conjugation）——能把來自不同個體（也就是不同細胞）的原核生物 DNA 結合在一起。當這些個體屬於不同物種時，這種基因從一個生物移動到另一個生物的現象稱為水平基因轉移（horizontal gene transfer）。科學家已找到證據，顯示這三種機制都能在細菌域與古菌域內、以及物種之間轉移 DNA。不過迄今為止，我們大部分的知識來自對細菌的研究。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Prescott 12e Ch07</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Most bacterial and archaeal cells reproduce by binary fission (figure 7.1). Binary fission is a relatively simple type of cell division. The cell elongates as new cell envelope material is synthesized. The nucleoid, which is present as a single entity, must be replicated and partitioned into each half of the elongated cell during binary fission. By contrast, subcellular structures such as ribosomes and inclusions are abundant throughout the cytoplasm and are easily partitioned to daughter cells when a septum (cross wall) is formed at midcell. Thus the division of a parent cell into two progeny cells results in each having its own nucleoid and a complement of other cellular constituents.</div>
+        <div class="quote-tw">多數細菌與古菌細胞以二分裂繁殖（圖 7.1）。二分裂是一種相對簡單的細胞分裂方式。細胞合成新的細胞套膜物質並伸長。核樣體原本是一個整體，在二分裂期間必須複製，並分配到伸長細胞的兩半。相較之下，核糖體與內含物等次細胞構造大量散布在細胞質中；細胞中央形成隔膜（橫壁）時，很容易分配到子細胞。因此，一個母細胞分成兩個子細胞後，每個子細胞都有自己的核樣體及一套其他細胞成分。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Prescott 12e Ch07</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Cytokinesis describes the formation of two daughter cells following cell division, and septation is the process of forming a cross wall between those cells. Although the processes are interrelated, they can be divided into separate steps: (1) selection of the site where the septum will form; (2) assembly of the Z-ring, which is a polymer of the cytoskeletal protein FtsZ; (3) assembly of the machinery for synthesis of peptidoglycan and other cell wall constituents; and (4) constriction of the cell and septum formation. The localization in time and space of FtsZ synthesis and its assembly into the Z-ring is the foundation of precise septation. This mechanism occurs in all cells that divide by binary fission, and has been most extensively studied in rod-shaped *E. coli*. Bacterial cytoskeleton (section 3.7) Synthesis of peptidoglycan occurs in the cytoplasm, at the plasma membrane, and in the periplasmic space (section 12.4)</div>
+        <div class="quote-tw">細胞質分裂是細胞分裂後形成兩個子細胞的過程；隔膜形成則是在兩個細胞之間建造橫壁。這些過程可分成四個步驟：（1）選擇隔膜形成位置；（2）組裝由細胞骨架蛋白 FtsZ 聚合而成的 Z 環；（3）組裝合成肽聚糖及其他細胞壁成分的機器；（4）細胞收縮並形成隔膜。FtsZ 在正確時間與位置合成並組裝成 Z 環，是精確形成隔膜的基礎。所有以二分裂繁殖的細胞都有這種機制，其中以桿狀大腸桿菌的研究最深入。（➜ 細菌細胞骨架，第 3.7 節；肽聚糖合成發生在細胞質、細胞膜與周質空間，第 12.4 節）</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Lodish 9e Ch18</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Kinetochores, the structures that mediate attachment between chromosomes and microtubules, assemble on each sister chromatid during prophase at a region called the centromere. The centromere is a constricted region of the condensed chromosome defined by a centromeric DNA sequence. Centromeric DNA can vary enormously in size; in budding yeast it is about 125 bp, whereas in humans it is on the order of 1 Mb (see Chapter 7). Kinetochores contain many protein complexes that facilitate the linkage between centromeric DNA and microtubules. In animal cells, the kinetochore consists of a centromeric DNA layer and inner and outer kinetochore layers, with the (+) ends of kinetochore microtubules terminating in the outer layer (Figure 18-42). Yeast kinetochores are attached by a single microtubule to their spindle pole, human kinetochores are attached by about 30 microtubules, and plant chromosomes are attached by hundreds.</div>
+        <div class="quote-tw">著絲點（kinetochore）是介導染色體與微管之間附著的結構，在前期時於每條姊妹染色分體上一個稱為中節（centromere）的區域組裝起來。中節是凝縮染色體上一段收縮的區域，由一段中節 DNA 序列所界定。中節 DNA 的大小差異極大；在出芽酵母中約為 125 bp，而在人類則達到 1 Mb 的量級（見第 7 章）。著絲點含有許多蛋白質複合體，協助中節 DNA 與微管之間的連結。在動物細胞中，著絲點由一層中節 DNA 層以及內、外著絲點層構成，著絲點微管的 (+) 端終止於外層（圖 18-42）。酵母的著絲點以單一微管連到其紡錘體極，人類的著絲點則由約 30 條微管附著，而植物染色體由數百條微管附著。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Hickman 19e Ch03</span></div>
+      <div class="quote-block">
+        <div class="quote-tw">| 細胞分裂 | 直接以二分裂或出芽進行；無有絲分裂 | 具某種形式的有絲分裂；許多具中心粒；有有絲分裂紡錘體 |</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Fox 16e Ch03</span></div>
+      <div class="quote-block">
+        <div class="quote-en">When a cell is going to divide, each strand of the DNA within its nucleus acts as a template for the formation of a new complementary strand. Organs grow and repair themselves through a type of cell division known as mitosis. The two daughter cells produced by mitosis both contain the same genetic information as the parent cell. Gametes contain only half the number of chromosomes as their parent cell and are formed by a type of cell division called meiosis.</div>
+        <div class="quote-tw">當細胞即將分裂時，其細胞核內每一股 DNA 都會作為模板，形成新的互補股。器官透過稱為有絲分裂的細胞分裂方式生長並修復自身。有絲分裂產生的兩個子細胞，都含有與親代細胞相同的遺傳資訊。配子所含的染色體數目只有親代細胞的一半，並由稱為減數分裂的細胞分裂方式形成。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">114 全國聯招第 1 題</span></div>
+      <div class="quote-block">
+        <div class="quote-tw">某生以光學顯微鏡觀察記錄藍綠菌、保衛細胞、肝細胞與黑黴菌等四種不同細胞的內部構造，如附表所示（以○表示有，以╳表示無），但其中有部分遺漏了，試問下列分析何者正確？</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">115 中山女高代理第 4 題</span></div>
+      <div class="quote-block">
+        <div class="quote-tw">請比較：有絲分裂與減數分裂的異同。</div>
+      </div>
+    </div>
+    <div class="callout"><div class="callout-title">🧭 證據邊界</div><ul>
+<li><strong>古菌 ESCRT-III 胞質分裂機制</strong>：部分古菌（如硫化葉菌 <em>Sulfolobus</em>）不使用 FtsZ/Z 環，而是使用與真核生物 ESCRT-III 複合體同源的 CdvA/CdvB/CdvC 蛋白質機器進行細胞膜縊縮與分裂。此進階分子機制在目前基礎普通生物學譯本中僅有概念概括，屬極端微生物學專題。</li>
+</ul></div>
+  </section>
+
+<!-- chapter-nav:start（build_chapter_index.py 產生，請勿手改） -->
+<nav class="bw-chapter-nav" aria-label="課本章節導覽">
+  <div class="bw-cn-head"><span class="bw-cn-title">📖 課本章節導覽</span><a class="bw-cn-pos" href="index.html#b0-ch1">龍騰 必修 1-3.2｜1-3.2 細胞週期與有絲分裂</a></div>
+  <div class="bw-cn-pn"><a class="prev" href="plant-telophase-phragmoplast.html"><small>← 上一篇 · 必修 1-3.2</small>植物細胞到了末期，紡錘絲還在嗎？</a><a class="next" href="homologs-diploid-aabb-crossover.html"><small>下一篇 · 必修 1-3.3 →</small>AaBb × AaBb 自交，怎麼看出有沒有互換？</a></div>
+  <div class="bw-cn-rel-title">相關章節的文章</div>
+  <div class="bw-cn-rel"><a href="definition-of-life.html"><small>相關：必修 1-1</small>教科書怎麼判斷一個東西是不是生命？</a><a href="liver-regeneration-g0-stem-cells.html"><small>延伸自 選修I 1-3</small>肝臟受傷時，先分裂的是幹細胞嗎？</a><a href="mitotic-crossing-over.html"><small>延伸自 選修I 3-1.3</small>有絲分裂互換後，哪個基因座會變成同型合子？</a></div>
+</nav>
+<!-- chapter-nav:end -->
+</main>
+
+<button class="ro-bottom-toc" type="button" onclick="roOpenDrawer('roTocDrawer')">📑 本篇段落導覽</button>
+<a class="ro-up-btn" href="#top" aria-label="回到頂部" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑</a>
+
+<script>
+  function roToggleTheme() {
+    var root = document.documentElement;
+    var current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    var next = current === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('biowiki-theme', next); } catch (e) {}
+    roUpdateThemeBtn();
+  }
+  function roUpdateThemeBtn() {
+    var btn = document.getElementById('roThemeBtn');
+    if (!btn) return;
+    var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    btn.innerHTML = isLight ? '🌙 深色' : '☀️ 亮色';
+    btn.setAttribute('aria-label', isLight ? '切換為深色閱讀模式' : '切換為亮色閱讀模式');
+  }
+  roUpdateThemeBtn();
+
+  function roOpenDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.add('open');
+  }
+  function roCloseDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.remove('open');
+  }
+  function openLightbox(src, alt) {
+    var lb = document.getElementById('roLightbox');
+    var img = document.getElementById('roLightboxImg');
+    if (lb && img) {
+      img.src = src;
+      img.alt = alt || '';
+      lb.classList.add('open');
+    }
+  }
+  function toggleEnglish() {
+    document.body.classList.toggle('hide-en');
+    var btn = document.getElementById('toggleEnBtn');
+    if (btn) {
+      btn.textContent = document.body.classList.contains('hide-en')
+        ? '完整：顯示英文原文'
+        : '精簡：隱藏英文原文';
+    }
+  }
+  function switchFigLang(btn, lang) {
+    var card = btn.closest('.figure-card');
+    if (!card) return;
+    card.querySelectorAll('.fig-lang-btn').forEach(function(b) {
+      b.classList.remove('active');
+    });
+    btn.classList.add('active');
+    var zhImg = card.querySelector('.fig-zh');
+    var enImg = card.querySelector('.fig-en');
+    if (zhImg && enImg) {
+      zhImg.classList.toggle('fig-hidden', lang !== 'zh');
+      enImg.classList.toggle('fig-hidden', lang !== 'en');
+    }
+  }
+  (function initReadingOutpostShell() {
+    var tocList = document.getElementById('roTocList');
+    var headings = document.querySelectorAll('h2');
+    if (tocList && headings.length) {
+      headings.forEach(function(h, idx) {
+        if (!h.id) h.id = 'ro-sec-' + (idx + 1);
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent.trim();
+        tocList.appendChild(a);
+      });
+    }
+    document.querySelectorAll('table').forEach(function(table) {
+      var headers = Array.from(table.querySelectorAll('thead th, tr:first-child th')).map(function(th) {
+        return th.innerText.trim().replace(/[\r\n\t ]+/g, ' ');
+      });
+      if (!headers.length) return;
+      table.classList.add('ro-resp-table');
+      table.querySelectorAll('tr').forEach(function(tr) {
+        if (tr.querySelector('th')) return;
+        Array.from(tr.children).forEach(function(td, idx) {
+          if (td.tagName === 'TD' && !td.getAttribute('data-label') && headers[idx]) {
+            td.setAttribute('data-label', headers[idx]);
+          }
+        });
+      });
+    });
+    document.querySelectorAll('main img').forEach(function(img) {
+      img.addEventListener('click', function() {
+        openLightbox(img.src, img.alt);
+      });
+    });
+  })();
+</script>
+<script src="site-nav.js?v=dc7ab526"></script>
+</body>
+</html>

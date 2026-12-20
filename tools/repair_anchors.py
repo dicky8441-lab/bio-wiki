@@ -13,7 +13,7 @@ KROOT = NOTES[:NOTES.index("/400_Knowledge/") + len("/400_Knowledge")]
 allmd = [p for p in glob.glob(KROOT + "/**/*.md", recursive=True) if "/_work/" not in p and "/概念問答庫/筆記/" not in p]
 by_base = {}
 for p in allmd: by_base.setdefault(os.path.basename(p)[:-3], []).append(p)
-out = subprocess.run(["grep", "-rhoE", "--include=*.md", r" \^[^][|#[:space:]]+[[:space:]]*$", KROOT], capture_output=True, text=True).stdout
+out = subprocess.run(["grep", "-rhoE", "--include=*.md", r"(^| )\^[^][|#[:space:]]+[[:space:]]*$", KROOT], capture_output=True, text=True).stdout
 have = {x.strip()[1:] for x in out.split()}
 def grams(t):
     t = re.sub(r"[\s>*「」『』（）()，。、：；！？…—\-\[\]\"'`]+", "", t)

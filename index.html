@@ -725,20 +725,20 @@
     </div>
     <div class="ro-drawer-list" onclick="roCloseDrawer('roTocDrawer')">
       <a href="#book-overview">📚 五冊主題總覽</a>
-      <a href="#b0-ch1">📗 必修 Ch1 細胞的構造與功能（5 篇）</a>
-      <a href="#b0-ch2">📗 必修 Ch2 生殖與遺傳（10 篇）</a>
+      <a href="#b0-ch1">📗 必修 Ch1 細胞的構造與功能（9 篇）</a>
+      <a href="#b0-ch2">📗 必修 Ch2 生殖與遺傳（11 篇）</a>
       <a href="#b0-ch3">📗 必修 Ch3 演化與多樣的生物（2 篇）</a>
-      <a href="#b1-ch1">🧬 選修 I Ch1 細胞的特性（3 篇）</a>
-      <a href="#b1-ch2">🧬 選修 I Ch2 細胞的代謝與能量（1 篇）</a>
-      <a href="#b1-ch3">🧬 選修 I Ch3 從染色體到 DNA（2 篇）</a>
-      <a href="#b1-ch4">🧬 選修 I Ch4 DNA 與生物科技（18 篇）</a>
+      <a href="#b1-ch1">🧬 選修 I Ch1 細胞的特性（8 篇）</a>
+      <a href="#b1-ch2">🧬 選修 I Ch2 細胞的代謝與能量（3 篇）</a>
+      <a href="#b1-ch3">🧬 選修 I Ch3 從染色體到 DNA（3 篇）</a>
+      <a href="#b1-ch4">🧬 選修 I Ch4 DNA 與生物科技（34 篇）</a>
       <a href="#b2-ch1">🌱 選修 II Ch1 生物的起源與演化（1 篇）</a>
       <a href="#b2-ch2">🌱 選修 II Ch2 植物體的形態、構造與功能（2 篇）</a>
       <a href="#b2-ch3">🌱 選修 II Ch3 植物體的物質吸收、合成與運輸（3 篇）</a>
-      <a href="#b2-ch4">🌱 選修 II Ch4 植物的生殖、生長與發育（11 篇）</a>
+      <a href="#b2-ch4">🌱 選修 II Ch4 植物的生殖、生長與發育（13 篇）</a>
       <a href="#b3-ch2">🫀 選修 III Ch2 循環與消化（2 篇）</a>
-      <a href="#b3-ch3">🫀 選修 III Ch3 呼吸與排泄（1 篇）</a>
-      <a href="#b3-ch4">🫀 選修 III Ch4 神經、內分泌與免疫（3 篇）</a>
+      <a href="#b3-ch3">🫀 選修 III Ch3 呼吸與排泄（2 篇）</a>
+      <a href="#b3-ch4">🫀 選修 III Ch4 神經、內分泌與免疫（8 篇）</a>
       <a href="#b3-ch5">🫀 選修 III Ch5 生殖與胚胎發育（1 篇）</a>
       <a href="#b4-ch1">🦠 選修 IV Ch1 生物的演化（1 篇）</a>
     </div>
@@ -761,11 +761,11 @@
         <input class="search-input" id="searchInput" type="search" placeholder="搜尋概念、關鍵字或教科書（例：內共生、Campbell、RecA、鐮刀）" oninput="filterPosts()">
       </div>
       <div class="filter-pills">
-        <button class="filter-pill active" type="button" data-cat="all" onclick="selectCat('all', this)">全部專題 (66)</button>
-        <button class="filter-pill" type="button" data-cat="b0" onclick="selectCat('b0', this)">必修 (17)</button>
-        <button class="filter-pill" type="button" data-cat="b1" onclick="selectCat('b1', this)">選修I (24)</button>
-        <button class="filter-pill" type="button" data-cat="b2" onclick="selectCat('b2', this)">選修II (17)</button>
-        <button class="filter-pill" type="button" data-cat="b3" onclick="selectCat('b3', this)">選修III (7)</button>
+        <button class="filter-pill active" type="button" data-cat="all" onclick="selectCat('all', this)">全部專題 (103)</button>
+        <button class="filter-pill" type="button" data-cat="b0" onclick="selectCat('b0', this)">必修 (22)</button>
+        <button class="filter-pill" type="button" data-cat="b1" onclick="selectCat('b1', this)">選修I (48)</button>
+        <button class="filter-pill" type="button" data-cat="b2" onclick="selectCat('b2', this)">選修II (19)</button>
+        <button class="filter-pill" type="button" data-cat="b3" onclick="selectCat('b3', this)">選修III (13)</button>
         <button class="filter-pill" type="button" data-cat="b4" onclick="selectCat('b4', this)">選修IV (1)</button>
       </div>
       <div class="view-toggle" role="group" aria-label="切換檢視方式"><button type="button" class="view-btn" data-view="list" onclick="setView('list')">☰ 列表</button><button type="button" class="view-btn" data-view="grid" onclick="setView('grid')">▦ 格狀</button></div>
@@ -777,31 +777,31 @@
     <h2 class="book-overview-title">📚 五冊主題總覽</h2>
     <p class="book-overview-desc">依龍騰 113 版列出每一冊的章與節；灰色的章尚無專題，點選有專題的章可直接跳到該區。</p>
     <details class="book-overview-card" data-book="b0">
-      <summary><span>📗 必修</span><span class="ov-sum-meta">3 章 · 17 篇</span></summary>
-      <a class="ov-row" href="#b0-ch1"><div class="ov-row-head"><span><span class="ov-ch">Ch1</span> 細胞的構造與功能</span><span class="ov-count">5 篇</span></div><div class="ov-secs">1-1 細胞的構造｜1-2 細胞與能量｜1-3 細胞週期與細胞分裂</div></a>
-      <a class="ov-row" href="#b0-ch2"><div class="ov-row-head"><span><span class="ov-ch">Ch2</span> 生殖與遺傳</span><span class="ov-count">10 篇</span></div><div class="ov-secs">2-1 性狀的遺傳｜2-2 遺傳物質｜2-3 遺傳工程及其應用</div></a>
+      <summary><span>📗 必修</span><span class="ov-sum-meta">3 章 · 22 篇</span></summary>
+      <a class="ov-row" href="#b0-ch1"><div class="ov-row-head"><span><span class="ov-ch">Ch1</span> 細胞的構造與功能</span><span class="ov-count">9 篇</span></div><div class="ov-secs">1-1 細胞的構造｜1-2 細胞與能量｜1-3 細胞週期與細胞分裂</div></a>
+      <a class="ov-row" href="#b0-ch2"><div class="ov-row-head"><span><span class="ov-ch">Ch2</span> 生殖與遺傳</span><span class="ov-count">11 篇</span></div><div class="ov-secs">2-1 性狀的遺傳｜2-2 遺傳物質｜2-3 遺傳工程及其應用</div></a>
       <a class="ov-row" href="#b0-ch3"><div class="ov-row-head"><span><span class="ov-ch">Ch3</span> 演化與多樣的生物</span><span class="ov-count">2 篇</span></div><div class="ov-secs">3-1 生物的演化｜3-2 演化證據與生物分類</div></a>
     </details>
     <details class="book-overview-card" data-book="b1">
-      <summary><span>🧬 選修I</span><span class="ov-sum-meta">4 章 · 24 篇</span></summary>
-      <a class="ov-row" href="#b1-ch1"><div class="ov-row-head"><span><span class="ov-ch">Ch1</span> 細胞的特性</span><span class="ov-count">3 篇</span></div><div class="ov-secs">1-1 細胞的分子組成｜1-2 細胞的構造與功能｜1-3 細胞的生命歷程</div></a>
-      <a class="ov-row" href="#b1-ch2"><div class="ov-row-head"><span><span class="ov-ch">Ch2</span> 細胞的代謝與能量</span><span class="ov-count">1 篇</span></div><div class="ov-secs">2-1 細胞的代謝作用｜2-2 細胞的能量來源—呼吸作用</div></a>
-      <a class="ov-row" href="#b1-ch3"><div class="ov-row-head"><span><span class="ov-ch">Ch3</span> 從染色體到 DNA</span><span class="ov-count">2 篇</span></div><div class="ov-secs">3-1 遺傳的染色體學說之驗證｜3-2 攜帶遺傳訊息的分子｜3-3 DNA 的結構</div></a>
-      <a class="ov-row" href="#b1-ch4"><div class="ov-row-head"><span><span class="ov-ch">Ch4</span> DNA 與生物科技</span><span class="ov-count">18 篇</span></div><div class="ov-secs">4-1 DNA 複製｜4-2 基因的表現｜4-3 基因表現的調控｜4-4 遺傳變異｜4-5 生物科技</div></a>
+      <summary><span>🧬 選修I</span><span class="ov-sum-meta">4 章 · 48 篇</span></summary>
+      <a class="ov-row" href="#b1-ch1"><div class="ov-row-head"><span><span class="ov-ch">Ch1</span> 細胞的特性</span><span class="ov-count">8 篇</span></div><div class="ov-secs">1-1 細胞的分子組成｜1-2 細胞的構造與功能｜1-3 細胞的生命歷程</div></a>
+      <a class="ov-row" href="#b1-ch2"><div class="ov-row-head"><span><span class="ov-ch">Ch2</span> 細胞的代謝與能量</span><span class="ov-count">3 篇</span></div><div class="ov-secs">2-1 細胞的代謝作用｜2-2 細胞的能量來源—呼吸作用</div></a>
+      <a class="ov-row" href="#b1-ch3"><div class="ov-row-head"><span><span class="ov-ch">Ch3</span> 從染色體到 DNA</span><span class="ov-count">3 篇</span></div><div class="ov-secs">3-1 遺傳的染色體學說之驗證｜3-2 攜帶遺傳訊息的分子｜3-3 DNA 的結構</div></a>
+      <a class="ov-row" href="#b1-ch4"><div class="ov-row-head"><span><span class="ov-ch">Ch4</span> DNA 與生物科技</span><span class="ov-count">34 篇</span></div><div class="ov-secs">4-1 DNA 複製｜4-2 基因的表現｜4-3 基因表現的調控｜4-4 遺傳變異｜4-5 生物科技</div></a>
     </details>
     <details class="book-overview-card" data-book="b2">
-      <summary><span>🌱 選修II</span><span class="ov-sum-meta">4 章 · 17 篇</span></summary>
+      <summary><span>🌱 選修II</span><span class="ov-sum-meta">4 章 · 19 篇</span></summary>
       <a class="ov-row" href="#b2-ch1"><div class="ov-row-head"><span><span class="ov-ch">Ch1</span> 生物的起源與演化</span><span class="ov-count">1 篇</span></div><div class="ov-secs">1-1 現今生物起源的主要假說｜1-2 生物起源的過程｜1-3 生命型式的演化歷程</div></a>
       <a class="ov-row" href="#b2-ch2"><div class="ov-row-head"><span><span class="ov-ch">Ch2</span> 植物體的形態、構造與功能</span><span class="ov-count">2 篇</span></div><div class="ov-secs">2-1 植物體的組成層次｜2-2 營養器官的形態、構造與功能</div></a>
       <a class="ov-row" href="#b2-ch3"><div class="ov-row-head"><span><span class="ov-ch">Ch3</span> 植物體的物質吸收、合成與運輸</span><span class="ov-count">3 篇</span></div><div class="ov-secs">3-1 水和礦物質的吸收與運輸｜3-2 光合作用｜3-3 有機養分的運輸</div></a>
-      <a class="ov-row" href="#b2-ch4"><div class="ov-row-head"><span><span class="ov-ch">Ch4</span> 植物的生殖、生長與發育</span><span class="ov-count">11 篇</span></div><div class="ov-secs">4-1 植物的生殖｜4-2 種子的萌發與幼苗的生長｜4-3 植物激素｜4-4 植物體對環境刺激的反應</div></a>
+      <a class="ov-row" href="#b2-ch4"><div class="ov-row-head"><span><span class="ov-ch">Ch4</span> 植物的生殖、生長與發育</span><span class="ov-count">13 篇</span></div><div class="ov-secs">4-1 植物的生殖｜4-2 種子的萌發與幼苗的生長｜4-3 植物激素｜4-4 植物體對環境刺激的反應</div></a>
     </details>
     <details class="book-overview-card" data-book="b3">
-      <summary><span>🫀 選修III</span><span class="ov-sum-meta">5 章 · 7 篇</span></summary>
+      <summary><span>🫀 選修III</span><span class="ov-sum-meta">5 章 · 13 篇</span></summary>
       <div class="ov-row ov-empty"><div class="ov-row-head"><span><span class="ov-ch">Ch1</span> 動物體的組成與恆定</span><span class="ov-count ov-zero">尚無</span></div><div class="ov-secs">1-1 動物體的組成｜1-2 恆定</div></div>
       <a class="ov-row" href="#b3-ch2"><div class="ov-row-head"><span><span class="ov-ch">Ch2</span> 循環與消化</span><span class="ov-count">2 篇</span></div><div class="ov-secs">2-1 循環系統｜2-2 消化系統</div></a>
-      <a class="ov-row" href="#b3-ch3"><div class="ov-row-head"><span><span class="ov-ch">Ch3</span> 呼吸與排泄</span><span class="ov-count">1 篇</span></div><div class="ov-secs">3-1 呼吸系統｜3-2 排泄作用</div></a>
-      <a class="ov-row" href="#b3-ch4"><div class="ov-row-head"><span><span class="ov-ch">Ch4</span> 神經、內分泌與免疫</span><span class="ov-count">3 篇</span></div><div class="ov-secs">4-1 神經系統｜4-2 內分泌系統｜4-3 免疫系統</div></a>
+      <a class="ov-row" href="#b3-ch3"><div class="ov-row-head"><span><span class="ov-ch">Ch3</span> 呼吸與排泄</span><span class="ov-count">2 篇</span></div><div class="ov-secs">3-1 呼吸系統｜3-2 排泄作用</div></a>
+      <a class="ov-row" href="#b3-ch4"><div class="ov-row-head"><span><span class="ov-ch">Ch4</span> 神經、內分泌與免疫</span><span class="ov-count">8 篇</span></div><div class="ov-secs">4-1 神經系統｜4-2 內分泌系統｜4-3 免疫系統</div></a>
       <a class="ov-row" href="#b3-ch5"><div class="ov-row-head"><span><span class="ov-ch">Ch5</span> 生殖與胚胎發育</span><span class="ov-count">1 篇</span></div><div class="ov-secs">5-1 生殖系統｜5-2 胚胎發育</div></a>
     </details>
     <details class="book-overview-card" data-book="b4">
@@ -816,6 +816,26 @@
     <div class="category-header">
       <h2 class="category-title">必修 Ch1 細胞的構造與功能</h2>
       <div class="category-divider"></div>
+    </div>
+
+    <div class="sub-group">
+      <h3 class="sub-title">1-1 細胞的構造（1-1.1 細胞學說／1-1.2 形態與功能／1-1.3 原核與真核）</h3>
+      <div class="post-list">
+      <a class="post-card" href="definition-of-life.html" data-keywords="">
+        <div class="post-cover"><img src="images/Hickman19e_Ch01_Fig1-2.jpg" alt="" loading="lazy"></div>
+        <div class="post-thumb">
+          <span class="post-thumb-icon">🌍</span>
+          <span class="post-thumb-tag">定義</span>
+        </div>
+        <div class="post-content">
+          <h3 class="post-title">教科書怎麼判斷一個東西是不是生命？</h3>
+          <p class="post-excerpt"><strong>普生課本列出生命特徵清單，演化與天體生物學則看系統機制。</strong>後者把生命定義為有邊界、能自行維持代謝，並能進行達爾文式演化的化學系統。</p>
+          <div class="post-meta">
+            <span class="post-badge chapter">龍騰 必修 1-1</span>
+          </div>
+        </div>
+      </a>
+      </div>
     </div>
 
     <div class="sub-group">
@@ -851,6 +871,56 @@
             <span class="post-badge chapter">龍騰 必修 1-3.1</span>
             <span class="post-badge accent">6 部正典 · 3 張原圖</span>
             <span class="post-badge">Alberts ECB6 · Becker 10e · Pierce 7e · Klug</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="post-card" href="sister-chromatids-terminology.html" data-keywords="">
+        <div class="post-cover"><img src="images/Campbell13e_p239_img5_1fab54001a74234644a05fe4d095c0fb.jpg" alt="" loading="lazy"></div>
+        <div class="post-thumb">
+          <span class="post-thumb-icon">✂️</span>
+          <span class="post-thumb-tag">定義</span>
+        </div>
+        <div class="post-content">
+          <h3 class="post-title">「姊妹染色體」這個說法對嗎？</h3>
+          <p class="post-excerpt"><strong>不是正式術語。</strong>複製後尚未分離的稱為姊妹染色分體，合起來仍算一條染色體；後期分離後各自稱為子染色體。</p>
+          <div class="post-meta">
+            <span class="post-badge chapter">龍騰 必修 1-3.1</span>
+          </div>
+        </div>
+      </a>
+      </div>
+    </div>
+
+    <div class="sub-group">
+      <h3 class="sub-title">1-3.2 細胞週期與有絲分裂</h3>
+      <div class="post-list">
+      <a class="post-card" href="plant-telophase-phragmoplast.html" data-keywords="">
+        <div class="post-cover"><img src="images/AlbertsECB6_Ch18_Fig18-35.png" alt="" loading="lazy"></div>
+        <div class="post-thumb">
+          <span class="post-thumb-icon">🌱</span>
+          <span class="post-thumb-tag">機制</span>
+        </div>
+        <div class="post-content">
+          <h3 class="post-title">植物細胞到了末期，紡錘絲還在嗎？</h3>
+          <p class="post-excerpt"><strong>拉染色體的著絲點微管已解聚，但極微管留下來轉成成膜體。</strong>成膜體引導高基氏體囊泡到赤道面，組合成細胞板。</p>
+          <div class="post-meta">
+            <span class="post-badge chapter">龍騰 必修 1-3.2</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="post-card" href="prokaryote-binary-fission.html" data-keywords="">
+        <div class="post-cover"><img src="images/Lodish9e_Ch18_Fig18-42.jpg" alt="" loading="lazy"></div>
+        <div class="post-thumb">
+          <span class="post-thumb-icon">🔬</span>
+          <span class="post-thumb-tag">延伸</span>
+        </div>
+        <div class="post-content">
+          <h3 class="post-title">細菌會進行有絲分裂嗎？</h3>
+          <p class="post-excerpt"><strong>不會，細菌以二分裂繁殖。</strong>沒有核膜與紡錘體，由 FtsZ 組成的 Z 環收縮分隔細胞；基因重組則靠轉形、轉導與接合。</p>
+          <div class="post-meta">
+            <span class="post-badge chapter">龍騰 必修 1-3.2</span>
           </div>
         </div>
       </a>
@@ -1096,6 +1166,21 @@
         </div>
       </a>
 
+      <a class="post-card" href="recombinant-dna-ligase.html" data-keywords="">
+        <div class="post-cover"><img src="images/Sadava12e_Ch18_Fig18-2.png" alt="" loading="lazy"></div>
+        <div class="post-thumb">
+          <span class="post-thumb-icon">🧷</span>
+          <span class="post-thumb-tag">機制</span>
+        </div>
+        <div class="post-content">
+          <h3 class="post-title">雙酶切接入的片段，要用哪些酶切回來？</h3>
+          <p class="post-excerpt"><strong>用當初接入時相同的兩種限制酶。</strong>限制酶切出相容末端，DNA 接合酶封合磷酸二酯鍵；兩端切位都要重新切開，片段才能完整取出。</p>
+          <div class="post-meta">
+            <span class="post-badge chapter">龍騰 必修 2-3</span>
+          </div>
+        </div>
+      </a>
+
       <a class="post-card" href="recombinant-dna-bacterial-transformation.html" data-keywords="重組DNA 質體 細菌 細胞壁 細胞膜 轉形作用 transformation 人工轉形 勝任細胞 competent 氯化鈣 CaCl2 熱休克 heat shock 電穿孔 electroporation 原生質體 protoplast 溶菌酶 λ噬菌體 10kb Tortora Goldberg Lehninger Wilson Walker Jones Sadava Campbell Brooker">
         <div class="post-cover"><img src="images/Tortora13e_Fig8-28_bacterial_transformation_zhTW.jpg" alt="" loading="lazy"></div>
         <div class="post-thumb">
@@ -1196,6 +1281,41 @@
     </div>
 
     <div class="sub-group">
+      <h3 class="sub-title">1-2.1 細胞膜</h3>
+      <div class="post-list">
+      <a class="post-card" href="lipid-soluble-membrane-transport.html" data-keywords="">
+        <div class="post-cover"><img src="images/Junqueira17e_Ch15_Fig15-25.png" alt="" loading="lazy"></div>
+        <div class="post-thumb">
+          <span class="post-thumb-icon">🫧</span>
+          <span class="post-thumb-tag">機制</span>
+        </div>
+        <div class="post-content">
+          <h3 class="post-title">脂肪酸帶負電，怎麼穿過細胞膜？</h3>
+          <p class="post-excerpt"><strong>在小腸表面的酸性環境中先接上質子，變成不帶電。</strong>不帶電的分子能穿過親水頭端區域，再以簡單擴散並配合膜運輸蛋白進入細胞。</p>
+          <div class="post-meta">
+            <span class="post-badge chapter">龍騰 選修I 1-2.1</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="post-card" href="trypan-blue-exclusion.html" data-keywords="">
+        <div class="post-cover post-cover-empty"><span>📄</span></div>
+        <div class="post-thumb">
+          <span class="post-thumb-icon">💙</span>
+          <span class="post-thumb-tag">延伸</span>
+        </div>
+        <div class="post-content">
+          <h3 class="post-title">錐蟲藍染色時，為什麼活細胞不會變藍？</h3>
+          <p class="post-excerpt"><strong>活細胞的細胞膜完整，能把染劑擋在外面。</strong>膜受損的死細胞讓染劑進入，因此呈藍色。</p>
+          <div class="post-meta">
+            <span class="post-badge chapter">龍騰 選修I 1-2.1</span>
+          </div>
+        </div>
+      </a>
+      </div>
+    </div>
+
+    <div class="sub-group">
       <h3 class="sub-title">1-2.3 細胞質（胞器、內膜系統、細胞骨架）</h3>
       <div class="post-list">
       <a class="post-card" href="endomembrane-secretory-protein-diagrams.html" data-keywords="內膜系統 endomembrane system 分泌性蛋白 secretory protein 分泌路徑 secretory pathway 蛋白質修飾 醣基化 glycosylation N-醣基化 雙硫鍵 disulfide PDI 訊號胜肽 訊息肽 signal peptide SRP 粗糙內質網 高基氏體 運輸囊泡 分泌囊泡 胞吐 胰島素原 C胜肽 膜方向性 Campbell Solomon Freeman Alberts Becker Lodish Vander 三民 南一 龍騰 泰宇 翰林 全華 高中必修 選修生物一">
@@ -1211,6 +1331,51 @@
             <span class="post-badge chapter">龍騰 選修I 1-2.3</span>
             <span class="post-badge accent">7 部正典＋高中 6 版 · 13 張實圖</span>
             <span class="post-badge">Campbell 13e · Solomon 11e · Alberts ECB6 · Becker 10e · Vander 16e</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="post-card" href="cytoskeleton-three-fibers.html" data-keywords="">
+        <div class="post-cover"><img src="images/QA_cytoskeleton-three-fibers_1.png" alt="" loading="lazy"></div>
+        <div class="post-thumb">
+          <span class="post-thumb-icon">🦴</span>
+          <span class="post-thumb-tag">機制</span>
+        </div>
+        <div class="post-content">
+          <h3 class="post-title">微管、中間絲、微絲要怎麼分辨？</h3>
+          <p class="post-excerpt"><strong>看分布位置與力學特性。</strong>微管由中心體呈輻射狀發散、抗壓縮；中間絲包圍細胞核並連結胞橋體、抗張力最強；微絲集中於細胞膜下方皮層，參與形變與運動。</p>
+          <div class="post-meta">
+            <span class="post-badge chapter">龍騰 選修I 1-2.3</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="post-card" href="prokaryote-protein-modification.html" data-keywords="">
+        <div class="post-cover"><img src="images/Sadava12e_Ch24_Fig24-2.png" alt="" loading="lazy"></div>
+        <div class="post-thumb">
+          <span class="post-thumb-icon">⚙️</span>
+          <span class="post-thumb-tag">延伸</span>
+        </div>
+        <div class="post-content">
+          <h3 class="post-title">細菌沒有內質網，蛋白質在哪裡修飾？</h3>
+          <p class="post-excerpt"><strong>在細胞質、細胞膜與周質空間。</strong>Sec／Tat 系統分泌蛋白並切除訊號肽，周質的 Dsb 系統催化雙硫鍵形成，但沒有真核細胞那樣複雜的 N-糖基化。</p>
+          <div class="post-meta">
+            <span class="post-badge chapter">龍騰 選修I 1-2.3</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="post-card" href="smooth-er-detoxification.html" data-keywords="">
+        <div class="post-cover"><img src="images/Hole15e_Ch03_Fig3-4.png" alt="" loading="lazy"></div>
+        <div class="post-thumb">
+          <span class="post-thumb-icon">💊</span>
+          <span class="post-thumb-tag">延伸</span>
+        </div>
+        <div class="post-content">
+          <h3 class="post-title">藥物和毒物為什麼要靠平滑內質網解毒？</h3>
+          <p class="post-excerpt"><strong>多數藥物是脂溶性，而平滑內質網膜上有大量 P450 酵素。</strong>酵素把疏水分子羥化成較易溶於水的衍生物以利排出；長期用藥還會使平滑內質網增生。</p>
+          <div class="post-meta">
+            <span class="post-badge chapter">龍騰 選修I 1-2.3</span>
           </div>
         </div>
       </a>
@@ -1244,6 +1409,41 @@
     <div class="category-header">
       <h2 class="category-title">選修 I Ch2 細胞的代謝與能量</h2>
       <div class="category-divider"></div>
+    </div>
+
+    <div class="sub-group">
+      <h3 class="sub-title">2-1 細胞的代謝作用</h3>
+      <div class="post-list">
+      <a class="post-card" href="anabolism-endergonic.html" data-keywords="">
+        <div class="post-cover post-cover-empty"><span>📄</span></div>
+        <div class="post-thumb">
+          <span class="post-thumb-icon">🔄</span>
+          <span class="post-thumb-tag">定義</span>
+        </div>
+        <div class="post-content">
+          <h3 class="post-title">斷鍵要吸能，同化作用為什麼也叫吸能反應？</h3>
+          <p class="post-excerpt"><strong>兩者說的層次不同。</strong>斷鍵吸能指單一化學鍵；同化作用吸能指整個反應的 ΔG 大於 0，產物自由能較高，必須偶聯 ATP 水解才能進行。</p>
+          <div class="post-meta">
+            <span class="post-badge chapter">龍騰 選修I 2-1</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="post-card" href="atp-high-energy-bonds.html" data-keywords="">
+        <div class="post-cover"><img src="images/Hickman19e_Ch04_Fig4-7.jpg" alt="" loading="lazy"></div>
+        <div class="post-thumb">
+          <span class="post-thumb-icon">🔋</span>
+          <span class="post-thumb-tag">機制</span>
+        </div>
+        <div class="post-content">
+          <h3 class="post-title">ATP 真的有兩個「高能磷酸鍵」嗎？</h3>
+          <p class="post-excerpt"><strong>高中用語可以這樣說，但能量不是儲存在鍵裡。</strong>兩個磷酸酐鍵水解時釋放較多自由能，原因是產物較安定，不是斷鍵本身放能。</p>
+          <div class="post-meta">
+            <span class="post-badge chapter">龍騰 選修I 2-1</span>
+          </div>
+        </div>
+      </a>
+      </div>
     </div>
 
     <div class="sub-group">
@@ -1313,6 +1513,26 @@
             <span class="post-badge chapter">龍騰 選修I 3-2</span>
             <span class="post-badge accent">4 部正典 · 4 張原圖</span>
             <span class="post-badge">Pierce 7e · Brooker 8e · Klug · Prescott 12e</span>
+          </div>
+        </div>
+      </a>
+      </div>
+    </div>
+
+    <div class="sub-group">
+      <h3 class="sub-title">3-3 DNA 的結構</h3>
+      <div class="post-list">
+      <a class="post-card" href="dna-chirality.html" data-keywords="">
+        <div class="post-cover"><img src="images/Cox2e_Ch03_Fig3-23.jpg" alt="" loading="lazy"></div>
+        <div class="post-thumb">
+          <span class="post-thumb-icon">🌀</span>
+          <span class="post-thumb-tag">延伸</span>
+        </div>
+        <div class="post-content">
+          <h3 class="post-title">DNA 雙螺旋一定是右旋的嗎？</h3>
+          <p class="post-excerpt"><strong>天然 DNA 多為右旋 B 型，但特定序列可形成左旋 Z-DNA。</strong>人工合成的鏡像 L-核酸不易被核酸酶分解，可開發為藥物與感測器。</p>
+          <div class="post-meta">
+            <span class="post-badge chapter">龍騰 選修I 3-3</span>
           </div>
         </div>
       </a>
@@ -1447,6 +1667,21 @@
         </div>
       </a>
 
+      <a class="post-card" href="cistron-polycistronic.html" data-keywords="">
+        <div class="post-cover"><img src="images/AlbertsECB6_Ch07_Fig7-42.png" alt="" loading="lazy"></div>
+        <div class="post-thumb">
+          <span class="post-thumb-icon">📜</span>
+          <span class="post-thumb-tag">定義</span>
+        </div>
+        <div class="post-content">
+          <h3 class="post-title">「順反子」是指轉錄方向有順有反嗎？</h3>
+          <p class="post-excerpt"><strong>不是，它源自順反測試，指一個功能性基因單位。</strong>只編碼 1 種多肽的 mRNA 稱單順反子，一條帶有多個編碼區的稱多順反子。</p>
+          <div class="post-meta">
+            <span class="post-badge chapter">龍騰 選修I 4-3</span>
+          </div>
+        </div>
+      </a>
+
       <a class="post-card" href="operator-transcription-translation.html" data-keywords="操作子 operator 操縱組 operon 啟動子 promoter 調節基因 regulatory gene 結構基因 抑制蛋白 repressor lacO lacI trpO 轉錄 轉譯 5&#x27;-UTR 非轉譯區 O1 O2 O3 高中易讀版 Cox Goldberg Becker Weaver Klug Pierce Campbell Alberts Sadava Brock">
         <div class="post-cover"><img src="images/Becker10e_Fig20-2_lac_operon_overview.png" alt="" loading="lazy"></div>
         <div class="post-thumb">
@@ -1466,6 +1701,21 @@
       </div>
       <h4 class="sub-group-title">乳糖操縱組</h4>
       <div class="post-list">
+      <a class="post-card" href="lac-operon-first-lactose.html" data-keywords="">
+        <div class="post-cover"><img src="images/Freeman8e_Ch18_Fig18-6.png" alt="" loading="lazy"></div>
+        <div class="post-thumb">
+          <span class="post-thumb-icon">🍼</span>
+          <span class="post-thumb-tag">機制</span>
+        </div>
+        <div class="post-content">
+          <h3 class="post-title">乳糖還沒進來，第一批通透酶從哪裡來？</h3>
+          <p class="post-excerpt"><strong>操縱組平時就有微量的基礎表現。</strong>少量通透酶先運入乳糖，β-半乳糖苷酶把部分轉成異乳糖；真正解除抑制的是異乳糖。</p>
+          <div class="post-meta">
+            <span class="post-badge chapter">龍騰 選修I 4-3</span>
+          </div>
+        </div>
+      </a>
+
       <a class="post-card" href="lac-operon-sugar-sensing.html" data-keywords="大腸桿菌 乳糖操縱組 lac operon 葡萄糖 乳糖 感測 基礎滲漏轉錄 leaky basal 通透酶 LacY 異乳糖 allolactose PTS 磷酸轉移酶 EIIA 腺苷酸環化酶 cAMP CAP CRP 誘導物排除 inducer exclusion AND邏輯閘 雙相生長 diauxic growth 普通生物學 8套 課本 比較 高中易讀版 Prescott Cox Pierce Weaver Lehninger Freeman Raven Brooker Solomon Campbell Sadava Starr Brock Alberts">
         <div class="post-cover"><img src="images/Prescott12e_Fig14-19_pts_adenyl_cyclase.png" alt="" loading="lazy"></div>
         <div class="post-thumb">
@@ -1589,6 +1839,21 @@
         </div>
       </a>
 
+      <a class="post-card" href="paternal-exercise-sperm-mirna.html" data-keywords="">
+        <div class="post-cover"><img src="images/Weaver5e_Ch13_Fig13-24.png" alt="" loading="lazy"></div>
+        <div class="post-thumb">
+          <span class="post-thumb-icon">🏃</span>
+          <span class="post-thumb-tag">延伸</span>
+        </div>
+        <div class="post-content">
+          <h3 class="post-title">爸爸運動，好處能透過精子傳給孩子嗎？</h3>
+          <p class="post-excerpt"><strong>動物研究顯示可以，靠精子裡的 microRNA，不改 DNA 序列。</strong>這些 miRNA 進入胚胎後壓低 NCoR1，解除對 PGC-1α 的抑制，促進粒線體生合成。</p>
+          <div class="post-meta">
+            <span class="post-badge chapter">龍騰 選修I 4-3</span>
+          </div>
+        </div>
+      </a>
+
       <a class="post-card" href="why-eukaryotes-lack-operons.html" data-keywords="真核細胞 操縱組 operon 演化 古菌 archaea 單順反子 monocistronic 多順反子 polycistronic 5&#x27;端帽 5&#x27; cap 掃描 Shine-Dalgarno 強化子 enhancer 調控元件 回應元件 SRE 皮質醇 組合調控 密碼鎖 細胞記憶 秀麗隱桿線蟲 C. elegans 反式剪接 trans-splicing SL RNA 葉綠體 生化噪音 Igoshin 基因水平轉移 HGT 自私操縱組 遺傳漂變 Lynch 核膜 內含子 高中易讀版 Weaver Alberts Lodish Campbell Sadava Pierce Cox Prescott Stryer Evolution Freeman Becker">
         <div class="post-cover"><img src="images/AlbertsECB6_Fig7-42_prokaryotic_polycistronic_rbs.png" alt="" loading="lazy"></div>
         <div class="post-thumb">
@@ -1665,6 +1930,211 @@
             <span class="post-badge chapter">龍騰 選修I 4-4.2</span>
             <span class="post-badge accent">7 部正典 · 6 張原圖</span>
             <span class="post-badge">Brooker 8e · Alberts ECB6 · Goldberg 7e · Solomon 11e</span>
+          </div>
+        </div>
+      </a>
+      </div>
+    </div>
+
+    <div class="sub-group">
+      <h3 class="sub-title">4-5.1 重組 DNA</h3>
+      <div class="post-list">
+      <a class="post-card" href="blue-white-screening.html" data-keywords="">
+        <div class="post-cover"><img src="images/WilsonWalker8e_Ch04_Fig4-51.png" alt="" loading="lazy"></div>
+        <div class="post-thumb">
+          <span class="post-thumb-icon">🔵</span>
+          <span class="post-thumb-tag">機制</span>
+        </div>
+        <div class="post-content">
+          <h3 class="post-title">藍白篩選中，為什麼白色菌落才是要的？</h3>
+          <p class="post-excerpt"><strong>因為外來基因插入 lacZα，使它失去功能。</strong>先以抗生素淘汰沒有質體的細菌；重組質體無法分解 X-gal，菌落因此呈白色。</p>
+          <div class="post-meta">
+            <span class="post-badge chapter">龍騰 選修I 4-5.1</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="post-card" href="reverse-transcription-poly-dt.html" data-keywords="">
+        <div class="post-cover"><img src="images/BrookerGenetics8e_Ch20_Fig20-3.png" alt="" loading="lazy"></div>
+        <div class="post-thumb">
+          <span class="post-thumb-icon">🔁</span>
+          <span class="post-thumb-tag">機制</span>
+        </div>
+        <div class="post-content">
+          <h3 class="post-title">做 cDNA 時，為什麼用 poly-dT 當引子？</h3>
+          <p class="post-excerpt"><strong>它與成熟 mRNA 的 poly-A 尾互補配對。</strong>提供逆轉錄酶所需的 3′-OH，同時避開沒有 poly-A 尾的 rRNA 與 tRNA。</p>
+          <div class="post-meta">
+            <span class="post-badge chapter">龍騰 選修I 4-5.1</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="post-card" href="restriction-cut-then-screen.html" data-keywords="">
+        <div class="post-cover"><img src="images/WilsonWalker8e_Ch04_Fig4-64.png" alt="" loading="lazy"></div>
+        <div class="post-thumb">
+          <span class="post-thumb-icon">🔎</span>
+          <span class="post-thumb-tag">機制</span>
+        </div>
+        <div class="post-content">
+          <h3 class="post-title">限制酶怎麼知道目標基因在哪裡？</h3>
+          <p class="post-excerpt"><strong>它不知道，遇到辨識序列就切。</strong>先把片段接入載體建立 DNA 文庫，再用探針、PCR、功能性互補或定序找出含目標基因的選殖株。</p>
+          <div class="post-meta">
+            <span class="post-badge chapter">龍騰 選修I 4-5.1</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="post-card" href="dna-library.html" data-keywords="">
+        <div class="post-cover post-cover-empty"><span>📄</span></div>
+        <div class="post-thumb">
+          <span class="post-thumb-icon">📚</span>
+          <span class="post-thumb-tag">延伸</span>
+        </div>
+        <div class="post-content">
+          <h3 class="post-title">DNA 文庫是一條很長的 DNA 嗎？</h3>
+          <p class="post-excerpt"><strong>不是，它是一整組選殖株。</strong>同一來源的 DNA 片段分別接入載體、放進宿主保存，每個選殖株帶一段不同的片段。</p>
+          <div class="post-meta">
+            <span class="post-badge chapter">龍騰 選修I 4-5.1</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="post-card" href="cdna-second-strand-synthesis.html" data-keywords="">
+        <div class="post-cover"><img src="images/BrookerGenetics8e_Ch20_Fig20-3.png" alt="" loading="lazy"></div>
+        <div class="post-thumb">
+          <span class="post-thumb-icon">🧬</span>
+          <span class="post-thumb-tag">延伸</span>
+        </div>
+        <div class="post-content">
+          <h3 class="post-title">cDNA 第二股合成時，引子從哪裡來？</h3>
+          <p class="post-excerpt"><strong>DNA 聚合酶一定要有 3′-OH 引子才能延伸。</strong>第二股引子可來自 RNase H 切剩的 RNA 片段、髮夾環自我折回，或人工加尾與外加引子。</p>
+          <div class="post-meta">
+            <span class="post-badge chapter">龍騰 選修I 4-5.1</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="post-card" href="functional-complementation.html" data-keywords="">
+        <div class="post-cover"><img src="images/Lodish9e_Ch06_Fig6-16.jpg" alt="" loading="lazy"></div>
+        <div class="post-thumb">
+          <span class="post-thumb-icon">🧩</span>
+          <span class="post-thumb-tag">延伸</span>
+        </div>
+        <div class="post-content">
+          <h3 class="post-title">怎麼證明找到的基因就是突變缺失的那個？</h3>
+          <p class="post-excerpt"><strong>把正常基因放回突變細胞，看表現型是否恢復。</strong>若恢復正常，表示外來基因補上了原本缺失的功能，這就是功能性互補。</p>
+          <div class="post-meta">
+            <span class="post-badge chapter">龍騰 選修I 4-5.1</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="post-card" href="yeast-plasmids-2-micron.html" data-keywords="">
+        <div class="post-cover"><img src="images/Lodish9e_Ch06_Fig6-15.jpg" alt="" loading="lazy"></div>
+        <div class="post-thumb">
+          <span class="post-thumb-icon">🍞</span>
+          <span class="post-thumb-tag">延伸</span>
+        </div>
+        <div class="post-content">
+          <h3 class="post-title">酵母菌是真核生物，為什麼也能用質體？</h3>
+          <p class="post-excerpt"><strong>部分酵母菌天生就有 2μ 質體。</strong>實驗室的穿梭載體再加上酵母菌能辨識的複製起點與選擇標記，需要穩定分配時還可加入 CEN。</p>
+          <div class="post-meta">
+            <span class="post-badge chapter">龍騰 選修I 4-5.1</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="post-card" href="plasmid-restriction-map.html" data-keywords="">
+        <div class="post-cover"><img src="images/Becker10e_Ch21_Fig21-3.png" alt="" loading="lazy"></div>
+        <div class="post-thumb">
+          <span class="post-thumb-icon">🗺️</span>
+          <span class="post-thumb-tag">題型</span>
+        </div>
+        <div class="post-content">
+          <h3 class="post-title">質體限制圖怎麼從片段大小排出切位？</h3>
+          <p class="post-excerpt"><strong>比較單酶切與雙酶切的片段大小。</strong>把雙酶切的片段拼回各單酶切的結果，就能定出每個切位在環狀質體上的相對位置。</p>
+          <div class="post-meta">
+            <span class="post-badge chapter">龍騰 選修I 4-5.1</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="post-card" href="rflp-gel-paternity.html" data-keywords="">
+        <div class="post-cover"><img src="images/Brooker4e_Ch18_Fig18-5.png" alt="" loading="lazy"></div>
+        <div class="post-thumb">
+          <span class="post-thumb-icon">🧬</span>
+          <span class="post-thumb-tag">題型</span>
+        </div>
+        <div class="post-content">
+          <h3 class="post-title">電泳圖上的條帶，怎麼判讀出基因型？</h3>
+          <p class="post-excerpt"><strong>等位基因差在限制酶切位的有無。</strong>切位越多，片段越多越短；兩個等位基因的片段疊加起來就是個人帶型，可用於親子鑑定。</p>
+          <div class="post-meta">
+            <span class="post-badge chapter">龍騰 選修I 4-5.1</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="post-card" href="restriction-map-single-double.html" data-keywords="">
+        <div class="post-cover"><img src="images/Pierce7e_Ch19_Fig19-2.jpg" alt="" loading="lazy"></div>
+        <div class="post-thumb">
+          <span class="post-thumb-icon">📏</span>
+          <span class="post-thumb-tag">題型</span>
+        </div>
+        <div class="post-content">
+          <h3 class="post-title">單酶切和雙酶切，電泳各會出現幾條帶？</h3>
+          <p class="post-excerpt"><strong>X、Y 各只有一個切位時，單酶切得 1 條，雙酶切得 2 條。</strong>環狀質體切一刀只會線性化；片段長度對照標準分子量 DNA 的遷移距離估算。</p>
+          <div class="post-meta">
+            <span class="post-badge chapter">龍騰 選修I 4-5.1</span>
+          </div>
+        </div>
+      </a>
+      </div>
+    </div>
+
+    <div class="sub-group">
+      <h3 class="sub-title">4-5 生物科技：其他技術與應用（4-5.2 基因轉殖／4-5.3 PCR／4-5.4 人類基因體計畫）</h3>
+      <div class="post-list">
+      <a class="post-card" href="blotting-southern-northern-western.html" data-keywords="">
+        <div class="post-cover"><img src="images/Becker10e_Ch21_Fig21-4.png" alt="" loading="lazy"></div>
+        <div class="post-thumb">
+          <span class="post-thumb-icon">🧫</span>
+          <span class="post-thumb-tag">延伸</span>
+        </div>
+        <div class="post-content">
+          <h3 class="post-title">南方、北方、西方印漬術各在偵測什麼？</h3>
+          <p class="post-excerpt"><strong>依序偵測 DNA、RNA、蛋白質。</strong>臺灣學術名詞為南方［氏］、北方、西方印漬術；西方印漬術以抗體辨識目標蛋白，又稱免疫印漬術。</p>
+          <div class="post-meta">
+            <span class="post-badge chapter">龍騰 選修I 4-5</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="post-card" href="sars-cov-2-spike-mutation.html" data-keywords="">
+        <div class="post-cover"><img src="images/Becker10e_Ch21_Fig21-14.png" alt="" loading="lazy"></div>
+        <div class="post-thumb">
+          <span class="post-thumb-icon">🧪</span>
+          <span class="post-thumb-tag">延伸</span>
+        </div>
+        <div class="post-content">
+          <h3 class="post-title">新冠變異株為什麼可用限制酶區分？</h3>
+          <p class="post-excerpt"><strong>突變若產生或消除限制酶切位，切後的電泳帶型就不同。</strong>表面胺基酸電荷改變，還可能影響棘蛋白與 ACE2 的結合及抗體辨識。</p>
+          <div class="post-meta">
+            <span class="post-badge chapter">龍騰 選修I 4-5</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="post-card" href="mrna-expression-methods.html" data-keywords="">
+        <div class="post-cover"><img src="images/Weaver5e_Ch05_Fig5-36.png" alt="" loading="lazy"></div>
+        <div class="post-thumb">
+          <span class="post-thumb-icon">🔍</span>
+          <span class="post-thumb-tag">延伸</span>
+        </div>
+        <div class="post-content">
+          <h3 class="post-title">要看 mRNA 的量和位置，該用哪種技術？</h3>
+          <p class="post-excerpt"><strong>量與大小用北方印漬術，組織中的位置用原位雜交。</strong>南方印漬術測 DNA，EMSA 測蛋白質與核酸的結合，免疫沉澱則用來分離蛋白質。</p>
+          <div class="post-meta">
+            <span class="post-badge chapter">龍騰 選修I 4-5</span>
           </div>
         </div>
       </a>
@@ -1819,6 +2289,21 @@
     <div class="sub-group">
       <h3 class="sub-title">4-1 植物的生殖</h3>
       <div class="post-list">
+      <a class="post-card" href="seedless-grapes.html" data-keywords="">
+        <div class="post-cover"><img src="images/Campbell13e_p858_img6_4fab89fa87a1718c3d84e8dcfd5362c3.jpg" alt="" loading="lazy"></div>
+        <div class="post-thumb">
+          <span class="post-thumb-icon">🍇</span>
+          <span class="post-thumb-tag">延伸</span>
+        </div>
+        <div class="post-content">
+          <h3 class="post-title">無子葡萄到底有沒有受精？</h3>
+          <p class="post-excerpt"><strong>依品種而定，兩條路都有。</strong>湯普森無籽葡萄有受精但胚早期敗育；有籽品種在開花前施用吉貝素，則可不經受精發育成單性結果。</p>
+          <div class="post-meta">
+            <span class="post-badge chapter">龍騰 選修II 4-1</span>
+          </div>
+        </div>
+      </a>
+
       <a class="post-card" href="cloning-and-rejuvenation.html" data-keywords="">
         <div class="post-cover"><img src="images/Campbell13e_Fig35-31_leaf_phase_zhTW.png" alt="" loading="lazy"></div>
         <div class="post-thumb">
@@ -1830,6 +2315,26 @@
           <p class="post-excerpt"><strong>新葉很嫩，不代表枝條回到幼年。</strong>植物要看成年枝條是否恢復幼年特徵；桃莉羊端粒偏短，也不能據此推算全身年齡。</p>
           <div class="post-meta">
             <span class="post-badge chapter">龍騰 選修II 4-1</span>
+          </div>
+        </div>
+      </a>
+      </div>
+    </div>
+
+    <div class="sub-group">
+      <h3 class="sub-title">4-2 種子的萌發與幼苗的生長</h3>
+      <div class="post-list">
+      <a class="post-card" href="seed-dormancy-vs-quiescence.html" data-keywords="">
+        <div class="post-cover"><img src="images/RavenPlants8e_Ch22_Fig22-6.png" alt="" loading="lazy"></div>
+        <div class="post-thumb">
+          <span class="post-thumb-icon">🌰</span>
+          <span class="post-thumb-tag">定義</span>
+        </div>
+        <div class="post-content">
+          <h3 class="post-title">種子不發芽，是休眠還是靜止？</h3>
+          <p class="post-excerpt"><strong>看環境變好後能否立刻萌發。</strong>靜止由缺水、低溫等外在條件造成，條件改善即萌發；休眠由離層酸、種皮或胚未成熟等內在因素造成，需特定刺激才能打破。</p>
+          <div class="post-meta">
+            <span class="post-badge chapter">龍騰 選修II 4-2</span>
           </div>
         </div>
       </a>
@@ -2057,7 +2562,7 @@
       <h3 class="sub-title">2-2 消化系統</h3>
       <div class="post-list">
       <a class="post-card" href="exercise-fueling-blood-flow-osmolarity.html" data-keywords="">
-        <div class="post-cover post-cover-empty"><span>📄</span></div>
+        <div class="post-cover"><img src="images/Freeman8e_Ch42_Fig42-17.png" alt="" loading="lazy"></div>
         <div class="post-thumb">
           <span class="post-thumb-icon">📄</span>
           <span class="post-thumb-tag">延伸</span>
@@ -2099,6 +2604,21 @@
           </div>
         </div>
       </a>
+
+      <a class="post-card" href="freediving-physiology.html" data-keywords="">
+        <div class="post-cover"><img src="images/Campbell13e_p958_img8_9218091570fa24e743075f80687f3506.jpg" alt="" loading="lazy"></div>
+        <div class="post-thumb">
+          <span class="post-thumb-icon">🤿</span>
+          <span class="post-thumb-tag">延伸</span>
+        </div>
+        <div class="post-content">
+          <h3 class="post-title">憋氣的極限是缺氧，還是二氧化碳？</h3>
+          <p class="post-excerpt"><strong>逼人換氣的是二氧化碳累積，不是缺氧。</strong>潛水前過度換氣先把 CO₂ 吹掉、延後呼吸警報，但耗氧照舊，可能在警報響起前就缺氧昏迷。</p>
+          <div class="post-meta">
+            <span class="post-badge chapter">龍騰 選修III 3-1</span>
+          </div>
+        </div>
+      </a>
       </div>
     </div>
   </section>
@@ -2107,6 +2627,76 @@
     <div class="category-header">
       <h2 class="category-title">選修 III Ch4 神經、內分泌與免疫</h2>
       <div class="category-divider"></div>
+    </div>
+
+    <div class="sub-group">
+      <h3 class="sub-title">4-1 神經系統</h3>
+      <div class="post-list">
+      <a class="post-card" href="sensory-receptors-hearing.html" data-keywords="">
+        <div class="post-cover"><img src="images/Vander16e_Ch07_Fig7-41.png" alt="" loading="lazy"></div>
+        <div class="post-thumb">
+          <span class="post-thumb-icon">👂</span>
+          <span class="post-thumb-tag">機制</span>
+        </div>
+        <div class="post-content">
+          <h3 class="post-title">聲音的振動，是在耳朵哪裡變成神經訊號？</h3>
+          <p class="post-excerpt"><strong>在耳蝸裡的毛細胞。</strong>基底膜振動使毛細胞的纖毛彎曲、開啟陽離子通道而去極化；鼓膜與聽小骨只負責傳遞並放大振動。</p>
+          <div class="post-meta">
+            <span class="post-badge chapter">龍騰 選修III 4-1</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="post-card" href="membrane-potential-signaling.html" data-keywords="">
+        <div class="post-cover"><img src="images/Vander16e_Ch07_Fig7-3.png" alt="" loading="lazy"></div>
+        <div class="post-thumb">
+          <span class="post-thumb-icon">⚡</span>
+          <span class="post-thumb-tag">機制</span>
+        </div>
+        <div class="post-content">
+          <h3 class="post-title">刺激越強，動作電位會越大嗎？</h3>
+          <p class="post-excerpt"><strong>不會，動作電位全有或全無，強度改用頻率表示。</strong>達到閾值後 Na⁺ 通道的正回饋使膜電位升到固定高度；更強的刺激只讓動作電位發得更頻繁，不反應期則決定頻率上限。</p>
+          <div class="post-meta">
+            <span class="post-badge chapter">龍騰 選修III 4-1</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="post-card" href="optogenetics-channelrhodopsin.html" data-keywords="">
+        <div class="post-cover"><img src="images/AlbertsECB6_Ch12_Fig12-46.png" alt="" loading="lazy"></div>
+        <div class="post-thumb">
+          <span class="post-thumb-icon">💡</span>
+          <span class="post-thumb-tag">教甄</span>
+        </div>
+        <div class="post-content">
+          <h3 class="post-title">光遺傳學怎麼用光控制神經元放電？</h3>
+          <p class="post-excerpt"><strong>把對光敏感的離子通道裝進神經元，光一照通道就開。</strong>通道視紫質讓陽離子流入而去極化，以毫秒精度觸發動作電位，用來驗證特定迴路的因果。</p>
+          <div class="post-meta">
+            <span class="post-badge chapter">龍騰 選修III 4-1</span>
+          </div>
+        </div>
+      </a>
+      </div>
+    </div>
+
+    <div class="sub-group">
+      <h3 class="sub-title">4-2 內分泌系統</h3>
+      <div class="post-list">
+      <a class="post-card" href="ace-ace2-receptor.html" data-keywords="">
+        <div class="post-cover"><img src="images/Campbell13e_p406_img17_47afc038edcf3d5d44c414e4cc219dcf.jpg" alt="" loading="lazy"></div>
+        <div class="post-thumb">
+          <span class="post-thumb-icon">🫁</span>
+          <span class="post-thumb-tag">延伸</span>
+        </div>
+        <div class="post-content">
+          <h3 class="post-title">ACE2 和 ACE 只差一個字，作用卻相反嗎？</h3>
+          <p class="post-excerpt"><strong>是，ACE 升壓、ACE2 降壓，兩者同源卻互相拮抗。</strong>ACE2 位於細胞膜表面，因而被新冠病毒棘蛋白當作進入細胞的受體。</p>
+          <div class="post-meta">
+            <span class="post-badge chapter">龍騰 選修III 4-2</span>
+          </div>
+        </div>
+      </a>
+      </div>
     </div>
 
     <div class="sub-group">
@@ -2125,6 +2715,21 @@
             <span class="post-badge chapter">龍騰 選修III 4-3</span>
             <span class="post-badge accent">11 部正典 · 8 張原圖</span>
             <span class="post-badge">Guyton 15e · Basic Immunology 7e · Stryer 10e · Alberts ECB6</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="post-card" href="immune-cell-endocytosis.html" data-keywords="">
+        <div class="post-cover"><img src="images/Janeway10e_Ch01_Fig1-19.png" alt="" loading="lazy"></div>
+        <div class="post-thumb">
+          <span class="post-thumb-icon">🦠</span>
+          <span class="post-thumb-tag">機制</span>
+        </div>
+        <div class="post-content">
+          <h3 class="post-title">巨噬細胞吞細菌，算是受體媒介胞吞嗎？</h3>
+          <p class="post-excerpt"><strong>不算，那是吞噬作用。</strong>有受體參與不等於受體媒介胞吞；後者專指經網格蛋白小凹濃縮攝入可溶性分子或小顆粒，如 B 細胞經 BCR 攝入抗原。</p>
+          <div class="post-meta">
+            <span class="post-badge chapter">龍騰 選修III 4-3</span>
           </div>
         </div>
       </a>
@@ -2329,6 +2934,6 @@
   }
 </script>
 
-<script src="site-nav.js?v=c855cbb5"></script>
+<script src="site-nav.js?v=dc7ab526"></script>
 </body>
 </html>

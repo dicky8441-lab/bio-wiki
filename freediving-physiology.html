@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>憋氣的極限是缺氧，還是二氧化碳？｜Bio-Wiki</title>
+<script>
+  (function() {
+    try {
+      var saved = localStorage.getItem('biowiki-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root {
+    --bg-primary: #181614;
+    --bg-pillbar: #24201c;
+    --bg-card: #211e1a;
+    --bg-quote: #26221e;
+    --bg-tag: #2d2823;
+    --text-primary: #f6f1ea;
+    --text-body: #ddd5ca;
+    --text-secondary: #bfb5a8;
+    --text-muted: #9a8e80;
+    --primary: #5bc0eb;
+    --primary-light: rgba(91, 192, 235, 0.12);
+    --primary-border: rgba(91, 192, 235, 0.32);
+    --accent: #f4c44e;
+    --accent-light: rgba(244, 196, 78, 0.12);
+    --warn: #f87171;
+    --warn-bg: rgba(248, 113, 113, 0.10);
+    --border-color: rgba(246, 241, 234, 0.09);
+    --border-strong: rgba(246, 241, 234, 0.16);
+    --taupe-fab: rgba(104, 91, 78, 0.94);
+    --radius: 16px;
+    --radius-sm: 12px;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  html[data-theme="light"] {
+    --bg-primary: #fbf8f4;
+    --bg-pillbar: #f0ece3;
+    --bg-card: #ffffff;
+    --bg-quote: #f6f2ea;
+    --bg-tag: #eee8dd;
+    --text-primary: #2f2820;
+    --text-body: #4a3f35;
+    --text-secondary: #5e5043;
+    --text-muted: #756656;
+    --primary: #1b9dce;
+    --primary-light: rgba(27, 157, 206, 0.12);
+    --primary-border: rgba(27, 157, 206, 0.35);
+    --accent: #b86b11;
+    --accent-light: rgba(244, 196, 78, 0.22);
+    --warn: #dc2626;
+    --warn-bg: rgba(220, 38, 38, 0.08);
+    --border-color: rgba(74, 63, 53, 0.12);
+    --border-strong: rgba(74, 63, 53, 0.22);
+    --taupe-fab: rgba(105, 90, 74, 0.94);
+    --shadow: 0 4px 18px rgba(47, 40, 32, 0.08);
+    color-scheme: light;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+  }
+
+  body {
+    font-family: "Noto Sans TC", "PingFang TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-body);
+    font-size: 18px;
+    line-height: 1.78;
+    padding: 0 0 96px 0;
+    -webkit-font-smoothing: antialiased;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .ro-header-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 12px 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(180deg, var(--bg-primary) 70%, rgba(24, 22, 20, 0));
+  }
+
+  html[data-theme="light"] .ro-header-wrap {
+    background: linear-gradient(180deg, #fbf8f4 70%, rgba(251, 248, 244, 0));
+  }
+
+  .ro-pillbar {
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+
+  .ro-brand-group {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+
+  .ro-menu-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #5bc0eb;
+    color: #181614;
+    border: none;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  html[data-theme="light"] .ro-menu-circle {
+    background: #67c3eb;
+    color: #1f1a15;
+  }
+
+  .ro-menu-circle span {
+    display: block;
+    width: 16px;
+    height: 2.2px;
+    background: #181614;
+    border-radius: 2px;
+  }
+
+  .ro-brand-link {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    min-width: 0;
+  }
+
+  .ro-brand-zh {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-brand-en {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+
+  .ro-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .ro-theme-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .ro-cta-pill {
+    appearance: none;
+    background: #f4c44e;
+    color: #1c1814;
+    border: none;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  html[data-theme="light"] .ro-cta-pill {
+    background: #f6c84c;
+    color: #2f2820;
+  }
+
+  main.container {
+    max-width: 700px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 22px 0;
+  }
+
+  .hero {
+    text-align: left;
+    margin-bottom: 32px;
+    padding: 4px 0 20px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .meta-line {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .meta-pill, .meta-pill-muted {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--bg-tag);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+  }
+
+  .meta-pill {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: var(--primary-border);
+  }
+
+  h1 {
+    font-size: clamp(26px, 6.2vw, 34px);
+    line-height: 1.38;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.015em;
+    margin: 6px 0 14px;
+    text-align: left;
+  }
+
+  .subtitle {
+    font-size: 17px;
+    line-height: 1.68;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  section {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin-bottom: 42px;
+    scroll-margin-top: 84px;
+  }
+
+  h2 {
+    font-size: clamp(22px, 5.2vw, 27px);
+    line-height: 1.45;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 44px 0 18px;
+    padding: 0 0 10px 0;
+    border-bottom: 1px solid var(--border-color);
+    display: block;
+  }
+
+  h2 .sec-num {
+    color: var(--accent);
+    margin-right: 6px;
+    font-weight: 800;
+  }
+
+  h3 {
+    font-size: 20px;
+    line-height: 1.5;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 28px 0 12px;
+  }
+
+  p {
+    font-size: 18px;
+    line-height: 1.78;
+    color: var(--text-body);
+    margin-bottom: 18px;
+  }
+
+  ul, ol {
+    margin: 0 0 22px 24px;
+    color: var(--text-body);
+  }
+
+  li {
+    font-size: 18px;
+    line-height: 1.75;
+    margin-bottom: 10px;
+  }
+
+  strong {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.9em;
+    background: var(--bg-tag);
+    color: var(--accent);
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+
+  main a:not(.ro-cta-pill):not(.ro-brand-link) {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  .tldr-card, .source-card, .callout, .callout-warn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin: 20px 0;
+  }
+
+  .tldr-card {
+    border-left: 4px solid var(--accent);
+  }
+
+  .callout {
+    border-left: 4px solid var(--primary);
+  }
+
+  .callout-warn {
+    border-left: 4px solid var(--warn);
+    background: var(--warn-bg);
+  }
+
+  .tldr-label, .callout-title, .source-book {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .callout-warn .callout-title {
+    color: var(--warn);
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .timeline-step {
+    padding-left: 4px;
+    border-bottom: 1px dashed var(--border-color);
+    padding-bottom: 12px;
+  }
+
+  .timeline-step:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .timeline-step-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .timeline-step-title span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #181614;
+    font-size: 14px;
+    font-weight: 800;
+    margin-right: 8px;
+  }
+
+  .figure-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 24px 0;
+  }
+
+  .figure-img-wrap {
+    padding: 14px;
+    background: #f8fafc;
+    cursor: zoom-in;
+  }
+
+  .fig-lang-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--bg-pillbar);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .fig-lang-tabs {
+    display: inline-flex;
+    gap: 6px;
+  }
+
+  .fig-lang-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+
+  .fig-lang-btn.active {
+    background: var(--primary);
+    color: #181614;
+    border-color: var(--primary);
+  }
+
+  html[data-theme="light"] .fig-lang-btn.active {
+    color: #ffffff;
+  }
+
+  .fig-lang-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .figure-img-wrap img.fig-hidden {
+    display: none;
+  }
+
+  main img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    background: #ffffff;
+    padding: 8px;
+    margin: 0 auto;
+    cursor: zoom-in;
+  }
+
+  .zoom-hint {
+    display: block;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    padding: 6px 4px 0;
+  }
+
+  .figure-body {
+    padding: 14px 16px 16px;
+  }
+
+  .figure-title {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .figure-caption {
+    font-size: 15.5px;
+    line-height: 1.68;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+
+  .figure-caption-en {
+    font-size: 13.5px;
+    line-height: 1.58;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 10px;
+  }
+
+  .figure-guide {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--bg-quote);
+    border-left: 3px solid var(--accent);
+    font-size: 15px;
+    line-height: 1.68;
+    color: var(--text-body);
+  }
+
+  .figure-guide strong {
+    color: var(--accent);
+  }
+
+  .source-header {
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .source-loc {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  .quote-block {
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed var(--border-color);
+  }
+
+  .quote-block:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .quote-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .quote-en {
+    background: var(--bg-quote);
+    border-left: 3px solid var(--primary);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 15px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin: 10px 0 12px;
+    word-break: break-word;
+  }
+
+  body.hide-en .quote-en {
+    display: none;
+  }
+
+  .quote-tw {
+    font-size: 17.5px;
+    line-height: 1.78;
+    color: var(--text-body);
+  }
+
+  .quote-tw strong {
+    color: var(--accent);
+    background: rgba(244, 196, 78, 0.10);
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+
+  html[data-theme="light"] .quote-tw strong {
+    color: #8c4d06;
+    background: rgba(246, 200, 76, 0.28);
+  }
+
+  .toggle-en-btn {
+    appearance: none;
+    background: var(--bg-tag);
+    color: var(--accent);
+    border: 1px solid rgba(244, 196, 78, 0.35);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0 26px;
+    font-size: 16px;
+  }
+
+  th, td {
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+    vertical-align: top;
+    color: var(--text-body);
+  }
+
+  th {
+    background: var(--bg-pillbar);
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  @media (max-width: 680px) {
+    table.ro-resp-table,
+    table.ro-resp-table thead,
+    table.ro-resp-table tbody,
+    table.ro-resp-table th,
+    table.ro-resp-table td,
+    table.ro-resp-table tr {
+      display: block;
+      width: 100%;
+    }
+
+    table.ro-resp-table thead {
+      display: none;
+    }
+
+    table.ro-resp-table tr {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    table.ro-resp-table td {
+      border: none;
+      border-bottom: 1px dashed var(--border-color);
+      padding: 8px 0;
+      text-align: left !important;
+    }
+
+    table.ro-resp-table td:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    table.ro-resp-table td:first-child {
+      padding-top: 0;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    table.ro-resp-table td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+  }
+
+  .ro-bottom-toc {
+    position: fixed;
+    left: 16px;
+    bottom: 20px;
+    z-index: 95;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 9px 15px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    max-width: calc(100vw - 88px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-up-btn {
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    z-index: 95;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    text-decoration: none !important;
+  }
+
+  .ro-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 200;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .ro-drawer-backdrop.open {
+    display: flex;
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-backdrop {
+      align-items: center;
+      padding: 24px;
+    }
+  }
+
+  .ro-drawer-panel {
+    width: 100%;
+    max-width: 500px;
+    max-height: 78vh;
+    overflow-y: auto;
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-strong);
+    border-radius: 20px 20px 0 0;
+    padding: 18px 18px 28px;
+    box-shadow: var(--shadow);
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-panel {
+      border-radius: 18px;
+    }
+  }
+
+  .ro-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .ro-drawer-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .ro-drawer-close {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+
+  .ro-drawer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ro-drawer-list a {
+    display: block;
+    text-decoration: none !important;
+    color: var(--text-body) !important;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .ro-drawer-list a.active {
+    color: #181614 !important;
+    background: var(--accent);
+    border-color: var(--accent);
+    font-weight: 800;
+  }
+
+  .ro-lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 300;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    cursor: zoom-out;
+  }
+
+  .ro-lightbox.open {
+    display: flex;
+  }
+
+  .ro-lightbox img {
+    max-width: 100%;
+    max-height: 92vh;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 8px;
+  }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+</style>
+<link rel="stylesheet" href="site-common.css?v=fea672ed">
+</head>
+<body>
+
+<div class="ro-header-wrap">
+  <div class="ro-pillbar">
+    <div class="ro-brand-group">
+      <button class="ro-menu-circle" type="button" aria-label="開啟專題選單" onclick="roOpenDrawer('roSiteDrawer')">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="ro-brand-link" href="index.html">
+        <span class="ro-brand-zh">400X 的日常切片</span>
+        <span class="ro-brand-en">BIO-WIKI EVIDENCE</span>
+      </a>
+    </div>
+    <div class="ro-top-actions">
+      <button class="ro-theme-btn" id="roThemeBtn" type="button" onclick="roToggleTheme()">☀️ 亮色</button>
+      <button class="ro-cta-pill" type="button" onclick="roOpenDrawer('roSiteDrawer')">專題目錄</button>
+    </div>
+  </div>
+</div>
+
+<!-- Site-Wide Topics Drawer (dynamically populated by site-nav.js) -->
+<div class="ro-drawer-backdrop" id="roSiteDrawer" onclick="if(event.target===this)roCloseDrawer('roSiteDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📚 Bio-Wiki 全站專題</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roSiteDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list">
+      <a href="index.html">🏠 首頁：課本章節總覽</a>
+      <a href="plant-gene-transfer-methods.html" class="active">基改植物如何將目標基因送入植物細胞？</a>
+    </div>
+  </div>
+</div>
+
+<!-- In-Page TOC Drawer -->
+<div class="ro-drawer-backdrop" id="roTocDrawer" onclick="if(event.target===this)roCloseDrawer('roTocDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📑 本篇段落導覽</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roTocDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list" id="roTocList" onclick="roCloseDrawer('roTocDrawer')"></div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="ro-lightbox" id="roLightbox" onclick="this.classList.remove('open')">
+  <img id="roLightboxImg" alt="">
+</div>
+
+<main class="container" id="top">
+
+  <header class="hero">
+    <div class="meta-line">
+      <span class="meta-pill">動物的構造與功能</span>
+      <span class="meta-pill-muted">龍騰 選修III 3-1</span>
+      <span class="meta-pill-muted">6 部來源 · 4 張原圖</span>
+    </div>
+    <!-- hero-title:start（build_chapter_index.py 依筆記 frontmatter 產生，請勿手改） -->
+    <p class="hero-eyebrow">自由潛水生理</p>
+    <h1>憋氣的極限是缺氧，還是二氧化碳？</h1>
+    <p class="subtitle"><strong>逼人換氣的是二氧化碳累積，不是缺氧。</strong>潛水前過度換氣先把 CO₂ 吹掉、延後呼吸警報，但耗氧照舊，可能在警報響起前就缺氧昏迷。</p>
+    <!-- hero-title:end -->
+  </header>
+
+  <section id="sec-tldr">
+    <div class="tldr-card">
+      <div class="tldr-label">⚡ 一句話核心結論</div>
+      <p><strong>潛水反射是一組「省氧」的保命機制：臉部接觸冷水啟動反射，經延腦整合後，一路用迷走神經（副交感）踩心臟煞車讓心跳變慢（心搏過緩），另一路用交感神經收縮末梢血管、把血液集中供應腦與心臟。憋氣的極限其實不是「缺氧」而是「CO₂ 累積」逼你呼吸——所以延長憋氣要靠增大肺容量（結構）＋訓練耐受高 CO₂、降代謝耗氧（生理）。而過度換氣的致命陷阱正在這裡：它把 CO₂ 事先吹掉、拆掉了「該呼吸了」的警報，但耗氧速率不變，人可能在警報還沒響前就先缺氧昏迷——這就是 hypoxic blackout。</strong></p>
+    </div>
+  </section>
+
+  <section id="sec-1">
+    <h2><span class="sec-num">01</span> (1) 潛水反射的反射弧、心跳變動與血流分配（5 分）</h2>
+<h3>反射弧（文字圖解）</h3>
+<pre class="ro-pre"><code>        臉部／鼻腔接觸冷水（冷、濕的刺激）
+                    │  受器：臉部與鼻腔的溫度／觸覺受器
+                    ▼
+        傳入神經：三叉神經（cranial nerve V）
+                    │
+                    ▼
+            中樞：延腦（medulla）
+        ┌───────心血管中樞、呼吸中樞───────┐
+        │                                    │
+   ①副交感傳出                         ②交感傳出
+  迷走神經（vagus, X）                周邊血管的交感神經
+        │                                    │
+        ▼                                    ▼
+   心臟竇房結（SA node）           皮膚、四肢肌肉、內臟的小動脈
+        │                                    │
+        ▼                                    ▼
+  心跳速率↓（心搏過緩 bradycardia）   血管收縮（vasoconstriction）
+                                             │
+                                             ▼
+                            血液重新分配（blood shift）：
+                            集中供應「腦、心臟」等維生器官
+</code></pre>
+<div class="callout callout-warn"><p>⚠️ <strong>繪圖時的誠實邊界</strong>：知識庫課本（Campbell Ch42）只白紙黑字寫到「<strong>臉接觸冷水→心率立即下降、末梢血流減少</strong>」，並未點名反射弧的傳入是「三叉神經」。上圖中「受器→三叉神經傳入→延腦→迷走／交感傳出」這條完整弧線，是依標準人體生理學（哺乳類潛水反射的公認路徑）補上的骨架，教甄作答可用，但若要當講義正式標註來源，建議再對一本人體生理學正典（如 Guyton）確認傳入神經命名。</p></div>
+<h3>心跳速率變動：心搏過緩（bradycardia）</h3>
+<p>潛水反射一啟動，<strong>呼吸停止、心跳明顯變慢</strong>。這是副交感（迷走神經）對竇房結加強抑制、把心率「踩煞車」的結果。</p>
+<ul>
+<li>在潛水哺乳類（如海豹）身上最極端：<strong>心跳可降到正常速率的十分之一</strong>，大幅減少心臟本身耗氧。</li>
+<li>人類也有這個反射（程度較輕）：<strong>冷水衝擊會減緩心跳、升高血壓</strong>。</li>
+</ul>
+<p>（機制連結：Hole Ch13 指出「副交感＝迷走神經＝乙醯膽鹼＝把心率從約 100 踩到 60–80 的煞車」，心搏過緩即副交感過度抑制竇房結的表現。）</p>
+<h3>體內血流分配：血液集中供應腦與心臟</h3>
+<p>交感神經收縮<strong>皮膚、四肢肌肉、消化道等「此刻不急」器官</strong>的血管，把有限的含氧血<strong>優先導向腦、心臟等維生組織</strong>（海豹還包含腎上腺、懷孕子宮的胎盤；長潛時流向肌肉的血甚至完全切斷）。</p>
+<p><strong>整體效果＝省氧</strong>：心跳慢→心臟耗氧少；末梢關血流→把氧留給最怕缺氧的腦。代謝率約下降 20%。這也解釋了臨床上「幼童落入冰水數十分鐘後仍能被救回、無腦傷」的案例——潛水反射把腦保護了下來。</p>
+<div class="callout"><p><strong>一句話總結 (1)</strong>：臉遇冷水 → 三叉神經傳入延腦 → 迷走神經讓心跳變慢（bradycardia）＋交感收縮末梢血管 → 血液集中供腦與心，全套都是為了「省氧、保腦」。</p></div>
+  </section>
+
+  <section id="sec-2">
+    <h2><span class="sec-num">02</span> (2) 如何透過訓練延長憋氣（結構面＋生理面）（2 分）</h2>
+<p>先建立關鍵前提：<strong>憋氣憋不住，主要不是因為「缺氧」，而是因為「CO₂ 累積」。</strong> 血中 CO₂ 上升（連帶 H⁺ 上升、pH 下降）強烈刺激化學受器與延腦呼吸中樞，很快就讓「想吸氣的衝動」壓過意志。人體對 CO₂ 上升極敏感、對 O₂ 下降相對遲鈍（Sadava Ch47）。所以延長憋氣＝<strong>多存氧＋延後 CO₂ 觸發的呼吸衝動＋少耗氧</strong>，可從兩面向訓練：</p>
+<h3>結構面（增大氧氣庫、強化呼吸肌）</h3>
+<ul>
+<li><strong>增加肺活量／擴大肺容量</strong>：訓練呼吸肌（<strong>橫膈、肋間肌</strong>）與胸廓柔軟度，一次能吸進更多空氣，等於把「隨身氧氣瓶」加大——潛水前一口氣吸滿，肺內氧氣存量↑。（Hole Ch16：肺活量＝潮氣＋吸氣儲備＋呼氣儲備容積，約 4,600 mL，可經訓練提升。）</li>
+<li><strong>強化橫膈等吸氣肌</strong>：橫膈是主要吸氣肌，肌力與控制力提升，有助吸滿與穩定憋氣。</li>
+</ul>
+<h3>生理面（耐 CO₂、降耗氧、增攜氧）</h3>
+<ul>
+<li><strong>訓練耐受高 CO₂</strong>：這是最關鍵的一項。透過反覆憋氣訓練，降低呼吸中樞／化學受器對「CO₂ 上升、pH 下降」的過度反應，把「非吸不可」的呼吸衝動門檻往後延——同樣 2 分鐘，訓練者能忍住那股窒息感。</li>
+<li><strong>降低代謝率、減少耗氧</strong>：放鬆、降低心率與肌肉活動（呼應潛水反射的省氧邏輯），讓存氧撐更久。</li>
+<li><strong>提升血液攜氧能力</strong>：長期訓練可增加血紅素／紅血球，儲存更多氧（潛水哺乳類靠超大脾臟儲血、高濃度肌紅素，是同一策略的極致版）。</li>
+</ul>
+<div class="callout"><p><strong>一句話總結 (2)</strong>：<strong>結構上</strong>把肺（氧氣庫）練大、呼吸肌練強；<strong>生理上</strong>練到能忍高 CO₂ 帶來的呼吸衝動、同時降代謝少耗氧——就能撐過靜態憋氣 2 分鐘。</p></div>
+  </section>
+
+  <section id="sec-3">
+    <h2><span class="sec-num">03</span> (3) 何謂 Hypoxic Blackout？過度換氣為何提升風險？（3 分）</h2>
+<h3>何謂 hypoxic blackout（缺氧昏迷／淺水昏迷）</h3>
+<p><strong>血液（進而腦部）的氧氣濃度降到臨界點以下時，腦部供氧不足，人在水下突然失去意識</strong>；因為在水中失去意識無法自救，就造成溺水。這是自由潛水溺水意外的重要成因。</p>
+<h3>為什麼「潛水前過度換氣」會提升風險——拆掉了保命警報</h3>
+<p>要理解風險，先看正常憋氣時「該呼吸了」的警報是誰在報：<strong>是 CO₂，不是 O₂</strong>。憋氣時 CO₂ 不斷累積，在血氧降到危險程度之前，就會強烈刺激呼吸中樞、逼你非浮上來換氣不可。這股「CO₂ 觸發的呼吸衝動」其實是<strong>保命的煙霧警報器</strong>。</p>
+<p>過度換氣（潛水前又快又深地猛呼吸）做了什麼？</p>
+<ol>
+<li><strong>把 CO₂ 大量吹掉</strong>：過度換氣讓血中 CO₂ 濃度降到遠低於正常。</li>
+<li><strong>氧氣幾乎沒多存</strong>：因為血紅素平時就接近飽和，狂呼吸並不能明顯增加血氧——<strong>它降的是 CO₂，不是升 O₂</strong>（Raven Ch47 明講：過度換氣能延後呼吸需求「不是因為增加了血氧，而是因為 CO₂ 被降低了」）。</li>
+<li><strong>警報被延後、但耗氧照舊</strong>：CO₂ 起點被人為壓低，就要花更久才累積到觸發呼吸衝動的濃度——憋氣時間被拉長。但潛水中<strong>耗氧的速率跟沒過度換氣時一樣快</strong>，O₂ 持續往下掉。</li>
+<li><strong>結果：缺氧先於警報</strong>——「該呼吸了」的 CO₂ 警報遲遲不響，人卻已經先把氧氣耗到臨界點以下，於是<strong>在還沒感到強烈呼吸衝動、毫無預警的情況下突然昏迷（blackout）而溺水</strong>。</li>
+</ol>
+<div class="callout"><p><strong>一句話總結 (3)</strong>：正常靠 CO₂ 累積當「該換氣」的警報；過度換氣把 CO₂ 事先吹光、卻沒多存氧，等於拆掉警報器——耗氧照舊，人可能在警報響起前就先缺氧昏迷，這就是 hypoxic blackout 風險升高的原因。</p></div>
+  </section>
+
+  <section id="sec-figures">
+    <h2><span class="sec-num">04</span> 經典教科書原圖解析</h2>
+    <p>以下原書圖取自本頁引用段落所在章節，點擊圖片可全螢幕放大。</p>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Campbell13e_p958_img8_9218091570fa24e743075f80687f3506.jpg" alt="Campbell 13e Ch42〈潛水哺乳類的呼吸適應〉 原書圖 1">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 1｜Campbell 13e Ch42〈潛水哺乳類的呼吸適應〉</div>
+        <div class="figure-caption">適應深長潛水的威德爾海豹。潛水哺乳類為了長時間待在水下，其中一項演化適應是能在體內儲存大量 O₂。威德爾海豹每公斤體重的血液量約為人類的兩倍。此外，海豹與其他潛水哺乳類的肌肉含有高濃度的儲氧蛋白——肌紅素。因此，威德爾海豹每公斤體重能儲存的 O₂ 約為人類的兩倍。潛水哺乳類不僅有相對龐大的 O₂ 儲量，還具備節省 O₂ 的適應：牠們游泳時幾乎不費肌肉力氣，並能長時間被動滑行。潛水期間，牠們的心跳速率與 O₂ 消耗速率下降，大部分血液被導向維生組織：腦、脊髓、眼、腎上腺，懷孕母海豹則還包括胎盤；流向肌肉的血液受到限制，在長潛時甚至完全切斷。這類潛水中，威德爾海豹的肌肉會耗盡肌紅素儲存的 O₂，並主要由無氧呼吸取得 ATP（見概念 9.5）。</div>
+        <div class="figure-caption-en">A Weddell seal, adapted to deep, long dives. One evolutionary adaptation of diving mammals to prolonged stays underwater is a capacity to store large amounts of O 2 in their bodies. The volume of blood per kilogram of body mass in a Weddell seal is about twice that in a human. Furthermore, the muscles of seals and other diving mammals contain a high concentration of an oxygen-storing protein called myoglobin in their muscles. As a result, the Weddell seal can store about twice as much O 2 per kilogram of body mass as can a human. Diving mammals not only have a relatively large O 2 stockpile but also have adaptations that conserve O 2. They swim with little muscular effort and glide passively for prolonged periods. During a dive, their heart rate and O 2 consumption rate decrease, and most blood is routed to vital tissues: the brain, spinal cord, eyes, adrenal glands, and, in pregnant seals, the placenta. Blood supply to the muscles is restricted or, during extended dives, shut off altogether. During these dives, a Weddell seal’s muscles deplete the O 2 stored in myoglobin and derive most of their ATP from anaerobic respiration (see Concept 9.5).</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Hole15e_Ch16_Fig16E.png" alt="Hole Ch16〈影響呼吸的因素〉 原書圖 2">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 2｜Hole Ch16〈影響呼吸的因素〉</div>
+        <div class="figure-caption">圖 16E　一名慢跑中的年輕女子。</div>
+        <div class="figure-caption-en">Figure 16E　Young woman jogging.</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Hole15e_Ch13_Fig13-15.png" alt="Hole Ch13〈心率與心動週期的調控〉 原書圖 3">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 3｜Hole Ch13〈心率與心動週期的調控〉</div>
+        <div class="figure-caption">圖 13.15　心動週期中心腔的收縮期與舒張期。（a）心房在心房收縮期排空，心室在心室舒張期充填。（b）心房在心房舒張期充填血液，心室在心室收縮期排空。</div>
+        <div class="figure-caption-en">Figure 13.15  Systole and diastole of heart chambers during a cardiac cycle. (a) The atria empty during atrial systole and ventricles fill during ventricular diastole. (b) The atria fill with blood during atrial diastole and ventricles empty during ventricular systole.</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Hole15e_Ch16_Fig16-18.png" alt="Hole Ch16〈影響呼吸的因素〉 原書圖 4">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 4｜Hole Ch16〈影響呼吸的因素〉</div>
+        <div class="figure-caption">圖 16.18　血氧濃度下降刺激頸動脈小體與主動脈小體中的周邊化學受器。</div>
+        <div class="figure-caption-en">Figure 16.18　Decreased blood oxygen concentration stimulates peripheral chemoreceptors in the carotid and aortic bodies.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-sources">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+      <h2 style="margin:0;"><span class="sec-num">05</span> 經典教科書原始文獻考證（中英對照）</h2>
+      <button id="toggleEnBtn" class="ro-theme-btn" type="button" onclick="toggleEnglish()">精簡：隱藏英文原文</button>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Solomon 12e Ch46〈某些哺乳類適應於潛水〉</span></div>
+      <div class="quote-block">
+        <div class="quote-en">When a mammal dives to its limit, physiological mechanisms known collectively as the diving reflex are activated. Metabolic rate decreases by about 20%, which conserves oxygen. Breathing stops, and bradycardia (slowing of the heart rate) occurs. The heart rate may decrease to one-tenth the normal rate, reducing the body’s consumption of oxygen and energy. Blood is redistributed so that the heart and brain receive the greatest share; skin, muscles, digestive organs, and other internal organs can survive with less oxygen, and less blood is directed to these organs while an animal is submerged.</div>
+        <div class="quote-tw">哺乳類下潛至極限時，統稱為潛水反射的生理機制會受到活化。代謝率下降約 20%，以節省氧。呼吸會停止，並出現心搏過緩（心跳速率減慢）。心跳速率可能降至正常值的十分之一，降低身體的氧與能量消耗。血液會重新分配，使心臟與腦獲得最多血液；皮膚、肌肉、消化器官及其他內部器官能以較少氧存活，因此動物潛水時，流向這些器官的血液會減少。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Campbell 13e Ch42〈潛水哺乳類的呼吸適應〉</span></div>
+      <div class="quote-block">
+        <div class="quote-en">A Weddell seal, adapted to deep, long dives. One evolutionary adaptation of diving mammals to prolonged stays underwater is a capacity to store large amounts of O 2 in their bodies. The volume of blood per kilogram of body mass in a Weddell seal is about twice that in a human. Furthermore, the muscles of seals and other diving mammals contain a high concentration of an oxygen-storing protein called myoglobin in their muscles. As a result, the Weddell seal can store about twice as much O 2 per kilogram of body mass as can a human. Diving mammals not only have a relatively large O 2 stockpile but also have adaptations that conserve O 2. They swim with little muscular effort and glide passively for prolonged periods. During a dive, their heart rate and O 2 consumption rate decrease, and most blood is routed to vital tissues: the brain, spinal cord, eyes, adrenal glands, and, in pregnant seals, the placenta. Blood supply to the muscles is restricted or, during extended dives, shut off altogether. During these dives, a Weddell seal’s muscles deplete the O 2 stored in myoglobin and derive most of their ATP from anaerobic respiration (see Concept 9.5).</div>
+        <div class="quote-tw">圖說：適應深長潛水的威德爾海豹。潛水哺乳類為了長時間待在水下，其中一項演化適應是能在體內儲存大量 O₂。威德爾海豹每公斤體重的血液量約為人類的兩倍。此外，海豹與其他潛水哺乳類的肌肉含有高濃度的儲氧蛋白——肌紅素。因此，威德爾海豹每公斤體重能儲存的 O₂ 約為人類的兩倍。潛水哺乳類不僅有相對龐大的 O₂ 儲量，還具備節省 O₂ 的適應：牠們游泳時幾乎不費肌肉力氣，並能長時間被動滑行。潛水期間，牠們的心跳速率與 O₂ 消耗速率下降，大部分血液被導向維生組織：腦、脊髓、眼、腎上腺，懷孕母海豹則還包括胎盤；流向肌肉的血液受到限制，在長潛時甚至完全切斷。這類潛水中，威德爾海豹的肌肉會耗盡肌紅素儲存的 O₂，並主要由無氧呼吸取得 ATP（見概念 9.5）。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Solomon 12e Ch46〈某些哺乳類適應於潛水〉</span></div>
+      <div class="quote-block">
+        <div class="quote-en">The diving reflex is present to some extent in humans, where it may act as a protective mechanism during birth, when an infant may be deprived of oxygen for several minutes. Cases of near drownings, especially of young children, have been documented in which the victim was submerged for as long as 45 minutes in very cold water before being rescued and resuscitated. Some of these survivors showed no brain damage. The shock of icy water slows heart rate, increases blood pressure, and shunts blood to internal organs of the body that most need oxygen (blood flow in arms and legs decreases). Metabolic rate decreases, so less oxygen is required.</div>
+        <div class="quote-tw">人類也具有某種程度的潛水反射；分娩期間，嬰兒可能缺氧數分鐘，此時潛水反射可能作為保護機制。近乎溺水的案例已有紀錄，尤其是幼童；有些患者在極冷的水中淹沒長達 45 分鐘後才獲救並接受復甦，其中部分生還者並未出現腦損傷。冰水的刺激會減慢心跳速率、升高血壓，並使血液分流至身體內部最需要氧的器官（手臂與腿部的血流會減少）。代謝率也會下降，因此所需的氧較少。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Hole Ch13〈心率與心動週期的調控〉</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Bradycardia means a slow heart rate, fewer than 60 beats per minute. Decreased body temperature, nodal stimulation by parasympathetic impulses, or certain drugs may cause bradycardia. It may also occur during sleep.</div>
+        <div class="quote-tw">心搏過緩（bradycardia）指心率緩慢，每分鐘少於 60 下。體溫下降、副交感神經衝動對結節的刺激，或某些藥物，都可能造成心搏過緩。它也可能在睡眠時發生。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Hole Ch16〈影響呼吸的因素〉</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Emotional upset can alter the normal breathing pattern. Fear and pain typically increase the breathing rate. Clinical Application 16.4 describes the changes in breathing that occur during exercise. A person can voluntarily stop breathing for a very short time because the respiratory muscles are voluntary. If breathing stops, blood levels of carbon dioxide rise, and oxygen levels fall. These changes (primarily the increased carbon dioxide) stimulate the chemoreceptors, and soon the urge to inhale overpowers the desire to hold the breath.</div>
+        <div class="quote-tw">情緒激動能改變正常的呼吸模式。恐懼與疼痛通常會增加呼吸速率。臨床應用 16.4 描述了運動期間呼吸的變化。一個人可以自主停止呼吸很短的一段時間，因為呼吸肌是隨意肌。如果呼吸停止，血中二氧化碳濃度上升、氧氣濃度下降。這些變化（主要是二氧化碳的增加）刺激化學受器，很快地，吸氣的衝動就壓過了憋氣的意願。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Sadava 12e Ch47〈調節呼吸需要回饋訊號〉</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Regulating breathing requires feedback When breathing or metabolism changes, the PO2 and PCO2 in the blood change as well. It is reasonable to surmise that the blood levels of one or both of these gases provide feedback information to the breathing rhythm generator in the medulla. Humans and other mammals are remarkably insensitive to falling levels of O2 in arterial blood but are extremely sensitive to increases in CO2. Arterial PO2 can deviate considerably from normal without causing much of an increase in ventilation rate, but even a small rise in arterial PCO2 causes a large increase in ventilation (Figure 47.16).</div>
+        <div class="quote-tw">呼吸或代謝改變時，血液的 PO₂ 與 PCO₂ 也會改變。合理的推測是，這 2 種氣體中至少一種的血中濃度會向延腦的呼吸節律產生器提供回饋資訊。人類及其他哺乳類對動脈血 O₂ 下降極不敏感，對 CO₂ 上升卻極為敏感。動脈 PO₂ 可大幅偏離正常值，卻不太會使通氣速率增加；但動脈 PCO₂ 只要略微升高，就會大幅提高通氣速率（圖 47.16）。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Hole Ch16〈影響呼吸的因素〉</span></div>
+      <div class="quote-block">
+        <div class="quote-en">A person can increase breath-holding time by breathing rapidly and deeply in advance, exhaling more carbon dioxide than normal. This action, called hyperventilation (HIE-per-VEN-tih-LAY-shun), lowers the blood carbon dioxide level below normal. Following hyperventilation, it takes longer for carbon dioxide to rise to the level that stimulates the respiratory areas. (Note: Prolonging breath-holding in this way can cause abnormally low blood oxygen levels. Use of hyperventilation to help hold the breath while swimming is potentially dangerous because the person may lose consciousness underwater and drown.)</div>
+        <div class="quote-tw">一個人可以藉由事先快速而深地呼吸、呼出比正常更多的二氧化碳，來增加憋氣的時間。這個動作稱為過度換氣（hyperventilation），把血中二氧化碳濃度降到低於正常。過度換氣之後，二氧化碳需要更長的時間才能上升到刺激呼吸區的濃度。（注意：用這種方式延長憋氣可能造成血氧異常偏低。利用過度換氣來幫助游泳時憋氣有潛在危險，因為人可能在水下失去意識而溺水。）</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Hickman Ch31〈過度換氣的危險〉</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Swimmers can remain submerged much longer without breathing if they vigorously hyperventilate first to blow off carbon dioxide from the lungs, lowering circulating carbon dioxide levels in the blood and thereby delaying the overpowering urge to breathe. The practice is dangerous because blood oxygen is depleted while the individual is swimming just as rapidly as without prior hyperventilation, but this will not stimulate respiratory centers, and the swimmer may lose consciousness when the oxygen supply to the brain drops below a critical point. Several documented drownings among swimmers attempting long underwater swimming records have been caused by this practice.</div>
+        <div class="quote-tw">游泳者若先劇烈地過度換氣，把肺中的二氧化碳吹掉、降低血液中循環的二氧化碳濃度，就能在不呼吸的情況下潛得更久，藉此延後那股壓倒性的呼吸衝動。這種做法很危險，因為游泳時血氧的耗竭速度和沒有事先過度換氣時一樣快，但這不會刺激呼吸中樞，於是當腦部的供氧降到某個臨界點以下時，游泳者可能失去意識。已有數起挑戰水下長泳紀錄的游泳者溺斃案例，都是這種做法所導致的。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Raven 13e Ch47〈二氧化碳是哺乳類的限制性血液氣體〉</span></div>
+      <div class="quote-block">
+        <div class="quote-en">A person cannot voluntarily hyperventilate for too long. The decrease in plasma PCO2 and increase in pH of plasma and CSF caused by hyperventilation suppress the reflex drive to breathe. Deliberate hyperventilation allows people to hold their breath longer—not because it increases oxygen in the blood, but because the carbon dioxide level is lowered and takes longer to build back up, postponing the need to breathe.</div>
+        <div class="quote-tw">人無法自主過度換氣太久。過度換氣會使血漿 PCO₂ 下降，並使血漿與 CSF 的 pH 上升，因而抑制呼吸的反射驅動。刻意過度換氣能讓人憋氣更久，並不是因為它增加了血液中的氧，而是因為二氧化碳濃度降低後，需要更長時間才能重新累積，延後了呼吸的需求。</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-teaching">
+    <h2><span class="sec-num">06</span> 教學提示與出題角度</h2>
+<ul>
+<li><strong>(3) 是全題的「反直覺核心」</strong>：學生直覺以為過度換氣「吸飽氧氣」才敢憋久——要打破這個迷思，強調它<strong>降的是 CO₂、不是升 O₂</strong>；憋氣的煞車是 CO₂ 不是 O₂。這條「保護機制被拆掉」的邏輯，是這題最漂亮的思辨點，也是水域安全教育的重點。</li>
+<li><strong>三題其實同一條主軸——「省氧 vs. 耗氧、CO₂ vs. O₂ 的角色」</strong>：(1) 潛水反射省氧保腦、(2) 訓練耐 CO₂ 延後呼吸衝動、(3) 過度換氣誤把 CO₂ 警報關掉。可引導學生看出「CO₂ 才是呼吸的主控訊號」貫穿三題。</li>
+<li><strong>反射弧作答技巧</strong>：教甄要「繪圖」，記得畫出五要素（受器→傳入→中樞→傳出→動作器），並<strong>同時畫兩條傳出路徑</strong>（副交感迷走神經→心臟變慢／交感→末梢血管收縮），漏掉交感那條就答不全「血流分配」。</li>
+<li><strong>可連結課本主幹</strong>：反射弧與自主神經（交感／副交感雙重支配）、化學受器與呼吸調控（延腦、頸動脈體、主動脈體）、血流重分配（與「運動時消化道讓位」平行，見 <a href="exercise-fueling-blood-flow-osmolarity.html">運動補給策略</a>）。</li>
+<li><strong>陷阱辨析</strong>：把「潛水反射的血流重分配（省氧保腦）」與「運動時的血流重分配（供肌肉散熱）」並列比較——都是交感調控下血液重新分配，但目的不同，是很好的整合對照題。</li>
+</ul>
+  </section>
+
+<!-- chapter-nav:start（build_chapter_index.py 產生，請勿手改） -->
+<nav class="bw-chapter-nav" aria-label="課本章節導覽">
+  <div class="bw-cn-head"><span class="bw-cn-title">📖 課本章節導覽</span><a class="bw-cn-pos" href="index.html#b3-ch3">龍騰 選修III 3-1｜3-1 呼吸系統</a></div>
+  <div class="bw-cn-pn"><a class="prev" href="nasal-mucosa-cilia.html"><small>← 上一篇 · 選修III 3-1</small>鼻腔的纖毛會擺動嗎？往哪個方向掃？</a><a class="next" href="sensory-receptors-hearing.html"><small>下一篇 · 選修III 4-1 →</small>聲音的振動，是在耳朵哪裡變成神經訊號？</a></div>
+  <div class="bw-cn-rel-title">相關章節的文章</div>
+  <div class="bw-cn-rel"><a href="atrioventricular-valve-leaflets.html"><small>相關：選修III 2-1</small>房室瓣為什麼左邊兩片、右邊三片？</a></div>
+</nav>
+<!-- chapter-nav:end -->
+</main>
+
+<button class="ro-bottom-toc" type="button" onclick="roOpenDrawer('roTocDrawer')">📑 本篇段落導覽</button>
+<a class="ro-up-btn" href="#top" aria-label="回到頂部" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑</a>
+
+<script>
+  function roToggleTheme() {
+    var root = document.documentElement;
+    var current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    var next = current === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('biowiki-theme', next); } catch (e) {}
+    roUpdateThemeBtn();
+  }
+  function roUpdateThemeBtn() {
+    var btn = document.getElementById('roThemeBtn');
+    if (!btn) return;
+    var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    btn.innerHTML = isLight ? '🌙 深色' : '☀️ 亮色';
+    btn.setAttribute('aria-label', isLight ? '切換為深色閱讀模式' : '切換為亮色閱讀模式');
+  }
+  roUpdateThemeBtn();
+
+  function roOpenDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.add('open');
+  }
+  function roCloseDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.remove('open');
+  }
+  function openLightbox(src, alt) {
+    var lb = document.getElementById('roLightbox');
+    var img = document.getElementById('roLightboxImg');
+    if (lb && img) {
+      img.src = src;
+      img.alt = alt || '';
+      lb.classList.add('open');
+    }
+  }
+  function toggleEnglish() {
+    document.body.classList.toggle('hide-en');
+    var btn = document.getElementById('toggleEnBtn');
+    if (btn) {
+      btn.textContent = document.body.classList.contains('hide-en')
+        ? '完整：顯示英文原文'
+        : '精簡：隱藏英文原文';
+    }
+  }
+  function switchFigLang(btn, lang) {
+    var card = btn.closest('.figure-card');
+    if (!card) return;
+    card.querySelectorAll('.fig-lang-btn').forEach(function(b) {
+      b.classList.remove('active');
+    });
+    btn.classList.add('active');
+    var zhImg = card.querySelector('.fig-zh');
+    var enImg = card.querySelector('.fig-en');
+    if (zhImg && enImg) {
+      zhImg.classList.toggle('fig-hidden', lang !== 'zh');
+      enImg.classList.toggle('fig-hidden', lang !== 'en');
+    }
+  }
+  (function initReadingOutpostShell() {
+    var tocList = document.getElementById('roTocList');
+    var headings = document.querySelectorAll('h2');
+    if (tocList && headings.length) {
+      headings.forEach(function(h, idx) {
+        if (!h.id) h.id = 'ro-sec-' + (idx + 1);
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent.trim();
+        tocList.appendChild(a);
+      });
+    }
+    document.querySelectorAll('table').forEach(function(table) {
+      var headers = Array.from(table.querySelectorAll('thead th, tr:first-child th')).map(function(th) {
+        return th.innerText.trim().replace(/[\r\n\t ]+/g, ' ');
+      });
+      if (!headers.length) return;
+      table.classList.add('ro-resp-table');
+      table.querySelectorAll('tr').forEach(function(tr) {
+        if (tr.querySelector('th')) return;
+        Array.from(tr.children).forEach(function(td, idx) {
+          if (td.tagName === 'TD' && !td.getAttribute('data-label') && headers[idx]) {
+            td.setAttribute('data-label', headers[idx]);
+          }
+        });
+      });
+    });
+    document.querySelectorAll('main img').forEach(function(img) {
+      img.addEventListener('click', function() {
+        openLightbox(img.src, img.alt);
+      });
+    });
+  })();
+</script>
+<script src="site-nav.js?v=dc7ab526"></script>
+</body>
+</html>

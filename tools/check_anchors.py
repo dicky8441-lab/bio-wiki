@@ -6,7 +6,7 @@
 import sys, os, re, glob, subprocess, datetime
 NOTES = os.path.abspath(sys.argv[1])
 KROOT = NOTES[:NOTES.index("/400_Knowledge/") + len("/400_Knowledge")]
-out = subprocess.run(["grep", "-rhoE", "--include=*.md", r" \^[^][|#[:space:]]+[[:space:]]*$", KROOT], capture_output=True, text=True).stdout
+out = subprocess.run(["grep", "-rhoE", "--include=*.md", r"(^| )\^[^][|#[:space:]]+[[:space:]]*$", KROOT], capture_output=True, text=True).stdout
 have = {x.strip()[1:] for x in out.split()}
 rows, total, bad = [], 0, 0
 for f in sorted(glob.glob(os.path.join(NOTES, "*.md"))):

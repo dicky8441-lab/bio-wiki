@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>「姊妹染色體」這個說法對嗎？｜Bio-Wiki</title>
+<script>
+  (function() {
+    try {
+      var saved = localStorage.getItem('biowiki-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root {
+    --bg-primary: #181614;
+    --bg-pillbar: #24201c;
+    --bg-card: #211e1a;
+    --bg-quote: #26221e;
+    --bg-tag: #2d2823;
+    --text-primary: #f6f1ea;
+    --text-body: #ddd5ca;
+    --text-secondary: #bfb5a8;
+    --text-muted: #9a8e80;
+    --primary: #5bc0eb;
+    --primary-light: rgba(91, 192, 235, 0.12);
+    --primary-border: rgba(91, 192, 235, 0.32);
+    --accent: #f4c44e;
+    --accent-light: rgba(244, 196, 78, 0.12);
+    --warn: #f87171;
+    --warn-bg: rgba(248, 113, 113, 0.10);
+    --border-color: rgba(246, 241, 234, 0.09);
+    --border-strong: rgba(246, 241, 234, 0.16);
+    --taupe-fab: rgba(104, 91, 78, 0.94);
+    --radius: 16px;
+    --radius-sm: 12px;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  html[data-theme="light"] {
+    --bg-primary: #fbf8f4;
+    --bg-pillbar: #f0ece3;
+    --bg-card: #ffffff;
+    --bg-quote: #f6f2ea;
+    --bg-tag: #eee8dd;
+    --text-primary: #2f2820;
+    --text-body: #4a3f35;
+    --text-secondary: #5e5043;
+    --text-muted: #756656;
+    --primary: #1b9dce;
+    --primary-light: rgba(27, 157, 206, 0.12);
+    --primary-border: rgba(27, 157, 206, 0.35);
+    --accent: #b86b11;
+    --accent-light: rgba(244, 196, 78, 0.22);
+    --warn: #dc2626;
+    --warn-bg: rgba(220, 38, 38, 0.08);
+    --border-color: rgba(74, 63, 53, 0.12);
+    --border-strong: rgba(74, 63, 53, 0.22);
+    --taupe-fab: rgba(105, 90, 74, 0.94);
+    --shadow: 0 4px 18px rgba(47, 40, 32, 0.08);
+    color-scheme: light;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+  }
+
+  body {
+    font-family: "Noto Sans TC", "PingFang TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-body);
+    font-size: 18px;
+    line-height: 1.78;
+    padding: 0 0 96px 0;
+    -webkit-font-smoothing: antialiased;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .ro-header-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 12px 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(180deg, var(--bg-primary) 70%, rgba(24, 22, 20, 0));
+  }
+
+  html[data-theme="light"] .ro-header-wrap {
+    background: linear-gradient(180deg, #fbf8f4 70%, rgba(251, 248, 244, 0));
+  }
+
+  .ro-pillbar {
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+
+  .ro-brand-group {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+
+  .ro-menu-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #5bc0eb;
+    color: #181614;
+    border: none;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  html[data-theme="light"] .ro-menu-circle {
+    background: #67c3eb;
+    color: #1f1a15;
+  }
+
+  .ro-menu-circle span {
+    display: block;
+    width: 16px;
+    height: 2.2px;
+    background: #181614;
+    border-radius: 2px;
+  }
+
+  .ro-brand-link {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    min-width: 0;
+  }
+
+  .ro-brand-zh {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-brand-en {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+
+  .ro-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .ro-theme-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .ro-cta-pill {
+    appearance: none;
+    background: #f4c44e;
+    color: #1c1814;
+    border: none;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  html[data-theme="light"] .ro-cta-pill {
+    background: #f6c84c;
+    color: #2f2820;
+  }
+
+  main.container {
+    max-width: 700px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 22px 0;
+  }
+
+  .hero {
+    text-align: left;
+    margin-bottom: 32px;
+    padding: 4px 0 20px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .meta-line {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .meta-pill, .meta-pill-muted {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--bg-tag);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+  }
+
+  .meta-pill {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: var(--primary-border);
+  }
+
+  h1 {
+    font-size: clamp(26px, 6.2vw, 34px);
+    line-height: 1.38;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.015em;
+    margin: 6px 0 14px;
+    text-align: left;
+  }
+
+  .subtitle {
+    font-size: 17px;
+    line-height: 1.68;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  section {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin-bottom: 42px;
+    scroll-margin-top: 84px;
+  }
+
+  h2 {
+    font-size: clamp(22px, 5.2vw, 27px);
+    line-height: 1.45;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 44px 0 18px;
+    padding: 0 0 10px 0;
+    border-bottom: 1px solid var(--border-color);
+    display: block;
+  }
+
+  h2 .sec-num {
+    color: var(--accent);
+    margin-right: 6px;
+    font-weight: 800;
+  }
+
+  h3 {
+    font-size: 20px;
+    line-height: 1.5;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 28px 0 12px;
+  }
+
+  p {
+    font-size: 18px;
+    line-height: 1.78;
+    color: var(--text-body);
+    margin-bottom: 18px;
+  }
+
+  ul, ol {
+    margin: 0 0 22px 24px;
+    color: var(--text-body);
+  }
+
+  li {
+    font-size: 18px;
+    line-height: 1.75;
+    margin-bottom: 10px;
+  }
+
+  strong {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.9em;
+    background: var(--bg-tag);
+    color: var(--accent);
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+
+  main a:not(.ro-cta-pill):not(.ro-brand-link) {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  .tldr-card, .source-card, .callout, .callout-warn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin: 20px 0;
+  }
+
+  .tldr-card {
+    border-left: 4px solid var(--accent);
+  }
+
+  .callout {
+    border-left: 4px solid var(--primary);
+  }
+
+  .callout-warn {
+    border-left: 4px solid var(--warn);
+    background: var(--warn-bg);
+  }
+
+  .tldr-label, .callout-title, .source-book {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .callout-warn .callout-title {
+    color: var(--warn);
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .timeline-step {
+    padding-left: 4px;
+    border-bottom: 1px dashed var(--border-color);
+    padding-bottom: 12px;
+  }
+
+  .timeline-step:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .timeline-step-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .timeline-step-title span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #181614;
+    font-size: 14px;
+    font-weight: 800;
+    margin-right: 8px;
+  }
+
+  .figure-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 24px 0;
+  }
+
+  .figure-img-wrap {
+    padding: 14px;
+    background: #f8fafc;
+    cursor: zoom-in;
+  }
+
+  .fig-lang-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--bg-pillbar);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .fig-lang-tabs {
+    display: inline-flex;
+    gap: 6px;
+  }
+
+  .fig-lang-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+
+  .fig-lang-btn.active {
+    background: var(--primary);
+    color: #181614;
+    border-color: var(--primary);
+  }
+
+  html[data-theme="light"] .fig-lang-btn.active {
+    color: #ffffff;
+  }
+
+  .fig-lang-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .figure-img-wrap img.fig-hidden {
+    display: none;
+  }
+
+  main img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    background: #ffffff;
+    padding: 8px;
+    margin: 0 auto;
+    cursor: zoom-in;
+  }
+
+  .zoom-hint {
+    display: block;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    padding: 6px 4px 0;
+  }
+
+  .figure-body {
+    padding: 14px 16px 16px;
+  }
+
+  .figure-title {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .figure-caption {
+    font-size: 15.5px;
+    line-height: 1.68;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+
+  .figure-caption-en {
+    font-size: 13.5px;
+    line-height: 1.58;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 10px;
+  }
+
+  .figure-guide {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--bg-quote);
+    border-left: 3px solid var(--accent);
+    font-size: 15px;
+    line-height: 1.68;
+    color: var(--text-body);
+  }
+
+  .figure-guide strong {
+    color: var(--accent);
+  }
+
+  .source-header {
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .source-loc {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  .quote-block {
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed var(--border-color);
+  }
+
+  .quote-block:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .quote-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .quote-en {
+    background: var(--bg-quote);
+    border-left: 3px solid var(--primary);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 15px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin: 10px 0 12px;
+    word-break: break-word;
+  }
+
+  body.hide-en .quote-en {
+    display: none;
+  }
+
+  .quote-tw {
+    font-size: 17.5px;
+    line-height: 1.78;
+    color: var(--text-body);
+  }
+
+  .quote-tw strong {
+    color: var(--accent);
+    background: rgba(244, 196, 78, 0.10);
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+
+  html[data-theme="light"] .quote-tw strong {
+    color: #8c4d06;
+    background: rgba(246, 200, 76, 0.28);
+  }
+
+  .toggle-en-btn {
+    appearance: none;
+    background: var(--bg-tag);
+    color: var(--accent);
+    border: 1px solid rgba(244, 196, 78, 0.35);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0 26px;
+    font-size: 16px;
+  }
+
+  th, td {
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+    vertical-align: top;
+    color: var(--text-body);
+  }
+
+  th {
+    background: var(--bg-pillbar);
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  @media (max-width: 680px) {
+    table.ro-resp-table,
+    table.ro-resp-table thead,
+    table.ro-resp-table tbody,
+    table.ro-resp-table th,
+    table.ro-resp-table td,
+    table.ro-resp-table tr {
+      display: block;
+      width: 100%;
+    }
+
+    table.ro-resp-table thead {
+      display: none;
+    }
+
+    table.ro-resp-table tr {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    table.ro-resp-table td {
+      border: none;
+      border-bottom: 1px dashed var(--border-color);
+      padding: 8px 0;
+      text-align: left !important;
+    }
+
+    table.ro-resp-table td:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    table.ro-resp-table td:first-child {
+      padding-top: 0;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    table.ro-resp-table td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+  }
+
+  .ro-bottom-toc {
+    position: fixed;
+    left: 16px;
+    bottom: 20px;
+    z-index: 95;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 9px 15px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    max-width: calc(100vw - 88px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-up-btn {
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    z-index: 95;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    text-decoration: none !important;
+  }
+
+  .ro-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 200;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .ro-drawer-backdrop.open {
+    display: flex;
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-backdrop {
+      align-items: center;
+      padding: 24px;
+    }
+  }
+
+  .ro-drawer-panel {
+    width: 100%;
+    max-width: 500px;
+    max-height: 78vh;
+    overflow-y: auto;
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-strong);
+    border-radius: 20px 20px 0 0;
+    padding: 18px 18px 28px;
+    box-shadow: var(--shadow);
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-panel {
+      border-radius: 18px;
+    }
+  }
+
+  .ro-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .ro-drawer-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .ro-drawer-close {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+
+  .ro-drawer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ro-drawer-list a {
+    display: block;
+    text-decoration: none !important;
+    color: var(--text-body) !important;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .ro-drawer-list a.active {
+    color: #181614 !important;
+    background: var(--accent);
+    border-color: var(--accent);
+    font-weight: 800;
+  }
+
+  .ro-lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 300;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    cursor: zoom-out;
+  }
+
+  .ro-lightbox.open {
+    display: flex;
+  }
+
+  .ro-lightbox img {
+    max-width: 100%;
+    max-height: 92vh;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 8px;
+  }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+</style>
+<link rel="stylesheet" href="site-common.css?v=fea672ed">
+</head>
+<body>
+
+<div class="ro-header-wrap">
+  <div class="ro-pillbar">
+    <div class="ro-brand-group">
+      <button class="ro-menu-circle" type="button" aria-label="開啟專題選單" onclick="roOpenDrawer('roSiteDrawer')">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="ro-brand-link" href="index.html">
+        <span class="ro-brand-zh">400X 的日常切片</span>
+        <span class="ro-brand-en">BIO-WIKI EVIDENCE</span>
+      </a>
+    </div>
+    <div class="ro-top-actions">
+      <button class="ro-theme-btn" id="roThemeBtn" type="button" onclick="roToggleTheme()">☀️ 亮色</button>
+      <button class="ro-cta-pill" type="button" onclick="roOpenDrawer('roSiteDrawer')">專題目錄</button>
+    </div>
+  </div>
+</div>
+
+<!-- Site-Wide Topics Drawer (dynamically populated by site-nav.js) -->
+<div class="ro-drawer-backdrop" id="roSiteDrawer" onclick="if(event.target===this)roCloseDrawer('roSiteDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📚 Bio-Wiki 全站專題</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roSiteDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list">
+      <a href="index.html">🏠 首頁：課本章節總覽</a>
+      <a href="plant-gene-transfer-methods.html" class="active">基改植物如何將目標基因送入植物細胞？</a>
+    </div>
+  </div>
+</div>
+
+<!-- In-Page TOC Drawer -->
+<div class="ro-drawer-backdrop" id="roTocDrawer" onclick="if(event.target===this)roCloseDrawer('roTocDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📑 本篇段落導覽</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roTocDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list" id="roTocList" onclick="roCloseDrawer('roTocDrawer')"></div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="ro-lightbox" id="roLightbox" onclick="this.classList.remove('open')">
+  <img id="roLightboxImg" alt="">
+</div>
+
+<main class="container" id="top">
+
+  <header class="hero">
+    <div class="meta-line">
+      <span class="meta-pill">遺傳與分子生物學</span>
+      <span class="meta-pill-muted">龍騰 必修 1-3.1</span>
+      <span class="meta-pill-muted">5 部來源 · 4 張原圖</span>
+    </div>
+    <!-- hero-title:start（build_chapter_index.py 依筆記 frontmatter 產生，請勿手改） -->
+    <p class="hero-eyebrow">遺傳與分子生物學</p>
+    <h1>「姊妹染色體」這個說法對嗎？</h1>
+    <p class="subtitle"><strong>不是正式術語。</strong>複製後尚未分離的稱為姊妹染色分體，合起來仍算一條染色體；後期分離後各自稱為子染色體。</p>
+    <!-- hero-title:end -->
+  </header>
+
+  <section id="sec-tldr">
+    <div class="tldr-card">
+      <div class="tldr-label">⚡ 一句話核心結論</div>
+      <p><strong>「姊妹染色體」在學術上並非正式或嚴謹的術語。當指代未分離的複製染色體時，其正確術語是「姊妹染色分體」或結構上的「二分體（Dyad）」；當指代後期分離後的狀態時，正確術語是「子染色體」。複製且尚未分離的姊妹染色分體對即構成一個「二分體」（每條分體各有中節區域，但未分離時合計算一條染色體），因此「姊妹染色分體」指稱側重於 DNA 組成拷貝，「二分體」則側重於整條複製染色體物理結構。</strong></p>
+    </div>
+  </section>
+
+  <section id="sec-1">
+    <h2><span class="sec-num">01</span> 專有名詞白話解析</h2>
+<ul>
+<li><strong>[姊妹染色分體 (Sister chromatids)]</strong>：</li>
+<li><strong>課本定義</strong>：DNA 複製後，同一條染色體複製後產生、尚未分離的一對染色分體。</li>
+<li><strong>白話解釋</strong>：DNA 複製出來的雙胞胎，此時兩個人還手拉手（由黏著蛋白連結，各有一個中節區域），所以只能算作一條染色體底下的兩個「分體」。</li>
+<li><strong>[二分體 (Dyad)]</strong>：</li>
+<li><strong>課本定義</strong>：由一對尚未分離的姊妹染色分體所構成的一條複製染色體。</li>
+<li><strong>白話解釋</strong>：當我們把焦點放在「整條複製完成、呈 X 形的染色體」時，因為它含有兩條分體，所以在結構上稱為「二分體」。<strong>尚未分離的「姊妹染色分體對」＝「二分體」的物理結構</strong>。</li>
+<li><strong>[四分體 (Tetrad / Bivalent)]</strong>：</li>
+<li><strong>課本定義</strong>：減數分裂前期 I 時，同源染色體聯會（Synapsis）所形成的緊密結合構造，共包含四條染色分體。</li>
+<li><strong>白話解釋</strong>：兩條 X 形的同源染色體（兩條二分體）在減數分裂時緊緊抱在一起，此時共包含 4 條染色分體，所以稱為「四分體」；因為是由 2 條染色體組成，在選修生物中也稱為「雙價染色體」。</li>
+<li><strong>[子染色體 (Daughter chromosomes)]</strong>：</li>
+<li><strong>課本定義</strong>：在細胞分裂後期，由於中節處的黏連蛋白被分離酶水解，姊妹染色分體分開後各自形成的新染色體（亦稱單分體/Monad）。</li>
+<li><strong>白話解釋</strong>：雙胞胎分家了，各自成為獨立的染色體，此時她們不再被稱為分體，而是各自升格為一條獨立的子染色體。</li>
+<li><strong>[同源染色體 (Homologous chromosomes)]</strong>：</li>
+<li><strong>課本定義</strong>：大小、形狀相似，一條來自父親、一條來自母親的染色體對，在減數分裂中會聯會。</li>
+<li><strong>白話解釋</strong>：成對的染色體，就像左右腳的鞋子，外觀非常像，但基因上的等位基因（Allele）組合不一定完全相同，且來源不同。</li>
+</ul>
+  </section>
+
+  <section id="sec-2">
+    <h2><span class="sec-num">02</span> 概念對照</h2>
+<p>用對照表把易混的兩者與子染色體攤開：</p>
+<table class="resp-table">
+<thead>
+<tr>
+<th style="text-align: left;">項目</th>
+<th style="text-align: left;">姊妹染色分體 (Sister chromatids)</th>
+<th style="text-align: left;">子染色體 (Daughter chromosomes)</th>
+<th style="text-align: left;">備註（姊妹染色體）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="項目" style="text-align: left;"><strong>定義</strong></td>
+<td data-label="姊妹染色分體 (Sister chromatids)" style="text-align: left;">同一條染色體複製出的兩份拷貝，尚未分開。</td>
+<td data-label="子染色體 (Daughter chromosomes)" style="text-align: left;">姊妹染色分體分開後，各自獨立的染色體。</td>
+<td data-label="備註（姊妹染色體）" style="text-align: left;">「姊妹染色體」在學術上並非正式或嚴謹的詞彙。</td>
+</tr>
+<tr>
+<td data-label="項目" style="text-align: left;"><strong>中節</strong></td>
+<td data-label="姊妹染色分體 (Sister chromatids)" style="text-align: left;">每條姊妹染色分體各有 1 個中節區域；兩者尚未分離。</td>
+<td data-label="子染色體 (Daughter chromosomes)" style="text-align: left;">各自具有 1 個中節。</td>
+<td data-label="備註（姊妹染色體）" style="text-align: left;">中節是染色體上的區域；著絲點是組裝於中節的蛋白質構造，兩者不可直接畫等號。</td>
+</tr>
+<tr>
+<td data-label="項目" style="text-align: left;"><strong>計算方式</strong></td>
+<td data-label="姊妹染色分體 (Sister chromatids)" style="text-align: left;">兩條分體共算作 <strong>1 條染色體</strong>。</td>
+<td data-label="子染色體 (Daughter chromosomes)" style="text-align: left;">分開後算作 <strong>2 條獨立的染色體</strong>。</td>
+<td data-label="備註（姊妹染色體）" style="text-align: left;">分離的「瞬間」會使細胞內的染色體數目加倍。</td>
+</tr>
+<tr>
+<td data-label="項目" style="text-align: left;"><strong>結構名稱</strong></td>
+<td data-label="姊妹染色分體 (Sister chromatids)" style="text-align: left;">結構上稱為 <strong>二分體 (Dyad)</strong>。</td>
+<td data-label="子染色體 (Daughter chromosomes)" style="text-align: left;">結構上稱為 <strong>單分體 (Monad)</strong>。</td>
+<td data-label="備註（姊妹染色體）" style="text-align: left;">複製且尚未分離的狀態是「二分體」，不是兩條姊妹染色體。</td>
+</tr>
+<tr>
+<td data-label="項目" style="text-align: left;"><strong>出現時期</strong></td>
+<td data-label="姊妹染色分體 (Sister chromatids)" style="text-align: left;">S期複製後，直到有絲分裂/減數分裂 II 後期前。</td>
+<td data-label="子染色體 (Daughter chromosomes)" style="text-align: left;">有絲分裂後期、減數分裂 II 後期開始。</td>
+<td data-label="備註（姊妹染色體）" style="text-align: left;">移動到兩極後進入末期，會去凝縮為染色質。</td>
+</tr>
+</tbody>
+</table>
+  </section>
+
+  <section id="sec-3">
+    <h2><span class="sec-num">03</span> 層級關係與「姊妹染色體」名詞釐清</h2>
+<h3>1. 姊妹染色體與二分體（Dyad）的關係</h3>
+<ul>
+<li><strong>複製但尚未分離時</strong>：此時兩條姊妹染色分體的中節尚未分離，合計算作「<strong>一條染色體</strong>」。因為含有兩條分體，結構上稱為<strong>「二分體（Dyad）」</strong>。</li>
+<li><strong>後期分離之後</strong>：當中節處的黏著解除，兩條姊妹染色分體分離，此時它們各自升格為兩條獨立的染色體。這時這兩條染色體在概念上（因為源自同一個親代 DNA 複製）在極少數不嚴謹的教材中會被稱作「姊妹染色體」。但此時它們的結構已經從二分體（Dyad）被拆開，各自變成了<strong>單分體（Monad）</strong>，因此在已分離的物理狀態下，更<strong>不是</strong>二分體。</li>
+<li><strong>結論</strong>：無論在哪個階段，都不建議使用「姊妹染色體」這一名詞。複製時它是「<strong>姊妹染色分體（一條染色體/二分體）</strong>」；分離後它是「<strong>兩條獨立的子染色體（單分體）</strong>」。</li>
+<li><strong>臺灣高中課綱與大考規範</strong>：<ul>
+<li>經查臺灣高中生物課綱與大考中心歷屆試題，<strong>臺灣高中教材與考試從未對「姊妹染色體」進行任何正式學術定義</strong>。在官方審定中，唯一且正確的術語是<strong>「姊妹染色分體」</strong>。</li>
+<li>如果題目中出現「姊妹染色體分離」（如本題），大考中心與教學現場均將其視為<strong>出題者非正規之名詞/用詞不嚴謹</strong>，指代的生理現象依然是「姊妹染色分體分離」。</li>
+</ul>
+</li>
+</ul>
+<h3>2. 細胞分裂中的層級對照（以假設的二倍體細胞 2n = 4 為例）</h3>
+<pre class="ro-pre"><code>【間期 S 期複製前】
+單一染色體（單分體 Monad）：共 4 條 ─── 4 個中節 ─── 4 個 DNA 分子
+
+【S 期複製後 ── 有絲分裂前／中期】
+複製染色體（二分體 Dyad）：共 4 條 ─── 4 組尚未分離的姊妹中節 ─── 8 條姊妹染色分體 ─── 8 個 DNA 分子
+
+【減數分裂前期 I / 中期 I 聯會時】
+同源對聯會（四分體 Tetrad）：共 2 個四分體 ─── 4 組尚未分離的姊妹中節 ─── 8 條姊妹染色分體 ─── 8 個 DNA 分子
+
+【有絲分裂後期，胞質分裂前】
+姊妹分體分離（子染色體 Monad）：共 8 條 ─── 8 個中節 ─── 8 條獨立子染色體 ─── 8 個 DNA 分子
+</code></pre>
+<p>減數分裂 I 後，每個子細胞有 2 條二分體染色體；減數分裂 II 中期每個細胞仍是 2 條染色體、4 條染色分體。減數分裂 II 後期姊妹染色分體分離後，每個尚未完成胞質分裂的細胞有 4 條子染色體；胞質分裂後每個子細胞有 2 條。</p>
+<h3>3. 為什麼蛋白質連在一起，計數卻不同？</h3>
+<table class="resp-table">
+<thead>
+<tr>
+<th style="text-align: left;">結構</th>
+<th style="text-align: left;">關係與連接</th>
+<th style="text-align: center;">染色體數</th>
+<th style="text-align: center;">染色分體數</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="結構" style="text-align: left;">二分體</td>
+<td data-label="關係與連接" style="text-align: left;">同一條染色體複製出的兩條姊妹染色分體尚未分離，黏著蛋白使其維持連接</td>
+<td data-label="染色體數" style="text-align: center;">1</td>
+<td data-label="染色分體數" style="text-align: center;">2</td>
+</tr>
+<tr>
+<td data-label="結構" style="text-align: left;">四分體</td>
+<td data-label="關係與連接" style="text-align: left;">兩條已複製的同源染色體聯會，聯會複合體使兩者緊密並列</td>
+<td data-label="染色體數" style="text-align: center;">2</td>
+<td data-label="染色分體數" style="text-align: center;">4</td>
+</tr>
+</tbody>
+</table>
+<p>蛋白質連接本身不能決定染色體數目：四分體中的兩條同源染色體在配對前就是兩條，聯會不會讓它們合併成一條。聯會複合體於雙線期解體後，同源染色體仍可透過交叉等結構維持連結，直到減數分裂 I 分離。每條姊妹染色分體各有一個中節 DNA 區域；未分離時，整對依染色體計數慣例算 1 條。不要把這個慣例誤解成兩條 DNA 共用同一段中節 DNA，也不要將「一組尚未分離的姊妹中節」當成只有一個分子層次的中節。姊妹染色分體分離後，各自成為一條子染色體。</p>
+<p>例如人類減數分裂前期 I，通常有 23 個四分體、46 條染色體及 92 條染色分體；此數目以一般染色體正常配對的情況為例。</p>
+  </section>
+
+  <section id="sec-4">
+    <h2><span class="sec-num">04</span> 教甄試題解析</h2>
+<h3>題目背景</h3>
+<div class="callout"><p><strong>下列何者在動物細胞有絲分裂時不會發生？</strong>
+(A) 兩個子細胞間形成細胞板
+(B) 核膜、核仁消失
+(C) 染色體呈 V 字型向兩極移動
+(D) 兩個中心體向兩極移動
+(E) 姊妹染色體分離</p></div>
+<h3>詳解與命題瑕疵分析</h3>
+<ol>
+<li><strong>(A) 為正確答案（不會發生於動物細胞）</strong>：
+   - <strong>細胞板 (Cell plate)</strong> 僅在<strong>植物細胞</strong>（或具細胞壁的真核細胞）的胞質分裂中形成，由高基氏體產生的囊泡攜帶細胞壁原料在赤道面融合而成。
+   - <strong>動物細胞</strong>則是藉由微絲（Microfilaments）和肌球蛋白構成的<strong>收縮環 (Contractile ring)</strong>，從細胞表面向內拉出<strong>分裂溝 (Cleavage furrow)</strong> 來完成分裂。</li>
+<li><strong>選項 (E) 的學術瑕疵</strong>：
+   - 描述中使用的「姊妹染色體分離」在嚴謹學術語境下應寫為「<strong>姊妹染色分體分離</strong>（Sister chromatids separate）」。
+   - 因為在未分離前，它們結構上是「二分體（一條染色體上的兩條分體）」，而非獨立的「染色體」；只有分離後，兩者才升格為獨立的「子染色體」。
+   - 然而，由於此題 (A) 選項極為明確（植物細胞特有），因此 (E) 屬於「非最優學術名詞、但其指代的生理現象確實會發生」的選項。在教甄或大考中，應優先選擇絕對錯誤的 (A)。</li>
+</ol>
+  </section>
+
+  <section id="sec-figures">
+    <h2><span class="sec-num">05</span> 經典教科書原圖解析</h2>
+    <p>以下原書圖取自本頁引用段落所在章節，點擊圖片可全螢幕放大。</p>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Campbell13e_p239_img5_1fab54001a74234644a05fe4d095c0fb.jpg" alt="Campbell 13e Ch12 原書圖 1">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 1｜Campbell 13e Ch12</div>
+        <div class="figure-caption">一條高度凝縮的複製人類染色體。(SEM)</div>
+        <div class="figure-caption-en">A highly condensed, duplicated human chromosome. (SEM)</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Becker10e_Ch25_Fig25-3.png" alt="Becker 10e Ch25 原書圖 2">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 2｜Becker 10e Ch25</div>
+        <div class="figure-caption">動物細胞的減數分裂。減數分裂由兩次連續分裂組成，稱為減數分裂 I 與 II，兩次分裂之間沒有 DNA 合成或染色體複製。（a）前期 I 時，染色體（已在先前的 S 期複製）凝縮，兩個中心體移向細胞的相對兩極。每條染色體（本例有四條）都由兩條姊妹染色分體組成。同源染色體配對形成二價體。（b）二價體排列於紡錘體赤道面（中期 I）。（c）同源染色體在後期 I 分離，但姊妹染色分體仍在中節相連。（d）接著進行末期與細胞質分裂。圖中雖未呈現，之後可能有一段短暫的間期（間期 II）。在減數分裂 II 中，（e）染色體再次凝縮（前期 II），（f）染色體排列於紡錘體赤道面（中期 II），（g）姊妹染色分體終於分離（後期 II）。（h）末期 II 與細胞質分裂後，形成四個單倍體子細胞，每個細胞都含每一對同源染色體中的一條染色體。</div>
+        <div class="figure-caption-en">Figure 25-3 Meiosis in an Animal Cell. Meiosis consists of two successive divisions, called meiosis I and II, with no intervening DNA synthesis or chromosome duplication. (a) During prophase I, the chromosomes (duplicated during the previous S phase) condense and the two centrosomes migrate to opposite poles of the cell. Each chromosome (four in this example) consists of two sister chromatids. Homologous chromosomes pair to form bivalents. (b) Bivalents become aligned at the spindle equator (metaphase I). (c) Homologous chromosomes separate during anaphase I, but sister chromatids remain attached at the centromere. (d) Telophase and cytokinesis follow. Although not illustrated here, there may then be a short interphase (interphase II). In meiosis II, (e) chromosomes recondense (prophase II), (f) chromosomes align at the spindle equator (metaphase II), and (g) sister chromatids at last separate (anaphase II). (h) After telophase II and cytokinesis, the result is four haploid daughter cells, each containing one chromosome of each homologous pair. ^becker25-meiosis-previous-s-phase</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Becker10e_Ch25_Fig25-4.png" alt="Becker 10e Ch25 原書圖 3">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 3｜Becker 10e Ch25</div>
+        <div class="figure-caption">減數分裂前期 I。根據染色體行為與外觀的變化，前期 I 可細分為這些電子顯微鏡照片與示意圖所示的五個階段。示意圖描繪一個含四條染色體（兩對同源染色體）的二倍體細胞，在每一階段的細胞核。圖的下半部更詳細聚焦於一對同源染色體，呈現聯會複合體的形成及其後續消失；聯會複合體是一種蛋白質構造，可在粗絲期使同源染色體沿側向緊密並列。紅色與藍色區分每對同源染色體中的父系與母系染色體；聯會複合體以紫色表示。</div>
+        <div class="figure-caption-en">Figure 25-4 Meiotic Prophase I. Based on changes in chromosome behavior and appearance, prophase I is subdivided into the five stages shown in these electron micrographs and schematic diagram. The diagram depicts the cell nucleus at each stage for a diploid cell containing four chromosomes (two homologous pairs). The lower part of the diagram focuses on a single homologous pair in greater detail, revealing the formation and subsequent disappearance of the synaptonemal complex, a protein structure that holds homologous chromosomes in close lateral apposition during pachytene. Red and blue distinguish the paternal and maternal chromosomes of each homologous pair; the synaptonemal complex is shown in purple.</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Campbell13e_p239_img6_055eefcf8f93dfa3540df0a8443f052e.jpg" alt="Campbell 13e Ch12 原書圖 4">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 4｜Campbell 13e Ch12</div>
+        <div class="figure-caption">細胞分裂期間染色體的複製與分配。</div>
+        <div class="figure-caption-en">Chromosome duplication and distribution during cell division.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-sources">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+      <h2 style="margin:0;"><span class="sec-num">06</span> 經典教科書原始文獻考證（中英對照）</h2>
+      <button id="toggleEnBtn" class="ro-theme-btn" type="button" onclick="toggleEnglish()">精簡：隱藏英文原文</button>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Campbell 13e Ch12</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Each duplicated chromosome consists of two sister chromatids, which are joined copies of the original chromosome (Figure 12.4). The two chromatids, each containing an identical DNA molecule, are often attached all along their lengths by protein complexes called cohesins; this attachment is known as sister chromatid cohesion. Each sister chromatid has a centromere, a region made up of repetitive sequences in the chromosomal DNA where the chromatid is attached most closely to its sister chromatid. This attachment is mediated by proteins that recognize and bind to the centromeric DNA; other bound proteins condense the DNA, giving the duplicated chromosome a narrow “waist.” The portion of a chromatid to either side of the centromere is referred to as an arm of the chromatid. (An unduplicated chromosome has a single centromere, distinguished by the proteins that bind there, and two arms.)</div>
+        <div class="quote-tw">每條複製後的染色體由兩條姊妹染色分體（sister chromatids）組成，它們是原來染色體的完全相同複製本（圖 12.4）。兩條染色分體各含一個完全相同的 DNA 分子，通常沿全長由稱為黏著蛋白（cohesin）的蛋白質複合體相連，這種連接稱為姊妹染色分體黏著（sister chromatid cohesion）。每條姊妹染色分體都有一個中節（centromere），這是染色體 DNA 中由重複序列構成的區域，是兩條染色分體結合最緊密的位置。這種連接由能辨識並結合中節 DNA 的蛋白質所媒介；其他結合的蛋白質則使 DNA 凝縮，讓複製後的染色體呈現狹窄的「腰部」。中節兩側的染色分體部分稱為臂（arm）。（未複製的染色體具有一個中節與兩個臂；中節可藉由結合在該處的蛋白質加以辨識。）</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Becker 10e Ch25</span></div>
+      <div class="quote-block">
+        <div class="quote-en">The two chromosomes of each homologous pair bind together so tightly during the first meiotic prophase that they behave as a single unit called a bivalent (or tetrad, which emphasizes that each of the two homologous chromosomes consists of two sister chromatids, yielding a total of four chromatids). After aligning at the spindle equator, each bivalent splits apart in such a way that its two homologous chromosomes move to opposite spindle poles. Because each pole receives only one member of each homologous pair, the daughter nuclei produced by meiosis I are considered to be haploid (even though the individual chromosomes in these nuclei are composed of two sister chromatids). During the second meiotic division (meiosis II), which closely resembles a mitotic division, the two sister chromatids of each chromosome separate into two daughter cells. Hence, the events unique to meiosis happen during the first meiotic division: the synapsis of homologous chromosomes and their subsequent segregation into different daughter nuclei.</div>
+        <div class="quote-tw">每一對同源染色體的兩條染色體在第一次減數分裂前期會緊密結合，以致表現得如同一個稱為二價體的單位（也稱四分體，這個名稱強調兩條同源染色體各由兩條姊妹染色分體組成，合計四條染色分體）。二價體在紡錘體赤道面排列後會分開，使其中兩條同源染色體移向相對的紡錘體兩極。由於每一極只獲得每一對同源染色體中的一條，因此減數分裂 I 產生的子細胞核被視為單倍體（即使這些細胞核中的各條染色體仍由兩條姊妹染色分體組成）。在非常類似有絲分裂的第二次減數分裂（減數分裂 II）期間，每條染色體的兩條姊妹染色分體分離並進入兩個子細胞。因此，減數分裂所特有的事件發生在第一次減數分裂：同源染色體聯會，隨後分配至不同的子細胞核。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Becker 10e Ch25</span></div>
+      <div class="quote-block">
+        <div class="quote-en">With the advent of modern tools, especially the electron microscope, cell biologists have been able to refine our picture of what happens during prophase I (Figure 25-5 on page 780). They have found that what holds homologous chromosomes in tight apposition during synapsis is the synaptonemal complex, an elaborate protein structure resembling a zipper (Figure 25-5a). The lateral elements of the synaptonemal complex start to attach to individual chromosomes during leptotene, but the central element, which actually joins homologous chromosomes together, does not form until zygotene (Figure 25-5b). How do the members of each pair of homologous chromosomes find each other so they can be joined by a synaptonemal complex? During early zygotene, the ends (telomeres) of each chromosome become clustered on one side of the nucleus and attach to the nuclear envelope, with the body of each chromosome looping out into the nucleus. To picture this, imagine holding all the ends of four ropes (two long and two short) together. If you give the ropes a strong shake, they will settle into four loops, arranged according to length. This type of chromosome configuration, called a bouquet, is thought to promote chromosome alignment.</div>
+        <div class="quote-tw">隨著現代工具，尤其是電子顯微鏡的問世，細胞生物學家得以更精確地描繪前期 I 發生的事件（第 780 頁圖 25-5）。他們發現，聯會期間使同源染色體緊密並列的是聯會複合體，這是一種外觀類似拉鍊的精細蛋白質構造（圖 25-5a）。聯會複合體的側向元件在細線期開始附著於個別染色體，但真正將同源染色體連結在一起的中央元件要到偶線期才形成（圖 25-5b）。每一對同源染色體的成員如何找到彼此，讓聯會複合體能把它們連接起來？在偶線期早期，每條染色體的末端（端粒）會聚集於細胞核的一側並附著於核膜，而染色體本體則向細胞核內形成環圈。想像一下，把四條繩索（兩長、兩短）的所有末端握在一起；若用力甩動繩索，它們會依長度排列成四個環圈。這種稱為花束狀的染色體配置，被認為能促進染色體排列。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Sadava 12e Ch11</span></div>
+      <div class="quote-block">
+        <div class="quote-en">CHROMATID SEPARATION  The separation of chromatids occurs at the beginning of anaphase. It is controlled by an M phase cyclin–CDK, which activates another protein complex called the anaphase-promoting complex (APC). Separation occurs because one subunit of the cohesin protein holding the sister chromatids together is hydrolyzed by a specific protease, appropriately called separase (Figure 11.11). A cell cycle checkpoint, often called the spindle assembly checkpoint, occurs at the end of metaphase to inhibit the APC if one of the chromosomes is not attached properly to the spindle. When all chromosomes are attached, the APC is activated and the chromatids separate. After separation the chromatids are called daughter chromosomes. Note the difference between sister chromatids and daughter chromosomes:</div>
+        <div class="quote-tw">染色分體分離　染色分體在後期開始時分離。此過程由 M 期週期蛋白–CDK 控制，後者會活化另一種稱為促後期複合體（APC）的蛋白質複合體。之所以能夠分離，是因為維繫姊妹染色分體的黏著蛋白中有一個次單元，會被一種恰如其名的特定蛋白酶——染色分體分離蛋白酶——水解（圖 11.11）。中期末會出現一個細胞週期查核點，通常稱為紡錘體組裝查核點；如果有任何染色體未正確附著於紡錘體，便會抑制 APC。所有染色體都完成附著後，APC 會被活化，染色分體隨即分離。分離後，染色分體稱為子染色體。請注意姊妹染色分體與子染色體的差異：</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Raven Plants 8e Ch03</span></div>
+      <div class="quote-block">
+        <div class="quote-en">The shortest phase of mitosis, anaphase (Figure 3–41d, e), begins abruptly with the simultaneous separation of all the sister chromatids at the centromeres. The sister chromatids are now called daughter chromosomes (Figures 3–40e and 3–41d). As the kinetochores of the daughter chromosomes move toward opposite poles, the arms of the chromosomes seem to drag behind. As anaphase continues, the two identical sets of chromosomes move rapidly toward the opposite poles of the spindle. By the end of anaphase, they have arrived at opposite poles (Figure 3–41e).</div>
+        <div class="quote-tw">有絲分裂最短的一期——後期（圖 3–41d、e）——始於所有姊妹染色分體在中節處突然同時分離。姊妹染色分體此時稱為子染色體（daughter chromosomes，圖 3–40e、3–41d）。當子染色體的著絲點移向相對兩極時，染色體臂看起來拖在後方。後期持續進行時，兩套相同的染色體快速移向紡錘體相對兩極。後期結束時，它們已抵達相對兩極（圖 3–41e）。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Freeman 8e Ch12</span></div>
+      <div class="quote-block">
+        <div class="quote-en">**Anaphase** At the start of anaphase (“against-phase”), the cohesins that hold sister chromatids together at the centromeres are cleaved by an enzyme (Figure 12.5, step 5). Because the chromatids are under tension, each replicated chromosome is pulled apart, creating two independent daughter chromosomes. By definition, this separation of chromatids instantly doubles the number of chromosomes in the cell.</div>
+        <div class="quote-tw">後期（Anaphase）　在後期（「對抗期」）開始時，把姊妹染色分體連在中節處的黏著蛋白會被一種酵素切開（圖 12.5 步驟 5）。由於染色分體正承受張力，每條已複製染色體會被拉開，形成兩條獨立的子染色體。依定義，染色分體的這種分離會瞬間使細胞中的染色體數目加倍。</div>
+      </div>
+    </div>
+    <div class="callout"><div class="callout-title">🧭 證據邊界</div><ul>
+<li><strong>中華民國國家教育研究院（樂詞網）學術名詞審定</strong>：</li>
+<li><code>sister chromatids; dyad</code> 審定譯名為 <strong>姊妹染色分體；二分體</strong>（高中生物）。</li>
+<li><code>dyad</code> 審定譯名為 <strong>二分體；二員體</strong>（高中生物）。</li>
+<li><code>daughter chromosome</code> 審定譯名為 <strong>子染色體</strong>（高中生物）。</li>
+<li><code>chromatid</code> 審定譯名為 <strong>染色分體</strong>（高中生物）。</li>
+<li>全庫中未出現 <code>sister chromosome</code> 的審定對照，顯示「姊妹染色體」並非正規學術審定術語。</li>
+</ul></div>
+  </section>
+
+  <section id="sec-teaching">
+    <h2><span class="sec-num">07</span> 教學提示與出題角度</h2>
+<ul>
+<li><strong>數染色體與中節</strong>：二分體的兩條姊妹染色分體各有中節區域；未分離時整組依慣例算 1 條染色體。後期分離後，各算 1 條。</li>
+<li><strong>後期倍增效應</strong>：後期當姊妹染色分體分離成子染色體時，染色體結構由二分體（Dyad）拆解為兩個單分體（Monad），細胞內的染色體數目在該瞬間會「倍增」。</li>
+<li><strong>減數分裂層級辨析</strong>：引導學生區分減數分裂 I 與 II 的染色體物理狀態：</li>
+<li>減數分裂 I 中期：同源染色體排在赤道面，此時為<strong>四分體</strong>結構。</li>
+<li>減數分裂 II 中期：個別染色體排在赤道面，此時已無同源對，每條染色體為<strong>二分體</strong>結構。</li>
+<li><strong>考試陷阱與譯名</strong>：注意考題中可能出現的「姊妹染色體分離」非嚴謹字眼，並在單選題中教導學生採取「選最錯/最合理」的答題策略。</li>
+</ul>
+  </section>
+
+<!-- chapter-nav:start（build_chapter_index.py 產生，請勿手改） -->
+<nav class="bw-chapter-nav" aria-label="課本章節導覽">
+  <div class="bw-cn-head"><span class="bw-cn-title">📖 課本章節導覽</span><a class="bw-cn-pos" href="index.html#b0-ch1">龍騰 必修 1-3.1｜1-3.1 染色體與染色質</a></div>
+  <div class="bw-cn-pn"><a class="prev" href="chromatin.html"><small>← 上一篇 · 必修 1-3.1</small>平時叫染色質，分裂期才叫染色體？</a><a class="next" href="plant-telophase-phragmoplast.html"><small>下一篇 · 必修 1-3.2 →</small>植物細胞到了末期，紡錘絲還在嗎？</a></div>
+  <div class="bw-cn-rel-title">相關章節的文章</div>
+  <div class="bw-cn-rel"><a href="genetics-terminology-hierarchy.html"><small>相關：必修 2-2.2</small>DNA、基因、染色質、染色體、基因體，怎麼串成一條線？</a><a href="chromatin-chromosome-spindle-staining.html"><small>同節 必修 1-3.1</small>紡錘絲為什麼「不能被染色」？</a></div>
+</nav>
+<!-- chapter-nav:end -->
+</main>
+
+<button class="ro-bottom-toc" type="button" onclick="roOpenDrawer('roTocDrawer')">📑 本篇段落導覽</button>
+<a class="ro-up-btn" href="#top" aria-label="回到頂部" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑</a>
+
+<script>
+  function roToggleTheme() {
+    var root = document.documentElement;
+    var current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    var next = current === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('biowiki-theme', next); } catch (e) {}
+    roUpdateThemeBtn();
+  }
+  function roUpdateThemeBtn() {
+    var btn = document.getElementById('roThemeBtn');
+    if (!btn) return;
+    var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    btn.innerHTML = isLight ? '🌙 深色' : '☀️ 亮色';
+    btn.setAttribute('aria-label', isLight ? '切換為深色閱讀模式' : '切換為亮色閱讀模式');
+  }
+  roUpdateThemeBtn();
+
+  function roOpenDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.add('open');
+  }
+  function roCloseDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.remove('open');
+  }
+  function openLightbox(src, alt) {
+    var lb = document.getElementById('roLightbox');
+    var img = document.getElementById('roLightboxImg');
+    if (lb && img) {
+      img.src = src;
+      img.alt = alt || '';
+      lb.classList.add('open');
+    }
+  }
+  function toggleEnglish() {
+    document.body.classList.toggle('hide-en');
+    var btn = document.getElementById('toggleEnBtn');
+    if (btn) {
+      btn.textContent = document.body.classList.contains('hide-en')
+        ? '完整：顯示英文原文'
+        : '精簡：隱藏英文原文';
+    }
+  }
+  function switchFigLang(btn, lang) {
+    var card = btn.closest('.figure-card');
+    if (!card) return;
+    card.querySelectorAll('.fig-lang-btn').forEach(function(b) {
+      b.classList.remove('active');
+    });
+    btn.classList.add('active');
+    var zhImg = card.querySelector('.fig-zh');
+    var enImg = card.querySelector('.fig-en');
+    if (zhImg && enImg) {
+      zhImg.classList.toggle('fig-hidden', lang !== 'zh');
+      enImg.classList.toggle('fig-hidden', lang !== 'en');
+    }
+  }
+  (function initReadingOutpostShell() {
+    var tocList = document.getElementById('roTocList');
+    var headings = document.querySelectorAll('h2');
+    if (tocList && headings.length) {
+      headings.forEach(function(h, idx) {
+        if (!h.id) h.id = 'ro-sec-' + (idx + 1);
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent.trim();
+        tocList.appendChild(a);
+      });
+    }
+    document.querySelectorAll('table').forEach(function(table) {
+      var headers = Array.from(table.querySelectorAll('thead th, tr:first-child th')).map(function(th) {
+        return th.innerText.trim().replace(/[\r\n\t ]+/g, ' ');
+      });
+      if (!headers.length) return;
+      table.classList.add('ro-resp-table');
+      table.querySelectorAll('tr').forEach(function(tr) {
+        if (tr.querySelector('th')) return;
+        Array.from(tr.children).forEach(function(td, idx) {
+          if (td.tagName === 'TD' && !td.getAttribute('data-label') && headers[idx]) {
+            td.setAttribute('data-label', headers[idx]);
+          }
+        });
+      });
+    });
+    document.querySelectorAll('main img').forEach(function(img) {
+      img.addEventListener('click', function() {
+        openLightbox(img.src, img.alt);
+      });
+    });
+  })();
+</script>
+<script src="site-nav.js?v=dc7ab526"></script>
+</body>
+</html>

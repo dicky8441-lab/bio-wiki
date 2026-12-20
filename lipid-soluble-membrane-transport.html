@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>脂肪酸帶負電，怎麼穿過細胞膜？｜Bio-Wiki</title>
+<script>
+  (function() {
+    try {
+      var saved = localStorage.getItem('biowiki-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root {
+    --bg-primary: #181614;
+    --bg-pillbar: #24201c;
+    --bg-card: #211e1a;
+    --bg-quote: #26221e;
+    --bg-tag: #2d2823;
+    --text-primary: #f6f1ea;
+    --text-body: #ddd5ca;
+    --text-secondary: #bfb5a8;
+    --text-muted: #9a8e80;
+    --primary: #5bc0eb;
+    --primary-light: rgba(91, 192, 235, 0.12);
+    --primary-border: rgba(91, 192, 235, 0.32);
+    --accent: #f4c44e;
+    --accent-light: rgba(244, 196, 78, 0.12);
+    --warn: #f87171;
+    --warn-bg: rgba(248, 113, 113, 0.10);
+    --border-color: rgba(246, 241, 234, 0.09);
+    --border-strong: rgba(246, 241, 234, 0.16);
+    --taupe-fab: rgba(104, 91, 78, 0.94);
+    --radius: 16px;
+    --radius-sm: 12px;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  html[data-theme="light"] {
+    --bg-primary: #fbf8f4;
+    --bg-pillbar: #f0ece3;
+    --bg-card: #ffffff;
+    --bg-quote: #f6f2ea;
+    --bg-tag: #eee8dd;
+    --text-primary: #2f2820;
+    --text-body: #4a3f35;
+    --text-secondary: #5e5043;
+    --text-muted: #756656;
+    --primary: #1b9dce;
+    --primary-light: rgba(27, 157, 206, 0.12);
+    --primary-border: rgba(27, 157, 206, 0.35);
+    --accent: #b86b11;
+    --accent-light: rgba(244, 196, 78, 0.22);
+    --warn: #dc2626;
+    --warn-bg: rgba(220, 38, 38, 0.08);
+    --border-color: rgba(74, 63, 53, 0.12);
+    --border-strong: rgba(74, 63, 53, 0.22);
+    --taupe-fab: rgba(105, 90, 74, 0.94);
+    --shadow: 0 4px 18px rgba(47, 40, 32, 0.08);
+    color-scheme: light;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+  }
+
+  body {
+    font-family: "Noto Sans TC", "PingFang TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-body);
+    font-size: 18px;
+    line-height: 1.78;
+    padding: 0 0 96px 0;
+    -webkit-font-smoothing: antialiased;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .ro-header-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 12px 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(180deg, var(--bg-primary) 70%, rgba(24, 22, 20, 0));
+  }
+
+  html[data-theme="light"] .ro-header-wrap {
+    background: linear-gradient(180deg, #fbf8f4 70%, rgba(251, 248, 244, 0));
+  }
+
+  .ro-pillbar {
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+
+  .ro-brand-group {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+
+  .ro-menu-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #5bc0eb;
+    color: #181614;
+    border: none;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  html[data-theme="light"] .ro-menu-circle {
+    background: #67c3eb;
+    color: #1f1a15;
+  }
+
+  .ro-menu-circle span {
+    display: block;
+    width: 16px;
+    height: 2.2px;
+    background: #181614;
+    border-radius: 2px;
+  }
+
+  .ro-brand-link {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    min-width: 0;
+  }
+
+  .ro-brand-zh {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-brand-en {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+
+  .ro-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .ro-theme-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .ro-cta-pill {
+    appearance: none;
+    background: #f4c44e;
+    color: #1c1814;
+    border: none;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  html[data-theme="light"] .ro-cta-pill {
+    background: #f6c84c;
+    color: #2f2820;
+  }
+
+  main.container {
+    max-width: 700px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 22px 0;
+  }
+
+  .hero {
+    text-align: left;
+    margin-bottom: 32px;
+    padding: 4px 0 20px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .meta-line {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .meta-pill, .meta-pill-muted {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--bg-tag);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+  }
+
+  .meta-pill {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: var(--primary-border);
+  }
+
+  h1 {
+    font-size: clamp(26px, 6.2vw, 34px);
+    line-height: 1.38;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.015em;
+    margin: 6px 0 14px;
+    text-align: left;
+  }
+
+  .subtitle {
+    font-size: 17px;
+    line-height: 1.68;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  section {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin-bottom: 42px;
+    scroll-margin-top: 84px;
+  }
+
+  h2 {
+    font-size: clamp(22px, 5.2vw, 27px);
+    line-height: 1.45;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 44px 0 18px;
+    padding: 0 0 10px 0;
+    border-bottom: 1px solid var(--border-color);
+    display: block;
+  }
+
+  h2 .sec-num {
+    color: var(--accent);
+    margin-right: 6px;
+    font-weight: 800;
+  }
+
+  h3 {
+    font-size: 20px;
+    line-height: 1.5;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 28px 0 12px;
+  }
+
+  p {
+    font-size: 18px;
+    line-height: 1.78;
+    color: var(--text-body);
+    margin-bottom: 18px;
+  }
+
+  ul, ol {
+    margin: 0 0 22px 24px;
+    color: var(--text-body);
+  }
+
+  li {
+    font-size: 18px;
+    line-height: 1.75;
+    margin-bottom: 10px;
+  }
+
+  strong {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.9em;
+    background: var(--bg-tag);
+    color: var(--accent);
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+
+  main a:not(.ro-cta-pill):not(.ro-brand-link) {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  .tldr-card, .source-card, .callout, .callout-warn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin: 20px 0;
+  }
+
+  .tldr-card {
+    border-left: 4px solid var(--accent);
+  }
+
+  .callout {
+    border-left: 4px solid var(--primary);
+  }
+
+  .callout-warn {
+    border-left: 4px solid var(--warn);
+    background: var(--warn-bg);
+  }
+
+  .tldr-label, .callout-title, .source-book {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .callout-warn .callout-title {
+    color: var(--warn);
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .timeline-step {
+    padding-left: 4px;
+    border-bottom: 1px dashed var(--border-color);
+    padding-bottom: 12px;
+  }
+
+  .timeline-step:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .timeline-step-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .timeline-step-title span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #181614;
+    font-size: 14px;
+    font-weight: 800;
+    margin-right: 8px;
+  }
+
+  .figure-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 24px 0;
+  }
+
+  .figure-img-wrap {
+    padding: 14px;
+    background: #f8fafc;
+    cursor: zoom-in;
+  }
+
+  .fig-lang-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--bg-pillbar);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .fig-lang-tabs {
+    display: inline-flex;
+    gap: 6px;
+  }
+
+  .fig-lang-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+
+  .fig-lang-btn.active {
+    background: var(--primary);
+    color: #181614;
+    border-color: var(--primary);
+  }
+
+  html[data-theme="light"] .fig-lang-btn.active {
+    color: #ffffff;
+  }
+
+  .fig-lang-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .figure-img-wrap img.fig-hidden {
+    display: none;
+  }
+
+  main img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    background: #ffffff;
+    padding: 8px;
+    margin: 0 auto;
+    cursor: zoom-in;
+  }
+
+  .zoom-hint {
+    display: block;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    padding: 6px 4px 0;
+  }
+
+  .figure-body {
+    padding: 14px 16px 16px;
+  }
+
+  .figure-title {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .figure-caption {
+    font-size: 15.5px;
+    line-height: 1.68;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+
+  .figure-caption-en {
+    font-size: 13.5px;
+    line-height: 1.58;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 10px;
+  }
+
+  .figure-guide {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--bg-quote);
+    border-left: 3px solid var(--accent);
+    font-size: 15px;
+    line-height: 1.68;
+    color: var(--text-body);
+  }
+
+  .figure-guide strong {
+    color: var(--accent);
+  }
+
+  .source-header {
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .source-loc {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  .quote-block {
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed var(--border-color);
+  }
+
+  .quote-block:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .quote-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .quote-en {
+    background: var(--bg-quote);
+    border-left: 3px solid var(--primary);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 15px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin: 10px 0 12px;
+    word-break: break-word;
+  }
+
+  body.hide-en .quote-en {
+    display: none;
+  }
+
+  .quote-tw {
+    font-size: 17.5px;
+    line-height: 1.78;
+    color: var(--text-body);
+  }
+
+  .quote-tw strong {
+    color: var(--accent);
+    background: rgba(244, 196, 78, 0.10);
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+
+  html[data-theme="light"] .quote-tw strong {
+    color: #8c4d06;
+    background: rgba(246, 200, 76, 0.28);
+  }
+
+  .toggle-en-btn {
+    appearance: none;
+    background: var(--bg-tag);
+    color: var(--accent);
+    border: 1px solid rgba(244, 196, 78, 0.35);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0 26px;
+    font-size: 16px;
+  }
+
+  th, td {
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+    vertical-align: top;
+    color: var(--text-body);
+  }
+
+  th {
+    background: var(--bg-pillbar);
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  @media (max-width: 680px) {
+    table.ro-resp-table,
+    table.ro-resp-table thead,
+    table.ro-resp-table tbody,
+    table.ro-resp-table th,
+    table.ro-resp-table td,
+    table.ro-resp-table tr {
+      display: block;
+      width: 100%;
+    }
+
+    table.ro-resp-table thead {
+      display: none;
+    }
+
+    table.ro-resp-table tr {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    table.ro-resp-table td {
+      border: none;
+      border-bottom: 1px dashed var(--border-color);
+      padding: 8px 0;
+      text-align: left !important;
+    }
+
+    table.ro-resp-table td:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    table.ro-resp-table td:first-child {
+      padding-top: 0;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    table.ro-resp-table td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+  }
+
+  .ro-bottom-toc {
+    position: fixed;
+    left: 16px;
+    bottom: 20px;
+    z-index: 95;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 9px 15px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    max-width: calc(100vw - 88px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-up-btn {
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    z-index: 95;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    text-decoration: none !important;
+  }
+
+  .ro-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 200;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .ro-drawer-backdrop.open {
+    display: flex;
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-backdrop {
+      align-items: center;
+      padding: 24px;
+    }
+  }
+
+  .ro-drawer-panel {
+    width: 100%;
+    max-width: 500px;
+    max-height: 78vh;
+    overflow-y: auto;
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-strong);
+    border-radius: 20px 20px 0 0;
+    padding: 18px 18px 28px;
+    box-shadow: var(--shadow);
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-panel {
+      border-radius: 18px;
+    }
+  }
+
+  .ro-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .ro-drawer-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .ro-drawer-close {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+
+  .ro-drawer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ro-drawer-list a {
+    display: block;
+    text-decoration: none !important;
+    color: var(--text-body) !important;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .ro-drawer-list a.active {
+    color: #181614 !important;
+    background: var(--accent);
+    border-color: var(--accent);
+    font-weight: 800;
+  }
+
+  .ro-lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 300;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    cursor: zoom-out;
+  }
+
+  .ro-lightbox.open {
+    display: flex;
+  }
+
+  .ro-lightbox img {
+    max-width: 100%;
+    max-height: 92vh;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 8px;
+  }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+</style>
+<link rel="stylesheet" href="site-common.css?v=fea672ed">
+</head>
+<body>
+
+<div class="ro-header-wrap">
+  <div class="ro-pillbar">
+    <div class="ro-brand-group">
+      <button class="ro-menu-circle" type="button" aria-label="開啟專題選單" onclick="roOpenDrawer('roSiteDrawer')">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="ro-brand-link" href="index.html">
+        <span class="ro-brand-zh">400X 的日常切片</span>
+        <span class="ro-brand-en">BIO-WIKI EVIDENCE</span>
+      </a>
+    </div>
+    <div class="ro-top-actions">
+      <button class="ro-theme-btn" id="roThemeBtn" type="button" onclick="roToggleTheme()">☀️ 亮色</button>
+      <button class="ro-cta-pill" type="button" onclick="roOpenDrawer('roSiteDrawer')">專題目錄</button>
+    </div>
+  </div>
+</div>
+
+<!-- Site-Wide Topics Drawer (dynamically populated by site-nav.js) -->
+<div class="ro-drawer-backdrop" id="roSiteDrawer" onclick="if(event.target===this)roCloseDrawer('roSiteDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📚 Bio-Wiki 全站專題</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roSiteDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list">
+      <a href="index.html">🏠 首頁：課本章節總覽</a>
+      <a href="plant-gene-transfer-methods.html" class="active">基改植物如何將目標基因送入植物細胞？</a>
+    </div>
+  </div>
+</div>
+
+<!-- In-Page TOC Drawer -->
+<div class="ro-drawer-backdrop" id="roTocDrawer" onclick="if(event.target===this)roCloseDrawer('roTocDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📑 本篇段落導覽</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roTocDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list" id="roTocList" onclick="roCloseDrawer('roTocDrawer')"></div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="ro-lightbox" id="roLightbox" onclick="this.classList.remove('open')">
+  <img id="roLightboxImg" alt="">
+</div>
+
+<main class="container" id="top">
+
+  <header class="hero">
+    <div class="meta-line">
+      <span class="meta-pill">細胞與代謝</span>
+      <span class="meta-pill-muted">龍騰 選修I 1-2.1</span>
+      <span class="meta-pill-muted">3 部來源 · 4 張原圖</span>
+    </div>
+    <!-- hero-title:start（build_chapter_index.py 依筆記 frontmatter 產生，請勿手改） -->
+    <p class="hero-eyebrow">脂溶性分子跨膜運輸</p>
+    <h1>脂肪酸帶負電，怎麼穿過細胞膜？</h1>
+    <p class="subtitle"><strong>在小腸表面的酸性環境中先接上質子，變成不帶電。</strong>不帶電的分子能穿過親水頭端區域，再以簡單擴散並配合膜運輸蛋白進入細胞。</p>
+    <!-- hero-title:end -->
+  </header>
+
+  <section id="sec-tldr">
+    <div class="tldr-card">
+      <div class="tldr-label">⚡ 一句話核心結論</div>
+      <p><strong>親水頭端為具熱運動空隙之動態流體且對非極性分子無靜電排斥力；生理環境中解離帶負電之脂肪酸，則藉微絨毛表層「酸性未攪拌層」之質子化作用消除電荷，以非離子態穿透極性介面，並由簡單擴散與膜運輸蛋白協同進入細胞。</strong></p>
+    </div>
+  </section>
+
+  <section id="sec-1">
+    <h2><span class="sec-num">01</span> 專有名詞白話解析</h2>
+<ul>
+<li><strong>非離子擴散（Non-ionic Diffusion）</strong>：</li>
+<li><strong>課本定義</strong>：弱酸或弱鹼分子在未解離（不帶電）之非離子狀態下，脂溶性大幅提升，因而能順濃度差直接穿透脂雙層的擴散方式。</li>
+<li><strong>白話解釋</strong>：化學分子的「穿牆隱形斗篷」。弱酸分子平常帶負電會被膜擋住，一旦抓住 H⁺ 變成不帶電狀態，就能像脂溶性小分子一樣直接溶進膜內滑過去。</li>
+<li><strong>酸性未攪拌層（Acidic Unstirred Water Layer, UWL）</strong>：</li>
+<li><strong>課本定義</strong>：緊鄰小腸上皮微絨毛表面、厚度約數十微米且不受腸道蠕動攪拌的靜止水化薄層；由頂膜 Na⁺/H⁺ 交換蛋白（NHE3）酸化至 pH 5.5–6.0。</li>
+<li><strong>白話解釋</strong>：細胞微絨毛表面的「微型酸化保護區」。腸腔液體雖然在翻滾，但貼著細胞膜表層有一層靜止薄水層，被質子幫浦打造成微酸環境，專門幫脂肪酸「除電」。</li>
+<li><strong>微膠粒／微胞（Micelles）</strong>：</li>
+<li><strong>課本定義</strong>：膽鹽、溶血磷脂、單酸甘油酯與游離脂肪酸在水溶液中自組裝形成直徑約 4–7 nm 的圓盤狀或球狀聚集體，親水基朝外、疏水核心朝內。</li>
+<li><strong>白話解釋</strong>：腸道裡的「親水計程車」。油性分子在水相腸液中無法游動，由兩邊討好的膽鹽包成小球，運送到微絨毛膜前釋放。</li>
+</ul>
+  </section>
+
+  <section id="sec-2">
+    <h2><span class="sec-num">02</span> 概念對照：純物理化學模型 vs 生理微環境模型</h2>
+<table class="resp-table">
+<thead>
+<tr>
+<th style="text-align: left;">比較維度</th>
+<th style="text-align: left;">純物理化學模型（理想條件）</th>
+<th style="text-align: left;">生理微環境模型（小腸真實吸收）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="比較維度" style="text-align: left;"><strong>探討受質</strong></td>
+<td data-label="純物理化學模型（理想條件）" style="text-align: left;">O₂、CO₂、類固醇、完全不帶電中性脂質</td>
+<td data-label="生理微環境模型（小腸真實吸收）" style="text-align: left;">長鏈游離脂肪酸（弱酸）、單酸甘油酯、膽固醇</td>
+</tr>
+<tr>
+<td data-label="比較維度" style="text-align: left;"><strong>電荷狀態</strong></td>
+<td data-label="純物理化學模型（理想條件）" style="text-align: left;">分子本身呈電中性，極性極低</td>
+<td data-label="生理微環境模型（小腸真實吸收）" style="text-align: left;">生理 pH（~7.4）下脂肪酸大多解離為帶負電之 R-COO⁻</td>
+</tr>
+<tr>
+<td data-label="比較維度" style="text-align: left;"><strong>跨膜動力</strong></td>
+<td data-label="純物理化學模型（理想條件）" style="text-align: left;">水相疏水效應推力＋中央疏水核心高分配係數</td>
+<td data-label="生理微環境模型（小腸真實吸收）" style="text-align: left;">表面微環境酸化（質子化）除電＋微膠粒動態解離釋放</td>
+</tr>
+<tr>
+<td data-label="比較維度" style="text-align: left;"><strong>運輸途徑</strong></td>
+<td data-label="純物理化學模型（理想條件）" style="text-align: left;">100% 純脂質雙層簡單擴散（熱碰撞穿入）</td>
+<td data-label="生理微環境模型（小腸真實吸收）" style="text-align: left;">簡單擴散（非離子擴散）與膜運輸蛋白（CD36、FATP）並存</td>
+</tr>
+<tr>
+<td data-label="比較維度" style="text-align: left;"><strong>膜內去向</strong></td>
+<td data-label="純物理化學模型（理想條件）" style="text-align: left;">擴散至胞內水相或溶於胞內脂質滴</td>
+<td data-label="生理微環境模型（小腸真實吸收）" style="text-align: left;">立即由脂肪酸結合蛋白（FABP）接力，送至平滑內質網重組</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-warn"><p>⚠️ <strong>常見誤解</strong>：
+1. 誤以為「親水端」像固體牆壁會排斥疏水分子——實際上親水基團對非極性分子僅有凡得瓦力，<strong>無靜電排斥</strong>。
+2. 誤以為小腸吸收脂肪酸「只靠純粹簡單擴散」——生理狀態下長鏈脂肪酸因帶電必須先經過<strong>酸性微環境質子化</strong>，且<strong>載體蛋白（促進性擴散）</strong>扮演不可忽視之協同角色。</p></div>
+  </section>
+
+  <section id="sec-3">
+    <h2><span class="sec-num">03</span> 疏水性分子穿透親水頭部的三重機制</h2>
+<h3>1. 非離子擴散（微環境酸化與質子化）</h3>
+<ul>
+<li><strong>化學瓶頸</strong>：長鏈脂肪酸具有羧基（-COOH），其 pKa 約為 4.8。在正常小腸腔的中性環境（pH 6.5–7.5）中，超過 99% 的脂肪酸會解離成帶負電的陰離子（R-COO⁻）。帶電離子具有水化層，無法直接跨越膜。</li>
+<li><strong>生化解方</strong>：小腸微絨毛頂膜上的 Na⁺/H⁺ 交換蛋白（NHE3）不斷將 H⁺ 泵出至微絨毛間隙，形成局部「酸性未攪拌層（pH 5.5–6.0）」。</li>
+<li><strong>除電過膜</strong>：當微膠粒將脂肪酸運送至此薄層時，酸性環境促使質子結合：
+  R-COO⁻ ＋ H⁺ → R-COOH
+  質子化後的脂肪酸呈電中性，脂溶性激增，順利透過非離子擴散溶入膜中。</li>
+</ul>
+<h3>2. 分子熱碰撞與瞬時自由體積（流體模型）</h3>
+<ul>
+<li>依據流體鑲嵌模型，磷脂雙分子層在體溫下並非固態晶體，磷脂分子隨時以每秒數百萬次之頻率進行側向運動與旋轉。</li>
+<li>親水頭端厚度僅約 1 nm，動態熱擾動使相鄰磷脂頭部間隨時產生瞬時孔隙（Free volume）。</li>
+<li>中性非極性分子（如 O₂、CO₂、類固醇或質子化脂肪酸）在無靜電排斥之情況下，藉由布朗運動直接「撞開」動態孔隙，並在疏水效應驅使下迅速沉降至能量更穩定的脂肪酸疏水核心。</li>
+</ul>
+<h3>3. 膜運輸蛋白的協同參與（突破傳統教科書框架）</h3>
+<ul>
+<li>傳統高中生物常將脂溶性養分簡化為「100% 簡單擴散」。但現代生理學證實，微絨毛膜上鑲嵌有高親和力之脂肪酸運輸蛋白：</li>
+<li><strong>FAT/CD36（脂肪酸轉位酶）</strong></li>
+<li><strong>FATP4（脂肪酸運輸蛋白 4）</strong></li>
+<li><strong>NPC1L1（膽固醇轉運蛋白）</strong></li>
+<li>當腸腔脂肪酸濃度極低時，膜運輸蛋白主導促進性擴散；高濃度時，簡單擴散比例上升。兩者並行確保養分吸收之極大化。</li>
+</ul>
+  </section>
+
+  <section id="sec-4">
+    <h2><span class="sec-num">04</span> 小腸脂質跨膜與胞內處理之時空鏈條</h2>
+<pre class="ro-pre"><code>[小腸腔水溶液] 
+     │ 三酸甘油酯經胰脂酶水解
+     ▼
+[膽鹽微膠粒聚集體] ──(充當水相載體，運送至微絨毛表面)
+     │
+     ▼
+[酸性未攪拌層 (pH 5.5–6.0)] ──(Na⁺/H⁺ 交換蛋白產酸)
+     │
+     ├─ 質子化反應：R-COO⁻ ＋ H⁺ → R-COOH (中性分子)
+     │
+     ▼
+[頂膜跨膜運輸]
+     ├─ 途徑 ①：非離子簡單擴散（熱碰撞穿入磷脂頭間隙）
+     └─ 途徑 ②：膜蛋白促進性擴散（CD36、FATP4 協助）
+     │
+     ▼
+[上皮細胞質液] ──(脂肪酸結合蛋白 FABP 迅速接力抓住，防止油滴聚集)
+     │
+     ▼
+[平滑內質網 (SER)] ──(重新酯化合成三酸甘油酯，組裝前乳糜微粒)
+     │
+     ▼
+[高基氏體 (Golgi)] ──(修飾載脂蛋白，包裝成熟乳糜微粒)
+     │
+     ▼
+[基底外側膜] ──(胞吐作用釋放至組織間隙，進入乳糜管淋巴循環)
+</code></pre>
+  </section>
+
+  <section id="sec-figures">
+    <h2><span class="sec-num">05</span> 經典教科書原圖解析</h2>
+    <p>以下原書圖取自本頁引用段落所在章節，點擊圖片可全螢幕放大。</p>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Junqueira17e_Ch15_Fig15-25.png" alt="Junqueira 組織學 17e Ch15 原書圖 1">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 1｜Junqueira 組織學 17e Ch15</div>
+        <div class="figure-caption">（a）TEM 顯示參與脂質吸收的腸吸收細胞，在平滑內質網（SER）囊泡中累積許多小脂滴。這些囊泡在細胞核附近融合形成較大脂球，移向側面並穿過細胞膜進入細胞外空間（箭頭），最後由固有層淋巴微血管（乳糜管）攝取。（×3000）（b）（1）腸吸收細胞處理脂質的簡化示意圖。攝入脂肪由膽酸乳化成脂滴懸浮液，脂肪酶由脂滴消化出甘油、脂肪酸與單酸甘油酯。（2）水解產物被動擴散通過微絨毛膜，收集在平滑內質網池內並重新合成三酸甘油酯。（3）這些三酸甘油酯經粗糙內質網與高基氏體處理，外圍包上薄蛋白質層，封裝成含有脂質－蛋白質複合體乳糜微粒（直徑 0.2–1 μm）的囊泡。（4）乳糜微粒轉移至側面細胞膜，以胞吐作用分泌，流入朝向固有層的細胞外空間，多數進入乳糜管淋巴。未用於形成乳糜微粒的膽固醇與脂肪酸，可與胺基酸、單醣一起由腸吸收細胞基底釋出，供局部血液微血管攝取。如下一章所述，小腸靜脈血由肝門靜脈直接送至肝臟，肝臟吸收並處理由腸吸收細胞釋出的膳食營養素。乳糜微粒太大，無法穿過血液微血管窗孔，但可經淋巴內皮細胞間較大開口進入乳糜管（見圖 11.24），隨淋巴送至胸管，再進入血液循環並分布全身。因此，膳食中多數三酸甘油酯，以及與乳糜微粒結合的脂溶性維生素等其他因子，會先由血液循環送至全身細胞使用或儲存於脂肪細胞，而不會先通過肝門靜脈與肝臟。（圖 15.25a 經辛辛那提大學醫學院癌症與細胞生物學系 Robert R. Cardell, Jr. 博士授權重製。）</div>
+        <div class="figure-caption-en">FIGURE 15–25 Lipid absorption and processing by enterocytes. (a) TEM shows that enterocytes involved in lipid absorption accumulate many small lipid droplets in vesicles of the smooth ER (SER). These vesicles fuse near the nucleus, forming larger globules that are moved laterally and cross the cell membrane to the extracellular space (arrows) for eventual uptake by lymphatic capillaries (lacteals) in the lamina propria. (×3000) (b) (1) Simplified diagram showing lipid processing by enterocytes. Ingested fats are emulsified by bile acids to form a suspension of lipid droplets from which lipids are digested by lipases to produce glycerol, fatty acids, and monoglycerides. (2) The products of hydrolysis diffuse passively across the microvilli membranes and are collected in the cisternae of the smooth ER, where they are resynthesized as triglycerides. (3) Processed through the RER and Golgi, these triglycerides become surrounded by a thin layer of proteins and packaged in vesicles containing chylomicrons (0.2–1 μm in diameter) of lipid complexed with protein. (4) Chylomicrons are transferred to the lateral cell membrane, secreted by exocytosis, and flow into the extracellular space in the direction of the lamina propria, where most enter the lymph in lacteals. Absorbed cholesterol and fatty acids not used in chylomicron formation may be released from the enterocytes basally, along with amino acids and monosaccharides, for uptake by local blood capillaries. As discussed in the next chapter, venous blood from the small intestine is carried by the hepatic portal vein directly to the liver, which absorbs and processes these dietary nutrients released from enterocytes. Chylomicrons are too large to pass through the fenestrae of blood capillaries but enter the lacteals through the larger openings between the lymphatic endothelial cells (see Figure 11–24) and are carried with lymph to the thoracic duct, from which they enter the blood circulation and are distributed systemically. As a result, most triglycerides and other factors bound within chylomicrons such as fat-soluble vitamins from the diet are carried by blood capillaries for use by cells throughout the body or for storage in adipocytes without passing initially through the hepatic portal vein and liver. (Figure 15–25a, reproduced with permission from Dr Robert R. Cardell, Jr, Department of Cancer and Cell Biology, University of Cincinnati College of Medicine, Cincinnati, OH.)</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Junqueira17e_Ch15_Fig15-24.png" alt="Junqueira 組織學 17e Ch15 原書圖 2">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 2｜Junqueira 組織學 17e Ch15</div>
+        <div class="figure-caption">（a）覆蓋腸絨毛的柱狀上皮主要由高吸收性腸吸收細胞（E）構成。這些細胞頂端彼此連接，並由微絨毛刷狀緣覆蓋。刷狀緣覆有醣蛋白層，與分泌黏液的杯狀細胞（G）皆可用碳水化合物染色法顯色。上皮其他細胞包括散在腸內分泌細胞（常規製備不易辨認），以及上皮內淋巴球等各類免疫細胞；此處可見這類淋巴球的小型球狀細胞核位於腸吸收細胞之間。（×250；PAS－蘇木精）（b）高倍下可更清楚看到腸吸收細胞（E）的個別微絨毛，刷狀緣呈現明顯紋狀外觀。分泌型杯狀細胞（G）缺乏發達刷狀緣。（×500）（c）TEM 顯示腸吸收細胞（E）的微絨毛與密集粒線體；基板沿線可辨認具有基底分泌顆粒的封閉型腸內分泌細胞（EC）。（×2500）</div>
+        <div class="figure-caption-en">FIGURE 15–24 Cells covering the villi. (a) The columnar epithelium that covers intestinal villi consists mainly of the tall absorptive enterocytes (E). The apical ends of these cells are joined and covered by a brush border of microvilli. Covered by a coating of glycoproteins, the brush border, along with the mucus-secreting goblet cells (G), stains with carbohydrate staining methods. Other cells of the epithelium are scattered enteroendocrine cells, which are difficult to identify in routine preparations, and various immune cells such as intraepithelial lymphocytes. The small spherical nuclei of such lymphocytes can be seen here between the enterocytes. (X250; PAS-hematoxylin) (b) At higher magnification individual microvilli of enterocytes (E) are better seen and the striated appearance of the brush border is apparent. The secretory goblet cells (G) lack the well-developed brush border. (×500) (c) TEM shows microvilli and densely packed mitochondria of enterocytes (E). An enteroendocrine cell (EC) of the closed type with basal secretory granules can be distinguished along the basal lamina. (×2500)</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Vander16e_Ch15_Fig15-33.png" alt="Vander 人體生理學 16e Ch15 原書圖 3">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 3｜Vander 人體生理學 16e Ch15</div>
+        <div class="figure-caption">圖 15.33　脂肪酶的脂肪消化產物與膽鹽、磷脂結合，以微膠粒狀態維持在溶液中。為簡化起見，圖中未顯示磷脂與輔脂酶（見正文），微膠粒大小也大幅誇張。請注意，微膠粒與游離脂肪酸處於平衡；脂肪酸被吸收時，可有更多脂肪酸由微膠粒釋出。</div>
+        <div class="figure-caption-en">Figure 15.33 The products of fat digestion by lipase are held in solution in the micellar state, combined with bile salts and phospholipids. For simplicity, the phospholipids and colipase (see text) are not shown and the size of the micelle is greatly exaggerated. Note that micelles and free fatty acids are in equilibrium so that as fatty acids are absorbed, more can be released from the micelles.</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Vander16e_Ch15_Fig15-34.png" alt="Vander 人體生理學 16e Ch15 原書圖 4">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 4｜Vander 人體生理學 16e Ch15</div>
+        <div class="figure-caption">圖 15.34　脂肪穿越小腸上皮細胞的消化與吸收摘要。</div>
+        <div class="figure-caption-en">Figure 15.34 Summary of fat digestion and absorption across the epithelial cells of the small intestine.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-sources">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+      <h2 style="margin:0;"><span class="sec-num">06</span> 經典教科書原始文獻考證（中英對照）</h2>
+      <button id="toggleEnBtn" class="ro-theme-btn" type="button" onclick="toggleEnglish()">精簡：隱藏英文原文</button>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Vander 人體生理學 16e Ch15</span></div>
+      <div class="quote-block">
+        <div class="quote-en">How do micelles increase absorption? Although fatty acids and monoglycerides have an extremely low solubility in water, a few molecules do exist in solution and are free to diffuse across the lipid portion of the apical plasma membranes of the epithelial cells lining the small intestine. Micelles, containing the products of fat digestion, are in equilibrium with the small concentration of fat-digestion products that are free in solution. Thus, micelles are continuously breaking down and reforming. As the luminal concentrations of free lipids decrease because of their diffusion into epithelial cells, more lipids are released into the free phase from micelles as they begin to break down (see Figure 15.33). Meanwhile, the process of digestion, which is still ongoing, provides additional small lipids that replenish the micelles. In this way, micelles provide a means of keeping most of the insoluble fat digestion products in small, soluble aggregates, while at the same time replenishing the small amount of products in solution that are free to diffuse into the intestinal epithelium. Note that it is not the micelle that is absorbed but, rather, the individual lipid molecules released from the micelle. You can think of micelles as a “holding station” for small, nonsoluble lipids, releasing their contents slowly to prevent the lipids from coming out of solution while permitting digestion to continue unabated.</div>
+        <div class="quote-tw">微膠粒如何增加吸收？脂肪酸與單酸甘油酯在水中的溶解度雖然極低，仍有少量分子溶在溶液中，能自由擴散穿過小腸上皮細胞頂端細胞膜的脂質部分。含有脂肪消化產物的微膠粒，會與溶液中少量游離脂肪消化產物維持平衡。因此，微膠粒持續分解與重新形成。游離脂質擴散進入上皮細胞，使腔內游離脂質濃度降低時，開始分解的微膠粒會把更多脂質釋放成游離態（見圖 [[Ch15_食物的消化與吸收#圖 15.33　脂肪消化產物的微膠粒狀態（Micellar State of Fat-Digestion Products）|15.33]]）。同時，仍在進行的消化又提供更多小型脂質以補充微膠粒。如此一來，微膠粒能讓大部分不溶性脂肪消化產物維持為小型、可溶的聚集體，也持續補充少量溶在溶液中、可自由擴散進入腸上皮的消化產物。請注意，被吸收的不是微膠粒本身，而是由微膠粒釋出的個別脂質分子。微膠粒可視為小型、不溶性脂質的「暫存站」：它緩慢釋出內容物，避免脂質從溶液析出，同時讓消化不受阻礙地持續進行。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Junqueira 組織學 17e Ch15</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Enterocytes’ mechanism of absorption varies with the different molecular products of digestion. Disaccharidases and peptidases secreted by the enterocytes and located within the glycocalyx hydrolyze disaccharides and dipeptides into monosaccharides and amino acids which undergo rapid active transport, transcytosis and release basally for uptake by the capillaries. Digestion of fats by gastric and pancreatic lipases produces lipid subunits, including glycerol, monoglycerides, and fatty acids, which bile salts emulsify into small (2 nm) micelles that allow lipid entry into enterocytes by passive diffusion and membrane transporters. In enterocytes these lipids are re-esterified into triglycerides in smooth ER and complexed with apoproteins in the Golgi apparatus, producing chylomicrons that are discharged from the cell’s basolateral surface for uptake by the lacteal. Figure 15–25 summarizes basic aspects of lipid absorption.</div>
+        <div class="quote-tw">腸吸收細胞的吸收機制依不同消化分子產物而異。腸吸收細胞分泌並位於醣萼內的雙醣酶與肽酶，把雙醣與二肽水解為單醣及胺基酸；這些產物迅速主動運輸、跨細胞運輸並由基底釋出，供微血管攝取。胃脂肪酶與胰脂肪酶消化脂肪，產生甘油、單酸甘油酯與脂肪酸等脂質次單元；膽鹽將它們乳化為小型（2 nm）微膠粒，使脂質經被動擴散與膜運輸蛋白進入腸吸收細胞。細胞內脂質在平滑內質網重新酯化為三酸甘油酯，再於高基氏體與載脂蛋白形成複合體，產生乳糜微粒（chylomicrons）；乳糜微粒由基底外側表面排出，供乳糜管攝取。圖 15.25 整理脂質吸收基本過程。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Hill 動物生理學 4e Ch06</span></div>
+      <div class="quote-block">
+        <div class="quote-en">To fully understand the absorption of fatty acids and monoacylglycerols, one must take into account that most are poorly soluble in the aqueous solutions inside and outside epithelial cells. Vertebrates have mechanisms to emulsify or solubilize the lipids in both solutions. In the midgut lumen, as fatty acids and monoacylglycerols are produced by lipid digestion, they are dramatically solubilized by combining with bile salts to produce minute disc- or sphere-shaped molecular aggregates called micelles; a micelle is smaller than 10 nanometers (nm) and maintains its lipid constituents in solution by means of the emulsifying effects of the amphipathic bile salts. Lipid-soluble vitamins participate in micelle formation as well. The solubilization of fatty acids, monoacylglycerols, and lipid-soluble vitamins by micelle formation greatly aids the absorption of the molecules. Micelles themselves are not absorbed, however. Instead, the fatty acids and other molecules dissociate from micelles next to the apical membranes of gut epithelial cells, and then move through the membranes by simple diffusion.</div>
+        <div class="quote-tw">若要完整了解脂肪酸與單酸甘油酯的吸收，必須考慮大多數這類分子在上皮細胞內外水溶液中的溶解度很低。脊椎動物具有在兩種溶液中乳化或溶解脂質的機制。脂質在中腸腔內消化並產生脂肪酸與單酸甘油酯時，這些分子會與膽鹽結合，形成極微小的圓盤狀或球狀分子聚集體，稱為微膠粒。微膠粒小於 10 nm，兩親性膽鹽的乳化作用能使其中的脂質成分維持在溶液中。脂溶性維生素也會參與形成微膠粒。形成微膠粒，使脂肪酸、單酸甘油酯與脂溶性維生素溶解，大幅促進這些分子的吸收。然而，微膠粒本身不會被吸收；脂肪酸及其他分子會在腸上皮細胞頂膜旁從微膠粒解離，再以簡單擴散穿過細胞膜。</div>
+      </div>
+    </div>
+    <div class="callout"><div class="callout-title">🧭 證據邊界</div><ul>
+<li>「<strong>酸性未攪拌層（Acidic Unstirred Water Layer, UWL）與 NHE3 次級主動運輸酸化</strong>」——全 vault 未出現詳細生理機制（grep <code>未攪拌</code> 皆無）。本卡由任圃講科普第 304 集（05:09 處）引入，結合現代胃腸生理學教科書（如 Berne &amp; Levy Physiology）之微環境吸收模型。</li>
+<li>「<strong>脂肪酸非離子擴散（Non-ionic diffusion）與質子化（Protonation）</strong>」——全 vault 未出現（grep <code>非離子擴散</code> 皆無）。說明弱酸性有機分子在生理 pH 跨膜之關鍵物理化學轉化。</li>
+<li>「<strong>膜運輸蛋白 FAT/CD36 與胞內脂肪酸結合蛋白 FABP</strong>」——補充高中簡化觀念，說明真實生理上脂質吸收兼具載體蛋白調節之完整路徑。</li>
+</ul></div>
+  </section>
+
+  <section id="sec-teaching">
+    <h2><span class="sec-num">07</span> 教學提示與出題角度</h2>
+<ul>
+<li><strong>切入點</strong>：從「水溶性 vs 脂溶性」與「帶電 vs 不帶電」兩層邏輯剖析。引導學生理解：能穿膜的本質不是「只要叫脂肪酸就能過」，而是必須處於「電中性的脂溶性狀態」。</li>
+<li><strong>陷阱題</strong>：</li>
+<li>題目問「小腸吸收脂肪酸是否完全不需要蛋白質參與？」→ 錯誤。微膠粒需膽鹽乳化、頂膜有 CD36/FATP4 運輸蛋白協同、胞內需 FABP 接力，且頂膜微環境酸化依賴 NHE3 轉運蛋白。</li>
+<li>題目問「微膠粒是否透過胞吞作用整顆進入細胞？」→ 錯誤。微膠粒僅為暫存運送載體，被吸收的是解離釋出的個別游離分子。</li>
+<li><strong>易錯用詞</strong>：臺灣審定術語使用「<strong>微膠粒</strong>」或「<strong>微胞</strong>」，不使用中國用語「膠束」；「<strong>平滑內質網</strong>」不使用中國用語「光面內質網」；脂蛋白聚集體稱為「<strong>乳糜微粒</strong>」。</li>
+</ul>
+  </section>
+
+<!-- chapter-nav:start（build_chapter_index.py 產生，請勿手改） -->
+<nav class="bw-chapter-nav" aria-label="課本章節導覽">
+  <div class="bw-cn-head"><span class="bw-cn-title">📖 課本章節導覽</span><a class="bw-cn-pos" href="index.html#b1-ch1">龍騰 選修I 1-2.1｜1-2.1 細胞膜</a></div>
+  <div class="bw-cn-pn"><a class="prev" href="hydrogen-bonds-weak-interactions-analogies.html"><small>← 上一篇 · 選修I 1-1</small>可以用「兩塊磁鐵」比喻氫鍵嗎？</a><a class="next" href="trypan-blue-exclusion.html"><small>下一篇 · 選修I 1-2.1 →</small>錐蟲藍染色時，為什麼活細胞不會變藍？</a></div>
+  <div class="bw-cn-rel-title">相關章節的文章</div>
+  <div class="bw-cn-rel"><a href="exercise-fueling-blood-flow-osmolarity.html"><small>相關：選修III 2-2</small>熱天比賽，為什麼補糖要少量多次？</a><a href="immune-cell-endocytosis.html"><small>延伸自 選修III 4-3</small>巨噬細胞吞細菌，算是受體媒介胞吞嗎？</a></div>
+</nav>
+<!-- chapter-nav:end -->
+</main>
+
+<button class="ro-bottom-toc" type="button" onclick="roOpenDrawer('roTocDrawer')">📑 本篇段落導覽</button>
+<a class="ro-up-btn" href="#top" aria-label="回到頂部" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑</a>
+
+<script>
+  function roToggleTheme() {
+    var root = document.documentElement;
+    var current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    var next = current === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('biowiki-theme', next); } catch (e) {}
+    roUpdateThemeBtn();
+  }
+  function roUpdateThemeBtn() {
+    var btn = document.getElementById('roThemeBtn');
+    if (!btn) return;
+    var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    btn.innerHTML = isLight ? '🌙 深色' : '☀️ 亮色';
+    btn.setAttribute('aria-label', isLight ? '切換為深色閱讀模式' : '切換為亮色閱讀模式');
+  }
+  roUpdateThemeBtn();
+
+  function roOpenDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.add('open');
+  }
+  function roCloseDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.remove('open');
+  }
+  function openLightbox(src, alt) {
+    var lb = document.getElementById('roLightbox');
+    var img = document.getElementById('roLightboxImg');
+    if (lb && img) {
+      img.src = src;
+      img.alt = alt || '';
+      lb.classList.add('open');
+    }
+  }
+  function toggleEnglish() {
+    document.body.classList.toggle('hide-en');
+    var btn = document.getElementById('toggleEnBtn');
+    if (btn) {
+      btn.textContent = document.body.classList.contains('hide-en')
+        ? '完整：顯示英文原文'
+        : '精簡：隱藏英文原文';
+    }
+  }
+  function switchFigLang(btn, lang) {
+    var card = btn.closest('.figure-card');
+    if (!card) return;
+    card.querySelectorAll('.fig-lang-btn').forEach(function(b) {
+      b.classList.remove('active');
+    });
+    btn.classList.add('active');
+    var zhImg = card.querySelector('.fig-zh');
+    var enImg = card.querySelector('.fig-en');
+    if (zhImg && enImg) {
+      zhImg.classList.toggle('fig-hidden', lang !== 'zh');
+      enImg.classList.toggle('fig-hidden', lang !== 'en');
+    }
+  }
+  (function initReadingOutpostShell() {
+    var tocList = document.getElementById('roTocList');
+    var headings = document.querySelectorAll('h2');
+    if (tocList && headings.length) {
+      headings.forEach(function(h, idx) {
+        if (!h.id) h.id = 'ro-sec-' + (idx + 1);
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent.trim();
+        tocList.appendChild(a);
+      });
+    }
+    document.querySelectorAll('table').forEach(function(table) {
+      var headers = Array.from(table.querySelectorAll('thead th, tr:first-child th')).map(function(th) {
+        return th.innerText.trim().replace(/[\r\n\t ]+/g, ' ');
+      });
+      if (!headers.length) return;
+      table.classList.add('ro-resp-table');
+      table.querySelectorAll('tr').forEach(function(tr) {
+        if (tr.querySelector('th')) return;
+        Array.from(tr.children).forEach(function(td, idx) {
+          if (td.tagName === 'TD' && !td.getAttribute('data-label') && headers[idx]) {
+            td.setAttribute('data-label', headers[idx]);
+          }
+        });
+      });
+    });
+    document.querySelectorAll('main img').forEach(function(img) {
+      img.addEventListener('click', function() {
+        openLightbox(img.src, img.alt);
+      });
+    });
+  })();
+</script>
+<script src="site-nav.js?v=dc7ab526"></script>
+</body>
+</html>

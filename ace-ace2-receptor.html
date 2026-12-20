@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>ACE2 和 ACE 只差一個字，作用卻相反嗎？｜Bio-Wiki</title>
+<script>
+  (function() {
+    try {
+      var saved = localStorage.getItem('biowiki-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root {
+    --bg-primary: #181614;
+    --bg-pillbar: #24201c;
+    --bg-card: #211e1a;
+    --bg-quote: #26221e;
+    --bg-tag: #2d2823;
+    --text-primary: #f6f1ea;
+    --text-body: #ddd5ca;
+    --text-secondary: #bfb5a8;
+    --text-muted: #9a8e80;
+    --primary: #5bc0eb;
+    --primary-light: rgba(91, 192, 235, 0.12);
+    --primary-border: rgba(91, 192, 235, 0.32);
+    --accent: #f4c44e;
+    --accent-light: rgba(244, 196, 78, 0.12);
+    --warn: #f87171;
+    --warn-bg: rgba(248, 113, 113, 0.10);
+    --border-color: rgba(246, 241, 234, 0.09);
+    --border-strong: rgba(246, 241, 234, 0.16);
+    --taupe-fab: rgba(104, 91, 78, 0.94);
+    --radius: 16px;
+    --radius-sm: 12px;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  html[data-theme="light"] {
+    --bg-primary: #fbf8f4;
+    --bg-pillbar: #f0ece3;
+    --bg-card: #ffffff;
+    --bg-quote: #f6f2ea;
+    --bg-tag: #eee8dd;
+    --text-primary: #2f2820;
+    --text-body: #4a3f35;
+    --text-secondary: #5e5043;
+    --text-muted: #756656;
+    --primary: #1b9dce;
+    --primary-light: rgba(27, 157, 206, 0.12);
+    --primary-border: rgba(27, 157, 206, 0.35);
+    --accent: #b86b11;
+    --accent-light: rgba(244, 196, 78, 0.22);
+    --warn: #dc2626;
+    --warn-bg: rgba(220, 38, 38, 0.08);
+    --border-color: rgba(74, 63, 53, 0.12);
+    --border-strong: rgba(74, 63, 53, 0.22);
+    --taupe-fab: rgba(105, 90, 74, 0.94);
+    --shadow: 0 4px 18px rgba(47, 40, 32, 0.08);
+    color-scheme: light;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+  }
+
+  body {
+    font-family: "Noto Sans TC", "PingFang TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-body);
+    font-size: 18px;
+    line-height: 1.78;
+    padding: 0 0 96px 0;
+    -webkit-font-smoothing: antialiased;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .ro-header-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 12px 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(180deg, var(--bg-primary) 70%, rgba(24, 22, 20, 0));
+  }
+
+  html[data-theme="light"] .ro-header-wrap {
+    background: linear-gradient(180deg, #fbf8f4 70%, rgba(251, 248, 244, 0));
+  }
+
+  .ro-pillbar {
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+
+  .ro-brand-group {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+
+  .ro-menu-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #5bc0eb;
+    color: #181614;
+    border: none;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  html[data-theme="light"] .ro-menu-circle {
+    background: #67c3eb;
+    color: #1f1a15;
+  }
+
+  .ro-menu-circle span {
+    display: block;
+    width: 16px;
+    height: 2.2px;
+    background: #181614;
+    border-radius: 2px;
+  }
+
+  .ro-brand-link {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    min-width: 0;
+  }
+
+  .ro-brand-zh {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-brand-en {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+
+  .ro-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .ro-theme-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .ro-cta-pill {
+    appearance: none;
+    background: #f4c44e;
+    color: #1c1814;
+    border: none;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  html[data-theme="light"] .ro-cta-pill {
+    background: #f6c84c;
+    color: #2f2820;
+  }
+
+  main.container {
+    max-width: 700px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 22px 0;
+  }
+
+  .hero {
+    text-align: left;
+    margin-bottom: 32px;
+    padding: 4px 0 20px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .meta-line {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .meta-pill, .meta-pill-muted {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--bg-tag);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+  }
+
+  .meta-pill {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: var(--primary-border);
+  }
+
+  h1 {
+    font-size: clamp(26px, 6.2vw, 34px);
+    line-height: 1.38;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.015em;
+    margin: 6px 0 14px;
+    text-align: left;
+  }
+
+  .subtitle {
+    font-size: 17px;
+    line-height: 1.68;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  section {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin-bottom: 42px;
+    scroll-margin-top: 84px;
+  }
+
+  h2 {
+    font-size: clamp(22px, 5.2vw, 27px);
+    line-height: 1.45;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 44px 0 18px;
+    padding: 0 0 10px 0;
+    border-bottom: 1px solid var(--border-color);
+    display: block;
+  }
+
+  h2 .sec-num {
+    color: var(--accent);
+    margin-right: 6px;
+    font-weight: 800;
+  }
+
+  h3 {
+    font-size: 20px;
+    line-height: 1.5;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 28px 0 12px;
+  }
+
+  p {
+    font-size: 18px;
+    line-height: 1.78;
+    color: var(--text-body);
+    margin-bottom: 18px;
+  }
+
+  ul, ol {
+    margin: 0 0 22px 24px;
+    color: var(--text-body);
+  }
+
+  li {
+    font-size: 18px;
+    line-height: 1.75;
+    margin-bottom: 10px;
+  }
+
+  strong {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.9em;
+    background: var(--bg-tag);
+    color: var(--accent);
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+
+  main a:not(.ro-cta-pill):not(.ro-brand-link) {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  .tldr-card, .source-card, .callout, .callout-warn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin: 20px 0;
+  }
+
+  .tldr-card {
+    border-left: 4px solid var(--accent);
+  }
+
+  .callout {
+    border-left: 4px solid var(--primary);
+  }
+
+  .callout-warn {
+    border-left: 4px solid var(--warn);
+    background: var(--warn-bg);
+  }
+
+  .tldr-label, .callout-title, .source-book {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .callout-warn .callout-title {
+    color: var(--warn);
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .timeline-step {
+    padding-left: 4px;
+    border-bottom: 1px dashed var(--border-color);
+    padding-bottom: 12px;
+  }
+
+  .timeline-step:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .timeline-step-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .timeline-step-title span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #181614;
+    font-size: 14px;
+    font-weight: 800;
+    margin-right: 8px;
+  }
+
+  .figure-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 24px 0;
+  }
+
+  .figure-img-wrap {
+    padding: 14px;
+    background: #f8fafc;
+    cursor: zoom-in;
+  }
+
+  .fig-lang-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--bg-pillbar);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .fig-lang-tabs {
+    display: inline-flex;
+    gap: 6px;
+  }
+
+  .fig-lang-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+
+  .fig-lang-btn.active {
+    background: var(--primary);
+    color: #181614;
+    border-color: var(--primary);
+  }
+
+  html[data-theme="light"] .fig-lang-btn.active {
+    color: #ffffff;
+  }
+
+  .fig-lang-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .figure-img-wrap img.fig-hidden {
+    display: none;
+  }
+
+  main img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    background: #ffffff;
+    padding: 8px;
+    margin: 0 auto;
+    cursor: zoom-in;
+  }
+
+  .zoom-hint {
+    display: block;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    padding: 6px 4px 0;
+  }
+
+  .figure-body {
+    padding: 14px 16px 16px;
+  }
+
+  .figure-title {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .figure-caption {
+    font-size: 15.5px;
+    line-height: 1.68;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+
+  .figure-caption-en {
+    font-size: 13.5px;
+    line-height: 1.58;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 10px;
+  }
+
+  .figure-guide {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--bg-quote);
+    border-left: 3px solid var(--accent);
+    font-size: 15px;
+    line-height: 1.68;
+    color: var(--text-body);
+  }
+
+  .figure-guide strong {
+    color: var(--accent);
+  }
+
+  .source-header {
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .source-loc {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  .quote-block {
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed var(--border-color);
+  }
+
+  .quote-block:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .quote-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .quote-en {
+    background: var(--bg-quote);
+    border-left: 3px solid var(--primary);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 15px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin: 10px 0 12px;
+    word-break: break-word;
+  }
+
+  body.hide-en .quote-en {
+    display: none;
+  }
+
+  .quote-tw {
+    font-size: 17.5px;
+    line-height: 1.78;
+    color: var(--text-body);
+  }
+
+  .quote-tw strong {
+    color: var(--accent);
+    background: rgba(244, 196, 78, 0.10);
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+
+  html[data-theme="light"] .quote-tw strong {
+    color: #8c4d06;
+    background: rgba(246, 200, 76, 0.28);
+  }
+
+  .toggle-en-btn {
+    appearance: none;
+    background: var(--bg-tag);
+    color: var(--accent);
+    border: 1px solid rgba(244, 196, 78, 0.35);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0 26px;
+    font-size: 16px;
+  }
+
+  th, td {
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+    vertical-align: top;
+    color: var(--text-body);
+  }
+
+  th {
+    background: var(--bg-pillbar);
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  @media (max-width: 680px) {
+    table.ro-resp-table,
+    table.ro-resp-table thead,
+    table.ro-resp-table tbody,
+    table.ro-resp-table th,
+    table.ro-resp-table td,
+    table.ro-resp-table tr {
+      display: block;
+      width: 100%;
+    }
+
+    table.ro-resp-table thead {
+      display: none;
+    }
+
+    table.ro-resp-table tr {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    table.ro-resp-table td {
+      border: none;
+      border-bottom: 1px dashed var(--border-color);
+      padding: 8px 0;
+      text-align: left !important;
+    }
+
+    table.ro-resp-table td:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    table.ro-resp-table td:first-child {
+      padding-top: 0;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    table.ro-resp-table td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+  }
+
+  .ro-bottom-toc {
+    position: fixed;
+    left: 16px;
+    bottom: 20px;
+    z-index: 95;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 9px 15px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    max-width: calc(100vw - 88px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-up-btn {
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    z-index: 95;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    text-decoration: none !important;
+  }
+
+  .ro-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 200;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .ro-drawer-backdrop.open {
+    display: flex;
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-backdrop {
+      align-items: center;
+      padding: 24px;
+    }
+  }
+
+  .ro-drawer-panel {
+    width: 100%;
+    max-width: 500px;
+    max-height: 78vh;
+    overflow-y: auto;
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-strong);
+    border-radius: 20px 20px 0 0;
+    padding: 18px 18px 28px;
+    box-shadow: var(--shadow);
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-panel {
+      border-radius: 18px;
+    }
+  }
+
+  .ro-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .ro-drawer-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .ro-drawer-close {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+
+  .ro-drawer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ro-drawer-list a {
+    display: block;
+    text-decoration: none !important;
+    color: var(--text-body) !important;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .ro-drawer-list a.active {
+    color: #181614 !important;
+    background: var(--accent);
+    border-color: var(--accent);
+    font-weight: 800;
+  }
+
+  .ro-lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 300;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    cursor: zoom-out;
+  }
+
+  .ro-lightbox.open {
+    display: flex;
+  }
+
+  .ro-lightbox img {
+    max-width: 100%;
+    max-height: 92vh;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 8px;
+  }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+</style>
+<link rel="stylesheet" href="site-common.css?v=fea672ed">
+</head>
+<body>
+
+<div class="ro-header-wrap">
+  <div class="ro-pillbar">
+    <div class="ro-brand-group">
+      <button class="ro-menu-circle" type="button" aria-label="開啟專題選單" onclick="roOpenDrawer('roSiteDrawer')">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="ro-brand-link" href="index.html">
+        <span class="ro-brand-zh">400X 的日常切片</span>
+        <span class="ro-brand-en">BIO-WIKI EVIDENCE</span>
+      </a>
+    </div>
+    <div class="ro-top-actions">
+      <button class="ro-theme-btn" id="roThemeBtn" type="button" onclick="roToggleTheme()">☀️ 亮色</button>
+      <button class="ro-cta-pill" type="button" onclick="roOpenDrawer('roSiteDrawer')">專題目錄</button>
+    </div>
+  </div>
+</div>
+
+<!-- Site-Wide Topics Drawer (dynamically populated by site-nav.js) -->
+<div class="ro-drawer-backdrop" id="roSiteDrawer" onclick="if(event.target===this)roCloseDrawer('roSiteDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📚 Bio-Wiki 全站專題</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roSiteDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list">
+      <a href="index.html">🏠 首頁：課本章節總覽</a>
+      <a href="plant-gene-transfer-methods.html" class="active">基改植物如何將目標基因送入植物細胞？</a>
+    </div>
+  </div>
+</div>
+
+<!-- In-Page TOC Drawer -->
+<div class="ro-drawer-backdrop" id="roTocDrawer" onclick="if(event.target===this)roCloseDrawer('roTocDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📑 本篇段落導覽</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roTocDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list" id="roTocList" onclick="roCloseDrawer('roTocDrawer')"></div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="ro-lightbox" id="roLightbox" onclick="this.classList.remove('open')">
+  <img id="roLightboxImg" alt="">
+</div>
+
+<main class="container" id="top">
+
+  <header class="hero">
+    <div class="meta-line">
+      <span class="meta-pill">動物的構造與功能</span>
+      <span class="meta-pill-muted">龍騰 選修III 4-2</span>
+      <span class="meta-pill-muted">5 部來源 · 4 張原圖</span>
+    </div>
+    <!-- hero-title:start（build_chapter_index.py 依筆記 frontmatter 產生，請勿手改） -->
+    <p class="hero-eyebrow">ACE 與 ACE2</p>
+    <h1>ACE2 和 ACE 只差一個字，作用卻相反嗎？</h1>
+    <p class="subtitle"><strong>是，ACE 升壓、ACE2 降壓，兩者同源卻互相拮抗。</strong>ACE2 位於細胞膜表面，因而被新冠病毒棘蛋白當作進入細胞的受體。</p>
+    <!-- hero-title:end -->
+  </header>
+
+  <section id="sec-tldr">
+    <div class="tldr-card">
+      <div class="tldr-label">⚡ 一句話核心結論</div>
+      <p><strong>ACE 和 ACE2 是 RAAS 裡「升壓 vs. 降壓」的一對同源拮抗酵素；ACE2 倒楣在它露在細胞膜表面，被冠狀病毒棘蛋白當成入侵的門把。</strong></p>
+    </div>
+  </section>
+
+  <section id="sec-1">
+    <h2><span class="sec-num">01</span> 先排好 RAAS 級聯，定位 ACE</h2>
+<div class="callout"><p><strong>「級聯（cascade）」是什麼？</strong> 指「一步接一步、前一步的產物就是後一步的原料」的連鎖反應序列，像瀑布一層推一層（cascade 原意就是小瀑布）。RAAS、凝血反應、細胞內訊號傳導都是這種級聯。</p></div>
+<p>血壓／體液調節的腎素-血管收縮素-醛固酮系統（RAAS）級聯（cascade），容易把每一步的酵素張冠李戴，先排清楚：</p>
+<table class="resp-table">
+<thead>
+<tr>
+<th style="text-align: left;">步驟</th>
+<th style="text-align: left;">反應</th>
+<th style="text-align: left;">負責的酵素</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="步驟" style="text-align: left;">1</td>
+<td data-label="反應" style="text-align: left;">血管收縮素原（angiotensinogen）→ 血管收縮素 I</td>
+<td data-label="負責的酵素" style="text-align: left;"><strong>腎素（renin）</strong></td>
+</tr>
+<tr>
+<td data-label="步驟" style="text-align: left;">2</td>
+<td data-label="反應" style="text-align: left;">血管收縮素 I → 血管收縮素 II</td>
+<td data-label="負責的酵素" style="text-align: left;"><strong>ACE</strong>（血管收縮素轉化酶，主要在肺部）</td>
+</tr>
+</tbody>
+</table>
+<p>⚠️ 常見錯誤：把「angiotensinogen → 血管收縮素 I」也算到 ACE 頭上。其實那一步是<strong>腎素</strong>做的；<strong>ACE 只負責 I → II 這一步</strong>。</p>
+<p>最終產物<strong>血管收縮素 II（angiotensin II）</strong>是作用激素：使小動脈收縮、刺激醛固酮分泌、保鈉保水 → 整體<strong>升血壓</strong>。ACE 是這條升壓路線的關鍵開關。</p>
+  </section>
+
+  <section id="sec-2">
+    <h2><span class="sec-num">02</span> ACE2 在同一系統裡做什麼</h2>
+<p><strong>ACE2（angiotensin-converting enzyme 2）</strong>是 2000 年前後才發現的 <strong>ACE 同源酵素</strong>（homolog）——胺基酸序列跟 ACE 高度相似，所以沿用名字加「2」。同樣是掛在細胞膜上、活性部位朝向細胞外的膜蛋白。</p>
+<p><strong>關鍵差別：作用方向與 ACE 相反。</strong> ACE2 把 ACE 系統的產物降解掉（把血管收縮素 II 切成 angiotensin 1–7），效果是血管舒張、抗發炎。所以生理上兩者一推一拉：</p>
+<table class="resp-table">
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: left;">ACE</th>
+<th style="text-align: left;">ACE2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="項目" style="text-align: left;">全名</td>
+<td data-label="ACE" style="text-align: left;">angiotensin-converting enzyme</td>
+<td data-label="ACE2" style="text-align: left;">angiotensin-converting enzyme <strong>2</strong></td>
+</tr>
+<tr>
+<td data-label="項目" style="text-align: left;">對血管收縮素 II</td>
+<td data-label="ACE" style="text-align: left;"><strong>生成</strong>（I → II）</td>
+<td data-label="ACE2" style="text-align: left;"><strong>分解</strong>（II → 1–7）</td>
+</tr>
+<tr>
+<td data-label="項目" style="text-align: left;">生理效果</td>
+<td data-label="ACE" style="text-align: left;">踩油門：血管收縮、升壓</td>
+<td data-label="ACE2" style="text-align: left;">踩煞車：血管舒張、降壓、保護組織</td>
+</tr>
+<tr>
+<td data-label="項目" style="text-align: left;">在 RAAS 的角色</td>
+<td data-label="ACE" style="text-align: left;">升壓主軸</td>
+<td data-label="ACE2" style="text-align: left;">反向調節、平衡</td>
+</tr>
+<tr>
+<td data-label="項目" style="text-align: left;">額外身分</td>
+<td data-label="ACE" style="text-align: left;">——</td>
+<td data-label="ACE2" style="text-align: left;">SARS-CoV-2 的<strong>細胞受體</strong></td>
+</tr>
+</tbody>
+</table>
+  </section>
+
+  <section id="sec-3">
+    <h2><span class="sec-num">03</span> 病毒為什麼挑 ACE2，不是 ACE</h2>
+<p>ACE2 剛好把活性部位露在細胞膜外側，SARS-CoV-2 的<strong>棘蛋白（spike protein）</strong>就演化成能咬住這個朝外的部分，把 ACE2 當成進入細胞的「門把」。呼吸道、口咽的上皮細胞表面 ACE2 多，所以病毒容易從這裡入侵。</p>
+<ul>
+<li>病毒結合的是 ACE2 這個<strong>膜蛋白本體</strong>（當受體用），跟它原本「調節血壓」的酵素功能是兩回事——是<strong>劫持</strong>，不是利用它的酵素活性。</li>
+<li>心臟、腸道、腎臟等許多器官細胞也有 ACE2 → 用來解釋 COVID-19 不只傷肺、還有多器官症狀。</li>
+</ul>
+  </section>
+
+  <section id="sec-figures">
+    <h2><span class="sec-num">04</span> 經典教科書原圖解析</h2>
+    <p>以下原書圖取自本頁引用段落所在章節，點擊圖片可全螢幕放大。</p>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Campbell13e_p406_img17_47afc038edcf3d5d44c414e4cc219dcf.jpg" alt="Campbell 13e Ch19 原書圖 1">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 1｜Campbell 13e Ch19</div>
+        <div class="figure-caption">具外套膜 RNA 病毒的複製週期。此處所示為一種帶有單股 RNA 基因體的病毒，其基因體作為合成 mRNA 的模板。</div>
+        <div class="figure-caption-en">The replicative cycle of an enveloped RNA virus. Shown here is a virus with a single-stranded RNA genome that functions as a template for synthesis of mRNA.</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Hickman19e_Ch31_Fig31-23.jpg" alt="Hickman Ch31 原書圖 2">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 2｜Hickman Ch31</div>
+        <div class="figure-caption">人類的呼吸機制。壓力（毫米汞柱）為相對於大氣壓的值。</div>
+        <div class="figure-caption-en">Mechanism of breathing in humans. Pressures (mm Hg) are relative to atmospheric pressure.</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Hole15e_Ch17_Fig17-13.png" alt="Hole Ch17 泌尿系統 原書圖 3">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 3｜Hole Ch17 泌尿系統</div>
+        <div class="figure-caption">圖 17.13　血管收縮素 II 的形成涉及數個器官，並產生多項保留鈉和水的作用。</div>
+        <div class="figure-caption-en">Figure 17.13 The formation of angiotensin II involves several organs and results in multiple actions that conserve sodium and water.</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Freeman8e_Ch33_Fig33-8.png" alt="Freeman 8e Ch33 原書圖 4">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 4｜Freeman 8e Ch33</div>
+        <div class="figure-caption">CD4 是 HIV 挪用來附著並進入宿主細胞的受體。在這項實驗中，只有結合 CD4 的抗體能阻止 HIV 進入輔助T細胞。</div>
+        <div class="figure-caption-en">Figure 33.8 CD4 Is the Receptor Co-opted by HIV to Attach to and Enter Host Cells. In this experiment, only antibodies that bound to CD4 prevented HIV from gaining entry to the helper T cells.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-sources">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+      <h2 style="margin:0;"><span class="sec-num">05</span> 經典教科書原始文獻考證（中英對照）</h2>
+      <button id="toggleEnBtn" class="ro-theme-btn" type="button" onclick="toggleEnglish()">精簡：隱藏英文原文</button>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Hole Ch17 泌尿系統</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Another mechanism to control filtration rate involves the enzyme renin (REE-nin). Juxtaglomerular cells secrete renin in response to three types of stimuli: (1) special cells in the afferent arteriole sense a drop in blood pressure; (2) sympathetic stimulation; and (3) the macula densa of the juxtaglomerular apparatus (see fig. 17.9) senses decreased NaCl concentration of slowly moving filtrate reaching the end of the ascending limb of the nephron loop. (All of these conditions are consistent with a decrease in blood volume and blood pressure, and subsequent low GFR.) Once in the bloodstream, renin reacts with the plasma protein angiotensinogen to form angiotensin I. A second enzyme (angiotensin-converting enzyme, or ACE), located primarily in the lungs, quickly converts angiotensin I to the active hormone angiotensin II.</div>
+        <div class="quote-tw">另一個控制過濾率的機制涉及酵素腎素（renin）。近球細胞在三種刺激下分泌腎素：(1) 入球小動脈中的特殊細胞感測到血壓下降；(2) 交感神經刺激；以及 (3) 近球器的致密斑（見圖 17.9）感測到緩慢流動、抵達腎環上行肢末端的濾液中 NaCl 濃度下降。（以上所有狀況都與血量、血壓下降及隨後的低 GFR 一致。）腎素一旦進入血流，就會與血漿蛋白血管收縮素原（angiotensinogen）反應，形成血管收縮素 I（angiotensin I）。第二種酵素——血管收縮素轉化酶（ACE，主要位於肺部）——迅速把血管收縮素 I 轉化為活性激素血管收縮素 II（angiotensin II）。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Hickman Ch31</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Epithelial cells lining the mouth, pharynx, and respiratory system possess receptors for angiotensin-converting enzyme 2 (ACE 2), an important enzyme in the regulation of salt balance through renin and angiotensin hormones (see Section 30.1: Tubular reabsorption). SARS-CoV-2, the virus causing Covid-19, binds to these ACE 2 receptors and thereby gains entry into cells causing devastating illness in susceptible humans, and is responsible for the global pandemic that has raged since 2019. Many other cells in the body also have ACE 2 receptors, which may account for the wide array of pathologies that may accompany a Covid-19 infection.</div>
+        <div class="quote-tw">內襯口、咽與呼吸系統的上皮細胞，具有血管收縮素轉化酶 2（angiotensin-converting enzyme 2，ACE 2）的受體；ACE 2 是透過腎素與血管收縮素等激素來調節鹽平衡的一種重要酵素（見第 30.1 節：腎小管再吸收）。造成 COVID-19 的病毒 SARS-CoV-2 會結合到這些 ACE 2 受體上，藉此進入細胞，在易感的人身上引發毀滅性的疾病，並造成自 2019 年以來肆虐全球的大流行。身體中許多其他細胞也具有 ACE 2 受體，這或許可以解釋 COVID-19 感染可能伴隨的多種病理表現。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Campbell 13e Ch19</span></div>
+      <div class="quote-block">
+        <div class="quote-en">An animal virus equipped with an envelope—that is, a membranous outer layer—uses it to enter the host cell. Protruding from the outer surface of this envelope are viral glycoproteins that bind to specific receptor molecules on the surface of a host cell. For example, the Spike protein on SARS-CoV-2, the virus that causes COVID-19, binds to a protein called ACE2 on the surface of human airway (and other) cells. Figure 19.8 outlines the events in the replicative cycle of an enveloped virus with an RNA genome. Ribosomes bound to the endoplasmic reticulum (ER) of the host cell make the protein parts of the envelope glycoproteins; cellular enzymes in the ER and Golgi apparatus then add the sugars. The resulting viral glycoproteins, embedded in membrane derived from the host cell, are transported to the cell surface. In a process much like exocytosis (see Figure 7.20), new viral capsids are wrapped in membrane as they bud from the cell. In other words, the viral envelope is usually derived from the host cell&#x27;s plasma membrane, although all or most of the molecules of this membrane are specified by viral genes. The enveloped viruses are now free to infect other cells. This replicative cycle does not necessarily kill the host cell, in contrast to the lytic cycles of phages.</div>
+        <div class="quote-tw">具有外套膜（即一層膜性外層）的動物病毒利用外套膜進入宿主細胞。外套膜外表面突出的病毒糖蛋白，與宿主細胞表面的特定受體分子結合——例如引起 COVID-19 的 SARS-CoV-2，其棘突蛋白（Spike protein）與人類呼吸道（及其他組織）細胞表面一種稱為 ACE2 的蛋白質結合。圖 19.8 概述了具有 RNA 基因體的有套膜病毒複製週期中的各個事件：宿主細胞內質網（ER）上結合的核糖體製造套膜糖蛋白的蛋白質部分，ER 和高基氏體中的細胞酵素再加上糖鏈。所生成的病毒糖蛋白嵌入源自宿主細胞的膜中，被運送到細胞表面。在一個很像胞吐作用的過程中（見圖 7.20），新的病毒衣殼在出芽離開細胞時被膜包裹起來。換言之，病毒外套膜通常源自宿主細胞的細胞膜，儘管這層膜上所有或大部分的分子都是由病毒基因所指定的。這些有套膜病毒此時便能自由地感染其他細胞。與噬菌體的裂解循環不同，這種複製週期不一定殺死宿主細胞。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Freeman 8e Ch33</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Viruses that attack animal cells attach to one or more virus receptors in the host cell’s plasma membrane. These molecules are typically either proteins or the carbohydrate portions of glycoproteins or glycolipids. For example, a cellular protein called angiotensin-converting enzyme 2 (ACE2) is the receptor for SARS-CoV-2 spike proteins. The selectivity that viruses exhibit for their receptors is responsible for some of the organ-specific infections shown in Figure 33.1.</div>
+        <div class="quote-tw">攻擊動物細胞的病毒會附著於宿主細胞膜上的一或多個病毒受體。這些分子通常是蛋白質，或醣蛋白、醣脂的碳水化合物部分。例如，稱為血管收縮素轉換酶 2（angiotensin-converting enzyme 2, ACE2）的細胞蛋白，是 SARS-CoV-2 棘蛋白的受體。病毒對受體的選擇性，造成圖 33.1 所示的某些器官專一性感染。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Raven 13e Ch26</span></div>
+      <div class="quote-block">
+        <div class="quote-en">SARS-CoV-2 infects respiratory epithelia by binding, via its surface spike proteins, to the ACE2 protein found on the surface of cells in the respiratory tract (figure 26.9). Once inside the cell, the viral genome is replicated and expressed, and new virions are assembled. New, infectious virions are released from the cell by exocytosis and can infect nearby cells, spreading the infection.</div>
+        <div class="quote-tw">SARS-CoV-2 以表面棘蛋白與呼吸道細胞表面的 ACE2 蛋白結合，藉此感染呼吸道上皮（圖 26.9）。病毒進入細胞後，其基因體會被複製與表現，並組裝成新的病毒粒。新的感染性病毒粒會藉胞吐作用從細胞釋出，再感染鄰近細胞，使感染範圍擴大。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Raven 13e Ch17</span></div>
+      <div class="quote-block">
+        <div class="quote-en">We will use vaccines against SARS-CoV-2 to illustrate how these technologies work. It was known from work on SARS that the antigen that stimulated the strongest immune response was the spike (S) protein found on the surface of the virus, which is also involved in binding to the ACE2 receptor protein on cells. The DNA and mRNA vaccines both encode this S protein and are intended to enter cells and cause the production of S protein, which will then stimulate the immune system. Subunit vaccines skip this step and consist of just the S protein, or the S protein attached to the surface of a nanoparticle. Lastly, the viral vector vaccines consist of other innocuous human viruses that contain the gene for the S protein. These are usually the same virus vectors that are used in gene therapy experiments. All of these vaccine types have been in development for a number of years, but very few have received regulatory approval for use in humans. By the end of 2020, there were almost 200 candidate vaccines based on these technologies being developed for SARS-CoV-2.</div>
+        <div class="quote-tw">以下以對抗 SARS-CoV-2 的疫苗說明這些技術如何運作。從 SARS 的研究已知，能刺激最強免疫反應的抗原是位於病毒表面的棘蛋白（S 蛋白質）；此蛋白質也參與和細胞上的 ACE2 受體蛋白質結合。DNA 與 mRNA 疫苗都編碼這種 S 蛋白質，設計目的是進入細胞並促使細胞製造 S 蛋白質，接著刺激免疫系統。次單元疫苗跳過這一步，只由 S 蛋白質，或附著於奈米粒子表面的 S 蛋白質組成。最後，病毒載體疫苗由其他無害的人類病毒組成，其中含有 S 蛋白質的基因。這些病毒通常就是基因療法實驗所使用的病毒載體。所有這些疫苗類型都已開發多年，但只有很少數獲得法規核准用於人類。截至 2020 年底，針對 SARS-CoV-2 已有近 200 種以這些技術為基礎的候選疫苗正在開發。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Raven 13e Ch26 章末評量題 4</span></div>
+      <div class="quote-block">
+        <div class="quote-en">4. If you could develop a drug to treat COVID-19, why might a drug that interferes with the virus’s RNA-dependent RNA polymerase be a better option than a drug that stops the virus from binding to the ACE2 receptor?</div>
+        <div class="quote-tw">4. 如果你能開發一種治療 COVID-19 的藥物，為什麼干擾病毒 RNA 依賴型 RNA 聚合酶的藥物，可能會比阻止病毒與 ACE2 受體結合的藥物更好？</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-teaching">
+    <h2><span class="sec-num">06</span> 教學提示與出題角度</h2>
+<ul>
+<li><strong>釐清混淆</strong>：學生（甚至媒體）常把 ACE 和 ACE2 混為一談。強調「名字像是因為同源，功能剛好相反」是最好記的切入點。</li>
+<li><strong>級聯陷阱題</strong>：拿「哪個酵素負責 angiotensinogen → 血管收縮素 I」考辨析（答案是腎素，不是 ACE）。</li>
+<li><strong>延伸假說</strong>：ACE2 是保護性的降壓煞車，病毒佔用甚至使細胞表面 ACE2 減少，是否反而讓肺失去保護、加重發炎？這是 COVID 病理的一條重要假說，可做延伸討論或探究題。</li>
+<li><strong>藥物標的對照</strong>（見 Raven Ch26 評量題 4）：阻斷病毒 RdRp vs. 阻斷 ACE2 結合，後者因 ACE2 是宿主自身蛋白，會有干擾正常生理的副作用風險。</li>
+</ul>
+  </section>
+
+<!-- chapter-nav:start（build_chapter_index.py 產生，請勿手改） -->
+<nav class="bw-chapter-nav" aria-label="課本章節導覽">
+  <div class="bw-cn-head"><span class="bw-cn-title">📖 課本章節導覽</span><a class="bw-cn-pos" href="index.html#b3-ch4">龍騰 選修III 4-2｜4-2 內分泌系統</a></div>
+  <div class="bw-cn-pn"><a class="prev" href="optogenetics-channelrhodopsin.html"><small>← 上一篇 · 選修III 4-1</small>光遺傳學怎麼用光控制神經元放電？</a><a class="next" href="abo-transfusion-self-tolerance.html"><small>下一篇 · 選修III 4-3 →</small>輸血只能輸紅血球？A 型人為何天生就有抗 B？</a></div>
+  <div class="bw-cn-rel-title">相關章節的文章</div>
+  <div class="bw-cn-rel"><a href="lac-operon-vs-insulin-exocytosis.html"><small>延伸自 選修I 4-3</small>沒吃飯時，身體也像細菌一樣不做胰島素嗎？</a></div>
+</nav>
+<!-- chapter-nav:end -->
+</main>
+
+<button class="ro-bottom-toc" type="button" onclick="roOpenDrawer('roTocDrawer')">📑 本篇段落導覽</button>
+<a class="ro-up-btn" href="#top" aria-label="回到頂部" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑</a>
+
+<script>
+  function roToggleTheme() {
+    var root = document.documentElement;
+    var current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    var next = current === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('biowiki-theme', next); } catch (e) {}
+    roUpdateThemeBtn();
+  }
+  function roUpdateThemeBtn() {
+    var btn = document.getElementById('roThemeBtn');
+    if (!btn) return;
+    var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    btn.innerHTML = isLight ? '🌙 深色' : '☀️ 亮色';
+    btn.setAttribute('aria-label', isLight ? '切換為深色閱讀模式' : '切換為亮色閱讀模式');
+  }
+  roUpdateThemeBtn();
+
+  function roOpenDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.add('open');
+  }
+  function roCloseDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.remove('open');
+  }
+  function openLightbox(src, alt) {
+    var lb = document.getElementById('roLightbox');
+    var img = document.getElementById('roLightboxImg');
+    if (lb && img) {
+      img.src = src;
+      img.alt = alt || '';
+      lb.classList.add('open');
+    }
+  }
+  function toggleEnglish() {
+    document.body.classList.toggle('hide-en');
+    var btn = document.getElementById('toggleEnBtn');
+    if (btn) {
+      btn.textContent = document.body.classList.contains('hide-en')
+        ? '完整：顯示英文原文'
+        : '精簡：隱藏英文原文';
+    }
+  }
+  function switchFigLang(btn, lang) {
+    var card = btn.closest('.figure-card');
+    if (!card) return;
+    card.querySelectorAll('.fig-lang-btn').forEach(function(b) {
+      b.classList.remove('active');
+    });
+    btn.classList.add('active');
+    var zhImg = card.querySelector('.fig-zh');
+    var enImg = card.querySelector('.fig-en');
+    if (zhImg && enImg) {
+      zhImg.classList.toggle('fig-hidden', lang !== 'zh');
+      enImg.classList.toggle('fig-hidden', lang !== 'en');
+    }
+  }
+  (function initReadingOutpostShell() {
+    var tocList = document.getElementById('roTocList');
+    var headings = document.querySelectorAll('h2');
+    if (tocList && headings.length) {
+      headings.forEach(function(h, idx) {
+        if (!h.id) h.id = 'ro-sec-' + (idx + 1);
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent.trim();
+        tocList.appendChild(a);
+      });
+    }
+    document.querySelectorAll('table').forEach(function(table) {
+      var headers = Array.from(table.querySelectorAll('thead th, tr:first-child th')).map(function(th) {
+        return th.innerText.trim().replace(/[\r\n\t ]+/g, ' ');
+      });
+      if (!headers.length) return;
+      table.classList.add('ro-resp-table');
+      table.querySelectorAll('tr').forEach(function(tr) {
+        if (tr.querySelector('th')) return;
+        Array.from(tr.children).forEach(function(td, idx) {
+          if (td.tagName === 'TD' && !td.getAttribute('data-label') && headers[idx]) {
+            td.setAttribute('data-label', headers[idx]);
+          }
+        });
+      });
+    });
+    document.querySelectorAll('main img').forEach(function(img) {
+      img.addEventListener('click', function() {
+        openLightbox(img.src, img.alt);
+      });
+    });
+  })();
+</script>
+<script src="site-nav.js?v=dc7ab526"></script>
+</body>
+</html>

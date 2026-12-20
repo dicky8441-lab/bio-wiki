@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>怎麼證明找到的基因就是突變缺失的那個？｜Bio-Wiki</title>
+<script>
+  (function() {
+    try {
+      var saved = localStorage.getItem('biowiki-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root {
+    --bg-primary: #181614;
+    --bg-pillbar: #24201c;
+    --bg-card: #211e1a;
+    --bg-quote: #26221e;
+    --bg-tag: #2d2823;
+    --text-primary: #f6f1ea;
+    --text-body: #ddd5ca;
+    --text-secondary: #bfb5a8;
+    --text-muted: #9a8e80;
+    --primary: #5bc0eb;
+    --primary-light: rgba(91, 192, 235, 0.12);
+    --primary-border: rgba(91, 192, 235, 0.32);
+    --accent: #f4c44e;
+    --accent-light: rgba(244, 196, 78, 0.12);
+    --warn: #f87171;
+    --warn-bg: rgba(248, 113, 113, 0.10);
+    --border-color: rgba(246, 241, 234, 0.09);
+    --border-strong: rgba(246, 241, 234, 0.16);
+    --taupe-fab: rgba(104, 91, 78, 0.94);
+    --radius: 16px;
+    --radius-sm: 12px;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  html[data-theme="light"] {
+    --bg-primary: #fbf8f4;
+    --bg-pillbar: #f0ece3;
+    --bg-card: #ffffff;
+    --bg-quote: #f6f2ea;
+    --bg-tag: #eee8dd;
+    --text-primary: #2f2820;
+    --text-body: #4a3f35;
+    --text-secondary: #5e5043;
+    --text-muted: #756656;
+    --primary: #1b9dce;
+    --primary-light: rgba(27, 157, 206, 0.12);
+    --primary-border: rgba(27, 157, 206, 0.35);
+    --accent: #b86b11;
+    --accent-light: rgba(244, 196, 78, 0.22);
+    --warn: #dc2626;
+    --warn-bg: rgba(220, 38, 38, 0.08);
+    --border-color: rgba(74, 63, 53, 0.12);
+    --border-strong: rgba(74, 63, 53, 0.22);
+    --taupe-fab: rgba(105, 90, 74, 0.94);
+    --shadow: 0 4px 18px rgba(47, 40, 32, 0.08);
+    color-scheme: light;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+  }
+
+  body {
+    font-family: "Noto Sans TC", "PingFang TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-body);
+    font-size: 18px;
+    line-height: 1.78;
+    padding: 0 0 96px 0;
+    -webkit-font-smoothing: antialiased;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .ro-header-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 12px 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(180deg, var(--bg-primary) 70%, rgba(24, 22, 20, 0));
+  }
+
+  html[data-theme="light"] .ro-header-wrap {
+    background: linear-gradient(180deg, #fbf8f4 70%, rgba(251, 248, 244, 0));
+  }
+
+  .ro-pillbar {
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+
+  .ro-brand-group {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+
+  .ro-menu-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #5bc0eb;
+    color: #181614;
+    border: none;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  html[data-theme="light"] .ro-menu-circle {
+    background: #67c3eb;
+    color: #1f1a15;
+  }
+
+  .ro-menu-circle span {
+    display: block;
+    width: 16px;
+    height: 2.2px;
+    background: #181614;
+    border-radius: 2px;
+  }
+
+  .ro-brand-link {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    min-width: 0;
+  }
+
+  .ro-brand-zh {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-brand-en {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+
+  .ro-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .ro-theme-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .ro-cta-pill {
+    appearance: none;
+    background: #f4c44e;
+    color: #1c1814;
+    border: none;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  html[data-theme="light"] .ro-cta-pill {
+    background: #f6c84c;
+    color: #2f2820;
+  }
+
+  main.container {
+    max-width: 700px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 22px 0;
+  }
+
+  .hero {
+    text-align: left;
+    margin-bottom: 32px;
+    padding: 4px 0 20px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .meta-line {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .meta-pill, .meta-pill-muted {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--bg-tag);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+  }
+
+  .meta-pill {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: var(--primary-border);
+  }
+
+  h1 {
+    font-size: clamp(26px, 6.2vw, 34px);
+    line-height: 1.38;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.015em;
+    margin: 6px 0 14px;
+    text-align: left;
+  }
+
+  .subtitle {
+    font-size: 17px;
+    line-height: 1.68;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  section {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin-bottom: 42px;
+    scroll-margin-top: 84px;
+  }
+
+  h2 {
+    font-size: clamp(22px, 5.2vw, 27px);
+    line-height: 1.45;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 44px 0 18px;
+    padding: 0 0 10px 0;
+    border-bottom: 1px solid var(--border-color);
+    display: block;
+  }
+
+  h2 .sec-num {
+    color: var(--accent);
+    margin-right: 6px;
+    font-weight: 800;
+  }
+
+  h3 {
+    font-size: 20px;
+    line-height: 1.5;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 28px 0 12px;
+  }
+
+  p {
+    font-size: 18px;
+    line-height: 1.78;
+    color: var(--text-body);
+    margin-bottom: 18px;
+  }
+
+  ul, ol {
+    margin: 0 0 22px 24px;
+    color: var(--text-body);
+  }
+
+  li {
+    font-size: 18px;
+    line-height: 1.75;
+    margin-bottom: 10px;
+  }
+
+  strong {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.9em;
+    background: var(--bg-tag);
+    color: var(--accent);
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+
+  main a:not(.ro-cta-pill):not(.ro-brand-link) {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  .tldr-card, .source-card, .callout, .callout-warn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin: 20px 0;
+  }
+
+  .tldr-card {
+    border-left: 4px solid var(--accent);
+  }
+
+  .callout {
+    border-left: 4px solid var(--primary);
+  }
+
+  .callout-warn {
+    border-left: 4px solid var(--warn);
+    background: var(--warn-bg);
+  }
+
+  .tldr-label, .callout-title, .source-book {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .callout-warn .callout-title {
+    color: var(--warn);
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .timeline-step {
+    padding-left: 4px;
+    border-bottom: 1px dashed var(--border-color);
+    padding-bottom: 12px;
+  }
+
+  .timeline-step:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .timeline-step-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .timeline-step-title span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #181614;
+    font-size: 14px;
+    font-weight: 800;
+    margin-right: 8px;
+  }
+
+  .figure-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 24px 0;
+  }
+
+  .figure-img-wrap {
+    padding: 14px;
+    background: #f8fafc;
+    cursor: zoom-in;
+  }
+
+  .fig-lang-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--bg-pillbar);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .fig-lang-tabs {
+    display: inline-flex;
+    gap: 6px;
+  }
+
+  .fig-lang-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+
+  .fig-lang-btn.active {
+    background: var(--primary);
+    color: #181614;
+    border-color: var(--primary);
+  }
+
+  html[data-theme="light"] .fig-lang-btn.active {
+    color: #ffffff;
+  }
+
+  .fig-lang-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .figure-img-wrap img.fig-hidden {
+    display: none;
+  }
+
+  main img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    background: #ffffff;
+    padding: 8px;
+    margin: 0 auto;
+    cursor: zoom-in;
+  }
+
+  .zoom-hint {
+    display: block;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    padding: 6px 4px 0;
+  }
+
+  .figure-body {
+    padding: 14px 16px 16px;
+  }
+
+  .figure-title {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .figure-caption {
+    font-size: 15.5px;
+    line-height: 1.68;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+
+  .figure-caption-en {
+    font-size: 13.5px;
+    line-height: 1.58;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 10px;
+  }
+
+  .figure-guide {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--bg-quote);
+    border-left: 3px solid var(--accent);
+    font-size: 15px;
+    line-height: 1.68;
+    color: var(--text-body);
+  }
+
+  .figure-guide strong {
+    color: var(--accent);
+  }
+
+  .source-header {
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .source-loc {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  .quote-block {
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed var(--border-color);
+  }
+
+  .quote-block:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .quote-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .quote-en {
+    background: var(--bg-quote);
+    border-left: 3px solid var(--primary);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 15px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin: 10px 0 12px;
+    word-break: break-word;
+  }
+
+  body.hide-en .quote-en {
+    display: none;
+  }
+
+  .quote-tw {
+    font-size: 17.5px;
+    line-height: 1.78;
+    color: var(--text-body);
+  }
+
+  .quote-tw strong {
+    color: var(--accent);
+    background: rgba(244, 196, 78, 0.10);
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+
+  html[data-theme="light"] .quote-tw strong {
+    color: #8c4d06;
+    background: rgba(246, 200, 76, 0.28);
+  }
+
+  .toggle-en-btn {
+    appearance: none;
+    background: var(--bg-tag);
+    color: var(--accent);
+    border: 1px solid rgba(244, 196, 78, 0.35);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0 26px;
+    font-size: 16px;
+  }
+
+  th, td {
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+    vertical-align: top;
+    color: var(--text-body);
+  }
+
+  th {
+    background: var(--bg-pillbar);
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  @media (max-width: 680px) {
+    table.ro-resp-table,
+    table.ro-resp-table thead,
+    table.ro-resp-table tbody,
+    table.ro-resp-table th,
+    table.ro-resp-table td,
+    table.ro-resp-table tr {
+      display: block;
+      width: 100%;
+    }
+
+    table.ro-resp-table thead {
+      display: none;
+    }
+
+    table.ro-resp-table tr {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    table.ro-resp-table td {
+      border: none;
+      border-bottom: 1px dashed var(--border-color);
+      padding: 8px 0;
+      text-align: left !important;
+    }
+
+    table.ro-resp-table td:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    table.ro-resp-table td:first-child {
+      padding-top: 0;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    table.ro-resp-table td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+  }
+
+  .ro-bottom-toc {
+    position: fixed;
+    left: 16px;
+    bottom: 20px;
+    z-index: 95;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 9px 15px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    max-width: calc(100vw - 88px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-up-btn {
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    z-index: 95;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    text-decoration: none !important;
+  }
+
+  .ro-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 200;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .ro-drawer-backdrop.open {
+    display: flex;
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-backdrop {
+      align-items: center;
+      padding: 24px;
+    }
+  }
+
+  .ro-drawer-panel {
+    width: 100%;
+    max-width: 500px;
+    max-height: 78vh;
+    overflow-y: auto;
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-strong);
+    border-radius: 20px 20px 0 0;
+    padding: 18px 18px 28px;
+    box-shadow: var(--shadow);
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-panel {
+      border-radius: 18px;
+    }
+  }
+
+  .ro-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .ro-drawer-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .ro-drawer-close {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+
+  .ro-drawer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ro-drawer-list a {
+    display: block;
+    text-decoration: none !important;
+    color: var(--text-body) !important;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .ro-drawer-list a.active {
+    color: #181614 !important;
+    background: var(--accent);
+    border-color: var(--accent);
+    font-weight: 800;
+  }
+
+  .ro-lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 300;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    cursor: zoom-out;
+  }
+
+  .ro-lightbox.open {
+    display: flex;
+  }
+
+  .ro-lightbox img {
+    max-width: 100%;
+    max-height: 92vh;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 8px;
+  }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+</style>
+<link rel="stylesheet" href="site-common.css?v=fea672ed">
+</head>
+<body>
+
+<div class="ro-header-wrap">
+  <div class="ro-pillbar">
+    <div class="ro-brand-group">
+      <button class="ro-menu-circle" type="button" aria-label="開啟專題選單" onclick="roOpenDrawer('roSiteDrawer')">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="ro-brand-link" href="index.html">
+        <span class="ro-brand-zh">400X 的日常切片</span>
+        <span class="ro-brand-en">BIO-WIKI EVIDENCE</span>
+      </a>
+    </div>
+    <div class="ro-top-actions">
+      <button class="ro-theme-btn" id="roThemeBtn" type="button" onclick="roToggleTheme()">☀️ 亮色</button>
+      <button class="ro-cta-pill" type="button" onclick="roOpenDrawer('roSiteDrawer')">專題目錄</button>
+    </div>
+  </div>
+</div>
+
+<!-- Site-Wide Topics Drawer (dynamically populated by site-nav.js) -->
+<div class="ro-drawer-backdrop" id="roSiteDrawer" onclick="if(event.target===this)roCloseDrawer('roSiteDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📚 Bio-Wiki 全站專題</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roSiteDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list">
+      <a href="index.html">🏠 首頁：課本章節總覽</a>
+      <a href="plant-gene-transfer-methods.html" class="active">基改植物如何將目標基因送入植物細胞？</a>
+    </div>
+  </div>
+</div>
+
+<!-- In-Page TOC Drawer -->
+<div class="ro-drawer-backdrop" id="roTocDrawer" onclick="if(event.target===this)roCloseDrawer('roTocDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📑 本篇段落導覽</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roTocDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list" id="roTocList" onclick="roCloseDrawer('roTocDrawer')"></div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="ro-lightbox" id="roLightbox" onclick="this.classList.remove('open')">
+  <img id="roLightboxImg" alt="">
+</div>
+
+<main class="container" id="top">
+
+  <header class="hero">
+    <div class="meta-line">
+      <span class="meta-pill">遺傳與分子生物學</span>
+      <span class="meta-pill-muted">龍騰 選修I 4-5.1</span>
+      <span class="meta-pill-muted">4 部來源 · 3 張原圖</span>
+    </div>
+    <!-- hero-title:start（build_chapter_index.py 依筆記 frontmatter 產生，請勿手改） -->
+    <p class="hero-eyebrow">功能性互補</p>
+    <h1>怎麼證明找到的基因就是突變缺失的那個？</h1>
+    <p class="subtitle"><strong>把正常基因放回突變細胞，看表現型是否恢復。</strong>若恢復正常，表示外來基因補上了原本缺失的功能，這就是功能性互補。</p>
+    <!-- hero-title:end -->
+  </header>
+
+  <section id="sec-tldr">
+    <div class="tldr-card">
+      <div class="tldr-label">⚡ 一句話核心結論</div>
+      <p><strong>功能性互補是把具有正常功能的基因導入突變細胞；若突變細胞恢復正常表現型，表示外來基因提供了原本缺失的功能。</strong></p>
+    </div>
+  </section>
+
+  <section id="sec-1">
+    <h2><span class="sec-num">01</span> 專有名詞白話解析</h2>
+<ul>
+<li><strong>功能性互補（functional complementation）</strong>：</li>
+<li><strong>課本定義</strong>：將候選基因的野生型版本導入功能缺陷的突變細胞；若正常功能或正常表現型恢復，便表示導入的基因能補償突變造成的功能缺失。</li>
+<li><strong>白話解釋</strong>：突變細胞像缺少一項工具的工廠。研究者另外送入一份正常基因；如果工廠重新運作，就表示這份基因提供了原本缺少的工具。</li>
+</ul>
+<p>「功能性互補」中的<strong>互補</strong>，不是指 DNA 兩股之間的鹼基互補配對，而是指外來正常基因的產物在功能上補足突變細胞的缺陷。</p>
+  </section>
+
+  <section id="sec-2">
+    <h2><span class="sec-num">02</span> 實驗怎麼做</h2>
+<ol>
+<li>先準備具有明確缺陷表現型的突變株，例如無法合成某種營養物，或無法在特定溫度生長。</li>
+<li>將候選野生型基因，或含有許多不同 DNA 片段的基因體文庫，導入突變株。</li>
+<li>把細胞放在能顯示缺陷的條件下培養。</li>
+<li>找出恢復正常功能的陽性選殖株。</li>
+<li>回收並定序該選殖株中的質體，找出是哪一段 DNA 提供互補功能。</li>
+</ol>
+<p>可將判讀邏輯寫成：</p>
+<div class="callout"><p><strong>突變株不能生長＋外來正常基因 → 恢復生長，表示外來基因補上了缺失功能。</strong></p></div>
+  </section>
+
+  <section id="sec-3">
+    <h2><span class="sec-num">03</span> 功能性互補可以用來回答什麼</h2>
+<h3>1. 驗證候選基因是否與突變表現型有關</h3>
+<p>如果某個候選基因的野生型版本能使突變株恢復正常表現型，便強力支持「該基因的突變造成原先缺陷」的推論。</p>
+<h3>2. 從 DNA 文庫找出未知的目標基因</h3>
+<p>若不知道哪個基因發生突變，可以把<a href="dna-library.html">基因體文庫</a>中的不同 DNA 片段分別導入突變株。能使突變株恢復功能的選殖株，便可能攜帶目標基因的正常版本。</p>
+<h3>3. 檢驗不同物種的基因功能是否保守</h3>
+<p>若甲物種的基因能恢復乙物種突變株的功能，表示兩個基因的產物具有足以互相替代的功能。例如，人類 CDK 基因能使酵母菌 CDK 突變株恢復生長，顯示細胞週期調控功能在真核生物間高度保守。</p>
+  </section>
+
+  <section id="sec-4">
+    <h2><span class="sec-num">04</span> 它不等於哪些概念</h2>
+<table class="resp-table">
+<thead>
+<tr>
+<th style="text-align: left;">概念</th>
+<th style="text-align: left;">進行的操作</th>
+<th style="text-align: left;">關鍵判讀</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="概念" style="text-align: left;"><strong>功能性互補</strong></td>
+<td data-label="進行的操作" style="text-align: left;">將野生型基因或 DNA 文庫導入突變株</td>
+<td data-label="關鍵判讀" style="text-align: left;">是否恢復正常功能或表現型</td>
+</tr>
+<tr>
+<td data-label="概念" style="text-align: left;"><strong>基因修復</strong></td>
+<td data-label="進行的操作" style="text-align: left;">直接改正原本突變的 DNA 序列</td>
+<td data-label="關鍵判讀" style="text-align: left;">原突變序列是否被修正</td>
+</tr>
+<tr>
+<td data-label="概念" style="text-align: left;"><strong>傳統互補測驗</strong></td>
+<td data-label="進行的操作" style="text-align: left;">讓兩個具有相似隱性突變表現型的突變株交配或共同存在於同一細胞</td>
+<td data-label="關鍵判讀" style="text-align: left;">正常表現型恢復代表突變可能位於不同基因</td>
+</tr>
+<tr>
+<td data-label="概念" style="text-align: left;"><strong>鹼基互補配對</strong></td>
+<td data-label="進行的操作" style="text-align: left;">A 與 T、G 與 C 依序列配對</td>
+<td data-label="關鍵判讀" style="text-align: left;">討論的是核酸序列配對，不是基因功能</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-warn"><p>⚠️ <strong>功能性互補通常不會修好原本的突變基因。</strong>突變版本往往仍然存在，只是外來正常基因另外提供了一份可用的功能。</p></div>
+  </section>
+
+  <section id="sec-5">
+    <h2><span class="sec-num">05</span> 結果判讀的邊界</h2>
+<p>恢復正常表現型是很強的功能證據，但不一定能單獨證明外來 DNA 就是原本發生突變的同一個基因。有時高量表現的其他基因或抑制基因，也可能間接恢復表現型。因此研究者通常還會回收質體、定序插入片段，並用獨立實驗確認基因與表現型之間的因果關係。</p>
+  </section>
+
+  <section id="sec-figures">
+    <h2><span class="sec-num">06</span> 經典教科書原圖解析</h2>
+    <p>以下原書圖取自本頁引用段落所在章節，點擊圖片可全螢幕放大。</p>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Lodish9e_Ch06_Fig6-16.jpg" alt="Lodish 9e Ch06 原書圖 1">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 1｜Lodish 9e Ch06</div>
+        <div class="figure-caption">實驗圖 6-16　以功能性互補篩選酵母基因體文庫，可鑑定出攜帶突變酵母基因正常形式的選殖株。在這個例子中，野生型 CDC28 基因藉由互補一個溫度敏感的 cdc28 酵母突變株而被分離出來。如圖 6-15 所示製備的酵母基因體文庫，被轉形進一個 ura3⁻、溫度敏感的 cdc 突變品系中。相對少數含有重組質體 DNA 的被轉形酵母細胞，能在 23 °C、缺乏尿嘧啶的情況下生長。當這些菌落被複製平盤並在 36 °C（一個非許可溫度）培養時，只有攜帶「含野生型 CDC 基因拷貝之文庫質體」的選殖株能存活。LiOAC = 醋酸鋰；PEG = 聚乙二醇。</div>
+        <div class="figure-caption-en">EXPERIMENTAL FIGURE 6-16 Screening of a yeast genomic library by functional complementation can identify clones carrying the normal form of a mutant yeast gene. In this example, a wild-type CDC28 gene is isolated by complementation of a temperature-sensitive cdc28 yeast mutant. The yeast genomic library prepared as shown in Figure 6-15 is transformed into a ura3−, temperature-sensitive cdc mutant strain. The relatively few transformed yeast cells, which contain recombinant plasmid DNA, can grow in the absence of uracil at 23 °C. When these colonies are replica-plated and incubated at 36 °C (a nonpermissive temperature), only clones carrying a library plasmid that contains the wild-type copy of the CDC gene will survive. LiOAC = lithium acetate; PEG = polyethylene glycol.</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Lodish9e_Ch06_Fig6-15.jpg" alt="Lodish 9e Ch06 原書圖 2">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 2｜Lodish 9e Ch06</div>
+        <div class="figure-caption">實驗圖 6-15　酵母基因體文庫可構建於一個能在酵母與 E. coli 中複製的質體穿梭載體中。(a) 一個用於選殖 Saccharomyces 基因的典型質體穿梭載體之組件。酵母複製起點（ARS）與酵母中節（CEN）的存在，使其能在酵母中穩定地複製與分離。也納入了一個酵母可篩選標記，例如 URA3，它能讓一個 ura3 突變株在缺乏尿嘧啶（uracil）的培養基上生長。最後，這個載體含有在 E. coli 中複製與篩選的序列（ORI 與 ampʳ），以及一個方便插入酵母 DNA 片段的多接點。(b) 構建酵母基因體文庫的典型流程。把酵母總基因體 DNA 以 Sau3A 進行部分切割（partial digestion），調整到產生平均大小約 10 kb 的片段。載體則以 BamHI 切割來準備接受這些基因體片段，BamHI 產生與 Sau3A 相同的黏端。每一個在篩選胺苄青黴素抗性後長出的、被轉形的 E. coli 選殖株，都含有單一型的酵母 DNA 片段。</div>
+        <div class="figure-caption-en">EXPERIMENTAL FIGURE 6-15 A yeast genomic library can be constructed in a plasmid shuttle vector that can replicate in yeast and in E. coli. (a) Components of a typical plasmid shuttle vector for cloning Saccharomyces genes. The presence of a yeast replication origin (ARS) and a yeast centromere (CEN) allows stable replication and segregation in yeast. Also included is a yeast selectable marker such as URA3, which allows a ura3 mutant to grow on medium lacking uracil. Finally, the vector contains sequences for replication and selection in E. coli (ORI and ampr) and a polylinker for easy insertion of yeast DNA fragments. (b) Typical protocol for constructing a yeast genomic library. Partial digestion of total yeast genomic DNA with Sau3A is adjusted to generate fragments with an average size of ∼10 kb. The vector is prepared to accept the genomic fragments by digestion with BamHI, which produces the same sticky ends as Sau3A. Each transformed clone of E. coli that grows after selection for ampicillin resistance contains a single type of yeast DNA fragment.</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Lodish9e_Ch06_Fig6-14.jpg" alt="Lodish 9e Ch06 原書圖 3">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 3｜Lodish 9e Ch06</div>
+        <div class="figure-caption">實驗圖 6-14　在質體載體中進行 DNA 選殖可擴增一個 DNA 片段。要選殖的一段 DNA 片段，首先被插入一個含有胺苄青黴素抗性基因（ampʳ）的質體載體中，例如圖 6-13 所示的載體。只有少數因併入質體而被轉形的細胞，才能在含胺苄青黴素的培養基上存活。在被轉形的細胞中，質體 DNA 複製並分離到子細胞中，最終形成一個抗胺苄青黴素的菌落，其中每個細胞都含有那段選殖 DNA。</div>
+        <div class="figure-caption-en">EXPERIMENTAL FIGURE 6-14 DNA cloning in a plasmid vector permits amplification of a DNA fragment. A fragment of DNA to be cloned is first inserted into a plasmid vector containing an ampicillin-resistance gene (ampr), such as that shown in Figure 6-13. Only the few cells transformed by incorporation of a plasmid will survive on ampicillin-containing medium. In transformed cells, the plasmid DNA replicates and segregates into daughter cells, resulting in the formation of an ampicillin-resistant colony in which each cell contains the cloned DNA.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-sources">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+      <h2 style="margin:0;"><span class="sec-num">07</span> 經典教科書原始文獻考證（中英對照）</h2>
+      <button id="toggleEnBtn" class="ro-theme-btn" type="button" onclick="toggleEnglish()">精簡：隱藏英文原文</button>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Cox 2e 模式生物附錄</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Complementation This technique is often used to prove that a mutation is in a particular gene by adding a wild-type gene to restore function. Complementation analysis of mutant cells can be performed with plasmids that contain a wild-type copy of the gene of interest. Complementation analysis of unknown mutations often makes use of a genomic plasmid library. Positive clones (cells that survive under conditions in which the mutant cannot live) can then be sequenced to identify the complementing gene.</div>
+        <div class="quote-tw">互補。 這項技術常藉由加入野生型基因恢復功能，證明突變位於特定基因。可使用含目標基因野生型拷貝的質體，分析突變細胞的互補；未知突變的分析常使用基因體質體文庫。接著可定序陽性殖株——即在突變株無法生存的條件下仍存活者——以辨認互補基因。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Taiz 7e Ch03</span></div>
+      <div class="quote-block">
+        <div class="quote-en">The use of mutants for gene identification relies on the ability to distinguish a mutant from a normal individual, so the change in the mutant&#x27;s nucleotide sequence must result in its observed altered phenotype. If a mutant can be restored to the normal phenotype with a wild-type version of a candidate gene, the researcher knows that a mutation in that gene was responsible for conferring the originally observed mutant phenotype. This method is called complementation. For example, assume that a plant with a single-gene mutation shows a delay in producing flowers compared with the wild type. If we can determine the sequence and location of the gene responsible, we will presumably learn something about the mechanisms involved in floral development. Let&#x27;s now assume that a researcher is able to find a gene in the mutant genome that differs from the wild-type gene in its DNA sequence. If the researcher is able to show that transferring the wild-type gene into the mutant restores the normal phenotype, we can be reasonably certain that the candidate gene plays a role in the initiation of flowering.</div>
+        <div class="quote-tw">用突變體來鑑定基因，仰賴於能夠把突變個體和正常個體區分開來，因此突變體核苷酸序列的改變必然會導致我們觀察到的表現型改變。如果能用某個候選基因的野生型版本讓突變體恢復到正常表現型，研究人員就能知道，是該基因的突變造成了原先觀察到的突變表現型。這種方法稱為互補（complementation）。舉例來說，假設有一株帶有單一基因突變的植物，和野生型相比開花時間延遲。如果我們能確定負責的基因的序列與位置，大概就能對花器發育所涉及的機制有所了解。現在再假設，一位研究人員能在突變體的基因體中找到一個 DNA 序列不同於野生型的基因。如果研究人員能證明，把野生型基因轉入突變體後可以恢復正常表現型，我們就能相當確定這個候選基因在啟動開花上扮演了角色。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Lodish 9e Ch06</span></div>
+      <div class="quote-block">
+        <div class="quote-en">A collection of DNA molecules, each cloned into a vector molecule, is known as a DNA library. When genomic DNA from a particular organism is the source of the starting DNA, the set of clones that collectively represent all the DNA sequences in the genome is known as a genomic library. Once a genomic library is established, investigators need ways to isolate the cloned genes that are relevant to the function they are studying. For example, investigators may have identified an interesting recessive mutation in an experimental organism and would like to isolate the cloned wild-type copy of the gene from their genomic library. The method frequently used for this is referred to as functional complementation.</div>
+        <div class="quote-tw">一個 DNA 分子的集合（每個分子都選殖進一個載體分子中），稱為一個 DNA 文庫（DNA library）。當起始 DNA 的來源是某個特定生物的基因體 DNA 時，那組「集體代表基因體中所有 DNA 序列」的選殖株，就稱為一個基因體文庫（genomic library）。一旦建立了基因體文庫，研究人員就需要方法來分離出與他們所研究功能相關的選殖基因。舉例來說，研究人員可能已在某個實驗生物中鑑定出一個有趣的隱性突變，並想從他們的基因體文庫中分離出該基因的選殖野生型拷貝。為此常用的方法稱為功能性互補（functional complementation）。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Lodish 9e Ch06</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Figure 6-16 outlines how such a yeast genomic library can be screened to isolate the wild-type gene corresponding to one of the temperature-sensitive cdc mutations mentioned earlier in this chapter. The starting yeast strain is a double mutant that requires uracil for growth due to a ura3− mutation and is temperature sensitive due to a cdc28 mutation identified by its phenotype (see Figure 6-6b). Recombinant plasmids isolated from the yeast genomic library are mixed with yeast cells under conditions that promote transformation of the cells with foreign DNA. Since transformed yeast cells carry a plasmid-borne copy of the wild-type URA3 gene, they can be selected by their ability to grow in the absence of uracil. Typically, about 20 petri dishes, each containing about 500 yeast transformants, are sufficient to represent the entire yeast genome. This collection of yeast transformants can be maintained at 23 °C, a temperature permissive for growth of the cdc28 mutant. The entire collection on 20 plates is then transferred to replica plates, which are maintained at 36 °C, a nonpermissive temperature for cdc mutants. Yeast colonies that carry recombinant plasmids expressing a wild-type copy of the CDC28 gene will be able to grow at 36 °C. Once temperature-resistant yeast colonies have been identified, plasmid DNA can be extracted from the cultured yeast cells and analyzed by DNA sequencing, a topic we take up shortly.</div>
+        <div class="quote-tw">圖 6-16 概述了如何篩選這個酵母基因體文庫，以分離出對應於本章稍早提到之某個溫度敏感 cdc 突變的野生型基因。起始的酵母品系是一個雙突變株，它因 ura3⁻ 突變而需要尿嘧啶才能生長，並因一個由其表現型鑑定出的 cdc28 突變而為溫度敏感（見圖 6-6b）。從酵母基因體文庫分離出的重組質體，在促進細胞被外來 DNA 轉形的條件下與酵母細胞混合。由於被轉形的酵母細胞攜帶一份質體上的野生型 URA3 基因拷貝，它們能藉由在缺乏尿嘧啶時生長的能力而被選出。一般而言，約 20 個培養皿（每個含有約 500 個酵母轉形株）就足以代表整個酵母基因體。這個酵母轉形株集合可以維持在 23 °C，這對 cdc28 突變株的生長是許可溫度。接著把 20 個盤上的整個集合轉移到複製盤上，維持在 36 °C，這對 cdc 突變株是非許可溫度。攜帶「會表現野生型 CDC28 基因拷貝之重組質體」的酵母菌落，將能在 36 °C 生長。一旦鑑定出耐溫的酵母菌落，就可以從培養的酵母細胞中萃取出質體 DNA，並以 DNA 定序加以分析——這是我們很快將討論的主題。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">MIT 7.016 課程筆記</span></div>
+      <div class="quote-block">
+        <div class="quote-tw">若突變酵母無法合成白胺酸，可將正常型 DNA 文庫送入突變株，再放到缺乏白胺酸的培養基；能在培養基上形成菌落的突變株，很可能取得了可恢復白胺酸生合成功能的基因。Paul Nurse 團隊以相同邏輯，利用溫度敏感型裂殖酵母細胞週期突變株，從人類 DNA 中找出可恢復生長的 [[細胞週期蛋白依賴性激酶]]（CDK）基因。這項實驗不但找出了目標基因，也透過跨物種互補證明該基因的功能高度保守。</div>
+      </div>
+    </div>
+    <div class="callout"><div class="callout-title">🧭 證據邊界</div><ul>
+<li>「其他高量表現基因或抑制基因也可能間接恢復表現型」屬功能性互補實驗的判讀限制；本卡將它作為方法學提醒，不把單一陽性結果寫成絕對證明。</li>
+<li>實際檢索關鍵字：<code>功能性互補</code>、<code>functional complementation</code>、<code>互補實驗</code>、<code>complementation</code>、<code>恢復正常表現型</code>、<code>恢復生長</code>、<code>rescue phenotype</code>、<code>恢復野生型</code>、<code>補回突變</code>、<code>野生型基因</code>、<code>互補分析</code>。</li>
+</ul></div>
+  </section>
+
+  <section id="sec-teaching">
+    <h2><span class="sec-num">08</span> 教學提示與出題角度</h2>
+<ul>
+<li><strong>一句話判準</strong>：正常基因導入突變株後，缺陷是否消失？</li>
+<li><strong>常見迷思</strong>：「互補」不是鹼基互補，也不是把突變 DNA 修復完成。</li>
+<li><strong>文庫連結題</strong>：限制酶不會替研究者辨認目標基因；研究者可以先建立 DNA 文庫，再用功能恢復作為選擇條件。</li>
+<li><strong>跨物種題</strong>：人類基因能互補酵母菌突變，支持的是功能保守，不表示兩者 DNA 序列完全相同。</li>
+</ul>
+  </section>
+
+<!-- chapter-nav:start（build_chapter_index.py 產生，請勿手改） -->
+<nav class="bw-chapter-nav" aria-label="課本章節導覽">
+  <div class="bw-cn-head"><span class="bw-cn-title">📖 課本章節導覽</span><a class="bw-cn-pos" href="index.html#b1-ch4">龍騰 選修I 4-5.1｜4-5.1 重組 DNA</a></div>
+  <div class="bw-cn-pn"><a class="prev" href="cdna-second-strand-synthesis.html"><small>← 上一篇 · 選修I 4-5.1</small>cDNA 第二股合成時，引子從哪裡來？</a><a class="next" href="yeast-plasmids-2-micron.html"><small>下一篇 · 選修I 4-5.1 →</small>酵母菌是真核生物，為什麼也能用質體？</a></div>
+  <div class="bw-cn-rel-title">相關章節的文章</div>
+  <div class="bw-cn-rel"><a href="chromosome-breakage-cri-du-chat.html"><small>相關：選修I 4-4.2</small>沒照 X 光，染色體也會斷嗎？</a><a href="blue-white-screening.html"><small>同節 選修I 4-5.1</small>藍白篩選中，為什麼白色菌落才是要的？</a><a href="reverse-transcription-poly-dt.html"><small>同節 選修I 4-5.1</small>做 cDNA 時，為什麼用 poly-dT 當引子？</a><a href="restriction-cut-then-screen.html"><small>同節 選修I 4-5.1</small>限制酶怎麼知道目標基因在哪裡？</a><a href="dna-library.html"><small>同節 選修I 4-5.1</small>DNA 文庫是一條很長的 DNA 嗎？</a><a href="plasmid-restriction-map.html"><small>同節 選修I 4-5.1</small>質體限制圖怎麼從片段大小排出切位？</a></div>
+</nav>
+<!-- chapter-nav:end -->
+</main>
+
+<button class="ro-bottom-toc" type="button" onclick="roOpenDrawer('roTocDrawer')">📑 本篇段落導覽</button>
+<a class="ro-up-btn" href="#top" aria-label="回到頂部" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑</a>
+
+<script>
+  function roToggleTheme() {
+    var root = document.documentElement;
+    var current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    var next = current === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('biowiki-theme', next); } catch (e) {}
+    roUpdateThemeBtn();
+  }
+  function roUpdateThemeBtn() {
+    var btn = document.getElementById('roThemeBtn');
+    if (!btn) return;
+    var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    btn.innerHTML = isLight ? '🌙 深色' : '☀️ 亮色';
+    btn.setAttribute('aria-label', isLight ? '切換為深色閱讀模式' : '切換為亮色閱讀模式');
+  }
+  roUpdateThemeBtn();
+
+  function roOpenDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.add('open');
+  }
+  function roCloseDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.remove('open');
+  }
+  function openLightbox(src, alt) {
+    var lb = document.getElementById('roLightbox');
+    var img = document.getElementById('roLightboxImg');
+    if (lb && img) {
+      img.src = src;
+      img.alt = alt || '';
+      lb.classList.add('open');
+    }
+  }
+  function toggleEnglish() {
+    document.body.classList.toggle('hide-en');
+    var btn = document.getElementById('toggleEnBtn');
+    if (btn) {
+      btn.textContent = document.body.classList.contains('hide-en')
+        ? '完整：顯示英文原文'
+        : '精簡：隱藏英文原文';
+    }
+  }
+  function switchFigLang(btn, lang) {
+    var card = btn.closest('.figure-card');
+    if (!card) return;
+    card.querySelectorAll('.fig-lang-btn').forEach(function(b) {
+      b.classList.remove('active');
+    });
+    btn.classList.add('active');
+    var zhImg = card.querySelector('.fig-zh');
+    var enImg = card.querySelector('.fig-en');
+    if (zhImg && enImg) {
+      zhImg.classList.toggle('fig-hidden', lang !== 'zh');
+      enImg.classList.toggle('fig-hidden', lang !== 'en');
+    }
+  }
+  (function initReadingOutpostShell() {
+    var tocList = document.getElementById('roTocList');
+    var headings = document.querySelectorAll('h2');
+    if (tocList && headings.length) {
+      headings.forEach(function(h, idx) {
+        if (!h.id) h.id = 'ro-sec-' + (idx + 1);
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent.trim();
+        tocList.appendChild(a);
+      });
+    }
+    document.querySelectorAll('table').forEach(function(table) {
+      var headers = Array.from(table.querySelectorAll('thead th, tr:first-child th')).map(function(th) {
+        return th.innerText.trim().replace(/[\r\n\t ]+/g, ' ');
+      });
+      if (!headers.length) return;
+      table.classList.add('ro-resp-table');
+      table.querySelectorAll('tr').forEach(function(tr) {
+        if (tr.querySelector('th')) return;
+        Array.from(tr.children).forEach(function(td, idx) {
+          if (td.tagName === 'TD' && !td.getAttribute('data-label') && headers[idx]) {
+            td.setAttribute('data-label', headers[idx]);
+          }
+        });
+      });
+    });
+    document.querySelectorAll('main img').forEach(function(img) {
+      img.addEventListener('click', function() {
+        openLightbox(img.src, img.alt);
+      });
+    });
+  })();
+</script>
+<script src="site-nav.js?v=dc7ab526"></script>
+</body>
+</html>

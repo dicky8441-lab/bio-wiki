@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>DNA 雙螺旋一定是右旋的嗎？｜Bio-Wiki</title>
+<script>
+  (function() {
+    try {
+      var saved = localStorage.getItem('biowiki-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root {
+    --bg-primary: #181614;
+    --bg-pillbar: #24201c;
+    --bg-card: #211e1a;
+    --bg-quote: #26221e;
+    --bg-tag: #2d2823;
+    --text-primary: #f6f1ea;
+    --text-body: #ddd5ca;
+    --text-secondary: #bfb5a8;
+    --text-muted: #9a8e80;
+    --primary: #5bc0eb;
+    --primary-light: rgba(91, 192, 235, 0.12);
+    --primary-border: rgba(91, 192, 235, 0.32);
+    --accent: #f4c44e;
+    --accent-light: rgba(244, 196, 78, 0.12);
+    --warn: #f87171;
+    --warn-bg: rgba(248, 113, 113, 0.10);
+    --border-color: rgba(246, 241, 234, 0.09);
+    --border-strong: rgba(246, 241, 234, 0.16);
+    --taupe-fab: rgba(104, 91, 78, 0.94);
+    --radius: 16px;
+    --radius-sm: 12px;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  html[data-theme="light"] {
+    --bg-primary: #fbf8f4;
+    --bg-pillbar: #f0ece3;
+    --bg-card: #ffffff;
+    --bg-quote: #f6f2ea;
+    --bg-tag: #eee8dd;
+    --text-primary: #2f2820;
+    --text-body: #4a3f35;
+    --text-secondary: #5e5043;
+    --text-muted: #756656;
+    --primary: #1b9dce;
+    --primary-light: rgba(27, 157, 206, 0.12);
+    --primary-border: rgba(27, 157, 206, 0.35);
+    --accent: #b86b11;
+    --accent-light: rgba(244, 196, 78, 0.22);
+    --warn: #dc2626;
+    --warn-bg: rgba(220, 38, 38, 0.08);
+    --border-color: rgba(74, 63, 53, 0.12);
+    --border-strong: rgba(74, 63, 53, 0.22);
+    --taupe-fab: rgba(105, 90, 74, 0.94);
+    --shadow: 0 4px 18px rgba(47, 40, 32, 0.08);
+    color-scheme: light;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+  }
+
+  body {
+    font-family: "Noto Sans TC", "PingFang TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-body);
+    font-size: 18px;
+    line-height: 1.78;
+    padding: 0 0 96px 0;
+    -webkit-font-smoothing: antialiased;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .ro-header-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 12px 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(180deg, var(--bg-primary) 70%, rgba(24, 22, 20, 0));
+  }
+
+  html[data-theme="light"] .ro-header-wrap {
+    background: linear-gradient(180deg, #fbf8f4 70%, rgba(251, 248, 244, 0));
+  }
+
+  .ro-pillbar {
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+
+  .ro-brand-group {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+
+  .ro-menu-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #5bc0eb;
+    color: #181614;
+    border: none;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  html[data-theme="light"] .ro-menu-circle {
+    background: #67c3eb;
+    color: #1f1a15;
+  }
+
+  .ro-menu-circle span {
+    display: block;
+    width: 16px;
+    height: 2.2px;
+    background: #181614;
+    border-radius: 2px;
+  }
+
+  .ro-brand-link {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    min-width: 0;
+  }
+
+  .ro-brand-zh {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-brand-en {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+
+  .ro-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .ro-theme-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .ro-cta-pill {
+    appearance: none;
+    background: #f4c44e;
+    color: #1c1814;
+    border: none;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  html[data-theme="light"] .ro-cta-pill {
+    background: #f6c84c;
+    color: #2f2820;
+  }
+
+  main.container {
+    max-width: 700px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 22px 0;
+  }
+
+  .hero {
+    text-align: left;
+    margin-bottom: 32px;
+    padding: 4px 0 20px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .meta-line {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .meta-pill, .meta-pill-muted {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--bg-tag);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+  }
+
+  .meta-pill {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: var(--primary-border);
+  }
+
+  h1 {
+    font-size: clamp(26px, 6.2vw, 34px);
+    line-height: 1.38;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.015em;
+    margin: 6px 0 14px;
+    text-align: left;
+  }
+
+  .subtitle {
+    font-size: 17px;
+    line-height: 1.68;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  section {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin-bottom: 42px;
+    scroll-margin-top: 84px;
+  }
+
+  h2 {
+    font-size: clamp(22px, 5.2vw, 27px);
+    line-height: 1.45;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 44px 0 18px;
+    padding: 0 0 10px 0;
+    border-bottom: 1px solid var(--border-color);
+    display: block;
+  }
+
+  h2 .sec-num {
+    color: var(--accent);
+    margin-right: 6px;
+    font-weight: 800;
+  }
+
+  h3 {
+    font-size: 20px;
+    line-height: 1.5;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 28px 0 12px;
+  }
+
+  p {
+    font-size: 18px;
+    line-height: 1.78;
+    color: var(--text-body);
+    margin-bottom: 18px;
+  }
+
+  ul, ol {
+    margin: 0 0 22px 24px;
+    color: var(--text-body);
+  }
+
+  li {
+    font-size: 18px;
+    line-height: 1.75;
+    margin-bottom: 10px;
+  }
+
+  strong {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.9em;
+    background: var(--bg-tag);
+    color: var(--accent);
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+
+  main a:not(.ro-cta-pill):not(.ro-brand-link) {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  .tldr-card, .source-card, .callout, .callout-warn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin: 20px 0;
+  }
+
+  .tldr-card {
+    border-left: 4px solid var(--accent);
+  }
+
+  .callout {
+    border-left: 4px solid var(--primary);
+  }
+
+  .callout-warn {
+    border-left: 4px solid var(--warn);
+    background: var(--warn-bg);
+  }
+
+  .tldr-label, .callout-title, .source-book {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .callout-warn .callout-title {
+    color: var(--warn);
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .timeline-step {
+    padding-left: 4px;
+    border-bottom: 1px dashed var(--border-color);
+    padding-bottom: 12px;
+  }
+
+  .timeline-step:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .timeline-step-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .timeline-step-title span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #181614;
+    font-size: 14px;
+    font-weight: 800;
+    margin-right: 8px;
+  }
+
+  .figure-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 24px 0;
+  }
+
+  .figure-img-wrap {
+    padding: 14px;
+    background: #f8fafc;
+    cursor: zoom-in;
+  }
+
+  .fig-lang-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--bg-pillbar);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .fig-lang-tabs {
+    display: inline-flex;
+    gap: 6px;
+  }
+
+  .fig-lang-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+
+  .fig-lang-btn.active {
+    background: var(--primary);
+    color: #181614;
+    border-color: var(--primary);
+  }
+
+  html[data-theme="light"] .fig-lang-btn.active {
+    color: #ffffff;
+  }
+
+  .fig-lang-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .figure-img-wrap img.fig-hidden {
+    display: none;
+  }
+
+  main img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    background: #ffffff;
+    padding: 8px;
+    margin: 0 auto;
+    cursor: zoom-in;
+  }
+
+  .zoom-hint {
+    display: block;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    padding: 6px 4px 0;
+  }
+
+  .figure-body {
+    padding: 14px 16px 16px;
+  }
+
+  .figure-title {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .figure-caption {
+    font-size: 15.5px;
+    line-height: 1.68;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+
+  .figure-caption-en {
+    font-size: 13.5px;
+    line-height: 1.58;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 10px;
+  }
+
+  .figure-guide {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--bg-quote);
+    border-left: 3px solid var(--accent);
+    font-size: 15px;
+    line-height: 1.68;
+    color: var(--text-body);
+  }
+
+  .figure-guide strong {
+    color: var(--accent);
+  }
+
+  .source-header {
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .source-loc {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  .quote-block {
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed var(--border-color);
+  }
+
+  .quote-block:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .quote-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .quote-en {
+    background: var(--bg-quote);
+    border-left: 3px solid var(--primary);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 15px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin: 10px 0 12px;
+    word-break: break-word;
+  }
+
+  body.hide-en .quote-en {
+    display: none;
+  }
+
+  .quote-tw {
+    font-size: 17.5px;
+    line-height: 1.78;
+    color: var(--text-body);
+  }
+
+  .quote-tw strong {
+    color: var(--accent);
+    background: rgba(244, 196, 78, 0.10);
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+
+  html[data-theme="light"] .quote-tw strong {
+    color: #8c4d06;
+    background: rgba(246, 200, 76, 0.28);
+  }
+
+  .toggle-en-btn {
+    appearance: none;
+    background: var(--bg-tag);
+    color: var(--accent);
+    border: 1px solid rgba(244, 196, 78, 0.35);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0 26px;
+    font-size: 16px;
+  }
+
+  th, td {
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+    vertical-align: top;
+    color: var(--text-body);
+  }
+
+  th {
+    background: var(--bg-pillbar);
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  @media (max-width: 680px) {
+    table.ro-resp-table,
+    table.ro-resp-table thead,
+    table.ro-resp-table tbody,
+    table.ro-resp-table th,
+    table.ro-resp-table td,
+    table.ro-resp-table tr {
+      display: block;
+      width: 100%;
+    }
+
+    table.ro-resp-table thead {
+      display: none;
+    }
+
+    table.ro-resp-table tr {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    table.ro-resp-table td {
+      border: none;
+      border-bottom: 1px dashed var(--border-color);
+      padding: 8px 0;
+      text-align: left !important;
+    }
+
+    table.ro-resp-table td:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    table.ro-resp-table td:first-child {
+      padding-top: 0;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    table.ro-resp-table td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+  }
+
+  .ro-bottom-toc {
+    position: fixed;
+    left: 16px;
+    bottom: 20px;
+    z-index: 95;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 9px 15px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    max-width: calc(100vw - 88px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-up-btn {
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    z-index: 95;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    text-decoration: none !important;
+  }
+
+  .ro-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 200;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .ro-drawer-backdrop.open {
+    display: flex;
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-backdrop {
+      align-items: center;
+      padding: 24px;
+    }
+  }
+
+  .ro-drawer-panel {
+    width: 100%;
+    max-width: 500px;
+    max-height: 78vh;
+    overflow-y: auto;
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-strong);
+    border-radius: 20px 20px 0 0;
+    padding: 18px 18px 28px;
+    box-shadow: var(--shadow);
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-panel {
+      border-radius: 18px;
+    }
+  }
+
+  .ro-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .ro-drawer-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .ro-drawer-close {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+
+  .ro-drawer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ro-drawer-list a {
+    display: block;
+    text-decoration: none !important;
+    color: var(--text-body) !important;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .ro-drawer-list a.active {
+    color: #181614 !important;
+    background: var(--accent);
+    border-color: var(--accent);
+    font-weight: 800;
+  }
+
+  .ro-lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 300;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    cursor: zoom-out;
+  }
+
+  .ro-lightbox.open {
+    display: flex;
+  }
+
+  .ro-lightbox img {
+    max-width: 100%;
+    max-height: 92vh;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 8px;
+  }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+</style>
+<link rel="stylesheet" href="site-common.css?v=fea672ed">
+</head>
+<body>
+
+<div class="ro-header-wrap">
+  <div class="ro-pillbar">
+    <div class="ro-brand-group">
+      <button class="ro-menu-circle" type="button" aria-label="開啟專題選單" onclick="roOpenDrawer('roSiteDrawer')">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="ro-brand-link" href="index.html">
+        <span class="ro-brand-zh">400X 的日常切片</span>
+        <span class="ro-brand-en">BIO-WIKI EVIDENCE</span>
+      </a>
+    </div>
+    <div class="ro-top-actions">
+      <button class="ro-theme-btn" id="roThemeBtn" type="button" onclick="roToggleTheme()">☀️ 亮色</button>
+      <button class="ro-cta-pill" type="button" onclick="roOpenDrawer('roSiteDrawer')">專題目錄</button>
+    </div>
+  </div>
+</div>
+
+<!-- Site-Wide Topics Drawer (dynamically populated by site-nav.js) -->
+<div class="ro-drawer-backdrop" id="roSiteDrawer" onclick="if(event.target===this)roCloseDrawer('roSiteDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📚 Bio-Wiki 全站專題</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roSiteDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list">
+      <a href="index.html">🏠 首頁：課本章節總覽</a>
+      <a href="plant-gene-transfer-methods.html" class="active">基改植物如何將目標基因送入植物細胞？</a>
+    </div>
+  </div>
+</div>
+
+<!-- In-Page TOC Drawer -->
+<div class="ro-drawer-backdrop" id="roTocDrawer" onclick="if(event.target===this)roCloseDrawer('roTocDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📑 本篇段落導覽</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roTocDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list" id="roTocList" onclick="roCloseDrawer('roTocDrawer')"></div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="ro-lightbox" id="roLightbox" onclick="this.classList.remove('open')">
+  <img id="roLightboxImg" alt="">
+</div>
+
+<main class="container" id="top">
+
+  <header class="hero">
+    <div class="meta-line">
+      <span class="meta-pill">遺傳與分子生物學</span>
+      <span class="meta-pill-muted">龍騰 選修I 3-3</span>
+      <span class="meta-pill-muted">2 部來源 · 3 張原圖</span>
+    </div>
+    <!-- hero-title:start（build_chapter_index.py 依筆記 frontmatter 產生，請勿手改） -->
+    <p class="hero-eyebrow">遺傳與分子生物學</p>
+    <h1>DNA 雙螺旋一定是右旋的嗎？</h1>
+    <p class="subtitle"><strong>天然 DNA 多為右旋 B 型，但特定序列可形成左旋 Z-DNA。</strong>人工合成的鏡像 L-核酸不易被核酸酶分解，可開發為藥物與感測器。</p>
+    <!-- hero-title:end -->
+  </header>
+
+  <section id="sec-tldr">
+    <div class="tldr-card">
+      <div class="tldr-label">⚡ 一句話核心結論</div>
+      <p><strong>自然界 DNA 雙螺旋因含有 D-去氧核糖而天然呈右旋 B-DNA 構型，但富含交替嘌呤-嘧啶序列在負超螺旋下可形成左旋 Z-DNA；而人工合成的鏡像 L-核酸因具備極佳的核酸酶抗性，廣泛應用於 Spiegelmers（鏡像適體）藥物開發與診斷傳感器。</strong></p>
+    </div>
+  </section>
+
+  <section id="sec-1">
+    <h2><span class="sec-num">01</span> 專有名詞白話解析</h2>
+<ul>
+<li><strong>對掌性／手性 (Chirality / Homochirality)</strong>：</li>
+<li><strong>課本定義</strong>：分子具有無法與其鏡像（左右倒影）重合的幾何特性。在生物體中，同手性（homochirality）指生命系統專一性地只選用一種立體異構物（如 L-胺基酸、D-核糖）。</li>
+<li><strong>白話解釋</strong>：就像我們的「左手和右手」，看起來形狀一樣，但重疊在一起時大拇指的方向卻相反，永遠無法重合。在細胞的世界裡，所有酵素就像是只能咬合右手螺絲的工具，因此所有的零件（核糖或胺基酸）都必須被選用同一個方向（同手性），否則工具會卡死無法運作。</li>
+<li><strong>螺旋手性 (Left / Right-handed Helix)</strong>：</li>
+<li><strong>課本定義</strong>：沿螺旋軸前進時，螺旋線依順時針方向旋轉上升者為右旋螺旋（Right-handed），依逆時針方向旋轉上升者為左旋螺旋（Left-handed）。</li>
+<li><strong>白話解釋</strong>：想像一個螺旋梯或紅酒開瓶器。如果我們順著梯子往上看，它的旋轉方向跟時鐘指針一樣（順時針）就是右旋；如果是反方向旋轉（逆時針）就是左旋。天然的 DNA 絕大多數都是右旋螺旋。</li>
+<li><strong>Z-DNA (Z-型去氧核糖核酸)</strong>：</li>
+<li><strong>課本定義</strong>：一種左旋的 DNA 雙螺旋構型。其糖-磷酸骨架呈鋸齒狀，嘌呤以 <em>syn</em> 構型與 <em>anti</em> 構型的嘧啶交替排列。</li>
+<li><strong>白話解釋</strong>：平常我們學到的 DNA 是右旋、平滑的「B-DNA」。但在某些特殊序列（如 C 和 G 輪流出現的片段）以及細胞轉錄絞緊 DNA（產生負超螺旋壓力）時，這段 DNA 會像扭得太緊的電話線一樣，突然反折成「左旋且凹凸不平的鋸齒狀彈簧」，用來幫忙分擔壓力，這就是 Z-DNA。</li>
+<li><strong>適體／鏡像適體 (Aptamers / Spiegelmers)</strong>：</li>
+<li><strong>課本定義</strong>：適體是能與特定靶標分子高親和力結合的單股核酸片段。鏡像適體是由 L-核苷酸組成的人工核酸，能與天然的 D-型蛋白質結合且具有核酸酶抗性。</li>
+<li><strong>白話解釋</strong>：適體就像是用 DNA 或 RNA 做成的「特製黏土」，可以捏成特定形狀去牢牢黏住、卡死致病的壞蛋蛋白質。但天然的核酸黏土（D-型）放進身體裡幾分鐘就會被酵素咬碎；所以科學家就用相反結構的「左手版核酸」做出「鏡像黏土（鏡像適體）」，它既能正常卡死壞蛋蛋白，又能免疫身體裡所有酵素的攻擊，在體內可以存活非常久。</li>
+</ul>
+  </section>
+
+  <section id="sec-2">
+    <h2><span class="sec-num">02</span> DNA 手性構型對照表</h2>
+<p>以下整理自然界中右旋與左旋 DNA，以及人工合成之鏡像 DNA 的結構與物理化學特性：</p>
+<table class="resp-table">
+<thead>
+<tr>
+<th style="text-align: left;">特性 / 構型</th>
+<th style="text-align: left;">右旋 B-DNA (天然主要)</th>
+<th style="text-align: left;">左旋 Z-DNA (天然極少數)</th>
+<th style="text-align: left;">鏡像 L-DNA (人工合成)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="特性 / 構型" style="text-align: left;"><strong>螺旋方向</strong></td>
+<td data-label="右旋 B-DNA (天然主要)" style="text-align: left;">右旋 (Right-handed)</td>
+<td data-label="左旋 Z-DNA (天然極少數)" style="text-align: left;">左旋 (Left-handed)</td>
+<td data-label="鏡像 L-DNA (人工合成)" style="text-align: left;">左旋 (Left-handed)</td>
+</tr>
+<tr>
+<td data-label="特性 / 構型" style="text-align: left;"><strong>去氧核糖構型</strong></td>
+<td data-label="右旋 B-DNA (天然主要)" style="text-align: left;">D-去氧核糖</td>
+<td data-label="左旋 Z-DNA (天然極少數)" style="text-align: left;">D-去氧核糖</td>
+<td data-label="鏡像 L-DNA (人工合成)" style="text-align: left;">L-去氧核糖</td>
+</tr>
+<tr>
+<td data-label="特性 / 構型" style="text-align: left;"><strong>糖苷鍵構型</strong></td>
+<td data-label="右旋 B-DNA (天然主要)" style="text-align: left;">均為 <em>anti</em></td>
+<td data-label="左旋 Z-DNA (天然極少數)" style="text-align: left;">嘌呤為 <em>syn</em>，嘧啶為 <em>anti</em></td>
+<td data-label="鏡像 L-DNA (人工合成)" style="text-align: left;">均為 <em>anti</em> (但手性相反)</td>
+</tr>
+<tr>
+<td data-label="特性 / 構型" style="text-align: left;"><strong>骨架外觀</strong></td>
+<td data-label="右旋 B-DNA (天然主要)" style="text-align: left;">均勻平滑的雙股螺旋</td>
+<td data-label="左旋 Z-DNA (天然極少數)" style="text-align: left;">鋸齒狀 (Zigzag) 骨架</td>
+<td data-label="鏡像 L-DNA (人工合成)" style="text-align: left;">與 B-DNA 互為互不重合之鏡像</td>
+</tr>
+<tr>
+<td data-label="特性 / 構型" style="text-align: left;"><strong>核酸酶耐受度</strong></td>
+<td data-label="右旋 B-DNA (天然主要)" style="text-align: left;">易被天然 DNase 降解</td>
+<td data-label="左旋 Z-DNA (天然極少數)" style="text-align: left;">可被細胞內酵素調控/降解</td>
+<td data-label="鏡像 L-DNA (人工合成)" style="text-align: left;"><strong>完全抗降解</strong> (無天然酶可辨識)</td>
+</tr>
+<tr>
+<td data-label="特性 / 構型" style="text-align: left;"><strong>生物學功能/應用</strong></td>
+<td data-label="右旋 B-DNA (天然主要)" style="text-align: left;">主要遺傳物質載體</td>
+<td data-label="左旋 Z-DNA (天然極少數)" style="text-align: left;">緩解轉錄扭轉張力、調控基因表現</td>
+<td data-label="鏡像 L-DNA (人工合成)" style="text-align: left;">鏡像適體藥物、非干擾性 PCR 內標</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-warn"><p>⚠️ <strong>常見誤解</strong>：
+1. <em>學生常以為「左旋的 DNA 都是人工鏡像合成的（L-DNA）」</em>：實際上，天然的 Z-DNA 雖然也是左旋，但它的組成單體依然是天然的 <strong>D-去氧核糖</strong>。它的左旋是由於鹼基構型翻轉（syn-anti 交替）所導致的二級拓樸變化。
+2. <em>鏡像 DNA（L-DNA）與天然 B-DNA 可以進行鹼基互補配對？</em>：<strong>不行</strong>。L-DNA 與 D-DNA 互為鏡像，在三維空間中無法對齊進行穩定的氫鍵配對。L-DNA 只能與自身的互補 L-DNA 鏈配對。</p></div>
+  </section>
+
+  <section id="sec-3">
+    <h2><span class="sec-num">03</span> 分子機制與應用原理</h2>
+<h3>1. 右旋 B-DNA 的熱力學穩定性</h3>
+<ul>
+<li>天然 DNA 僅使用 <strong>D-去氧核糖</strong>。當其以 3'-5' 磷酸二酯鍵連結成鏈時，其掌性中心的幾何構造限制了雙螺旋的扭轉方向。</li>
+<li>只有在右旋螺旋下，親水性的糖-磷酸骨架才能完美置於外側，將帶負電磷酸基團的靜電排斥降到最低，同時讓疏水性的鹼基平整堆疊（base stacking）於內側以形成穩定的氫鍵。若強行扭轉為左旋，將會造成嚴重的空間位阻與立體阻礙（steric hindrance）。</li>
+</ul>
+<h3>2. 左旋 Z-DNA 的生理成因</h3>
+<ul>
+<li>當雙股 DNA 含有交替的嘌呤-嘧啶序列（如 5'-CGCGCG-3'）時，在特定物理化學條件下（如高鹽減弱磷酸基排斥、胞嘧啶甲基化），其嘌呤鹼基會翻轉為 <em>syn</em> 構型。</li>
+<li>當轉錄進行時，解旋產生的<strong>負超螺旋（negative supercoiling）</strong>張力會推動 B-DNA 轉變為 Z-DNA，藉此釋放局部扭轉張力，扮演基因轉錄活化的分子開關。</li>
+</ul>
+<h3>3. 鏡像核酸（L-DNA / L-RNA）的生物技術應用</h3>
+<ul>
+<li><strong>核酸酶抗性</strong>：天然的核酸酶（DNase/RNase）具有高度的手性專一性（立體鎖鑰機制），無法辨識並結合 L-型糖骨架。因此 L-核酸在血清、唾液及細胞內具有極高的生物化學穩定性。</li>
+<li><strong>Spiegelmers（鏡像適體）</strong>：
+  $$\text{天然 D-蛋白質} \xrightarrow{\text{製造其鏡像}} \text{鏡像 D-蛋白質} \xrightarrow{\text{體外篩選 D-Aptamer}} \text{以 L-核苷酸合成} \xrightarrow{\text{獲得 Spiegelmer}}$$
+  此 L-Aptamer 能與體內的天然 D-蛋白質高特異性結合，且完全不被體內酶降解，免疫原性極低，是一類極具潛力的生物技術藥物。</li>
+<li><strong>PCR 內標控制（Spike-in Control）</strong>：L-DNA 不會與樣本中的天然 D-DNA 雜交，亦不會被常規的 Taq 聚合酶擴增，適合作為 qPCR 反應中的外源內標，監測萃取與反應抑制，而不干擾檢測結果。</li>
+</ul>
+  </section>
+
+  <section id="sec-figures">
+    <h2><span class="sec-num">04</span> 經典教科書原圖解析</h2>
+    <p>以下原書圖取自本頁引用段落所在章節，點擊圖片可全螢幕放大。</p>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Cox2e_Ch03_Fig3-23.jpg" alt="Cox 2e Ch03 原書圖 1">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 1｜Cox 2e Ch03</div>
+        <div class="figure-caption">圖 3-23　胺基酸與核苷酸的鏡像異構物。(a) 除了甘胺酸之外，每種胺基酸都有兩種可能的立體異構物。這些無法重合的鏡像（鏡像異構物）被稱為 L 型與 D 型。在天然蛋白質中僅發現胺基酸的 L 型。(b) 核糖中除了 C-5′ 之外的所有碳原子，以及去氧核糖中除了 C-2′ 和 C-5′ 之外的所有碳原子都是手性中心。大自然僅使用該糖的 D-鏡像形式——D-去氧核糖或 D-核糖——作為 DNA 與 RNA 的建構單元。</div>
+        <div class="figure-caption-en">FIGURE 3-23 Enantiomers of amino acids and nucleotides. (a) Each amino acid, except glycine, has two possible stereoisomers. These nonsuperposable mirror images (enantiomers) are known as L and D forms. Only the L forms of amino acids are found in natural proteins. (b) All of the carbon atoms in ribose except C-5&#x27; and all in deoxyribose except C-2&#x27; and C-5&#x27; are chiral centers. Nature uses only the D-enantiomeric form of the sugars—D-deoxyribose or D-ribose—as the building blocks for DNA and RNA.</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Weaver5e_Ch02_Fig2-16.png" alt="Weaver 5e Ch02 原書圖 2">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 2｜Weaver 5e Ch02</div>
+        <div class="figure-caption">A、B、Z 型 DNA 的電腦繪圖模型。(a) A-DNA。注意鹼基對（藍色），它們由右向左往上傾斜，在頂端與接近底端的大溝處特別明顯。也注意糖—磷酸骨架（紅色）所描出的右旋螺旋。(b) B-DNA。注意熟悉的右旋螺旋，鹼基對大致水平。(c) Z-DNA。注意左旋螺旋。這些 DNA 都以相同的鹼基對數目描繪，以凸顯三種 DNA 形式在緊密度上的差異。</div>
+        <div class="figure-caption-en">Computer graphic models of A-, B-, and Z-DNA. (a) A-DNA. Note the base pairs (blue), whose tilt up from right to left is especially apparent in the major grooves at the top and near the bottom. Note also the right-handed helix traced by the sugar–phosphate backbone (red). (b) B-DNA. Note the familiar right-handed helix, with roughly horizontal base pairs. (c) Z-DNA. Note the left-handed helix. All these DNAs are depicted with the same number of base pairs, emphasizing the differences in compactness of the three DNA forms. (Source: Courtesy Fusao Takusagawa.)</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Cox2e_Ch03_Fig3-22.jpg" alt="Cox 2e Ch03 原書圖 3">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 3｜Cox 2e Ch03</div>
+        <div class="figure-caption">圖 3-22　手性與非手性分子。(a) 如果一個分子與其鏡像不完全相同（即無法與其鏡像重合），它就是手性的。當一個碳原子與四個互不相同的原子或官能基鍵結時，該碳原子即具手性，因為這四個原子或官能基可以排成兩種不同的方式，這兩種方式互為鏡像且無法重合。要使碳中心具有手性，所有四個鍵結基團必須互不相同。因此，該分子的兩種形式具有相同的化學式，但化學行為不同。(b) 相比之下，與四個相同原子鍵結的碳原子是非手性的，因為只有一種配置方式，且四個鍵結原子的任何排列皆可與其鏡像重合。</div>
+        <div class="figure-caption-en">FIGURE 3-22 Chiral versus achiral molecules. (a) A molecule is chiral if it is not identical to its mirror image (i.e., it cannot be superposed on its image). When bonded to four atoms or functional groups that are not identical to each other, a carbon atom is chiral, because the four atoms or functional groups can be arranged in two different ways that are not superposable mirror images. All four of the bonded groups must be different from each other for the carbon center to be chiral. Thus, the two forms of the molecule have the same chemical formula but different chemical behavior. (b) In contrast, a carbon atom bonded to four identical atoms is achiral, because only one configuration is possible and any arrangement of the four bound atoms is superposable on its mirror image.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-sources">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+      <h2 style="margin:0;"><span class="sec-num">05</span> 經典教科書原始文獻考證（中英對照）</h2>
+      <button id="toggleEnBtn" class="ro-theme-btn" type="button" onclick="toggleEnglish()">精簡：隱藏英文原文</button>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Cox 2e Ch03</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Nucleic acids, too, are chiral molecules. Nucleotides contain several chiral centers in the ribose or deoxyribose ring—all of the carbon atoms in ribose except for C-5&#x27; and all carbons in deoxyribose except for C-2&#x27; or C-5&#x27; are asymmetric (Figure 3-23b). Again, nature uses one enantiomeric form of the sugar—D-ribose or D-deoxyribose—in the building blocks for RNA and DNA. Enzymes that act on DNA or RNA have evolved to recognize this chiral arrangement of the nucleic acids.</div>
+        <div class="quote-tw">核酸也是手性分子。核苷酸在核糖或去氧核糖環中含有數個手性中心——核糖中除了 C-5′ 之外的所有碳原子，以及去氧核糖中除了 C-2′ 和 C-5′ 之外的所有碳原子都是不對稱的（圖 3-23b）。同樣地，大自然在 RNA 和 DNA 的建構單元中僅使用該糖的一種鏡像形式——D-核糖（D-ribose）或 D-去氧核糖（D-deoxyribose）。作用於 DNA 或 RNA 的酶已演化為能辨識核酸的這種手性排列。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Weaver 5e Ch02</span></div>
+      <div class="quote-block">
+        <div class="quote-en">can exist in an extended left-handed helical form. Because of the zigzag look of this DNA&#x27;s backbone when viewed from the side, it is often called Z-DNA. Figure 2.16c presents a picture of Z-DNA. The helical parameters of this structure are given in Table 2.2. Although Rich discovered Z-DNA in studies of model compounds like poly[dG-dC]·poly[dG-dC], this structure seems to be more than just a laboratory curiosity. Evidence suggests that living cells contain a small proportion of Z-DNA. Moreover, Keji Zhao and colleagues discovered in 2001 that activation of at least one gene requires that a regulatory sequence switch to the Z-DNA form.</div>
+        <div class="quote-tw">可以以一種延伸的左旋螺旋形式存在。由於這種 DNA 從側面看時骨架呈鋸齒狀，它常被稱為 Z-DNA。圖 2.16c 呈現了一張 Z-DNA 的圖。這個結構的螺旋參數列於表 2.2。雖然瑞奇是在研究像 poly[dG-dC]·poly[dG-dC] 這樣的模型化合物時發現 Z-DNA 的，這個結構似乎不只是實驗室裡的奇珍。證據顯示，活細胞含有一小部分的 Z-DNA。此外，趙克吉（Keji Zhao）和同事在 2001 年發現，至少一個基因的活化，需要一段調控序列切換成 Z-DNA 形式。</div>
+      </div>
+    </div>
+    <div class="callout"><div class="callout-title">🧭 證據邊界</div><ul>
+<li>「Spiegelmers（鏡像適體）」篩選機制與「PCR Spike-in Control」的詳細檢測應用——全 vault 未出現（grep <code>Spiegelmer</code> / <code>鏡像適體</code> 皆無）。本卡是將基礎手性概念與生物技術製藥、臨床檢測的實務應用做延伸連結，若要出題或寫入講義，可參考醫學生物技術相關文獻。</li>
+</ul></div>
+  </section>
+
+  <section id="sec-teaching">
+    <h2><span class="sec-num">06</span> 教學提示與出題角度</h2>
+<ul>
+<li><strong>切入點</strong>：引導學生區分「一級結構的手性（D-型 vs L-型糖）」與「二級結構的螺旋手性（右旋 vs 左旋）」。左旋的 DNA 可以是天然的 D-核酸（Z-DNA），也可以是人工的 L-核酸（L-DNA）。</li>
+<li><strong>陷阱題</strong>：
+  1. 命題時常將「Z-DNA」與「鏡像 DNA」混為一談。請強調 Z-DNA 含有 D-去氧核糖，而鏡像 DNA 含有 L-去氧核糖。
+  2. 宣稱「L-DNA 可以與體內 mRNA 結合阻斷轉錄」——錯誤。L-DNA 與 D-RNA 無法互補配對，必須使用 Spiegelmer 機制或進行特定局部修飾。</li>
+</ul>
+  </section>
+
+<!-- chapter-nav:start（build_chapter_index.py 產生，請勿手改） -->
+<nav class="bw-chapter-nav" aria-label="課本章節導覽">
+  <div class="bw-cn-head"><span class="bw-cn-title">📖 課本章節導覽</span><a class="bw-cn-pos" href="index.html#b1-ch3">龍騰 選修I 3-3｜3-3 DNA 的結構</a></div>
+  <div class="bw-cn-pn"><a class="prev" href="griffith-transformation.html"><small>← 上一篇 · 選修I 3-2</small>R 型菌沒有莢膜，為什麼能接收 S 型菌的 DNA？</a><a class="next" href="semiconservative-replication-continuity.html"><small>下一篇 · 選修I 4-1.1 →</small>用舊股當模板，就等於半保留複製嗎？</a></div>
+  <div class="bw-cn-rel-title">相關章節的文章</div>
+  <div class="bw-cn-rel"><a href="hydrogen-bonds-weak-interactions-analogies.html"><small>延伸自 選修I 1-1</small>可以用「兩塊磁鐵」比喻氫鍵嗎？</a></div>
+</nav>
+<!-- chapter-nav:end -->
+</main>
+
+<button class="ro-bottom-toc" type="button" onclick="roOpenDrawer('roTocDrawer')">📑 本篇段落導覽</button>
+<a class="ro-up-btn" href="#top" aria-label="回到頂部" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑</a>
+
+<script>
+  function roToggleTheme() {
+    var root = document.documentElement;
+    var current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    var next = current === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('biowiki-theme', next); } catch (e) {}
+    roUpdateThemeBtn();
+  }
+  function roUpdateThemeBtn() {
+    var btn = document.getElementById('roThemeBtn');
+    if (!btn) return;
+    var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    btn.innerHTML = isLight ? '🌙 深色' : '☀️ 亮色';
+    btn.setAttribute('aria-label', isLight ? '切換為深色閱讀模式' : '切換為亮色閱讀模式');
+  }
+  roUpdateThemeBtn();
+
+  function roOpenDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.add('open');
+  }
+  function roCloseDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.remove('open');
+  }
+  function openLightbox(src, alt) {
+    var lb = document.getElementById('roLightbox');
+    var img = document.getElementById('roLightboxImg');
+    if (lb && img) {
+      img.src = src;
+      img.alt = alt || '';
+      lb.classList.add('open');
+    }
+  }
+  function toggleEnglish() {
+    document.body.classList.toggle('hide-en');
+    var btn = document.getElementById('toggleEnBtn');
+    if (btn) {
+      btn.textContent = document.body.classList.contains('hide-en')
+        ? '完整：顯示英文原文'
+        : '精簡：隱藏英文原文';
+    }
+  }
+  function switchFigLang(btn, lang) {
+    var card = btn.closest('.figure-card');
+    if (!card) return;
+    card.querySelectorAll('.fig-lang-btn').forEach(function(b) {
+      b.classList.remove('active');
+    });
+    btn.classList.add('active');
+    var zhImg = card.querySelector('.fig-zh');
+    var enImg = card.querySelector('.fig-en');
+    if (zhImg && enImg) {
+      zhImg.classList.toggle('fig-hidden', lang !== 'zh');
+      enImg.classList.toggle('fig-hidden', lang !== 'en');
+    }
+  }
+  (function initReadingOutpostShell() {
+    var tocList = document.getElementById('roTocList');
+    var headings = document.querySelectorAll('h2');
+    if (tocList && headings.length) {
+      headings.forEach(function(h, idx) {
+        if (!h.id) h.id = 'ro-sec-' + (idx + 1);
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent.trim();
+        tocList.appendChild(a);
+      });
+    }
+    document.querySelectorAll('table').forEach(function(table) {
+      var headers = Array.from(table.querySelectorAll('thead th, tr:first-child th')).map(function(th) {
+        return th.innerText.trim().replace(/[\r\n\t ]+/g, ' ');
+      });
+      if (!headers.length) return;
+      table.classList.add('ro-resp-table');
+      table.querySelectorAll('tr').forEach(function(tr) {
+        if (tr.querySelector('th')) return;
+        Array.from(tr.children).forEach(function(td, idx) {
+          if (td.tagName === 'TD' && !td.getAttribute('data-label') && headers[idx]) {
+            td.setAttribute('data-label', headers[idx]);
+          }
+        });
+      });
+    });
+    document.querySelectorAll('main img').forEach(function(img) {
+      img.addEventListener('click', function() {
+        openLightbox(img.src, img.alt);
+      });
+    });
+  })();
+</script>
+<script src="site-nav.js?v=dc7ab526"></script>
+</body>
+</html>

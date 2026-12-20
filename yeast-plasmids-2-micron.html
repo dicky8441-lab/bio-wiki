@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>酵母菌是真核生物，為什麼也能用質體？｜Bio-Wiki</title>
+<script>
+  (function() {
+    try {
+      var saved = localStorage.getItem('biowiki-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root {
+    --bg-primary: #181614;
+    --bg-pillbar: #24201c;
+    --bg-card: #211e1a;
+    --bg-quote: #26221e;
+    --bg-tag: #2d2823;
+    --text-primary: #f6f1ea;
+    --text-body: #ddd5ca;
+    --text-secondary: #bfb5a8;
+    --text-muted: #9a8e80;
+    --primary: #5bc0eb;
+    --primary-light: rgba(91, 192, 235, 0.12);
+    --primary-border: rgba(91, 192, 235, 0.32);
+    --accent: #f4c44e;
+    --accent-light: rgba(244, 196, 78, 0.12);
+    --warn: #f87171;
+    --warn-bg: rgba(248, 113, 113, 0.10);
+    --border-color: rgba(246, 241, 234, 0.09);
+    --border-strong: rgba(246, 241, 234, 0.16);
+    --taupe-fab: rgba(104, 91, 78, 0.94);
+    --radius: 16px;
+    --radius-sm: 12px;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  html[data-theme="light"] {
+    --bg-primary: #fbf8f4;
+    --bg-pillbar: #f0ece3;
+    --bg-card: #ffffff;
+    --bg-quote: #f6f2ea;
+    --bg-tag: #eee8dd;
+    --text-primary: #2f2820;
+    --text-body: #4a3f35;
+    --text-secondary: #5e5043;
+    --text-muted: #756656;
+    --primary: #1b9dce;
+    --primary-light: rgba(27, 157, 206, 0.12);
+    --primary-border: rgba(27, 157, 206, 0.35);
+    --accent: #b86b11;
+    --accent-light: rgba(244, 196, 78, 0.22);
+    --warn: #dc2626;
+    --warn-bg: rgba(220, 38, 38, 0.08);
+    --border-color: rgba(74, 63, 53, 0.12);
+    --border-strong: rgba(74, 63, 53, 0.22);
+    --taupe-fab: rgba(105, 90, 74, 0.94);
+    --shadow: 0 4px 18px rgba(47, 40, 32, 0.08);
+    color-scheme: light;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+  }
+
+  body {
+    font-family: "Noto Sans TC", "PingFang TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-body);
+    font-size: 18px;
+    line-height: 1.78;
+    padding: 0 0 96px 0;
+    -webkit-font-smoothing: antialiased;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .ro-header-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 12px 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(180deg, var(--bg-primary) 70%, rgba(24, 22, 20, 0));
+  }
+
+  html[data-theme="light"] .ro-header-wrap {
+    background: linear-gradient(180deg, #fbf8f4 70%, rgba(251, 248, 244, 0));
+  }
+
+  .ro-pillbar {
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+
+  .ro-brand-group {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+
+  .ro-menu-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #5bc0eb;
+    color: #181614;
+    border: none;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  html[data-theme="light"] .ro-menu-circle {
+    background: #67c3eb;
+    color: #1f1a15;
+  }
+
+  .ro-menu-circle span {
+    display: block;
+    width: 16px;
+    height: 2.2px;
+    background: #181614;
+    border-radius: 2px;
+  }
+
+  .ro-brand-link {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    min-width: 0;
+  }
+
+  .ro-brand-zh {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-brand-en {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+
+  .ro-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .ro-theme-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .ro-cta-pill {
+    appearance: none;
+    background: #f4c44e;
+    color: #1c1814;
+    border: none;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  html[data-theme="light"] .ro-cta-pill {
+    background: #f6c84c;
+    color: #2f2820;
+  }
+
+  main.container {
+    max-width: 700px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 22px 0;
+  }
+
+  .hero {
+    text-align: left;
+    margin-bottom: 32px;
+    padding: 4px 0 20px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .meta-line {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .meta-pill, .meta-pill-muted {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--bg-tag);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+  }
+
+  .meta-pill {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: var(--primary-border);
+  }
+
+  h1 {
+    font-size: clamp(26px, 6.2vw, 34px);
+    line-height: 1.38;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.015em;
+    margin: 6px 0 14px;
+    text-align: left;
+  }
+
+  .subtitle {
+    font-size: 17px;
+    line-height: 1.68;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  section {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin-bottom: 42px;
+    scroll-margin-top: 84px;
+  }
+
+  h2 {
+    font-size: clamp(22px, 5.2vw, 27px);
+    line-height: 1.45;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 44px 0 18px;
+    padding: 0 0 10px 0;
+    border-bottom: 1px solid var(--border-color);
+    display: block;
+  }
+
+  h2 .sec-num {
+    color: var(--accent);
+    margin-right: 6px;
+    font-weight: 800;
+  }
+
+  h3 {
+    font-size: 20px;
+    line-height: 1.5;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 28px 0 12px;
+  }
+
+  p {
+    font-size: 18px;
+    line-height: 1.78;
+    color: var(--text-body);
+    margin-bottom: 18px;
+  }
+
+  ul, ol {
+    margin: 0 0 22px 24px;
+    color: var(--text-body);
+  }
+
+  li {
+    font-size: 18px;
+    line-height: 1.75;
+    margin-bottom: 10px;
+  }
+
+  strong {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.9em;
+    background: var(--bg-tag);
+    color: var(--accent);
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+
+  main a:not(.ro-cta-pill):not(.ro-brand-link) {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  .tldr-card, .source-card, .callout, .callout-warn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin: 20px 0;
+  }
+
+  .tldr-card {
+    border-left: 4px solid var(--accent);
+  }
+
+  .callout {
+    border-left: 4px solid var(--primary);
+  }
+
+  .callout-warn {
+    border-left: 4px solid var(--warn);
+    background: var(--warn-bg);
+  }
+
+  .tldr-label, .callout-title, .source-book {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .callout-warn .callout-title {
+    color: var(--warn);
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .timeline-step {
+    padding-left: 4px;
+    border-bottom: 1px dashed var(--border-color);
+    padding-bottom: 12px;
+  }
+
+  .timeline-step:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .timeline-step-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .timeline-step-title span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #181614;
+    font-size: 14px;
+    font-weight: 800;
+    margin-right: 8px;
+  }
+
+  .figure-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 24px 0;
+  }
+
+  .figure-img-wrap {
+    padding: 14px;
+    background: #f8fafc;
+    cursor: zoom-in;
+  }
+
+  .fig-lang-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--bg-pillbar);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .fig-lang-tabs {
+    display: inline-flex;
+    gap: 6px;
+  }
+
+  .fig-lang-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+
+  .fig-lang-btn.active {
+    background: var(--primary);
+    color: #181614;
+    border-color: var(--primary);
+  }
+
+  html[data-theme="light"] .fig-lang-btn.active {
+    color: #ffffff;
+  }
+
+  .fig-lang-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .figure-img-wrap img.fig-hidden {
+    display: none;
+  }
+
+  main img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    background: #ffffff;
+    padding: 8px;
+    margin: 0 auto;
+    cursor: zoom-in;
+  }
+
+  .zoom-hint {
+    display: block;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    padding: 6px 4px 0;
+  }
+
+  .figure-body {
+    padding: 14px 16px 16px;
+  }
+
+  .figure-title {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .figure-caption {
+    font-size: 15.5px;
+    line-height: 1.68;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+
+  .figure-caption-en {
+    font-size: 13.5px;
+    line-height: 1.58;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 10px;
+  }
+
+  .figure-guide {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--bg-quote);
+    border-left: 3px solid var(--accent);
+    font-size: 15px;
+    line-height: 1.68;
+    color: var(--text-body);
+  }
+
+  .figure-guide strong {
+    color: var(--accent);
+  }
+
+  .source-header {
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .source-loc {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  .quote-block {
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed var(--border-color);
+  }
+
+  .quote-block:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .quote-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .quote-en {
+    background: var(--bg-quote);
+    border-left: 3px solid var(--primary);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 15px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin: 10px 0 12px;
+    word-break: break-word;
+  }
+
+  body.hide-en .quote-en {
+    display: none;
+  }
+
+  .quote-tw {
+    font-size: 17.5px;
+    line-height: 1.78;
+    color: var(--text-body);
+  }
+
+  .quote-tw strong {
+    color: var(--accent);
+    background: rgba(244, 196, 78, 0.10);
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+
+  html[data-theme="light"] .quote-tw strong {
+    color: #8c4d06;
+    background: rgba(246, 200, 76, 0.28);
+  }
+
+  .toggle-en-btn {
+    appearance: none;
+    background: var(--bg-tag);
+    color: var(--accent);
+    border: 1px solid rgba(244, 196, 78, 0.35);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0 26px;
+    font-size: 16px;
+  }
+
+  th, td {
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+    vertical-align: top;
+    color: var(--text-body);
+  }
+
+  th {
+    background: var(--bg-pillbar);
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  @media (max-width: 680px) {
+    table.ro-resp-table,
+    table.ro-resp-table thead,
+    table.ro-resp-table tbody,
+    table.ro-resp-table th,
+    table.ro-resp-table td,
+    table.ro-resp-table tr {
+      display: block;
+      width: 100%;
+    }
+
+    table.ro-resp-table thead {
+      display: none;
+    }
+
+    table.ro-resp-table tr {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    table.ro-resp-table td {
+      border: none;
+      border-bottom: 1px dashed var(--border-color);
+      padding: 8px 0;
+      text-align: left !important;
+    }
+
+    table.ro-resp-table td:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    table.ro-resp-table td:first-child {
+      padding-top: 0;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    table.ro-resp-table td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+  }
+
+  .ro-bottom-toc {
+    position: fixed;
+    left: 16px;
+    bottom: 20px;
+    z-index: 95;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 9px 15px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    max-width: calc(100vw - 88px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-up-btn {
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    z-index: 95;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    text-decoration: none !important;
+  }
+
+  .ro-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 200;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .ro-drawer-backdrop.open {
+    display: flex;
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-backdrop {
+      align-items: center;
+      padding: 24px;
+    }
+  }
+
+  .ro-drawer-panel {
+    width: 100%;
+    max-width: 500px;
+    max-height: 78vh;
+    overflow-y: auto;
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-strong);
+    border-radius: 20px 20px 0 0;
+    padding: 18px 18px 28px;
+    box-shadow: var(--shadow);
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-panel {
+      border-radius: 18px;
+    }
+  }
+
+  .ro-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .ro-drawer-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .ro-drawer-close {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+
+  .ro-drawer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ro-drawer-list a {
+    display: block;
+    text-decoration: none !important;
+    color: var(--text-body) !important;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .ro-drawer-list a.active {
+    color: #181614 !important;
+    background: var(--accent);
+    border-color: var(--accent);
+    font-weight: 800;
+  }
+
+  .ro-lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 300;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    cursor: zoom-out;
+  }
+
+  .ro-lightbox.open {
+    display: flex;
+  }
+
+  .ro-lightbox img {
+    max-width: 100%;
+    max-height: 92vh;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 8px;
+  }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+</style>
+<link rel="stylesheet" href="site-common.css?v=fea672ed">
+</head>
+<body>
+
+<div class="ro-header-wrap">
+  <div class="ro-pillbar">
+    <div class="ro-brand-group">
+      <button class="ro-menu-circle" type="button" aria-label="開啟專題選單" onclick="roOpenDrawer('roSiteDrawer')">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="ro-brand-link" href="index.html">
+        <span class="ro-brand-zh">400X 的日常切片</span>
+        <span class="ro-brand-en">BIO-WIKI EVIDENCE</span>
+      </a>
+    </div>
+    <div class="ro-top-actions">
+      <button class="ro-theme-btn" id="roThemeBtn" type="button" onclick="roToggleTheme()">☀️ 亮色</button>
+      <button class="ro-cta-pill" type="button" onclick="roOpenDrawer('roSiteDrawer')">專題目錄</button>
+    </div>
+  </div>
+</div>
+
+<!-- Site-Wide Topics Drawer (dynamically populated by site-nav.js) -->
+<div class="ro-drawer-backdrop" id="roSiteDrawer" onclick="if(event.target===this)roCloseDrawer('roSiteDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📚 Bio-Wiki 全站專題</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roSiteDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list">
+      <a href="index.html">🏠 首頁：課本章節總覽</a>
+      <a href="plant-gene-transfer-methods.html" class="active">基改植物如何將目標基因送入植物細胞？</a>
+    </div>
+  </div>
+</div>
+
+<!-- In-Page TOC Drawer -->
+<div class="ro-drawer-backdrop" id="roTocDrawer" onclick="if(event.target===this)roCloseDrawer('roTocDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📑 本篇段落導覽</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roTocDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list" id="roTocList" onclick="roCloseDrawer('roTocDrawer')"></div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="ro-lightbox" id="roLightbox" onclick="this.classList.remove('open')">
+  <img id="roLightboxImg" alt="">
+</div>
+
+<main class="container" id="top">
+
+  <header class="hero">
+    <div class="meta-line">
+      <span class="meta-pill">遺傳與分子生物學</span>
+      <span class="meta-pill-muted">龍騰 選修I 4-5.1</span>
+      <span class="meta-pill-muted">4 部來源 · 4 張原圖</span>
+    </div>
+    <!-- hero-title:start（build_chapter_index.py 依筆記 frontmatter 產生，請勿手改） -->
+    <p class="hero-eyebrow">酵母菌為什麼能使用質體</p>
+    <h1>酵母菌是真核生物，為什麼也能用質體？</h1>
+    <p class="subtitle"><strong>部分酵母菌天生就有 2μ 質體。</strong>實驗室的穿梭載體再加上酵母菌能辨識的複製起點與選擇標記，需要穩定分配時還可加入 CEN。</p>
+    <!-- hero-title:end -->
+  </header>
+
+  <section id="sec-tldr">
+    <div class="tldr-card">
+      <div class="tldr-label">⚡ 一句話核心結論</div>
+      <p><strong>酵母菌能維持質體，是因為某些酵母菌本來就具有天然的染色體外 DNA，而實驗室載體則被加上酵母菌可辨識的複製起點與選擇標記；若需要穩定分配，還可加入 CEN 等元件。</strong></p>
+    </div>
+  </section>
+
+  <section id="sec-1">
+    <h2><span class="sec-num">01</span> 專有名詞白話解析</h2>
+<ul>
+<li><strong>2μ 質體（2μ plasmid／2μ circle）</strong>：</li>
+<li><strong>課本定義</strong>：釀酒酵母天然具有的環狀染色體外 DNA，能在細胞中自行維持。</li>
+<li><strong>白話解釋</strong>：這表示酵母菌雖然是真核生物，仍然可以在染色體之外保存並複製一個小型 DNA 圓環；質體並不是細菌專屬。</li>
+<li><strong>酵母穿梭載體（yeast shuttle vector）</strong>：</li>
+<li><strong>課本定義</strong>：同時帶有酵母菌與細菌所需複製及選擇元件，能在兩種宿主中維持的人工載體。</li>
+<li><strong>白話解釋</strong>：它像持有兩本護照，可以先在大腸桿菌中大量製備，再送入酵母菌進行基因表現或功能測驗。</li>
+</ul>
+  </section>
+
+  <section id="sec-2">
+    <h2><span class="sec-num">02</span> 質體不必是細菌專屬</h2>
+<p>「細菌常有質體」是經驗上的常見情形，不是質體定義的一部分。質體能不能存在，關鍵在於它能否完成三件事：</p>
+<ol>
+<li><strong>被宿主複製</strong>：具有宿主可辨識的複製起點，能借用宿主的 DNA 複製機器。</li>
+<li><strong>分裂後繼續留下</strong>：能在細胞分裂時進入子細胞，或在套數降低時恢復數量。</li>
+<li><strong>負擔不能太大</strong>：若只增加很小的代謝成本，宿主族群就不一定會把它淘汰。</li>
+</ol>
+<p>Cox Ch09 直接指出，有些真核生物含有質體，酵母菌和其他一些真菌都曾發現。名稱中的 2 μm 來自早期對其 DNA 輪廓長度的描述，不是指質體直徑有 2 μm。</p>
+<div class="callout callout-warn"><p>⚠️ 常見誤解：<strong>酵母菌因為「需要某個功能」才製造質體。</strong> 更精確的說法是，質體本身具有能夠延續的複製與維持機制；它對宿主未必有明顯好處，能留下來不等於宿主主動需要它。</p></div>
+  </section>
+
+  <section id="sec-3">
+    <h2><span class="sec-num">03</span> 先區分「天然質體」與「實驗室質體」</h2>
+<table class="resp-table">
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: left;">天然 2μ 質體</th>
+<th style="text-align: left;">人工酵母穿梭載體</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="項目" style="text-align: left;">來源</td>
+<td data-label="天然 2μ 質體" style="text-align: left;">釀酒酵母天然帶有的染色體外 DNA</td>
+<td data-label="人工酵母穿梭載體" style="text-align: left;">研究者人工組合的重組 DNA</td>
+</tr>
+<tr>
+<td data-label="項目" style="text-align: left;">主要意義</td>
+<td data-label="天然 2μ 質體" style="text-align: left;">證明酵母菌可以維持染色體外環狀 DNA</td>
+<td data-label="人工酵母穿梭載體" style="text-align: left;">用來攜帶外源 DNA、建立文庫、表現基因或進行功能性互補</td>
+</tr>
+<tr>
+<td data-label="項目" style="text-align: left;">複製方式</td>
+<td data-label="天然 2μ 質體" style="text-align: left;">使用 2μ 質體本身的複製與維持系統</td>
+<td data-label="人工酵母穿梭載體" style="text-align: left;">使用酵母可辨識的 ARS，或取自 2μ 質體的複製起點</td>
+</tr>
+<tr>
+<td data-label="項目" style="text-align: left;">是否能在大腸桿菌中複製</td>
+<td data-label="天然 2μ 質體" style="text-align: left;">不一定</td>
+<td data-label="人工酵母穿梭載體" style="text-align: left;">穿梭載體通常另帶細菌 ORI</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-warn"><p>⚠️ <strong>不能推論任何細菌質體送進酵母菌後都能複製。</strong>載體必須帶有酵母菌可以辨識的複製起點，以及能在酵母菌中使用的選擇標記。</p></div>
+  </section>
+
+  <section id="sec-4">
+    <h2><span class="sec-num">04</span> 人工質體要具備哪些元件</h2>
+<table class="resp-table">
+<thead>
+<tr>
+<th style="text-align: left;">元件</th>
+<th style="text-align: left;">功能</th>
+<th style="text-align: left;">是否一定出現在影片簡圖中</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="元件" style="text-align: left;"><strong>ARS 或 2μ 複製起點</strong></td>
+<td data-label="功能" style="text-align: left;">讓質體能在酵母菌中複製</td>
+<td data-label="是否一定出現在影片簡圖中" style="text-align: left;">通常省略不畫，但實驗上必須有相容的維持機制</td>
+</tr>
+<tr>
+<td data-label="元件" style="text-align: left;"><strong>酵母菌選擇標記</strong>，如 URA3、LEU2</td>
+<td data-label="功能" style="text-align: left;">選出真正取得質體的酵母菌</td>
+<td data-label="是否一定出現在影片簡圖中" style="text-align: left;">圖中省略</td>
+</tr>
+<tr>
+<td data-label="元件" style="text-align: left;"><strong>CEN</strong></td>
+<td data-label="功能" style="text-align: left;">讓質體在細胞分裂時較穩定地分配到母細胞與子細胞</td>
+<td data-label="是否一定出現在影片簡圖中" style="text-align: left;">視載體種類而定，不一定都有</td>
+</tr>
+<tr>
+<td data-label="元件" style="text-align: left;"><strong>細菌 ORI 與 ampʳ</strong></td>
+<td data-label="功能" style="text-align: left;">讓同一載體可先在大腸桿菌中複製及選擇</td>
+<td data-label="是否一定出現在影片簡圖中" style="text-align: left;">穿梭載體常有，圖中省略</td>
+</tr>
+<tr>
+<td data-label="元件" style="text-align: left;"><strong>外源 DNA 插入片段</strong></td>
+<td data-label="功能" style="text-align: left;">攜帶待測的人類基因片段</td>
+<td data-label="是否一定出現在影片簡圖中" style="text-align: left;">圖中只畫出這個差異，例如 Gene X、Gene Y 或 human CDK</td>
+</tr>
+</tbody>
+</table>
+<p>Lodish 的實驗圖顯示，ARS 使環狀質體能在酵母菌中複製；只有 ARS 時，質體不一定能平均分配給子細胞。再加入 CEN 後，質體會比較穩定地隨細胞分裂而分配。</p>
+  </section>
+
+  <section id="sec-5">
+    <h2><span class="sec-num">05</span> 影片圖中的圓環代表什麼</h2>
+<div class="callout"><p>圖片來源：MIT 7.016 課程影片截圖；圖中註明改繪自 <em>Molecular Cell Biology</em>, 7th ed., Figure 19.5。</p></div>
+<p>圖中的圓環代表一組<strong>能在酵母菌中使用的重組質體文庫</strong>。所有圓環共用同一種載體骨架，只是各自攜帶不同的人類 DNA 插入片段。圖為了凸顯功能性篩選，只畫出 Gene X、Gene Y 或 human CDK，沒有把 ARS、選擇標記與其他載體元件全部畫出來。</p>
+<p>圖的判讀順序如下：</p>
+<ol>
+<li><strong>25°C</strong>：細胞週期突變酵母菌可生長，因此先在此溫度培養並導入人類 DNA 質體文庫。</li>
+<li><strong>Gene X、Gene Y</strong>：不能補足酵母菌的細胞週期缺陷，轉形細胞在 37°C 無法形成菌落。</li>
+<li><strong>human CDK</strong>：能提供突變株缺失的細胞週期調控功能，因此酵母菌在 37°C 恢復生長並形成菌落。</li>
+<li><strong>回收質體</strong>：從陽性菌落取回質體，便能找出其中攜帶的人類 CDK DNA。</li>
+</ol>
+<div class="callout"><p><strong>這張圖要表達的是「用人類 DNA 質體文庫篩選 CDK」，不是「酵母菌自己製造了人類 DNA 質體」。</strong></p></div>
+  </section>
+
+  <section id="sec-6">
+    <h2><span class="sec-num">06</span> 把整個實驗串起來</h2>
+<pre class="ro-pre"><code class="language-text">不同人類 DNA 片段
+        ↓ 分別插入酵母可用的穿梭載體
+人類 DNA 質體文庫
+        ↓ 轉形細胞週期突變酵母菌
+37°C 選擇
+        ↓
+只有取得人類 CDK 的細胞恢復生長
+        ↓
+回收質體並鑑定 human CDK
+</code></pre>
+<p>這個實驗同時串起三個概念：</p>
+<ul>
+<li><a href="dna-library.html">DNA 文庫</a>負責提供許多不同的人類 DNA 片段。</li>
+<li>酵母穿梭載體負責讓這些 DNA 片段能在酵母菌中維持及表現。</li>
+<li><a href="functional-complementation.html">功能性互補</a>負責以「是否恢復生長」找出真正的目標基因。</li>
+</ul>
+  </section>
+
+  <section id="sec-7">
+    <h2><span class="sec-num">07</span> 2μ 質體和粒線體 DNA 有什麼不同？</h2>
+<p>兩者都在細胞核染色體之外，但分類不同：</p>
+<ul>
+<li><strong>2μ 質體</strong>是寄居於酵母菌細胞內、獨立維持的染色體外 DNA 元件。</li>
+<li><strong>粒線體 DNA</strong>是粒線體這個胞器本身的基因體，負責編碼部分粒線體功能所需的 RNA 與蛋白質。</li>
+</ul>
+<p>所以，「位於細胞核外」不等於「都是質體」。判斷時要問它是不是某個胞器的正式基因體，以及是否以獨立染色體外複製單位的形式存在。</p>
+  </section>
+
+  <section id="sec-figures">
+    <h2><span class="sec-num">08</span> 經典教科書原圖解析</h2>
+    <p>以下原書圖取自本頁引用段落所在章節，點擊圖片可全螢幕放大。</p>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Lodish9e_Ch06_Fig6-15.jpg" alt="Lodish 9e Ch06 原書圖 1">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 1｜Lodish 9e Ch06</div>
+        <div class="figure-caption">實驗圖 6-15　酵母基因體文庫可構建於一個能在酵母與 E. coli 中複製的質體穿梭載體中。(a) 一個用於選殖 Saccharomyces 基因的典型質體穿梭載體之組件。酵母複製起點（ARS）與酵母中節（CEN）的存在，使其能在酵母中穩定地複製與分離。也納入了一個酵母可篩選標記，例如 URA3，它能讓一個 ura3 突變株在缺乏尿嘧啶（uracil）的培養基上生長。最後，這個載體含有在 E. coli 中複製與篩選的序列（ORI 與 ampʳ），以及一個方便插入酵母 DNA 片段的多接點。(b) 構建酵母基因體文庫的典型流程。把酵母總基因體 DNA 以 Sau3A 進行部分切割（partial digestion），調整到產生平均大小約 10 kb 的片段。載體則以 BamHI 切割來準備接受這些基因體片段，BamHI 產生與 Sau3A 相同的黏端。每一個在篩選胺苄青黴素抗性後長出的、被轉形的 E. coli 選殖株，都含有單一型的酵母 DNA 片段。</div>
+        <div class="figure-caption-en">EXPERIMENTAL FIGURE 6-15 A yeast genomic library can be constructed in a plasmid shuttle vector that can replicate in yeast and in E. coli. (a) Components of a typical plasmid shuttle vector for cloning Saccharomyces genes. The presence of a yeast replication origin (ARS) and a yeast centromere (CEN) allows stable replication and segregation in yeast. Also included is a yeast selectable marker such as URA3, which allows a ura3 mutant to grow on medium lacking uracil. Finally, the vector contains sequences for replication and selection in E. coli (ORI and ampr) and a polylinker for easy insertion of yeast DNA fragments. (b) Typical protocol for constructing a yeast genomic library. Partial digestion of total yeast genomic DNA with Sau3A is adjusted to generate fragments with an average size of ∼10 kb. The vector is prepared to accept the genomic fragments by digestion with BamHI, which produces the same sticky ends as Sau3A. Each transformed clone of E. coli that grows after selection for ampicillin resistance contains a single type of yeast DNA fragment.</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/WilsonWalker8e_Ch04_Fig4-61.png" alt="Wilson &amp; Walker 8e Ch04 原書圖 2">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 2｜Wilson &amp; Walker 8e Ch04</div>
+        <div class="figure-caption">圖 4.61　將大型 DNA 片段選殖進 YAC 載體的流程。</div>
+        <div class="figure-caption-en">Figure 4.61 Scheme for cloning large fragments of DNA into YAC vectors.</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/WilsonWalker8e_Ch04_Fig4-62.png" alt="Wilson &amp; Walker 8e Ch04 原書圖 3">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 3｜Wilson &amp; Walker 8e Ch04</div>
+        <div class="figure-caption">圖 4.62　利用 Ti 質體在植物細胞中進行選殖的流程。</div>
+        <div class="figure-caption-en">Figure 4.62 Scheme for cloning in plant cells using the Ti plasmid.</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Lodish9e_Ch07_Fig7-37.jpg" alt="Lodish 9e Ch07 原書圖 4">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 4｜Lodish 9e Ch07</div>
+        <div class="figure-caption">實驗圖 7-37　酵母菌轉形實驗被用來辨識正常染色體複製與分配所需的功能性染色體元件。在這些實驗中，研究人員建構含有來自正常酵母菌細胞之 LEU 基因的質體，並藉由轉染（transfection）導入 leu⁻ 細胞中。如果質體能在 leu⁻ 細胞中維持下來，這些細胞就會因質體上的 LEU 基因而被轉形為 LEU⁺ 細胞，並能在缺乏白胺酸（leucine）的培養基上形成菌落。(a) 能讓質體自主複製的序列（autonomous replication sequence, ARS）之所以被辨識出來，是因為把它們插入含有選殖之 LEU 基因的質體載體後，會使轉形為 LEU⁺ 的頻率大幅提高。然而，即使是帶有 ARS 的質體，在有絲分裂時的分配情況仍然很差，因此並不會出現在每一個子細胞中。(b) 當把隨機斷裂的酵母菌 DNA 片段插入含有 ARS 與 LEU 的質體中時，部分後續被轉染的細胞會產生大型菌落，這表示其質體之間有絲分裂分配的高效率正在促成子細胞的持續生長。從這些大型菌落的質體中回收到的 DNA，含有酵母菌的中節（CEN）序列。(c) 當 leu⁻ 酵母菌細胞被含有 LEU、ARS 與 CEN 的線狀質體轉染時，並不會長出菌落。在線狀 DNA 的末端加上端粒（TEL）序列後，便賦予了這些線狀質體像新染色體般複製的能力，其行為在有絲分裂與減數分裂中都非常類似正常染色體。見 A. W. Murray and J. W. Szostak, 1983, Nature 305:189，以及 L. Clarke and J. Carbon, 1985, Ann. Rev. Genet. 19:29。</div>
+        <div class="figure-caption-en">EXPERIMENTAL FIGURE 7-37 Yeast transformation experiments were used to identify the functional chromosomal elements necessary for normal chromosome replication and segregation. In these experiments, plasmids containing the LEU gene from normal yeast cells are constructed and introduced into leu− cells by transfection. If the plasmid is maintained in the leu− cells, they are transformed to LEU + cells by the LEU gene on the plasmid and can form colonies on medium lacking leucine. (a) Sequences that allow autonomous replication (ARS) of a plasmid were identified because their insertion into a plasmid vector containing a cloned LEU gene resulted in a high frequency of transformation to LEU +. However, even plasmids with an ARS exhibit poor segregation during mitosis and therefore do not appear in each of the daughter cells. (b) When randomly broken pieces of yeast DNA are inserted into plasmids containing ARS and LEU, some of the subsequently transfected cells produce large colonies, indicating that a high rate of mitotic segregation among their plasmids is facilitating the continuous growth of daughter cells. The DNA recovered from plasmids in these large colonies contains yeast centromere (CEN) sequences. (c) When leu− yeast cells are transfected with linearized plasmids containing LEU, ARS, and CEN, no colonies grow. Addition of telomere (TEL) sequences to the ends of the linear DNA gives the linearized plasmids the ability to replicate as new chromosomes that behave very much like a normal chromosome in both mitosis and meiosis. See A. W. Murray and J. W. Szostak, 1983, Nature 305:189, and L. Clarke and J. Carbon, 1985, Ann. Rev. Genet. 19:29.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-sources">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+      <h2 style="margin:0;"><span class="sec-num">09</span> 經典教科書原始文獻考證（中英對照）</h2>
+      <button id="toggleEnBtn" class="ro-theme-btn" type="button" onclick="toggleEnglish()">精簡：隱藏英文原文</button>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Wilson &amp; Walker 8e Ch04</span></div>
+      <div class="quote-block">
+        <div class="quote-en">The use of E. coli for general cloning and manipulation of DNA is well established; however, numerous developments have been made for cloning in eukaryotic cells. Plasmids used for cloning DNA in eukaryotic cells require a eukaryotic origin of replication and marker genes that will be expressed by eukaryotic cells. At present, the two most important applications of plasmids to eukaryotic cells are for cloning in yeast and in plants.</div>
+        <div class="quote-tw">以大腸桿菌進行一般 DNA 選殖與操作的方法已相當成熟；不過，真核細胞的選殖技術也已有許多進展。用於在真核細胞中選殖 DNA 的質體，需要真核生物複製起點，以及可在真核細胞中表現的標記基因。目前，質體在真核細胞中最重要的兩項應用，是在酵母菌與植物中進行選殖。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Wilson &amp; Walker 8e Ch04</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Although yeast has a natural plasmid, called the 2μ circle, this is too large for use in cloning. Plasmids such as the yeast episomal plasmid (YEp) have been created by genetic manipulation using replication origins from the 2μ circle, and by incorporating a gene that will complement a defective gene in the host yeast cell. If, for example, a strain of yeast is used that has a defective gene for the biosynthesis of an amino acid, an active copy of that gene on a yeast plasmid can be used as a selectable marker for the presence of that plasmid. Yeast, like bacteria, can be grown rapidly, and it is therefore well suited for use in cloning. Of particular use has been the creation of shuttle vectors, which have origins of replication for yeast and bacteria such as E. coli. This means that constructs may be prepared rapidly in the bacteria and delivered into yeast for expression studies.</div>
+        <div class="quote-tw">酵母菌雖然具有稱為 2μ 環的天然質體，但其體積過大，不適合用於選殖。研究者已利用 2μ 環的複製起點進行基因操作，並加入可互補宿主酵母菌細胞缺陷基因的基因，建構出酵母菌附加體質體（yeast episomal plasmid, YEp）等質體。例如，若使用某一胺基酸生合成基因有缺陷的酵母菌株，酵母菌質體上的正常基因複本便可作為判斷該質體是否存在的可篩選標記。酵母菌與細菌一樣能快速生長，因此很適合用於選殖。穿梭載體的建立尤其實用；這類載體同時帶有酵母菌與大腸桿菌等細菌的複製起點，因此可先在細菌中快速製備構築，再送入酵母菌進行表現研究。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Lodish 9e Ch06</span></div>
+      <div class="quote-block">
+        <div class="quote-en">A plasmid genomic library that is to be screened by functional complementation in yeast cells needs to be constructed so that it contains clones of all the yeast genes. The plasmid vector carrying the clones must be capable of replication in both E. coli cells and yeast cells: in E. coli cells to produce the clones and in yeast cells to screen for functional complementation. This type of vector, capable of propagation in two different hosts, is called a shuttle vector. The structure of a typical yeast shuttle vector is shown in Figure 6-15a. This vector contains the basic elements that permit cloning of DNA fragments in E. coli as well as sequences required for its propagation in yeast.</div>
+        <div class="quote-tw">一個要在酵母細胞中以功能性互補來篩選的質體基因體文庫，必須被構建成含有所有酵母基因的選殖株。攜帶這些選殖株的質體載體，必須能夠在 E. coli 細胞與酵母細胞中都進行複製：在 E. coli 細胞中以產生選殖株，在酵母細胞中以篩選功能性互補。這類能在兩種不同宿主中繁殖的載體，稱為穿梭載體（shuttle vector）。一個典型酵母穿梭載體的結構顯示於圖 6-15a。這個載體含有能在 E. coli 中選殖 DNA 片段的基本元件，以及它在酵母中繁殖所需的序列。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Lodish 9e Ch07</span></div>
+      <div class="quote-block">
+        <div class="quote-en">As discussed in Chapter 5, replication of DNA begins from sites that are scattered throughout eukaryotic chromosomes. The yeast genome contains many 100-bp sequences, called autonomously replicating sequences (ARSs), that act as replication origins. The observation that insertion of an ARS into a circular plasmid allowed the plasmid to replicate in yeast cells provided the first functional identification of replication origins in eukaryotic DNA (Figure 7-37a).</div>
+        <div class="quote-tw">如同第 5 章所討論的，DNA 的複製是從散布於真核染色體各處的位點開始。酵母菌的基因體含有許多 100 bp 的序列，稱為自主複製序列（autonomously replicating sequences, ARSs），它們扮演著複製起點的角色。「把一段 ARS 插入環狀質體後，便能讓質體在酵母菌細胞中複製」這項觀察，提供了對真核 DNA 中複製起點的第一個功能性辨識（圖 7-37a）。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Lodish 9e Ch07</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Even though circular ARS-containing plasmids can replicate in yeast cells, only about 5–20 percent of progeny cells contain the plasmid, because mitotic segregation of the plasmids is faulty. However, plasmids that also carry a CEN sequence, derived from the centromeres of yeast chromosomes, segregate equally, or nearly so, to both mother and daughter cells during mitosis (Figure 7-37b).</div>
+        <div class="quote-tw">儘管含有 ARS 的環狀質體能在酵母菌細胞中複製，但只有大約 5–20% 的子代細胞含有該質體，因為質體的有絲分裂分配並不正常。然而，若質體還帶有一段衍生自酵母菌染色體中節的 CEN 序列，便能在有絲分裂時均等（或近乎均等）地分配到母細胞與子細胞兩者之中（圖 7-37b）。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Cox 2e 模式生物附錄</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Plasmids DNA can also be maintained in yeast as a circular plasmid, using one of the many chromosomal origins known as an ARS (autonomously replicating sequence). YACs (yeast artificial chromosomes) can maintain very large DNA inserts (300 kbp to 1 Mbp), which are useful in genome sequencing projects (see Figure 7-7). S. cerevisiae also contains a natural 2 micron (2µ) plasmid, which can be used to maintain exogenously derived DNA inside the cell.</div>
+        <div class="quote-tw">質體。 DNA 也可利用稱為 ARS（自主複製序列）的多種染色體複製起點之一，以環狀質體形式維持在酵母中。YAC（酵母人工染色體）可維持 300 kbp 至 1 Mbp 的大型 DNA 插入片段，適用於基因體定序計畫（圖 7-7）。釀酒酵母也有天然 2 微米（2 µ）質體，可在細胞內維持外源 DNA。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Cox 2e Ch09</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Some eukaryotes also contain plasmids; they have been found in yeast and some other fungi.</div>
+        <div class="quote-tw">有些真核生物也含有質體；已在酵母菌與其他一些真菌中發現。</div>
+      </div>
+    </div>
+    <div class="callout"><div class="callout-title">🧭 證據邊界</div><ul>
+<li>影片圖本身沒有畫出 ARS、CEN、選擇標記、細菌 ORI 或 ampʳ；本卡依 Lodish 與 Wilson &amp; Walker 的酵母載體內容，補出實驗得以成立所需的載體背景。</li>
+<li>不能由影片簡圖判斷該實驗使用的確切載體類型，也不能斷定一定含有 CEN；只可確定載體必須能在酵母菌中維持並表現插入片段。</li>
+<li>實際檢索關鍵字：<code>酵母 質體</code>、<code>酵母菌 質體</code>、<code>yeast plasmid</code>、<code>穿梭載體</code>、<code>shuttle vector</code>、<code>ARS</code>、<code>CEN</code>、<code>2μ 質體</code>、<code>2-micron plasmid</code>、<code>2μ circle</code>、<code>2 微米質體</code>、<code>自主複製序列</code>、<code>autonomously replicating sequence</code>、<code>酵母複製起點</code>。</li>
+<li>「2μ 環能靠特定分配與套數恢復機制長期維持」「並非所有酵母菌種類或菌株都具有 2μ 環」：Vault 目前未完整交代其分子維持系統與菌株分布；若要用於正式出題，可再核對酵母菌遺傳學專書。</li>
+<li>本卡已於 2026-12-20 併入原「酵母菌質體_2μ環與染色體外DNA」一則的內容。</li>
+</ul></div>
+  </section>
+
+  <section id="sec-teaching">
+    <h2><span class="sec-num">10</span> 教學提示與出題角度</h2>
+<ul>
+<li><strong>定義陷阱</strong>：「質體是細菌特有的」「所有酵母菌都有 2μ 質體」——皆錯。天然質體只存在於部分種類或菌株，實驗用質體多半是人工送入。</li>
+<li><strong>圖像陷阱</strong>：簡圖中的圓環只標示插入片段，不代表載體只含那一個基因。</li>
+<li><strong>必要條件</strong>：細菌質體若沒有酵母可辨識的複製起點，通常無法在酵母菌中自行複製。</li>
+<li><strong>ARS 與 CEN 的分工</strong>：ARS 解決「能不能複製」；CEN 改善「能不能穩定分給子細胞」。</li>
+<li><strong>跨物種重點</strong>：人類 CDK 能恢復酵母菌突變株的生長，支持功能保守，不表示人類與酵母菌的 DNA 序列完全相同。</li>
+</ul>
+  </section>
+
+<!-- chapter-nav:start（build_chapter_index.py 產生，請勿手改） -->
+<nav class="bw-chapter-nav" aria-label="課本章節導覽">
+  <div class="bw-cn-head"><span class="bw-cn-title">📖 課本章節導覽</span><a class="bw-cn-pos" href="index.html#b1-ch4">龍騰 選修I 4-5.1｜4-5.1 重組 DNA</a></div>
+  <div class="bw-cn-pn"><a class="prev" href="functional-complementation.html"><small>← 上一篇 · 選修I 4-5.1</small>怎麼證明找到的基因就是突變缺失的那個？</a><a class="next" href="plasmid-restriction-map.html"><small>下一篇 · 選修I 4-5.1 →</small>質體限制圖怎麼從片段大小排出切位？</a></div>
+  <div class="bw-cn-rel-title">相關章節的文章</div>
+  <div class="bw-cn-rel"><a href="blue-white-screening.html"><small>同節 選修I 4-5.1</small>藍白篩選中，為什麼白色菌落才是要的？</a><a href="reverse-transcription-poly-dt.html"><small>同節 選修I 4-5.1</small>做 cDNA 時，為什麼用 poly-dT 當引子？</a><a href="restriction-cut-then-screen.html"><small>同節 選修I 4-5.1</small>限制酶怎麼知道目標基因在哪裡？</a><a href="dna-library.html"><small>同節 選修I 4-5.1</small>DNA 文庫是一條很長的 DNA 嗎？</a><a href="cdna-second-strand-synthesis.html"><small>同節 選修I 4-5.1</small>cDNA 第二股合成時，引子從哪裡來？</a><a href="rflp-gel-paternity.html"><small>同節 選修I 4-5.1</small>電泳圖上的條帶，怎麼判讀出基因型？</a></div>
+</nav>
+<!-- chapter-nav:end -->
+</main>
+
+<button class="ro-bottom-toc" type="button" onclick="roOpenDrawer('roTocDrawer')">📑 本篇段落導覽</button>
+<a class="ro-up-btn" href="#top" aria-label="回到頂部" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑</a>
+
+<script>
+  function roToggleTheme() {
+    var root = document.documentElement;
+    var current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    var next = current === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('biowiki-theme', next); } catch (e) {}
+    roUpdateThemeBtn();
+  }
+  function roUpdateThemeBtn() {
+    var btn = document.getElementById('roThemeBtn');
+    if (!btn) return;
+    var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    btn.innerHTML = isLight ? '🌙 深色' : '☀️ 亮色';
+    btn.setAttribute('aria-label', isLight ? '切換為深色閱讀模式' : '切換為亮色閱讀模式');
+  }
+  roUpdateThemeBtn();
+
+  function roOpenDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.add('open');
+  }
+  function roCloseDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.remove('open');
+  }
+  function openLightbox(src, alt) {
+    var lb = document.getElementById('roLightbox');
+    var img = document.getElementById('roLightboxImg');
+    if (lb && img) {
+      img.src = src;
+      img.alt = alt || '';
+      lb.classList.add('open');
+    }
+  }
+  function toggleEnglish() {
+    document.body.classList.toggle('hide-en');
+    var btn = document.getElementById('toggleEnBtn');
+    if (btn) {
+      btn.textContent = document.body.classList.contains('hide-en')
+        ? '完整：顯示英文原文'
+        : '精簡：隱藏英文原文';
+    }
+  }
+  function switchFigLang(btn, lang) {
+    var card = btn.closest('.figure-card');
+    if (!card) return;
+    card.querySelectorAll('.fig-lang-btn').forEach(function(b) {
+      b.classList.remove('active');
+    });
+    btn.classList.add('active');
+    var zhImg = card.querySelector('.fig-zh');
+    var enImg = card.querySelector('.fig-en');
+    if (zhImg && enImg) {
+      zhImg.classList.toggle('fig-hidden', lang !== 'zh');
+      enImg.classList.toggle('fig-hidden', lang !== 'en');
+    }
+  }
+  (function initReadingOutpostShell() {
+    var tocList = document.getElementById('roTocList');
+    var headings = document.querySelectorAll('h2');
+    if (tocList && headings.length) {
+      headings.forEach(function(h, idx) {
+        if (!h.id) h.id = 'ro-sec-' + (idx + 1);
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent.trim();
+        tocList.appendChild(a);
+      });
+    }
+    document.querySelectorAll('table').forEach(function(table) {
+      var headers = Array.from(table.querySelectorAll('thead th, tr:first-child th')).map(function(th) {
+        return th.innerText.trim().replace(/[\r\n\t ]+/g, ' ');
+      });
+      if (!headers.length) return;
+      table.classList.add('ro-resp-table');
+      table.querySelectorAll('tr').forEach(function(tr) {
+        if (tr.querySelector('th')) return;
+        Array.from(tr.children).forEach(function(td, idx) {
+          if (td.tagName === 'TD' && !td.getAttribute('data-label') && headers[idx]) {
+            td.setAttribute('data-label', headers[idx]);
+          }
+        });
+      });
+    });
+    document.querySelectorAll('main img').forEach(function(img) {
+      img.addEventListener('click', function() {
+        openLightbox(img.src, img.alt);
+      });
+    });
+  })();
+</script>
+<script src="site-nav.js?v=dc7ab526"></script>
+</body>
+</html>

@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>無子葡萄到底有沒有受精？｜Bio-Wiki</title>
+<script>
+  (function() {
+    try {
+      var saved = localStorage.getItem('biowiki-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root {
+    --bg-primary: #181614;
+    --bg-pillbar: #24201c;
+    --bg-card: #211e1a;
+    --bg-quote: #26221e;
+    --bg-tag: #2d2823;
+    --text-primary: #f6f1ea;
+    --text-body: #ddd5ca;
+    --text-secondary: #bfb5a8;
+    --text-muted: #9a8e80;
+    --primary: #5bc0eb;
+    --primary-light: rgba(91, 192, 235, 0.12);
+    --primary-border: rgba(91, 192, 235, 0.32);
+    --accent: #f4c44e;
+    --accent-light: rgba(244, 196, 78, 0.12);
+    --warn: #f87171;
+    --warn-bg: rgba(248, 113, 113, 0.10);
+    --border-color: rgba(246, 241, 234, 0.09);
+    --border-strong: rgba(246, 241, 234, 0.16);
+    --taupe-fab: rgba(104, 91, 78, 0.94);
+    --radius: 16px;
+    --radius-sm: 12px;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  html[data-theme="light"] {
+    --bg-primary: #fbf8f4;
+    --bg-pillbar: #f0ece3;
+    --bg-card: #ffffff;
+    --bg-quote: #f6f2ea;
+    --bg-tag: #eee8dd;
+    --text-primary: #2f2820;
+    --text-body: #4a3f35;
+    --text-secondary: #5e5043;
+    --text-muted: #756656;
+    --primary: #1b9dce;
+    --primary-light: rgba(27, 157, 206, 0.12);
+    --primary-border: rgba(27, 157, 206, 0.35);
+    --accent: #b86b11;
+    --accent-light: rgba(244, 196, 78, 0.22);
+    --warn: #dc2626;
+    --warn-bg: rgba(220, 38, 38, 0.08);
+    --border-color: rgba(74, 63, 53, 0.12);
+    --border-strong: rgba(74, 63, 53, 0.22);
+    --taupe-fab: rgba(105, 90, 74, 0.94);
+    --shadow: 0 4px 18px rgba(47, 40, 32, 0.08);
+    color-scheme: light;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+  }
+
+  body {
+    font-family: "Noto Sans TC", "PingFang TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-body);
+    font-size: 18px;
+    line-height: 1.78;
+    padding: 0 0 96px 0;
+    -webkit-font-smoothing: antialiased;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .ro-header-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 12px 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(180deg, var(--bg-primary) 70%, rgba(24, 22, 20, 0));
+  }
+
+  html[data-theme="light"] .ro-header-wrap {
+    background: linear-gradient(180deg, #fbf8f4 70%, rgba(251, 248, 244, 0));
+  }
+
+  .ro-pillbar {
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+
+  .ro-brand-group {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+
+  .ro-menu-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #5bc0eb;
+    color: #181614;
+    border: none;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  html[data-theme="light"] .ro-menu-circle {
+    background: #67c3eb;
+    color: #1f1a15;
+  }
+
+  .ro-menu-circle span {
+    display: block;
+    width: 16px;
+    height: 2.2px;
+    background: #181614;
+    border-radius: 2px;
+  }
+
+  .ro-brand-link {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    min-width: 0;
+  }
+
+  .ro-brand-zh {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-brand-en {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+
+  .ro-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .ro-theme-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .ro-cta-pill {
+    appearance: none;
+    background: #f4c44e;
+    color: #1c1814;
+    border: none;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  html[data-theme="light"] .ro-cta-pill {
+    background: #f6c84c;
+    color: #2f2820;
+  }
+
+  main.container {
+    max-width: 700px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 22px 0;
+  }
+
+  .hero {
+    text-align: left;
+    margin-bottom: 32px;
+    padding: 4px 0 20px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .meta-line {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .meta-pill, .meta-pill-muted {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--bg-tag);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+  }
+
+  .meta-pill {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: var(--primary-border);
+  }
+
+  h1 {
+    font-size: clamp(26px, 6.2vw, 34px);
+    line-height: 1.38;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.015em;
+    margin: 6px 0 14px;
+    text-align: left;
+  }
+
+  .subtitle {
+    font-size: 17px;
+    line-height: 1.68;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  section {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin-bottom: 42px;
+    scroll-margin-top: 84px;
+  }
+
+  h2 {
+    font-size: clamp(22px, 5.2vw, 27px);
+    line-height: 1.45;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 44px 0 18px;
+    padding: 0 0 10px 0;
+    border-bottom: 1px solid var(--border-color);
+    display: block;
+  }
+
+  h2 .sec-num {
+    color: var(--accent);
+    margin-right: 6px;
+    font-weight: 800;
+  }
+
+  h3 {
+    font-size: 20px;
+    line-height: 1.5;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 28px 0 12px;
+  }
+
+  p {
+    font-size: 18px;
+    line-height: 1.78;
+    color: var(--text-body);
+    margin-bottom: 18px;
+  }
+
+  ul, ol {
+    margin: 0 0 22px 24px;
+    color: var(--text-body);
+  }
+
+  li {
+    font-size: 18px;
+    line-height: 1.75;
+    margin-bottom: 10px;
+  }
+
+  strong {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.9em;
+    background: var(--bg-tag);
+    color: var(--accent);
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+
+  main a:not(.ro-cta-pill):not(.ro-brand-link) {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  .tldr-card, .source-card, .callout, .callout-warn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin: 20px 0;
+  }
+
+  .tldr-card {
+    border-left: 4px solid var(--accent);
+  }
+
+  .callout {
+    border-left: 4px solid var(--primary);
+  }
+
+  .callout-warn {
+    border-left: 4px solid var(--warn);
+    background: var(--warn-bg);
+  }
+
+  .tldr-label, .callout-title, .source-book {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .callout-warn .callout-title {
+    color: var(--warn);
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .timeline-step {
+    padding-left: 4px;
+    border-bottom: 1px dashed var(--border-color);
+    padding-bottom: 12px;
+  }
+
+  .timeline-step:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .timeline-step-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .timeline-step-title span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #181614;
+    font-size: 14px;
+    font-weight: 800;
+    margin-right: 8px;
+  }
+
+  .figure-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 24px 0;
+  }
+
+  .figure-img-wrap {
+    padding: 14px;
+    background: #f8fafc;
+    cursor: zoom-in;
+  }
+
+  .fig-lang-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--bg-pillbar);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .fig-lang-tabs {
+    display: inline-flex;
+    gap: 6px;
+  }
+
+  .fig-lang-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+
+  .fig-lang-btn.active {
+    background: var(--primary);
+    color: #181614;
+    border-color: var(--primary);
+  }
+
+  html[data-theme="light"] .fig-lang-btn.active {
+    color: #ffffff;
+  }
+
+  .fig-lang-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .figure-img-wrap img.fig-hidden {
+    display: none;
+  }
+
+  main img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    background: #ffffff;
+    padding: 8px;
+    margin: 0 auto;
+    cursor: zoom-in;
+  }
+
+  .zoom-hint {
+    display: block;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    padding: 6px 4px 0;
+  }
+
+  .figure-body {
+    padding: 14px 16px 16px;
+  }
+
+  .figure-title {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .figure-caption {
+    font-size: 15.5px;
+    line-height: 1.68;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+
+  .figure-caption-en {
+    font-size: 13.5px;
+    line-height: 1.58;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 10px;
+  }
+
+  .figure-guide {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--bg-quote);
+    border-left: 3px solid var(--accent);
+    font-size: 15px;
+    line-height: 1.68;
+    color: var(--text-body);
+  }
+
+  .figure-guide strong {
+    color: var(--accent);
+  }
+
+  .source-header {
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .source-loc {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  .quote-block {
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed var(--border-color);
+  }
+
+  .quote-block:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .quote-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .quote-en {
+    background: var(--bg-quote);
+    border-left: 3px solid var(--primary);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 15px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin: 10px 0 12px;
+    word-break: break-word;
+  }
+
+  body.hide-en .quote-en {
+    display: none;
+  }
+
+  .quote-tw {
+    font-size: 17.5px;
+    line-height: 1.78;
+    color: var(--text-body);
+  }
+
+  .quote-tw strong {
+    color: var(--accent);
+    background: rgba(244, 196, 78, 0.10);
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+
+  html[data-theme="light"] .quote-tw strong {
+    color: #8c4d06;
+    background: rgba(246, 200, 76, 0.28);
+  }
+
+  .toggle-en-btn {
+    appearance: none;
+    background: var(--bg-tag);
+    color: var(--accent);
+    border: 1px solid rgba(244, 196, 78, 0.35);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0 26px;
+    font-size: 16px;
+  }
+
+  th, td {
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+    vertical-align: top;
+    color: var(--text-body);
+  }
+
+  th {
+    background: var(--bg-pillbar);
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  @media (max-width: 680px) {
+    table.ro-resp-table,
+    table.ro-resp-table thead,
+    table.ro-resp-table tbody,
+    table.ro-resp-table th,
+    table.ro-resp-table td,
+    table.ro-resp-table tr {
+      display: block;
+      width: 100%;
+    }
+
+    table.ro-resp-table thead {
+      display: none;
+    }
+
+    table.ro-resp-table tr {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    table.ro-resp-table td {
+      border: none;
+      border-bottom: 1px dashed var(--border-color);
+      padding: 8px 0;
+      text-align: left !important;
+    }
+
+    table.ro-resp-table td:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    table.ro-resp-table td:first-child {
+      padding-top: 0;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    table.ro-resp-table td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+  }
+
+  .ro-bottom-toc {
+    position: fixed;
+    left: 16px;
+    bottom: 20px;
+    z-index: 95;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 9px 15px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    max-width: calc(100vw - 88px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-up-btn {
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    z-index: 95;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    text-decoration: none !important;
+  }
+
+  .ro-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 200;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .ro-drawer-backdrop.open {
+    display: flex;
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-backdrop {
+      align-items: center;
+      padding: 24px;
+    }
+  }
+
+  .ro-drawer-panel {
+    width: 100%;
+    max-width: 500px;
+    max-height: 78vh;
+    overflow-y: auto;
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-strong);
+    border-radius: 20px 20px 0 0;
+    padding: 18px 18px 28px;
+    box-shadow: var(--shadow);
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-panel {
+      border-radius: 18px;
+    }
+  }
+
+  .ro-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .ro-drawer-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .ro-drawer-close {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+
+  .ro-drawer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ro-drawer-list a {
+    display: block;
+    text-decoration: none !important;
+    color: var(--text-body) !important;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .ro-drawer-list a.active {
+    color: #181614 !important;
+    background: var(--accent);
+    border-color: var(--accent);
+    font-weight: 800;
+  }
+
+  .ro-lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 300;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    cursor: zoom-out;
+  }
+
+  .ro-lightbox.open {
+    display: flex;
+  }
+
+  .ro-lightbox img {
+    max-width: 100%;
+    max-height: 92vh;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 8px;
+  }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+</style>
+<link rel="stylesheet" href="site-common.css?v=fea672ed">
+</head>
+<body>
+
+<div class="ro-header-wrap">
+  <div class="ro-pillbar">
+    <div class="ro-brand-group">
+      <button class="ro-menu-circle" type="button" aria-label="開啟專題選單" onclick="roOpenDrawer('roSiteDrawer')">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="ro-brand-link" href="index.html">
+        <span class="ro-brand-zh">400X 的日常切片</span>
+        <span class="ro-brand-en">BIO-WIKI EVIDENCE</span>
+      </a>
+    </div>
+    <div class="ro-top-actions">
+      <button class="ro-theme-btn" id="roThemeBtn" type="button" onclick="roToggleTheme()">☀️ 亮色</button>
+      <button class="ro-cta-pill" type="button" onclick="roOpenDrawer('roSiteDrawer')">專題目錄</button>
+    </div>
+  </div>
+</div>
+
+<!-- Site-Wide Topics Drawer (dynamically populated by site-nav.js) -->
+<div class="ro-drawer-backdrop" id="roSiteDrawer" onclick="if(event.target===this)roCloseDrawer('roSiteDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📚 Bio-Wiki 全站專題</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roSiteDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list">
+      <a href="index.html">🏠 首頁：課本章節總覽</a>
+      <a href="plant-gene-transfer-methods.html" class="active">基改植物如何將目標基因送入植物細胞？</a>
+    </div>
+  </div>
+</div>
+
+<!-- In-Page TOC Drawer -->
+<div class="ro-drawer-backdrop" id="roTocDrawer" onclick="if(event.target===this)roCloseDrawer('roTocDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📑 本篇段落導覽</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roTocDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list" id="roTocList" onclick="roCloseDrawer('roTocDrawer')"></div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="ro-lightbox" id="roLightbox" onclick="this.classList.remove('open')">
+  <img id="roLightboxImg" alt="">
+</div>
+
+<main class="container" id="top">
+
+  <header class="hero">
+    <div class="meta-line">
+      <span class="meta-pill">植物的構造與功能</span>
+      <span class="meta-pill-muted">龍騰 選修II 4-1</span>
+      <span class="meta-pill-muted">5 部來源 · 4 張原圖</span>
+    </div>
+    <!-- hero-title:start（build_chapter_index.py 依筆記 frontmatter 產生，請勿手改） -->
+    <p class="hero-eyebrow">無子葡萄成因與胚敗育機制</p>
+    <h1>無子葡萄到底有沒有受精？</h1>
+    <p class="subtitle"><strong>依品種而定，兩條路都有。</strong>湯普森無籽葡萄有受精但胚早期敗育；有籽品種在開花前施用吉貝素，則可不經受精發育成單性結果。</p>
+    <!-- hero-title:end -->
+  </header>
+
+  <section id="sec-tldr">
+    <div class="tldr-card">
+      <div class="tldr-label">⚡ 一句話核心結論</div>
+      <p><strong>無子葡萄並非一律「都有受精」或「都沒受精」，而是依品種與栽培法分為兩大路徑：① 商用主力「湯普森無籽葡萄」確實經過授粉與受精，但因遺傳突變造成種皮與胚乳發育異常而使胚早期敗育（<em>stenospermocarpy</em>），外施吉貝素（GA₃）是為了補足果粒膨大訊號並拉長花梗節間；② 以原本有籽葡萄在盛花期前施用 GA₃（或少數天然品種）則會繞過受精直接發育果實，屬於未經受精的單性結果（<em>parthenocarpy</em>）。</strong></p>
+    </div>
+  </section>
+
+  <section id="sec-1">
+    <h2><span class="sec-num">01</span> 專有名詞白話解析</h2>
+<ul>
+<li><strong>單性結果（Parthenocarpy）</strong>：</li>
+<li><strong>課本定義</strong>：花朵在未經授粉或未經受精的情況下，子房仍啟動發育並長成無子果實的現象（<em>Taiz 7e</em> Ch21、<em>Hopkins</em> Ch25）；可自然發生，也可透過外源施加生長素（IAA、NAA）或吉貝素（GA₃）解除著果抑制開關（如 <code>ARF7</code>/<code>ARF8</code>、<code>IAA9</code>、<code>DELLA</code>）而人工誘導。</li>
+<li><strong>學生易懂說明</strong>：正常果實要等受精後由種子分泌生長素與吉貝素，才通知子房壁膨大；單性結果就是「還沒受精（沒有合子、也沒有真正的種子發育），子房就直接發育成果實」。</li>
+<li><strong>受精後胚敗育型無籽／偽單性結果（Stenospermocarpy）</strong>：</li>
+<li><strong>課本定義</strong>：花朵正常完成授粉與受精，但合子或幼胚於發育早期即停止生長並退化敗育，果實仍持續發育成熟，僅殘留極小且軟質的退化種跡（<em>Solomon 11e</em> Ch38、<em>Hopkins</em> Ch25 譯註；此英文專有名詞在 Vault 原文書正文查無，歸類於外部學術術語）。</li>
+<li><strong>學生易懂說明</strong>：它<strong>有受精</strong>，只是種子發育到一半就因突變而中止了，所以吃起來沒有硬籽，嚴格來說不能與「未經受精的單性結果」混為一談。</li>
+<li><strong>吉貝素／激勃素（Gibberellin，簡稱 GA，商用主力為 GA₃）</strong>：</li>
+<li><strong>課本定義</strong>：一類具四環雙萜酸結構的植物激素，可透過 GA–GID1 複合體促使抑制蛋白 <code>DELLA</code> 降解，促進莖與花梗節間伸長、種子萌發、開花轉變與果實發育（<em>Taiz 7e</em> Ch04、Ch21）。</li>
+<li><strong>學生易懂說明</strong>：在葡萄栽培上有兩種不同用途——對原本無子的湯普森葡萄，噴 GA₃ 是讓果粒變大、果串拉長通風防菌；對原本有籽的葡萄，則是在<strong>盛花期前</strong>處理 GA₃ 抑制受精、誘導人工單性結果，花後再補噴促進膨大。</li>
+<li><strong>胚拯救（Embryo rescue）</strong>：</li>
+<li><strong>課本定義</strong>：遠緣雜交常因胚乳無法正常發育而導致雜種種子在母株內敗育，育種家將尚未死亡的雜種幼胚以手術自胚珠取出，置於人工培養基體外培養成完整植株的技術（<em>Campbell 13e</em> Ch38）。</li>
+<li><strong>學生易懂說明</strong>：既然雜交胚是因為「胚乳沒長好、沒飯吃」才敗育，就把幼胚提早抱出來放在營養培養基上人工餵養。</li>
+<li><strong>基因體印記（Genomic imprinting）</strong>：</li>
+<li><strong>課本定義</strong>：透過 DNA 甲基化或組蛋白修飾等表觀遺傳標記，使來自母本或父本的等位基因在後代中呈現親源專一的差別表現；開花植物的銘印基因幾乎全集中於胚乳，包含母系表現基因（MEG）與父系表現基因（PEG）（<em>Taiz 7e</em> Ch21）。</li>
+<li><strong>學生易懂說明</strong>：在種子裡，媽媽的基因傾向控制營養不要被單一胚胎過度搶走，爸爸的基因傾向多搶營養；若這套表觀比例失衡，胚乳就會發育失敗，進而造成胚敗育。</li>
+</ul>
+  </section>
+
+  <section id="sec-2">
+    <h2><span class="sec-num">02</span> 無子葡萄一定都有經過受精嗎？（兩種主要機制對照）</h2>
+<p>「果實裡沒有硬種子」只是最終外觀，背後對應的是不同的生殖生理路徑：</p>
+<table class="resp-table">
+<thead>
+<tr>
+<th style="text-align: left;">比較項目</th>
+<th style="text-align: left;">路徑 1：受精後胚敗育（<em>Stenospermocarpy</em>）</th>
+<th style="text-align: left;">路徑 2：單性結果（<em>Parthenocarpy</em>）</th>
+<th style="text-align: left;">補充路徑 3：多倍體／全基因體重複不育</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="比較項目" style="text-align: left;"><strong>是否經過授粉與受精？</strong></td>
+<td data-label="路徑 1：受精後胚敗育（Stenospermocarpy）" style="text-align: left;"><strong>有授粉，也有受精</strong></td>
+<td data-label="路徑 2：單性結果（Parthenocarpy）" style="text-align: left;"><strong>未經受精</strong>（可能未授粉，或授粉後受精受阻）</td>
+<td data-label="補充路徑 3：多倍體／全基因體重複不育" style="text-align: left;">通常連正常配子都無法形成（減數分裂異常）；偶有異常受精亦早期敗育</td>
+</tr>
+<tr>
+<td data-label="比較項目" style="text-align: left;"><strong>種子為何不見？</strong></td>
+<td data-label="路徑 1：受精後胚敗育（Stenospermocarpy）" style="text-align: left;">遺傳突變導致種皮與胚乳發育異常，受精後幼胚於早期敗育，僅留極小軟質種跡</td>
+<td data-label="路徑 2：單性結果（Parthenocarpy）" style="text-align: left;">根本未形成合子，子房受內生或外源激素訊號直接發育為果實</td>
+<td data-label="補充路徑 3：多倍體／全基因體重複不育" style="text-align: left;">奇數倍體（如 3n）減數分裂時染色體無法均分，或全基因體重複導致不育</td>
+</tr>
+<tr>
+<td data-label="比較項目" style="text-align: left;"><strong>代表葡萄／果實例子</strong></td>
+<td data-label="路徑 1：受精後胚敗育（Stenospermocarpy）" style="text-align: left;"><strong>湯普森無籽葡萄</strong>（Thompson Seedless，市面商用主力）</td>
+<td data-label="路徑 2：單性結果（Parthenocarpy）" style="text-align: left;">① <strong>人工誘導</strong>：原本有籽品種（如德拉瓦、巨峰等）於<strong>盛花期前</strong>以 GA₃（或 NAA）處理<br>② <strong>天然</strong>：少數天然單性結果品種（如黑科林斯葡萄 Black Corinth，<em>外部常識</em>）</td>
+<td data-label="補充路徑 3：多倍體／全基因體重複不育" style="text-align: left;"><em>Alberts ECB6</em> Ch09 提及全基因體重複可使植物不育無籽（舉無籽葡萄為例）；常見他果如 3n 無子西瓜、3n 香蕉</td>
+</tr>
+<tr>
+<td data-label="比較項目" style="text-align: left;"><strong>吉貝素（GA₃）的角色</strong></td>
+<td data-label="路徑 1：受精後胚敗育（Stenospermocarpy）" style="text-align: left;"><strong>不是</strong>用來讓它變無子！而是取代缺失種子原本會分泌的膨大訊號，使果粒長大，並拉長花梗節間以利通風、降低病原體感染</td>
+<td data-label="路徑 2：單性結果（Parthenocarpy）" style="text-align: left;">① <strong>花前處理</strong>：抑制花粉／胚珠正常發育並啟動子房發育（誘導無子）<br>② <strong>花後處理</strong>：促進已著果的無子幼果膨大</td>
+<td data-label="補充路徑 3：多倍體／全基因體重複不育" style="text-align: left;">若因缺種子而果粒偏小，亦需外源激素或授粉刺激子房膨大</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-warn"><p>⚠️ 常見誤解：把「無子果實」一律等同於「沒受精的單性結果」，或反過來因為課文寫了「種子來不及成熟」，就誤以為「所有無子葡萄都已經受精，只是被吉貝素催太快」。判準很單純：<strong>先看品種本身是否帶胚敗育突變，再看激素是在「開花前（阻斷受精）」還是「著果後（單純膨大＋拉長果梗）」施用。</strong></p></div>
+  </section>
+
+  <section id="sec-3">
+    <h2><span class="sec-num">03</span> 課本截圖考證：龍騰課文「種子卻來不及成熟」為何易生歧義？</h2>
+<p>開頭附圖逐字出自<strong>龍騰版 108 課綱《選修生物 II》Ch04〈植物的生殖、生長與發育〉</strong>（圖 4-30 旁正文）。對照大學普生與植物生理原文書，這段課文有兩個教學上需要幫學生釐清的合併簡化：</p>
+<ol>
+<li><strong>「子房快速發育成果實，種子卻來不及成熟」容易產生「搶跑道」誤解</strong>
+   - 實際生理機制並不是「種子已經受精開始發育，只是果實長太快把種子甩在後面」。
+   - 若要讓<strong>有籽葡萄變成無子</strong>，必須在<strong>盛花期前</strong>處理 GA₃ 抑制胚珠／花粉正常發育，促成<strong>未受精的單性結果</strong>（翰林版教師手冊敘述最準確）。相對地，若<strong>已授粉受精完成後才噴 GA₃</strong>，並不會讓已經形成的種子自動萎縮消失——三民版 Ch4 練習題甚至把「授粉後噴吉貝素使已形成種子自然萎縮形成無籽葡萄」直接列為<strong>錯誤選項</strong>。</li>
+<li><strong>把兩種不同栽培情境拼成同一段敘事</strong>
+   - 龍騰課文後半段「吉貝素還可以促使葡萄花梗的節間變長；一方面使葡萄果實有較寬廣的空間生長，果粒更大；另一方面因空氣流通，可減少病原體的感染（圖 4-30）」幾乎直接改寫自 <em>Campbell 13e</em> Ch39（圖 39.9b）。
+   - 然而 <em>Campbell</em> 原文談的是對<strong>本來就無籽的湯普森無籽葡萄</strong>噴灑 GA₃，效果是「加大果粒＋拉長節間防酵母菌等微生物感染」，<strong>並未說噴 GA₃ 是為了讓它變無籽</strong>。龍騰將「GA 誘導無子」與「Campbell 湯普森葡萄噴 GA 膨大與疏果」合併為一段，才會造成概念交錯。</li>
+</ol>
+<h3>高中各版本課本對「吉貝素與無子葡萄」的說法對照</h3>
+<table class="resp-table">
+<thead>
+<tr>
+<th style="text-align: left;">版本（課綱）</th>
+<th style="text-align: left;">對「吉貝素與無子葡萄／受精」的核心說法</th>
+<th style="text-align: left;">精確度與教學提醒</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="版本（課綱）" style="text-align: left;"><strong>翰林（108）</strong></td>
+<td data-label="對「吉貝素與無子葡萄／受精」的核心說法" style="text-align: left;">正文僅寫 GA 拉長花穗節間、果粒肥大；<strong>教師補充</strong>明確區分「<strong>盛花期前</strong>浸 GA 抑制胚珠發育、造成單性結果」與「<strong>盛花期後</strong>再施 GA 促使無種子子房膨大」。</td>
+<td data-label="精確度與教學提醒" style="text-align: left;"><strong>最精準</strong>：清楚區分花前（誘導單性結果）與花後（果粒膨大）兩次處理。</td>
+</tr>
+<tr>
+<td data-label="版本（課綱）" style="text-align: left;"><strong>泰宇（108）</strong></td>
+<td data-label="對「吉貝素與無子葡萄／受精」的核心說法" style="text-align: left;">直接寫吉貝素可促進<strong>人工單性結果</strong>，處理葡萄花穗既可產生無籽葡萄，也能拉長節間、通風減少病蟲害。</td>
+<td data-label="精確度與教學提醒" style="text-align: left;">明確歸入單性結果（未受精），但未交代湯普森無籽葡萄原本即受精後胚敗育。</td>
+</tr>
+<tr>
+<td data-label="版本（課綱）" style="text-align: left;"><strong>全華（108）</strong></td>
+<td data-label="對「吉貝素與無子葡萄／受精」的核心說法" style="text-align: left;">在生長素小節寫「於<strong>未受精</strong>雌蕊柱頭施 NAA 促單性結果得無籽葡萄」；吉貝素處列促單性結果，習題考拉長節間防病蟲害。</td>
+<td data-label="精確度與教學提醒" style="text-align: left;">明確限定於未受精單性結果。</td>
+</tr>
+<tr>
+<td data-label="版本（課綱）" style="text-align: left;"><strong>三民（113）</strong></td>
+<td data-label="對「吉貝素與無子葡萄／受精」的核心說法" style="text-align: left;"><strong>前後章節略有落差</strong>：Ch3 活動解答寫「種子發育速度趕不上果實」；但 Ch4 正文改寫「促成單性結果，使<strong>未受精</strong>雌蕊發育成果實」，且 Ch4 練習題否定「授粉後噴 GA 使已形成種子萎縮」。</td>
+<td data-label="精確度與教學提醒" style="text-align: left;">教學時宜以 Ch4 正文與練習題為準，避免沿用 Ch3 解答的簡化說法。</td>
+</tr>
+<tr>
+<td data-label="版本（課綱）" style="text-align: left;"><strong>龍騰（108）</strong></td>
+<td data-label="對「吉貝素與無子葡萄／受精」的核心說法" style="text-align: left;">生長素教學策略定義單性結果不需受精；但吉貝素正文寫「子房快速發育成果實，<strong>種子卻來不及成熟</strong>，因而產生無子葡萄」，並接上花梗節間變長防感染（即本篇附圖）。</td>
+<td data-label="精確度與教學提醒" style="text-align: left;">最容易引發「無子葡萄是否都有受精」的提問，適合拿來做概念辨析。</td>
+</tr>
+<tr>
+<td data-label="版本（課綱）" style="text-align: left;"><strong>康熹（103）</strong></td>
+<td data-label="對「吉貝素與無子葡萄／受精」的核心說法" style="text-align: left;">列 IAA、GA 促單性結果，並寫使葡萄子房增長產生無子葡萄、拉長節間利通風。</td>
+<td data-label="精確度與教學提醒" style="text-align: left;">簡要帶過，未區分花前與花後機制。</td>
+</tr>
+<tr>
+<td data-label="版本（課綱）" style="text-align: left;"><strong>南一（108）</strong></td>
+<td data-label="對「吉貝素與無子葡萄／受精」的核心說法" style="text-align: left;"><em>本機無 108 選修 II 該節課文全文</em>，僅手冊問題集收錄 1 則討論 GA 拉長葡萄果串節間、改善通風減少病蟲害的題目。</td>
+<td data-label="精確度與教學提醒" style="text-align: left;">課文細節待日後補齊核對。</td>
+</tr>
+</tbody>
+</table>
+  </section>
+
+  <section id="sec-4">
+    <h2><span class="sec-num">04</span> 為什麼胚會敗育？（從湯普森無籽葡萄到被子植物 5 大成因）</h2>
+<h3>3.1 湯普森無籽葡萄的「種皮 → 胚乳 → 胚」骨牌效應</h3>
+<p>學生聽到「受精後胚敗育」，直覺常以為是「胚本身長不出來」。但分子發育研究（Royo et al., 2018, <em>Plant Physiology</em>，<em>屬外部文獻補充，Vault 原文書未收錄具體基因名</em>）揭示，關鍵出在<strong>母體種皮與胚乳先出狀況，胚才被迫斷糧停滯</strong>：</p>
+<ol>
+<li><strong>遺傳源頭（<em>VviAGL11<em> 基因突變）</em>*：湯普森無籽葡萄中，負責調控胚珠與種皮發育的 MADS-box 轉錄因子基因 </em></strong>VviAGL11<em><em><em>（對應阿拉伯芥控制正常胚珠身分的 D 類基因 </em>SEEDSTICK / STK</em>，該基因家族見 </em>Taiz 7e* Ch20）發生了錯義突變（R197L）。</li>
+<li><strong>種皮發育與木質化異常</strong>：正常種子的種皮（源自母體珠被）不只提供保護，更是將母株養分與訊號導入種子內部的通道。<em>VviAGL11</em> 功能異常後，種皮（特別是外珠被內層）無法正常分化、增厚與木質化，營養與訊號傳輸受阻。</li>
+<li><strong>胚乳退化 → 幼胚敗育</strong>：缺乏正常種皮支援後，負責供應幼胚養分的<strong>胚乳</strong>在受精後開始萎縮崩解（並伴隨逆境／防禦相關反應），幼胚因養分中斷而在授粉後約 4–6 週停止細胞分裂而死亡，只留下軟質退化種跡。</li>
+</ol>
+<div class="callout"><p><strong>Vault 內的平行對照案例</strong>：<em>Sadava 12e</em> Ch36 記載西班牙的無籽釋迦（<em>Annona squamosa</em>），同樣是一個編碼轉錄因子的單一基因突變，導致<strong>胚珠外層組織（珠被）</strong>無法正常發育，進而形成無籽果實——與葡萄「外層母體組織失常引發種子無法發育」的邏輯高度呼應。</p></div>
+<h3>3.2 廣義被子植物「胚敗育」的 5 大常見成因</h3>
+<p>把視野拉回整個被子植物，受精後胚無法發育成熟的機制可歸納為五大類（皆具 Vault 原文書支持）：</p>
+<table class="resp-table">
+<thead>
+<tr>
+<th style="text-align: left;">成因類別</th>
+<th style="text-align: left;">核心生理／遺傳機制</th>
+<th style="text-align: left;">代表實例與教科書來源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="成因類別" style="text-align: left;"><strong>1. 種皮、胚乳與胚發育失調（含基因體印記失衡）</strong></td>
+<td data-label="核心生理／遺傳機制" style="text-align: left;">正常種子發育需母體種皮（2n）、胚乳（3n）與胚（2n）三方協調。受精後胚乳需供應生長素解除母體珠被 PRC2 的表觀抑制以啟動種皮擴張；同時胚乳內大量的母系表現基因（MEG）與父系表現基因（PEG）掌控對胚的營養分配。一旦種皮無法擴張、胚乳未正常細胞化或銘印調控失衡，胚便無法獲得正常支持而敗育。</td>
+<td data-label="代表實例與教科書來源" style="text-align: left;">湯普森無籽葡萄（<em>Solomon 11e</em> Ch38、<em>Taiz 7e</em> Ch04）、無籽釋迦（<em>Sadava 12e</em> Ch36）、阿拉伯芥 <code>fis</code>／<code>ttg2</code>／<code>haiku</code> 與 MEG/PEG 銘印研究（<em>Taiz 7e</em> Ch21）</td>
+</tr>
+<tr>
+<td data-label="成因類別" style="text-align: left;"><strong>2. 種間／遠緣雜交不相容（合子後隔離）</strong></td>
+<td data-label="核心生理／遺傳機制" style="text-align: left;">不同物種雜交後，來自雙親的調控元件或基因組合彼此不匹配，最典型的結果是「<strong>胚開始發育，但胚乳不發育</strong>」，導致雜種種子敗育（育種上需用<strong>胚拯救</strong>體外培養幼胚）。</td>
+<td data-label="代表實例與教科書來源" style="text-align: left;">同屬遠緣作物雜交（<em>Campbell 13e</em> Ch38）、亞麻種間雜交「胚和胚乳不協調」（全華選修 IV Ch2 備課用書）、種間雜種胚胎自發流產（<em>Solomon 11e</em> Ch20）</td>
+</tr>
+<tr>
+<td data-label="成因類別" style="text-align: left;"><strong>3. 胚本身的基本維生基因突變（胚胎致死）</strong></td>
+<td data-label="核心生理／遺傳機制" style="text-align: left;">即使胚乳與種皮正常，若胚本身在必需胺基酸合成（如組胺酸 <code>HSN4</code>）、有絲分裂 DNA 複製起始（<code>TTN10</code>）或蛋白質分解（<code>EMB3001</code>）等基本代謝與細胞機能發生功能喪失突變，胚胎會於早期（遠早於心形期）停滯夭折。</td>
+<td data-label="代表實例與教科書來源" style="text-align: left;">阿拉伯芥胚胎致死突變體（<em>Taiz 7e</em> Ch22 圖 22.11）</td>
+</tr>
+<tr>
+<td data-label="成因類別" style="text-align: left;"><strong>4. 染色體倍數性異常</strong></td>
+<td data-label="核心生理／遺傳機制" style="text-align: left;">三倍體（3n）等奇數倍體在減數分裂時同源染色體無法平均分配，幾乎無法形成正常配子；即使偶爾產生異常配子受精，非整倍體染色體劑量失衡亦會導致合子或幼胚敗育。</td>
+<td data-label="代表實例與教科書來源" style="text-align: left;">3n 香蕉與 3n 無籽西瓜（<em>Starr 14e</em> Ch29）、植物全基因體重複不育舉無籽葡萄（<em>Alberts ECB6</em> Ch09）</td>
+</tr>
+<tr>
+<td data-label="成因類別" style="text-align: left;"><strong>5. 環境逆境與母株資源不足</strong></td>
+<td data-label="核心生理／遺傳機制" style="text-align: left;">即使基因完全正常，遇高溫熱逆境（擾亂蛋白質與膜結構、降低種子充實）或花序形成後葉片受損、光合產物不足時，植物會提高花果與種子敗育率，將有限養分保留給具存活潛力的後代或母株自身。</td>
+<td data-label="代表實例與教科書來源" style="text-align: left;">穀類熱逆境花果敗育（<em>Taiz 7e</em> Ch15）、花序形成後去葉增加種子敗育（<em>Begon Ecology 5e</em> Ch09）</td>
+</tr>
+</tbody>
+</table>
+  </section>
+
+  <section id="sec-figures">
+    <h2><span class="sec-num">05</span> 經典教科書原圖解析</h2>
+    <p>以下原書圖取自本頁引用段落所在章節，點擊圖片可全螢幕放大。</p>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Campbell13e_p858_img6_4fab89fa87a1718c3d84e8dcfd5362c3.jpg" alt="Campbell 13e Ch39 原書圖 1">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 1｜Campbell 13e Ch39</div>
+        <div class="figure-caption">吉貝素對莖伸長和果實生長的效果。(a) 有些植物以蓮座形態發育，貼近地面、節間極短（如左側的 *Arabidopsis*）。當植物轉為生殖生長時，一陣吉貝素誘發抽莖：節間迅速伸長，將莖頂發育的花苞抬高。(b) 左邊的湯普森無籽葡萄串來自未處理的對照植株；右邊的葡萄串來自在果實發育期間噴灑吉貝素的植株。</div>
+        <div class="figure-caption-en">Effects of gibberellins on stem elongation and fruit growth.</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Sadava12e_Ch36_Fig36-7.png" alt="Sadava 12e Ch36 原書圖 2">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 2｜Sadava 12e Ch36</div>
+        <div class="figure-caption">圖 36.7　被子植物的果實。果實的種類繁多，但全都有含胚的種子，外面被由子房壁形成的果實包住。</div>
+        <div class="figure-caption-en">Figure 36.7  Angiosperm Fruits  There are a variety of fruits, but all have a seed containing the embryo, surrounded by a fruit that comes from the wall of the ovary.</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Taiz7e_Ch21_Fig21-31.png" alt="Taiz 7e Ch21 著果抑制子 原書圖 3">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 3｜Taiz 7e Ch21 著果抑制子</div>
+        <div class="figure-caption">單性結果的果實與受精果實之比較。（A）野生、具種子的香蕉（Musa acuminata banksia）果實。（B）馴化後的單性結果香蕉果實。（C）由受精誘導產生的野生型番茄果實（&#x27;Monalbo&#x27; 品種）。（D）帶有異常 arf8 突變轉殖基因的單性結果 &#x27;Monalbo&#x27; 果實。（E）將 &#x27;Monalbo&#x27; 野生型果實對半切開；子房室充滿果肉與種子。（F）將單性結果的 &#x27;Monalbo&#x27; 果實對半切開，顯示無籽的內果皮。</div>
+        <div class="figure-caption-en">Parthenocarpic fruits compared with fertilized fruits. (A) Fruits of wild, seeded banana (Musa acuminata banksia). (B) Domesticated parthenocarpic banana fruits. (C) Fertilization-induced wild-type tomato fruit of the &#x27;Monalbo&#x27; variety. (D) Parthenocarpic &#x27;Monalbo&#x27; fruit containing the abnormal arf8 mutant transgene. (E) The &#x27;Monalbo&#x27; wild-type fruit cut in half; the locule is filled with pulp and seeds. (F) The parthenocarpic &#x27;Monalbo&#x27; fruit cut in half to show the seedless endocarp.</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Taiz7e_Ch15_Fig15-5.png" alt="Taiz 7e Ch15 原書圖 4">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 4｜Taiz 7e Ch15</div>
+        <div class="figure-caption">水分逆境對向日葵（Helianthus annuus）光合作用與葉片擴張的影響。在此物種中，於幾乎不影響光合速率的輕度逆境程度下，葉片擴張便已完全受到抑制。（改繪自 J. S. Boyer. 1970. Plant Physiol. 46: 233–235.）</div>
+        <div class="figure-caption-en">Figure 15.5 Effects of water stress on photosynthesis and leaf expansion of sunflower (Helianthus annuus). In this species, leaf expansion is completely inhibited under mild stress levels that barely affect photosynthetic rates. (After J. S. Boyer. 1970. Plant Physiol. 46: 233–235.)</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-sources">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+      <h2 style="margin:0;"><span class="sec-num">06</span> 經典教科書原始文獻考證（中英對照）</h2>
+      <button id="toggleEnBtn" class="ro-theme-btn" type="button" onclick="toggleEnglish()">精簡：隱藏英文原文</button>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Solomon 11e Ch38</span></div>
+      <div class="quote-block">
+        <div class="quote-en">1 Not all seedless fruits are produced by treatment with auxin. In Thompson seedless grapes, fertilization occurs but the embryos abort; therefore, the seeds fail to develop. Thompson seedless grapes are sprayed with the hormone gibberellin to increase berry size.</div>
+        <div class="quote-tw">¹ 並非所有無籽果實都是以生長素處理產生。在 Thompson 無籽葡萄中，受精確實會發生，但胚會敗育，因此種子無法發育。Thompson 無籽葡萄會噴施吉貝素，以增加果粒大小。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Taiz 7e Ch04</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Use of plant hormones as growth regulators. (A) Gibberellin induces growth in &quot;Thompson Seedless&quot; grapes. Untreated grapes normally remain small because of natural seed abortion. The bunch on the left is untreated. The bunch on the right was sprayed with GA3 during fruit development, leading to larger fruits and elongation of the pedicels (fruit stalks). (B) The effect of exogenous GA1 on wild-type (labeled as &quot;normal&quot; in the photograph) and dwarf mutant (d1) maize. Gibberellin stimulates dramatic stem elongation in the dwarf mutant but has little or no effect on the tall, wild-type plant. (C) Cabbage, a long-day plant, remains a low-growing rosette in short days, but it can be induced to bolt (grow long internodes) and flower by applications of GA3. In the case illustrated, giant flowering stalks were produced.</div>
+        <div class="quote-tw">圖說：植物激素作為生長調節物質的應用。（A）吉貝素誘導「湯普森無籽」葡萄的生長。未經處理的葡萄由於天然的胚珠敗育而通常維持小顆。左邊的一串未經處理；右邊的一串在果實發育期間噴灑了 GA₃，使果實變大並使果梗（果柄）伸長。（B）外源 GA₁ 對野生型（照片中標為「normal」）與矮生突變體（d1）玉米的效應。吉貝素會刺激矮生突變體出現劇烈的莖伸長，但對高的野生型植株幾乎沒有效應。（C）甘藍是長日植物，在短日下維持為低矮的蓮座狀，但可藉由施用 GA₃ 誘導其抽薹（bolt，長出長節間）並開花。在所示的案例中，長出了巨大的花莖。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Campbell 13e Ch39</span></div>
+      <div class="quote-block">
+        <div class="quote-en">In many plants, both auxin and gibberellins must be present for fruit to develop. The most important commercial application of gibberellins is in the spraying of Thompson seedless grapes (Figure 39.9b). The hormone makes the individual grapes grow larger, a trait valued by the consumer. The gibberellin sprays also make the internodes of the grape bunch elongate, allowing more space for the individual grapes. By enhancing air circulation between the grapes, this increase in space also makes it harder for yeasts and other microorganisms to infect the fruit.</div>
+        <div class="quote-tw">在許多植物中，果實的發育需要生長素和吉貝素同時存在。吉貝素最重要的商業應用是噴灑湯普森無籽葡萄（圖 39.9b）：激素使個別葡萄粒長得更大（消費者重視的特性），也使葡萄串的節間伸長，為個別葡萄粒提供更多空間，進而改善果粒間的空氣循環，使酵母和其他微生物更難感染果實。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Sadava 12e Ch36</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Biologists are beginning to understand the relationships between seed development (from ovules) and fruit development (from carpels). Some seedless fruits, such as varieties of watermelons and grapes, develop when fertilization occurs, but the embryo then aborts. In other cases, such as bananas, the fruit develops without fertilization. In most cases, however, fruit development does not occur in the absence of fertilization.</div>
+        <div class="quote-tw">生物學家開始理解種子發育（來自胚珠）與果實發育（來自心皮）之間的關係。有些無籽果實，例如某些品種的西瓜和葡萄，是在受精發生後、但胚隨後流產時形成的。在其他情況下，例如香蕉，果實在未受精的情況下就會發育。然而在多數情況下，缺乏受精時不會發生果實發育。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Taiz 7e Ch21 著果抑制子</span></div>
+      <div class="quote-block">
+        <div class="quote-en">The molecular mechanisms regulating fruit set have been investigated mainly in Arabidopsis and tomato, which possess abundant molecular genetic tools. In tomato and eggplant, overexpression of the auxin biosynthesis gene iaaM or the auxin receptor gene Transport Inhibitor of Auxin Resistant 1 (TIR1) in transgenic plants was sufficient to induce the development of seedless fruits. Such fertilization-independent fruits are termed parthenocarpic fruits (Figure 21.32). Mutations in genes coding for repressors of auxin responses—for example, auxin response factors (ARFs)—also lead to parthenocarpy. For example, Arabidopsis arf8 mutants can develop elongated siliques without fertilization. In tomato, transgenic knockdowns of ARF7, ARF8, or IAA9 cause parthenocarpy (see Figure 21.32), indicating that these three genes may normally repress fruit set when auxin is not produced.</div>
+        <div class="quote-tw">調控著果的分子機制主要在阿拉伯芥與番茄中研究，這兩者具備豐富的分子遺傳工具。在番茄與茄子中，於轉殖植物中過量表現生長素生合成基因 iaaM 或生長素受體基因 Transport Inhibitor of Auxin Resistant 1（TIR1），即足以誘導出無籽果實的發育。這類不依賴受精的果實稱為單性結果的果實（parthenocarpic fruits）（圖 21.32）。編碼生長素反應抑制因子的基因（例如生長素反應因子〔ARFs〕）發生突變，也會導致單性結果。例如，阿拉伯芥 arf8 突變體在不受精的情況下即可發育出伸長的長角果。在番茄中，以轉殖方式敲低 ARF7、ARF8 或 IAA9 會造成單性結果（見圖 21.32），顯示這三個基因在無生長素產生時通常會抑制著果。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Taiz 7e Ch21 種皮協調</span></div>
+      <div class="quote-block">
+        <div class="quote-en">The seed coat is derived from the integuments of the ovule and is thus maternal, sporophytic tissue. Seed coat growth and differentiation are initiated by fertilization and normally proceed coordinately with the development of the growing embryo and endosperm of the seed, which represents the next sporophytic generation. Because the seed coat surrounds the seed, its growth in surface area must be coordinated with the growth of the embryo and endosperm for the seed to reach its mature size. If the seed coat fails to expand, seed size is reduced.</div>
+        <div class="quote-tw">種皮源自胚珠的珠被，因此屬於母系的孢子體組織。種皮的生長與分化是由受精所啟動，並通常與種子中生長的胚及胚乳（兩者代表下一個孢子體世代）的發育協調同步進行。由於種皮包覆著整顆種子，其表面積的生長必須與胚和胚乳的生長協調一致，種子才能達到成熟的大小。若種皮無法擴張，種子的大小就會縮減。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Campbell 13e Ch38</span></div>
+      <div class="quote-block">
+        <div class="quote-en">While most breeders cross-pollinate plants of a single species, some breeding methods rely on hybridization between two distant species of the same genus. Such crosses sometimes result in the abortion of the hybrid seed during development. Often in these cases the embryo begins to develop, but the endosperm does not. Hybrid embryos are sometimes rescued by surgically removing them from the ovule and culturing them in vitro.</div>
+        <div class="quote-tw">雖然大多數育種家對同一物種的植株進行異花傳粉，有些育種方法依賴同屬兩個遠緣物種之間的雜交；這類雜交有時導致雜交種子在發育過程中敗育——胚開始發育，但胚乳不發育。在這些情況下，雜交胚有時可以藉由外科手術從胚珠中取出並體外培養（胚拯救）。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Taiz 7e Ch22</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Various types of mutants have been analyzed to gain insight into the processes that help establish the basic polarity of the embryo. Many of these processes affect proteins that are likely to contribute to some aspect of signal transduction. Genetic analyses of Arabidopsis mutants have identified genes that are required for the development of a viable embryo. All of the embryos shown in Figure 22.11 have been arrested and will abort at the stage shown in the figure, well before the heart stage.</div>
+        <div class="quote-tw">已有各種類型的突變體被分析，以深入了解那些有助於建立胚胎基本極性的過程。這些過程中有許多會影響某些蛋白質，而這些蛋白質很可能參與訊號轉導的某個環節。對阿拉伯芥突變體所做的遺傳分析，辨識出了發育出可存活胚胎所需的基因。圖 22.11 所示的所有胚胎都已停滯，並會在圖中所示的階段夭折，遠早於心形期。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Starr 14e Ch29</span></div>
+      <div class="quote-block">
+        <div class="quote-en">In some flowering plant species, fruits may form even in the absence of fertilization. Fruits that develop from unfertilized flowers may have underdeveloped seeds or none at all. Plants with mutations that cause ovules or embryos to abort during development bear seedless fruit; such plants are necessarily sterile and must be propagated by grafting. Seedless grapes and navel oranges are like this. All commercially produced bananas are seedless because the plants that bear them are triploid (3n). During meiosis, the three chromosomes cannot be divided equally between the two spindle poles, so gametes do not form and neither do seeds. Grafting bananas and other monocots is notoriously difficult (if not impossible), so seedless banana plants are propagated by cutting off and replanting shoots that sprout from their corms (Section 27.4).</div>
+        <div class="quote-tw">有些開花植物物種即使沒有受精，也可能形成果實。由未受精花朵發育的果實，可能只有發育不完全的種子，或完全沒有種子。若植物的突變會使胚珠或胚在發育期間流產，便會結出無籽果實；這類植物必然不育，必須以嫁接繁殖。無籽葡萄與臍橙便是如此。所有商業生產的香蕉都沒有種子，因為結出這些香蕉的植株是三倍體（3n）。減數分裂期間，三套染色體無法平均分配到兩個紡錘極，因此無法形成配子，也就不會形成種子。香蕉與其他單子葉植物的嫁接極為困難，甚至可能完全做不到，所以無籽香蕉以切下並重新栽植球莖萌發的莖來繁殖（第 27.4 節）。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Taiz 7e Ch15</span></div>
+      <div class="quote-block">
+        <div class="quote-en">In addition, temperature stress can affect protein structure and block protein degradation, causing the buildup of protein aggregates. Such protein clumps can disrupt normal cellular functions by interfering with the function of the cytoskeleton and associated organelles. Heat stress is also known to negatively affect plant reproduction by causing decreased pollen viability, fertilization, and seed filling, as well as increased flower and fruit abortion. Because of the effects of heat stress on plant reproductive processes, global warming (see WEB TOPIC 15.1) is expected to cause an overall decrease in the yield of major grain crops such as wheat, maize, and rice.</div>
+        <div class="quote-tw">此外，溫度逆境還能影響蛋白質結構並阻礙蛋白質降解，導致蛋白質聚集體的堆積。這類蛋白質團塊會干擾細胞骨架及相關胞器的功能，進而擾亂正常的細胞機能。熱逆境也已知會透過造成花粉活力、受精與種子充實下降，以及增加花與果實的敗育，而對植物生殖產生負面影響。由於熱逆境對植物生殖過程的影響，全球暖化（見 WEB TOPIC 15.1）預期會使小麥、玉米與水稻等主要穀類作物的產量整體下降。</div>
+      </div>
+    </div>
+    <div class="callout"><div class="callout-title">🧭 證據邊界</div><ul>
+<li><strong>專有名詞 <code>stenospermocarpy</code>（偽單性結果／受精後胚敗育型無籽）</strong>：全 Vault 原文書正文與 <code>200_Reference/學術名詞/生命科學名詞.tsv</code> 皆查無（實際 grep <code>stenospermocarp</code>、<code>偽單性</code>、<code>假單性</code> 均 0 筆正文命中，僅 <em>Hopkins</em> Ch25 譯註出現過 1 次）。</li>
+<li><strong>湯普森無籽葡萄胚敗育的分子機制（<em>VviAGL11</em> R197L 錯義突變 → 種皮分化與木質化受阻 → 胚乳退化 → 幼胚於授粉後 4–6 週敗育）</strong>：全 Vault 原文書查無（實際 grep <code>AGL11</code>、<code>VvAGL11</code>、<code>VviAGL11</code> 皆 0 筆；Vault 僅於 <em>Taiz 7e</em> Ch20 與 <em>Gilbert 13e</em> Ch06 介紹阿拉伯芥同源基因 <em>SEEDSTICK</em> 控制胚珠發育）。本卡引據 Royo et al. (2018, <em>Plant Physiology</em>, "The Major Origin of Seedless Grapes Is Associated with a Missense Mutation in the MADS-Box Gene <em>VviAGL11</em>") 補充。</li>
+<li><strong>天然單性結果葡萄代表品種（黑科林斯葡萄 Black Corinth／香檳葡萄）與有籽葡萄花前 GA₃ 誘導花粉不育機制（如德拉瓦 Delaware、麝香葡萄 Shine Muscat）</strong>：全 Vault 查無品種細部機轉，屬外部園藝學與植物生殖生物學常識補充。</li>
+<li><strong>「胚乳平衡數（Endosperm Balance Number, EBN）」與「三倍體阻斷（triploid block）」專有名詞</strong>：全 Vault 原文書查無（實際 grep <code>endosperm balance</code>、<code>胚乳平衡</code>、<code>triploid block</code>、<code>三倍體阻斷</code> 皆 0 筆）。</li>
+<li><strong>本機教材缺件</strong>：南一版 108 課綱《選修生物 II》植物激素與生殖課文全文目前未收錄於本機；<code>400_Knowledge/生物教學/跨版本整合/</code> 亦尚未建立選修二植物生殖與激素章節整合檔。</li>
+</ul></div>
+  </section>
+
+  <section id="sec-teaching">
+    <h2><span class="sec-num">07</span> 教學提示與出題角度</h2>
+<ul>
+<li><strong>切入點（把課本疑點轉成高層次探究題）</strong>：</li>
+<li>上課講到植物激素與果實發育時（可銜接 <a href="plant-hormone-timelines-sources.html">植物激素時程圖出處與判讀</a> 的「著果開關」概念），直接拋出龍騰這段課文問學生：「如果吉貝素是讓『果實長太快、種子來不及成熟』，那為什麼有些葡萄沒噴吉貝素也無子？又為什麼三民習題說『授粉後噴吉貝素不能讓已形成的種子萎縮變無籽』？」藉此帶出「<strong>單性結果（未受精）vs. 受精後胚敗育</strong>」的清晰分岔。</li>
+<li>若學生進一步追問「為什麼受精了胚還會死？」，剛好能把高中選修生物 II（種皮 2n／胚 2n／胚乳 3n 來源）、選修 I（多倍體與基因突變）與選修 IV（合子後生殖隔離）一次串起來（可對照 114 與 114）。</li>
+<li><strong>陷阱題</strong>：</li>
+<li>「無子果實皆未經過受精」→ <strong>錯</strong>（湯普森無籽葡萄即為受精後胚敗育）。</li>
+<li>「授粉受精完成後再噴施吉貝素，可使已形成的種子萎縮而產生無子葡萄」→ <strong>錯</strong>（誘導單性結果需於盛花期前處理；授粉著果後施用 GA₃ 的主要效應是促進果粒膨大與花梗節間伸長、改善通風）。</li>
+<li>「以吉貝素處理葡萄可以快速催熟果實」→ <strong>錯</strong>（催熟為乙烯作用；且葡萄屬非更年性果實，見 95 指考舊題與 <a href="plant-hormone-timelines-sources.html">植物激素時程圖出處與判讀</a>）。</li>
+<li><strong>易錯用詞</strong>：</li>
+<li>臺灣高中生物審定譯名為「<strong>單性結果</strong>（parthenocarpy）」與「<strong>吉貝素／激勃素</strong>（gibberellin）」，切勿混用中國用語「單為結果」或「赤黴素」。</li>
+</ul>
+  </section>
+
+<!-- chapter-nav:start（build_chapter_index.py 產生，請勿手改） -->
+<nav class="bw-chapter-nav" aria-label="課本章節導覽">
+  <div class="bw-cn-head"><span class="bw-cn-title">📖 課本章節導覽</span><a class="bw-cn-pos" href="index.html#b2-ch4">龍騰 選修II 4-1｜4-1 植物的生殖</a></div>
+  <div class="bw-cn-pn"><a class="prev" href="c4-photosynthesis-kranz.html"><small>← 上一篇 · 選修II 3-2</small>C4 植物怎麼把光呼吸壓到幾乎沒有？</a><a class="next" href="cloning-and-rejuvenation.html"><small>下一篇 · 選修II 4-1 →</small>扦插苗和桃莉羊會繼承母體的年齡嗎？</a></div>
+  <div class="bw-cn-rel-title">相關章節的文章</div>
+  <div class="bw-cn-rel"><a href="plant-hormone-timelines-sources.html"><small>相關：選修II 4-3</small>課本的植物激素時程圖，可信度有多高？</a><a href="abscission-middle-lamella-vs-cellulose.html"><small>相關：選修II 4-3</small>落葉時，分解的是中膠層還是纖維素？</a><a href="ethylene-photooxidation-triple-response.html"><small>相關：選修II 4-3</small>乙烯怎麼保護剛破土的幼苗？</a><a href="aba-biosynthesis-receptors-h2o2-no.html"><small>相關：選修II 4-3</small>離層酸只在葉綠體合成嗎？</a></div>
+</nav>
+<!-- chapter-nav:end -->
+</main>
+
+<button class="ro-bottom-toc" type="button" onclick="roOpenDrawer('roTocDrawer')">📑 本篇段落導覽</button>
+<a class="ro-up-btn" href="#top" aria-label="回到頂部" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑</a>
+
+<script>
+  function roToggleTheme() {
+    var root = document.documentElement;
+    var current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    var next = current === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('biowiki-theme', next); } catch (e) {}
+    roUpdateThemeBtn();
+  }
+  function roUpdateThemeBtn() {
+    var btn = document.getElementById('roThemeBtn');
+    if (!btn) return;
+    var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    btn.innerHTML = isLight ? '🌙 深色' : '☀️ 亮色';
+    btn.setAttribute('aria-label', isLight ? '切換為深色閱讀模式' : '切換為亮色閱讀模式');
+  }
+  roUpdateThemeBtn();
+
+  function roOpenDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.add('open');
+  }
+  function roCloseDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.remove('open');
+  }
+  function openLightbox(src, alt) {
+    var lb = document.getElementById('roLightbox');
+    var img = document.getElementById('roLightboxImg');
+    if (lb && img) {
+      img.src = src;
+      img.alt = alt || '';
+      lb.classList.add('open');
+    }
+  }
+  function toggleEnglish() {
+    document.body.classList.toggle('hide-en');
+    var btn = document.getElementById('toggleEnBtn');
+    if (btn) {
+      btn.textContent = document.body.classList.contains('hide-en')
+        ? '完整：顯示英文原文'
+        : '精簡：隱藏英文原文';
+    }
+  }
+  function switchFigLang(btn, lang) {
+    var card = btn.closest('.figure-card');
+    if (!card) return;
+    card.querySelectorAll('.fig-lang-btn').forEach(function(b) {
+      b.classList.remove('active');
+    });
+    btn.classList.add('active');
+    var zhImg = card.querySelector('.fig-zh');
+    var enImg = card.querySelector('.fig-en');
+    if (zhImg && enImg) {
+      zhImg.classList.toggle('fig-hidden', lang !== 'zh');
+      enImg.classList.toggle('fig-hidden', lang !== 'en');
+    }
+  }
+  (function initReadingOutpostShell() {
+    var tocList = document.getElementById('roTocList');
+    var headings = document.querySelectorAll('h2');
+    if (tocList && headings.length) {
+      headings.forEach(function(h, idx) {
+        if (!h.id) h.id = 'ro-sec-' + (idx + 1);
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent.trim();
+        tocList.appendChild(a);
+      });
+    }
+    document.querySelectorAll('table').forEach(function(table) {
+      var headers = Array.from(table.querySelectorAll('thead th, tr:first-child th')).map(function(th) {
+        return th.innerText.trim().replace(/[\r\n\t ]+/g, ' ');
+      });
+      if (!headers.length) return;
+      table.classList.add('ro-resp-table');
+      table.querySelectorAll('tr').forEach(function(tr) {
+        if (tr.querySelector('th')) return;
+        Array.from(tr.children).forEach(function(td, idx) {
+          if (td.tagName === 'TD' && !td.getAttribute('data-label') && headers[idx]) {
+            td.setAttribute('data-label', headers[idx]);
+          }
+        });
+      });
+    });
+    document.querySelectorAll('main img').forEach(function(img) {
+      img.addEventListener('click', function() {
+        openLightbox(img.src, img.alt);
+      });
+    });
+  })();
+</script>
+<script src="site-nav.js?v=dc7ab526"></script>
+</body>
+</html>

@@ -35,10 +35,10 @@ if not re.fullmatch(r"[a-z0-9][a-z0-9-]*\.html", slug):
 
 # ---------- 錨點索引 ----------
 def anchor_index():
-    out = subprocess.run(["grep", "-rnE", "--include=*.md", r" \^[^][|#[:space:]]+[[:space:]]*$", KROOT], capture_output=True, text=True).stdout
+    out = subprocess.run(["grep", "-rnE", "--include=*.md", r"(^| )\^[^][|#[:space:]]+[[:space:]]*$", KROOT], capture_output=True, text=True).stdout
     idx = {}
     for line in out.splitlines():
-        m = re.match(r"(.+?):(\d+):.*\^([^\s\]|#]+)\s*$", line)
+        m = re.match(r"(.+?):(\d+):(?:.*\s)?\^([^\s\]|#]+)\s*$", line)
         if m and "/_work/" not in m.group(1):
             idx.setdefault(m.group(3), (m.group(1), int(m.group(2))))
     return idx
@@ -46,12 +46,16 @@ AIDX = anchor_index()
 
 def quote_at(f, n):
     L = open(f, encoding="utf-8").read().split("\n")
+    if re.match(r"\s*\^[^\s\]|#]+\s*$", L[n - 1]):  # 錨點獨立成行：取上一個非空段落
+        k = n - 2
+        while k >= 0 and not L[k].strip(): k -= 1
+        if k >= 0: n = k + 1
     tw = re.sub(r"\s\^[^\s\]|#]+\s*$", "", L[n - 1]).lstrip("->* ").strip()
     tw = tw.replace("**圖說**：", "").replace("**", "")
     en = ""
     for j in range(n, min(len(L), n + 6)):
-        t = L[j].strip()
-        if not t or t == ">": continue
+        t = re.sub(r"^(>\s*)\*\*原文圖說\*\*[：:]\s*", r"\1", L[j].strip())
+        if not t or t == ">" or re.match(r"\^[^\s\]|#]+$", t): continue
         if t.startswith(">") and re.search(r"[A-Za-z]{4}", t) and not re.search(r"[\u4e00-\u9fff]{4}", t):
             en = re.sub(r"^>\s*(\*\*原文圖說\*\*：)?", "", t).strip(); break
         if not t.startswith(">") or re.search(r"[\u4e00-\u9fff]{4}", t): 
@@ -101,8 +105,20 @@ def note_page(name):
     m = re.search(r"^biowiki:\s*\[([^\],]+)", s, re.M)
     return m.group(1).strip() if m else None
 
+_mdimg_n = [0]
+def _mdimg(m):
+    alt, src = m.group(1), m.group(2).strip()
+    if re.match(r"https?://", src): return m.group(0)
+    sp = os.path.normpath(os.path.join(NOTE_DIR, src))
+    if not os.path.exists(sp): return ""
+    _mdimg_n[0] += 1
+    name = f"QA_{slug[:-5]}_{_mdimg_n[0]}{os.path.splitext(sp)[1].lower()}"
+    shutil.copyfile(sp, os.path.join(REPO, "images", name)); os.chmod(os.path.join(REPO, "images", name), 0o644)
+    return f'<figure class="figure-card"><div class="figure-img-wrap"><img src="images/{name}" alt="{e(alt)}" loading="lazy"></div><figcaption>{e(alt)}</figcaption></figure>'
+
 def md2html(t):
     t = re.sub(r"!\[\[[^\]]+\]\]\s*", "", t)
+    t = re.sub(r"!\[([^\]]*)\]\(([^)]+)\)", _mdimg, t)
     # 清單前補空行（Obsidian 允許緊接段落，Python-Markdown 不允許）
     out = []
     for ln in t.split("\n"):
@@ -150,6 +166,7 @@ missing = []
 for m in re.finditer(r"\*\*[^*\n]*?\*\*\s*[—-]+\s*\[\[([^\]|#]+)(?:#(\^?[^\]|]+))?(?:\|([^\]]+))?\]\][^\n]*\n((?:>[^\n]*\n?)*)", alayer):
     tgt, anc, disp, nq = m.group(1), m.group(2) or "", (m.group(3) or m.group(1)), m.group(4) or ""
     is_block = anc.startswith("^"); anc = anc.lstrip("^")
+    if anc in (fm.get("網頁排除引文") or []): continue
     note_q = re.sub(r"^>\s?", "", nq, flags=re.M).strip().replace("**", "")
     if is_block and anc in AIDX:
         f, n = AIDX[anc]

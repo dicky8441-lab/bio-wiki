@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>光遺傳學怎麼用光控制神經元放電？｜Bio-Wiki</title>
+<script>
+  (function() {
+    try {
+      var saved = localStorage.getItem('biowiki-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root {
+    --bg-primary: #181614;
+    --bg-pillbar: #24201c;
+    --bg-card: #211e1a;
+    --bg-quote: #26221e;
+    --bg-tag: #2d2823;
+    --text-primary: #f6f1ea;
+    --text-body: #ddd5ca;
+    --text-secondary: #bfb5a8;
+    --text-muted: #9a8e80;
+    --primary: #5bc0eb;
+    --primary-light: rgba(91, 192, 235, 0.12);
+    --primary-border: rgba(91, 192, 235, 0.32);
+    --accent: #f4c44e;
+    --accent-light: rgba(244, 196, 78, 0.12);
+    --warn: #f87171;
+    --warn-bg: rgba(248, 113, 113, 0.10);
+    --border-color: rgba(246, 241, 234, 0.09);
+    --border-strong: rgba(246, 241, 234, 0.16);
+    --taupe-fab: rgba(104, 91, 78, 0.94);
+    --radius: 16px;
+    --radius-sm: 12px;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  html[data-theme="light"] {
+    --bg-primary: #fbf8f4;
+    --bg-pillbar: #f0ece3;
+    --bg-card: #ffffff;
+    --bg-quote: #f6f2ea;
+    --bg-tag: #eee8dd;
+    --text-primary: #2f2820;
+    --text-body: #4a3f35;
+    --text-secondary: #5e5043;
+    --text-muted: #756656;
+    --primary: #1b9dce;
+    --primary-light: rgba(27, 157, 206, 0.12);
+    --primary-border: rgba(27, 157, 206, 0.35);
+    --accent: #b86b11;
+    --accent-light: rgba(244, 196, 78, 0.22);
+    --warn: #dc2626;
+    --warn-bg: rgba(220, 38, 38, 0.08);
+    --border-color: rgba(74, 63, 53, 0.12);
+    --border-strong: rgba(74, 63, 53, 0.22);
+    --taupe-fab: rgba(105, 90, 74, 0.94);
+    --shadow: 0 4px 18px rgba(47, 40, 32, 0.08);
+    color-scheme: light;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+  }
+
+  body {
+    font-family: "Noto Sans TC", "PingFang TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-body);
+    font-size: 18px;
+    line-height: 1.78;
+    padding: 0 0 96px 0;
+    -webkit-font-smoothing: antialiased;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .ro-header-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 12px 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(180deg, var(--bg-primary) 70%, rgba(24, 22, 20, 0));
+  }
+
+  html[data-theme="light"] .ro-header-wrap {
+    background: linear-gradient(180deg, #fbf8f4 70%, rgba(251, 248, 244, 0));
+  }
+
+  .ro-pillbar {
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+
+  .ro-brand-group {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+
+  .ro-menu-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #5bc0eb;
+    color: #181614;
+    border: none;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  html[data-theme="light"] .ro-menu-circle {
+    background: #67c3eb;
+    color: #1f1a15;
+  }
+
+  .ro-menu-circle span {
+    display: block;
+    width: 16px;
+    height: 2.2px;
+    background: #181614;
+    border-radius: 2px;
+  }
+
+  .ro-brand-link {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    min-width: 0;
+  }
+
+  .ro-brand-zh {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-brand-en {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+
+  .ro-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .ro-theme-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .ro-cta-pill {
+    appearance: none;
+    background: #f4c44e;
+    color: #1c1814;
+    border: none;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  html[data-theme="light"] .ro-cta-pill {
+    background: #f6c84c;
+    color: #2f2820;
+  }
+
+  main.container {
+    max-width: 700px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 22px 0;
+  }
+
+  .hero {
+    text-align: left;
+    margin-bottom: 32px;
+    padding: 4px 0 20px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .meta-line {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .meta-pill, .meta-pill-muted {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--bg-tag);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+  }
+
+  .meta-pill {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: var(--primary-border);
+  }
+
+  h1 {
+    font-size: clamp(26px, 6.2vw, 34px);
+    line-height: 1.38;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.015em;
+    margin: 6px 0 14px;
+    text-align: left;
+  }
+
+  .subtitle {
+    font-size: 17px;
+    line-height: 1.68;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  section {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin-bottom: 42px;
+    scroll-margin-top: 84px;
+  }
+
+  h2 {
+    font-size: clamp(22px, 5.2vw, 27px);
+    line-height: 1.45;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 44px 0 18px;
+    padding: 0 0 10px 0;
+    border-bottom: 1px solid var(--border-color);
+    display: block;
+  }
+
+  h2 .sec-num {
+    color: var(--accent);
+    margin-right: 6px;
+    font-weight: 800;
+  }
+
+  h3 {
+    font-size: 20px;
+    line-height: 1.5;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 28px 0 12px;
+  }
+
+  p {
+    font-size: 18px;
+    line-height: 1.78;
+    color: var(--text-body);
+    margin-bottom: 18px;
+  }
+
+  ul, ol {
+    margin: 0 0 22px 24px;
+    color: var(--text-body);
+  }
+
+  li {
+    font-size: 18px;
+    line-height: 1.75;
+    margin-bottom: 10px;
+  }
+
+  strong {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.9em;
+    background: var(--bg-tag);
+    color: var(--accent);
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+
+  main a:not(.ro-cta-pill):not(.ro-brand-link) {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  .tldr-card, .source-card, .callout, .callout-warn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin: 20px 0;
+  }
+
+  .tldr-card {
+    border-left: 4px solid var(--accent);
+  }
+
+  .callout {
+    border-left: 4px solid var(--primary);
+  }
+
+  .callout-warn {
+    border-left: 4px solid var(--warn);
+    background: var(--warn-bg);
+  }
+
+  .tldr-label, .callout-title, .source-book {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .callout-warn .callout-title {
+    color: var(--warn);
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .timeline-step {
+    padding-left: 4px;
+    border-bottom: 1px dashed var(--border-color);
+    padding-bottom: 12px;
+  }
+
+  .timeline-step:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .timeline-step-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .timeline-step-title span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #181614;
+    font-size: 14px;
+    font-weight: 800;
+    margin-right: 8px;
+  }
+
+  .figure-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 24px 0;
+  }
+
+  .figure-img-wrap {
+    padding: 14px;
+    background: #f8fafc;
+    cursor: zoom-in;
+  }
+
+  .fig-lang-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--bg-pillbar);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .fig-lang-tabs {
+    display: inline-flex;
+    gap: 6px;
+  }
+
+  .fig-lang-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+
+  .fig-lang-btn.active {
+    background: var(--primary);
+    color: #181614;
+    border-color: var(--primary);
+  }
+
+  html[data-theme="light"] .fig-lang-btn.active {
+    color: #ffffff;
+  }
+
+  .fig-lang-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .figure-img-wrap img.fig-hidden {
+    display: none;
+  }
+
+  main img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    background: #ffffff;
+    padding: 8px;
+    margin: 0 auto;
+    cursor: zoom-in;
+  }
+
+  .zoom-hint {
+    display: block;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    padding: 6px 4px 0;
+  }
+
+  .figure-body {
+    padding: 14px 16px 16px;
+  }
+
+  .figure-title {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .figure-caption {
+    font-size: 15.5px;
+    line-height: 1.68;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+
+  .figure-caption-en {
+    font-size: 13.5px;
+    line-height: 1.58;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 10px;
+  }
+
+  .figure-guide {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--bg-quote);
+    border-left: 3px solid var(--accent);
+    font-size: 15px;
+    line-height: 1.68;
+    color: var(--text-body);
+  }
+
+  .figure-guide strong {
+    color: var(--accent);
+  }
+
+  .source-header {
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .source-loc {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  .quote-block {
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed var(--border-color);
+  }
+
+  .quote-block:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .quote-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .quote-en {
+    background: var(--bg-quote);
+    border-left: 3px solid var(--primary);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 15px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin: 10px 0 12px;
+    word-break: break-word;
+  }
+
+  body.hide-en .quote-en {
+    display: none;
+  }
+
+  .quote-tw {
+    font-size: 17.5px;
+    line-height: 1.78;
+    color: var(--text-body);
+  }
+
+  .quote-tw strong {
+    color: var(--accent);
+    background: rgba(244, 196, 78, 0.10);
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+
+  html[data-theme="light"] .quote-tw strong {
+    color: #8c4d06;
+    background: rgba(246, 200, 76, 0.28);
+  }
+
+  .toggle-en-btn {
+    appearance: none;
+    background: var(--bg-tag);
+    color: var(--accent);
+    border: 1px solid rgba(244, 196, 78, 0.35);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0 26px;
+    font-size: 16px;
+  }
+
+  th, td {
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+    vertical-align: top;
+    color: var(--text-body);
+  }
+
+  th {
+    background: var(--bg-pillbar);
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  @media (max-width: 680px) {
+    table.ro-resp-table,
+    table.ro-resp-table thead,
+    table.ro-resp-table tbody,
+    table.ro-resp-table th,
+    table.ro-resp-table td,
+    table.ro-resp-table tr {
+      display: block;
+      width: 100%;
+    }
+
+    table.ro-resp-table thead {
+      display: none;
+    }
+
+    table.ro-resp-table tr {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    table.ro-resp-table td {
+      border: none;
+      border-bottom: 1px dashed var(--border-color);
+      padding: 8px 0;
+      text-align: left !important;
+    }
+
+    table.ro-resp-table td:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    table.ro-resp-table td:first-child {
+      padding-top: 0;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    table.ro-resp-table td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+  }
+
+  .ro-bottom-toc {
+    position: fixed;
+    left: 16px;
+    bottom: 20px;
+    z-index: 95;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 9px 15px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    max-width: calc(100vw - 88px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-up-btn {
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    z-index: 95;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    text-decoration: none !important;
+  }
+
+  .ro-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 200;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .ro-drawer-backdrop.open {
+    display: flex;
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-backdrop {
+      align-items: center;
+      padding: 24px;
+    }
+  }
+
+  .ro-drawer-panel {
+    width: 100%;
+    max-width: 500px;
+    max-height: 78vh;
+    overflow-y: auto;
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-strong);
+    border-radius: 20px 20px 0 0;
+    padding: 18px 18px 28px;
+    box-shadow: var(--shadow);
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-panel {
+      border-radius: 18px;
+    }
+  }
+
+  .ro-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .ro-drawer-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .ro-drawer-close {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+
+  .ro-drawer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ro-drawer-list a {
+    display: block;
+    text-decoration: none !important;
+    color: var(--text-body) !important;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .ro-drawer-list a.active {
+    color: #181614 !important;
+    background: var(--accent);
+    border-color: var(--accent);
+    font-weight: 800;
+  }
+
+  .ro-lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 300;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    cursor: zoom-out;
+  }
+
+  .ro-lightbox.open {
+    display: flex;
+  }
+
+  .ro-lightbox img {
+    max-width: 100%;
+    max-height: 92vh;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 8px;
+  }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+</style>
+<link rel="stylesheet" href="site-common.css?v=fea672ed">
+</head>
+<body>
+
+<div class="ro-header-wrap">
+  <div class="ro-pillbar">
+    <div class="ro-brand-group">
+      <button class="ro-menu-circle" type="button" aria-label="開啟專題選單" onclick="roOpenDrawer('roSiteDrawer')">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="ro-brand-link" href="index.html">
+        <span class="ro-brand-zh">400X 的日常切片</span>
+        <span class="ro-brand-en">BIO-WIKI EVIDENCE</span>
+      </a>
+    </div>
+    <div class="ro-top-actions">
+      <button class="ro-theme-btn" id="roThemeBtn" type="button" onclick="roToggleTheme()">☀️ 亮色</button>
+      <button class="ro-cta-pill" type="button" onclick="roOpenDrawer('roSiteDrawer')">專題目錄</button>
+    </div>
+  </div>
+</div>
+
+<!-- Site-Wide Topics Drawer (dynamically populated by site-nav.js) -->
+<div class="ro-drawer-backdrop" id="roSiteDrawer" onclick="if(event.target===this)roCloseDrawer('roSiteDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📚 Bio-Wiki 全站專題</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roSiteDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list">
+      <a href="index.html">🏠 首頁：課本章節總覽</a>
+      <a href="plant-gene-transfer-methods.html" class="active">基改植物如何將目標基因送入植物細胞？</a>
+    </div>
+  </div>
+</div>
+
+<!-- In-Page TOC Drawer -->
+<div class="ro-drawer-backdrop" id="roTocDrawer" onclick="if(event.target===this)roCloseDrawer('roTocDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📑 本篇段落導覽</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roTocDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list" id="roTocList" onclick="roCloseDrawer('roTocDrawer')"></div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="ro-lightbox" id="roLightbox" onclick="this.classList.remove('open')">
+  <img id="roLightboxImg" alt="">
+</div>
+
+<main class="container" id="top">
+
+  <header class="hero">
+    <div class="meta-line">
+      <span class="meta-pill">動物的構造與功能</span>
+      <span class="meta-pill-muted">龍騰 選修III 4-1</span>
+      <span class="meta-pill-muted">5 部來源 · 2 張原圖</span>
+    </div>
+    <!-- hero-title:start（build_chapter_index.py 依筆記 frontmatter 產生，請勿手改） -->
+    <p class="hero-eyebrow">光遺傳學與光閘控通道</p>
+    <h1>光遺傳學怎麼用光控制神經元放電？</h1>
+    <p class="subtitle"><strong>把對光敏感的離子通道裝進神經元，光一照通道就開。</strong>通道視紫質讓陽離子流入而去極化，以毫秒精度觸發動作電位，用來驗證特定迴路的因果。</p>
+    <!-- hero-title:end -->
+  </header>
+
+  <section id="sec-tldr">
+    <div class="tldr-card">
+      <div class="tldr-label">⚡ 一句話核心結論</div>
+      <p><strong>衣藻單體通道避開了代謝型酵素級聯，以微秒級光電轉換改寫神經操控；光遺傳學本質是以特定波長光線作為外源物理開關，直接介入膜電位進行毫秒級動作電位編碼與迴路因果解構。</strong></p>
+    </div>
+  </section>
+
+  <section id="sec-1">
+    <h2><span class="sec-num">01</span> 專有名詞白話解析</h2>
+<ul>
+<li><strong>光遺傳學 (Optogenetics)</strong>：</li>
+<li><strong>課本定義</strong>：這種方法仰賴以基因工程技術導入細胞的光閘控通道，因此稱為光遺傳學。它涉及在神經元中基因表現稱為通道視紫紅質的光活化陽離子通道，並使用光來特異性地活化或抑制該神經元群體，使神經科學家可以直接將特定的神經迴路與特定的行為聯繫起來。（引自 <em>Lodish 9e Ch23</em> 與 <em>Alberts ECB6 Ch12</em>）</li>
+<li><strong>白話解釋</strong>：告別傳統「拿電極棒通電把周圍整片神經電爛」的粗暴做法，改為用分子標籤只在特定細胞裝上「光開關」，用雷射筆在毫秒內隨心所欲遙控特定大腦迴路。</li>
+<li><strong>通道視紫紅質-2 (Channelrhodopsin-2, ChR2)</strong>：</li>
+<li><strong>課本定義</strong>：源自單細胞綠藻萊茵衣藻（<em>Chlamydomonas reinhardtii</em>）質膜的 7 次跨膜光閘控非選擇性陽離子通道。吸收光線時會在膜中打開通道，使 Ca²⁺、Na⁺ 等陽離子從細胞外流入細胞質液，觸發去極化電信號。（引自 <em>Lodish 9e Ch01</em>）</li>
+<li><strong>白話解釋</strong>：綠藻用來感受光線游向陽光的「光感應陽離子電動門」。把它搬到神經細胞膜上，藍光一照門就打開，Na⁺ 衝進細胞內引發去極化，神經元瞬間點火放電。</li>
+<li><strong>嗜鹽菌視紫紅質 (Halorhodopsin, NpHR)</strong>：</li>
+<li><strong>課本定義</strong>：源自極端嗜鹽古菌（<em>Natronomonas pharaonis</em>）的光驅動內向氯離子幫浦（Inward chloride pump），受黃光（約 589 nm）照射時利用光能將 Cl⁻ 逆電化學梯度主動泵入細胞內，引起膜電位超極化。</li>
+<li><strong>白話解釋</strong>：神經元的「黃光緊急煞車器」。黃光一照就把帶負電的 Cl⁻ 硬打進細胞，膜電位變得更負（超極化），讓神經元冷靜熄火、停止放電。</li>
+<li><strong>時間抖動 (Temporal Jitter)</strong>：</li>
+<li><strong>課本定義</strong>：神經元在重複接受相同物理刺激時，各次試驗引發之動作電位波峰時間點的標準差（Standard Deviation），數值越小代表時間保真度（Temporal fidelity）越高。</li>
+<li><strong>白話解釋</strong>：開關的反應穩定度。如果每次照光神經元都在精準的第 9.7 毫秒爆發動作電位、誤差不到 0.5 毫秒，就代表這把光學武器具有極致的「毫秒級時間精度」。</li>
+</ul>
+  </section>
+
+  <section id="sec-2">
+    <h2><span class="sec-num">02</span> 工具特性與研究典範對照</h2>
+<h3>1. 光遺傳學工具箱雙向開關比較</h3>
+<table class="resp-table">
+<thead>
+<tr>
+<th style="text-align: left;">比較維度</th>
+<th style="text-align: left;">Channelrhodopsin-2 (ChR2)</th>
+<th style="text-align: left;">Halorhodopsin (NpHR)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="比較維度" style="text-align: left;"><strong>生物來源</strong></td>
+<td data-label="Channelrhodopsin-2 (ChR2)" style="text-align: left;">單細胞綠藻（萊茵衣藻 <em>Chlamydomonas reinhardtii</em>）</td>
+<td data-label="Halorhodopsin (NpHR)" style="text-align: left;">極端嗜鹽古菌（<em>Natronomonas pharaonis</em>）</td>
+</tr>
+<tr>
+<td data-label="比較維度" style="text-align: left;"><strong>分子結構與機制</strong></td>
+<td data-label="Channelrhodopsin-2 (ChR2)" style="text-align: left;"><strong>光閘控非選擇性陽離子通道</strong>（被動順電化學梯度）</td>
+<td data-label="Halorhodopsin (NpHR)" style="text-align: left;"><strong>光驅動氯離子幫浦</strong>（利用光能主動運輸）</td>
+</tr>
+<tr>
+<td data-label="比較維度" style="text-align: left;"><strong>活化波長</strong></td>
+<td data-label="Channelrhodopsin-2 (ChR2)" style="text-align: left;"><strong>藍光（~470 nm）</strong></td>
+<td data-label="Halorhodopsin (NpHR)" style="text-align: left;"><strong>黃光（~589 nm）</strong></td>
+</tr>
+<tr>
+<td data-label="比較維度" style="text-align: left;"><strong>離子通透與流向</strong></td>
+<td data-label="Channelrhodopsin-2 (ChR2)" style="text-align: left;">Na⁺、Ca²⁺、H⁺ 順梯度<strong>流入細胞</strong></td>
+<td data-label="Halorhodopsin (NpHR)" style="text-align: left;">Cl⁻ 逆梯度<strong>泵入細胞</strong></td>
+</tr>
+<tr>
+<td data-label="比較維度" style="text-align: left;"><strong>膜電位變化</strong></td>
+<td data-label="Channelrhodopsin-2 (ChR2)" style="text-align: left;">膜內正電增加 $\to$ <strong>去極化（Depolarization）</strong></td>
+<td data-label="Halorhodopsin (NpHR)" style="text-align: left;">膜內負電增加 $\to$ <strong>超極化（Hyperpolarization）</strong></td>
+</tr>
+<tr>
+<td data-label="比較維度" style="text-align: left;"><strong>神經元生理效應</strong></td>
+<td data-label="Channelrhodopsin-2 (ChR2)" style="text-align: left;">膜電位達閥電位，<strong>誘發動作電位（興奮 ON）</strong></td>
+<td data-label="Halorhodopsin (NpHR)" style="text-align: left;">膜電位遠離閥電位，<strong>阻斷動作電位（抑制 OFF）</strong></td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-warn"><p>⚠️ 常見誤解：學生與部分考生常誤以為 ChR2 是「鈉離子通道」，事實上它是<strong>非選擇性陽離子通道</strong>（通透 Na⁺、K⁺、Ca²⁺ 與 H⁺），只是在生理條件下 Na⁺ 內流驅動力最大，因而主導去極化。</p></div>
+<h3>2. 系統神經科學研究手段之時空解析度代差</h3>
+<table class="resp-table">
+<thead>
+<tr>
+<th style="text-align: left;">研究技術</th>
+<th style="text-align: left;">空間特異性（能否挑選細胞種類？）</th>
+<th style="text-align: left;">時間解析度（速度多快？）</th>
+<th style="text-align: left;">因果論證能力（相關 vs 因果）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="研究技術" style="text-align: left;"><strong>功能性磁振造影 (fMRI)</strong></td>
+<td data-label="空間特異性（能否挑選細胞種類？）" style="text-align: left;">差（體積像素包含數萬個神經元與血管）</td>
+<td data-label="時間解析度（速度多快？）" style="text-align: left;">極慢（數秒，依賴血氧反應）</td>
+<td data-label="因果論證能力（相關 vs 因果）" style="text-align: left;">僅能建立<strong>相關性（Correlation）</strong></td>
+</tr>
+<tr>
+<td data-label="研究技術" style="text-align: left;"><strong>傳統微電極電刺激</strong></td>
+<td data-label="空間特異性（能否挑選細胞種類？）" style="text-align: left;">差（大棒敲電路板，刺激範圍內所有細胞與通過軸突）</td>
+<td data-label="時間解析度（速度多快？）" style="text-align: left;">快（毫秒級）</td>
+<td data-label="因果論證能力（相關 vs 因果）" style="text-align: left;">具因果性但<strong>雜訊極大</strong></td>
+</tr>
+<tr>
+<td data-label="研究技術" style="text-align: left;"><strong>微量藥理學微注射</strong></td>
+<td data-label="空間特異性（能否挑選細胞種類？）" style="text-align: left;">中等（依受體分佈，但易擴散至周圍腦區）</td>
+<td data-label="時間解析度（速度多快？）" style="text-align: left;">慢（數分鐘至數小時，藥物代謝殘留）</td>
+<td data-label="因果論證能力（相關 vs 因果）" style="text-align: left;">受擴散與代謝干擾</td>
+</tr>
+<tr>
+<td data-label="研究技術" style="text-align: left;"><strong>光遺傳學 (Optogenetics)</strong></td>
+<td data-label="空間特異性（能否挑選細胞種類？）" style="text-align: left;"><strong>極高（單一細胞型態、特定投射路徑）</strong></td>
+<td data-label="時間解析度（速度多快？）" style="text-align: left;"><strong>極快（毫秒級，單一脈衝與單次突觸）</strong></td>
+<td data-label="因果論證能力（相關 vs 因果）" style="text-align: left;"><strong>嚴格因果性（充分性 ＋ 必要性）</strong></td>
+</tr>
+</tbody>
+</table>
+  </section>
+
+  <section id="sec-3">
+    <h2><span class="sec-num">03</span> 底層生化與電生理動力學機制</h2>
+<h3>1. 衣藻 0.5 ms 感光 vs 人眼 10 ms 級聯反應</h3>
+<ul>
+<li><strong>人眼視網膜</strong>：屬於代謝型（metabotropic）GPCR 系統。光子活化視紫紅質 $\to$ G 蛋白（Transducin） $\to$ 磷酸二酯酶（PDE）水解 cGMP $\to$ 關閉 cGMP 閘控陽離子通道。跨越許多步酵素反應，耗時 $&gt; 10\text{ ms}$。</li>
+<li><strong>衣藻眼點</strong>：為了在水中迅速調整鞭毛游向陽光，演化出<strong>單體離子型受體（monolithic ionotropic protein）</strong>。生色團（視黃醛）吸收光子直接引發蛋白質構形改變，0.5 毫秒內機械性打開中央孔道，省略所有細胞內二次信號傳導。</li>
+</ul>
+<h3>2. Boyden 2005 脈衝光策略與避免「去極化阻滯」</h3>
+<ul>
+<li><strong>持續光照的困境（去敏感化與去極化阻滯）</strong>：</li>
+<li>連續藍光照射下，ChR2 會從高導通開放態（$O_1$）進入去敏感態（$D_{inact}$），巨觀電流衰減至穩態。</li>
+<li>更嚴重的生理後果是：神經元膜電位長期被拉高在去極化狀態，使細胞膜內源性<strong>電位敏感型 Na⁺ 通道的失活閘門（h-gate）持續關閉</strong>，細胞陷入絕對不反應期，放電完全停止（此即 <strong>Depolarization Block</strong>）。</li>
+<li><strong>短脈衝光（Pulsed-light）的破局</strong>：</li>
+<li>給予 5–15 ms 短暫光脈衝並穿插黑暗間隔，在通道關閉常數（τ_off ≈ 10–12 ms）內及時關閉通道，使膜電位能迅速由內源性 K⁺ 滲漏/延遲整流通道再極化，解除 Na⁺ 通道失活。</li>
+<li>由於試驗間放電時間抖動極低（jitter &lt; 0.5 ms），短脈衝能讓神經元精確追隨高達 25–30 Hz 的高頻生理放電。</li>
+</ul>
+  </section>
+
+  <section id="sec-4">
+    <h2><span class="sec-num">04</span> 教甄命題示範與榜首級解題範本</h2>
+<h3>試題：2026 諾貝爾生醫獎光遺傳學專題（配分 20 分）</h3>
+<pre class="ro-pre"><code>【試卷題目設計】
+2026 年諾貝爾生理醫學獎授予 Deisseroth、Hegemann 與 Nagel 三位學者，表彰其在「光閘控離子通道與光遺傳學」的重大突破。
+請依據微生物感光演化、Boyden (2005) 電生理開山論文與 108 課綱教學轉譯，回答下列問題：
+(1) 人眼受光至離子通道反應需逾 10 ms，衣藻 ChR2 僅需 0.5 ms，其分子路徑與蛋白質構造之根本差異為何？導入哺乳動物神經元為何無需額外補充輔因子？（4 分）
+(2) 連續光照會引發光電流「去敏感化」，並使神經元陷入「去極化阻滯」；Boyden 團隊如何利用短脈衝策略實現低於 1 ms 抖動的高保真度放電？（5 分）
+(3) 欲以光遺傳學確立某特定大腦迴路與行為之間的「充分條件」與「必要條件」，實驗應如何設計？利根川進 2012 年記憶印痕（Engram）實驗具有何種科學意涵？（5 分）
+(4) 請指出本主題在高中「必修生物」與「選修生物 III」的課綱定位，並設計一個 15 分鐘以生活化比喻向學生轉譯「化學突觸 vs 光敏通道」的探究教學活動。（6 分）
+</code></pre>
+<h3>榜首級滿分作答架構摘要</h3>
+<ol>
+<li><strong>第 (1) 小題得分點</strong>：指出代謝型 GPCR 級聯放大（需經過 G 蛋白與 PDE）vs 單體跨膜通道孔道直通；說明哺乳動物體內天然存在足夠之維生素 A 代謝物「全反式視黃醛（all-trans retinal）」，故免外源添加。</li>
+<li><strong>第 (2) 小題得分點</strong>：說明 ChR2 光循環中開放態向去敏感態的轉變；點出持續去極化會使電位敏感型 Na⁺ 通道進入絕對不反應期（去極化阻滯）；短脈衝（5–15 ms）配合黑暗間隔讓通道在 τ_off 內關閉，由 K⁺ 通道及時再極化，達成一對一脈衝追隨。</li>
+<li><strong>第 (3) 小題得分點</strong>：
+   * <strong>充分性（Gain-of-function）</strong>：無外界刺激下，以藍光活化 ChR2 足以引發行為。
+   * <strong>必要性（Loss-of-function）</strong>：自然刺激下，以黃光活化 NpHR 抑制放電足以消除行為。
+   * <strong>印痕意涵</strong>：實證記憶具有物質基礎（Physical trace），以人工物理訊號可直接調取大腦主觀恐懼體驗。</li>
+<li><strong>第 (4) 小題得分點</strong>：
+   * <strong>必修生物</strong>：膜蛋白促進性擴散（不耗能）、遺傳密碼通用性（綠藻基因大鼠轉譯）。
+   * <strong>選修生物 III</strong>：靜止膜電位、去極化達閥電位引發動作電位、超極化抑制。
+   * <strong>教學比喻</strong>：<strong>「機械鑰匙鎖（化學受體＋神經傳導物質等待擴散）」 vs 「光感應遙控鎖（ChR2＋藍光雷射筆一照瞬間彈開）」</strong>；設計帕金森氏症基底核過度興奮時選擇黃光 NpHR 進行煞車的檢核提問。</li>
+</ol>
+  </section>
+
+  <section id="sec-5">
+    <h2><span class="sec-num">05</span> 以官方三文件為原點：科普影片（任圃講科普 310）之逐字稿深度批判</h2>
+<p>針對蔡任圃老師（艦長）科普影片《【任圃講科普】310 2026諾貝爾生理學或醫學獎科普篇》之逐字稿內容，對照諾貝爾官方三份文件（01 新聞稿、02 科普版、03 高階版）進行深度批判，揭示科普敘事在銜接專業教學時常見的六大盲點：</p>
+<h3>1. 術語混淆：將 Retinal（視黃醛）誤稱為「視網膜素」</h3>
+<ul>
+<li><strong>逐字稿盲點（L103-104）</strong>：「眼點裡面，有一群可以捕捉光這個信號的分子，就叫做視網膜素。」</li>
+<li><strong>官方文件原點</strong>：官方 02 科普版與 03 高階版明確指出該分子為 <strong>Retinal（全反式視黃醛）</strong>。</li>
+<li><strong>批判反思</strong>：臺灣審定術語中無「視網膜素」之稱。此說法容易讓學生誤以為是一種全新蛋白質或組織萃取液，混淆了生色團小分子（Retinal）與視蛋白骨架（Opsin）的界線。</li>
+</ul>
+<h3>2. 電生理機制之致命簡化：遺漏脈衝光與去極化阻滯（Depolarization Block）</h3>
+<ul>
+<li><strong>逐字稿盲點（L237-240）</strong>：「照光之後他就打開，正電荷進來就是去極化，就引發神經衝動……」</li>
+<li><strong>官方文件原點</strong>：03 高階版與 Boyden 2005 指出，持續藍光照射只會引發<strong>去敏感化</strong>並使細胞膜陷入<strong>去極化阻滯</strong>，使電位敏感型 Na⁺ 通道失活而停止放電。</li>
+<li><strong>批判反思</strong>：光遺傳學奪冠的關鍵不是「照光讓它通電」，而是利用「5–15 ms 短脈衝光序列」配合極低的時間抖動（jitter &lt; 0.5 ms），讓神經元能跟上 30 Hz 的生理放電頻率。忽視脈衝光，就把精密的神經編碼控制簡化成了普通電燈泡。</li>
+</ul>
+<h3>3. 工具箱殘缺：只講「藍光開啟 (ON)」，遺漏「黃光煞車 (OFF)」</h3>
+<ul>
+<li><strong>逐字稿盲點</strong>：全文介紹實驗時，全程僅提及藍光活化 ChR2，完全未提及黃光與抑制性工具（NpHR 氯離子幫浦）。</li>
+<li><strong>官方文件原點</strong>：02 科普版圖 4 與 03 高階版特別強調雙向開關（Double Switch）——藍光 ChR2 負責興奮（ON），黃光 NpHR 注入 Cl⁻ 造成超極化負責靜默（OFF）。</li>
+<li><strong>批判反思</strong>：在因果論證中，ChR2 僅能證明行為的「充分性（Gain-of-function）」；必須依賴 NpHR 進行光抑制，才能證明「必要性（Loss-of-function）」。缺漏黃光抑制，神經迴路因果論證便瘸了半邊。</li>
+</ul>
+<h3>4. 遺漏跨界轉殖核心懸念：免外源添加視黃醛之謎</h3>
+<ul>
+<li><strong>逐字稿盲點（L201-208）</strong>：描述將 ChR2 基因轉入腎細胞或神經細胞，「轉殖後照光就產生光敏感現象」，顯得理所當然。</li>
+<li><strong>官方文件原點</strong>：02 與 03 版均強調當年最大的歷史疑慮——視蛋白必須結合視黃醛才能感光。先前許多光控嘗試因需外加化學輔因子而失敗；Deisseroth 與 Boyden 的驚喜發現是<strong>哺乳動物神經元天然富含充足的視黃醛</strong>，直接表現即可運作。省略此點，抹煞了跨物種相容性突破的科學戲劇張力。</li>
+</ul>
+<h3>5. 重大科學事實瑕疵：顛倒利根川進「記憶印痕」的實驗邏輯</h3>
+<ul>
+<li><strong>逐字稿盲點（L293-297）</strong>：「把這些細胞植入了特殊的蛋白，然後利用光一照之後，<strong>就算我沒有經歷過恐懼的經驗，我也讓這個小鼠產生恐懼的反應</strong>。」</li>
+<li><strong>官方文件原點</strong>：03 高階版引述之 Liu et al. (Nature 2012) 實驗，小鼠<strong>必須先在環境 A 遭受足底電擊經歷真實恐懼</strong>，才能藉由 c-Fos 標記該恐懼印痕細胞；隨後置於完全安全的環境 B 照光，方能喚起恐懼僵直。</li>
+<li><strong>批判反思</strong>：此處口誤顛倒了記憶印痕的因果。若未經歷恐懼即誘發，屬於「天生恐懼（Innate fear）」，而非「記憶的人工調取（Memory recall）」。</li>
+</ul>
+<h3>6. 科學史歸因簡化：抹去開山第一作者 Edward Boyden 與張鋒的實質貢獻</h3>
+<ul>
+<li><strong>逐字稿盲點（L214-228）</strong>：將從納格爾取得基因、導入大鼠神經元、記錄電生理的所有功勞，全數歸於 Deisseroth「一個人拿去做出來」。</li>
+<li><strong>官方文件原點</strong>：03 高階報告與參考文獻明確載明，2005 年開山論文的第一作者為當時的博士生 <strong>Edward Boyden</strong> 與 <strong>張鋒（Feng Zhang）</strong>，Boyden 更是親手記錄下第一道脈衝的實驗執行者。將榮耀全數歸於實驗室主持人一人，略失科學史之公允與嚴謹。</li>
+</ul>
+  </section>
+
+  <section id="sec-figures">
+    <h2><span class="sec-num">06</span> 經典教科書原圖解析</h2>
+    <p>以下原書圖取自本頁引用段落所在章節，點擊圖片可全螢幕放大。</p>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/AlbertsECB6_Ch12_Fig12-46.png" alt="Alberts ECB6 Ch12 原書圖 1">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 1｜Alberts ECB6 Ch12</div>
+        <div class="figure-caption">（A）此實驗把編碼通道視紫質的基因導入小鼠下視丘的一部分神經元。（B）透過植入動物腦中的微型光纖，以藍光照射神經元時，通道視紫質會開啟，使含有通道的神經元去極化並受到刺激。（C）開啟光線時，小鼠會立刻變得具有攻擊性，攻擊籠中的橡膠手套；關閉光線後，行為會立刻恢復正常。（C，取自 D. Lin et al., Nature 470:221–226, 2011。）</div>
+        <div class="figure-caption-en">Figure 12–46 Light-gated ion channels can control the activity of specific neurons in a living animal. (A) In this experiment, the gene encoding channelrhodopsin was introduced into a subset of neurons in the mouse hypothalamus. (B) When the neurons are exposed to blue light using a tiny fiber-optic cable implanted into the animal’s brain, channelrhodopsin opens, depolarizing and stimulating the channel-containing neurons. (C) When the light is switched on, the mouse immediately becomes aggressive, attacking the rubber glove in its cage; when the light is switched off, its behavior immediately returns to normal. (C, from D. Lin et al., Nature 470:221–226, 2011.)</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Lodish9e_Ch01_Fig1-25.jpg" alt="Lodish 9e Ch01 原書圖 2">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 2｜Lodish 9e Ch01</div>
+        <div class="figure-caption">圖 1-25　瘧原蟲屬（Plasmodium）——引起瘧疾的寄生蟲——是擁有了不起生命週期的單細胞原生動物。已知有許多瘧原蟲種，它們能感染各式各樣的動物，在昆蟲與脊椎動物宿主之間循環。在人類引起瘧疾的四個種，在其人類與蚊子宿主體內經歷數次戲劇性的轉變。(a) 生命週期圖。和許多酵母菌一樣，瘧原蟲一生大部分時間以單倍體生物的形式度過，大多數基因只有單一份拷貝。步驟 1：當一隻受感染的瘧蚊（Anopheles）叮咬一個人時，單倍體孢子體（sporozoite）進入人類宿主。步驟 2：它們遷移到肝臟，在那裡發育成裂殖子（merozoite），裂殖子被釋放到血液中。裂殖子與孢子體有很大的不同，因此這個轉變是一種變態（metamorphosis，希臘文，意為「轉變」或「多種形狀」）。步驟 3：循環中的裂殖子侵入紅血球（RBC）並在其中繁殖。某些瘧原蟲種所產生的蛋白質會移到受感染紅血球的表面，使這些細胞黏附到血管壁上。這可防止受感染的紅血球循環到脾臟——在脾臟，免疫系統的細胞會摧毀這些紅血球以及它們所藏匿的瘧原蟲。步驟 4：在紅血球中生長、繁殖一段各瘧原蟲種特有的時間後，裂殖子突然從大量受感染細胞中同步爆發而出。正是這個事件帶來了瘧疾廣為人知的症狀——發燒與發冷顫抖。部分被釋放的裂殖子會感染更多紅血球，形成一個繁殖與感染的循環。步驟 5：最終，某些裂殖子發育成雄性與雌性配子母細胞（gametocyte），這是另一次變態。這些細胞不再複製，等著在叮咬吸血時被轉移到一隻瘧蚊體內。步驟 6：在蚊子的胃中，配子母細胞被轉變成小配子母細胞（精子）或大配子母細胞（卵），這是又一次變態，以細長能動之精子的發育為標誌。步驟 7：精卵融合產生二倍體合子，合子植入胃壁內襯，長成卵囊（oocyst）。在卵囊內，寄生蟲進行減數分裂，回到單倍體染色體含量，接著進行數輪有絲分裂，這基本上就是生產孢子體的工廠。步驟 8：一個卵囊破裂釋放出數千個孢子體，它們遷移到唾液腺，為感染另一個人類宿主鋪好舞台。(b) 間日瘧原蟲（Plasmodium vivax）裂殖子的胞器。其中某些胞器只見於瘧原蟲及相關的真核寄生性微生物。(c) 一個間日瘧原蟲裂殖子侵入人類紅血球的切片。參見 A. Cowman 與 B. Crabb，2006，Cell 124:755–766。</div>
+        <div class="figure-caption-en">FIGURE 1-25 Plasmodium species, the parasites that cause malaria, are single-celled protozoans with a remarkable life cycle. Many Plasmodium species are known, and they can infect a variety of animals, cycling between insect and vertebrate hosts. The four species that cause malaria in humans undergo several dramatic transformations within their human and mosquito hosts. (a) Diagram of the life cycle. Like many yeasts, Plasmodium spends most of its life cycle as a haploid organism, with a single copy of most genes. Step 1: Haploid sporozoites enter a human host when an infected Anopheles mosquito bites a person. Step 2: They migrate to the liver, where they develop into merozoites, which are released into the blood. Merozoites differ substantially from sporozoites, so this transformation is a metamorphosis (Greek, &quot;to transform&quot; or &quot;many shapes&quot;). Step 3: Circulating merozoites invade red blood cells (RBCs) and reproduce within them. Proteins produced by some Plasmodium species move to the surface of infected RBCs, causing the cells to adhere to the walls of blood vessels. This prevents infected RBCs from circulating to the spleen, where cells of the immune system would destroy the RBCs and the Plasmodium organisms they harbor. Step 4: After growing and reproducing in RBCs for a period of time characteristic of each Plasmodium species, the merozoites suddenly burst forth in synchrony from large numbers of infected cells. It is this event that brings on the fevers and shaking chills that are the well-known symptoms of malaria. Some of the released merozoites infect additional RBCs, creating a cycle of reproduction and infection. Step 5: Eventually, some merozoites develop into male and female gametocytes, another metamorphosis. These cells do not replicate further, waiting to be transferred to an Anopheles mosquito during a bloodmeal. Step 6: In the mosquito&#x27;s stomach, the gametocytes are transformed into microgametocytes (sperm) or macrogametocytes (eggs), yet another metamorphosis marked by development of slender motile sperm. Step 7: Fusion of sperm and eggs generates the diploid zygotes, which implant into the lining of the stomach and grow into oocysts. Within the oocysts, parasites undergo meiosis, returning to a haploid chromosome content, followed by several rounds of mitosis that essentially are factories for producing sporozoites. Step 8: Rupture of an oocyst releases thousands of sporozoites, which migrate to the salivary glands, setting the stage for infection of another human host. (b) Organelles of the Plasmodium vivax merozoite. Some of these organelles are found only in Plasmodium and related eukaryotic parasitic microorganisms. (c) Section of a Plasmodium vivax merozoite invading a human red blood cell. See A. Cowman and B. Crabb, 2006, Cell 124:755–766.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-sources">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+      <h2 style="margin:0;"><span class="sec-num">07</span> 經典教科書原始文獻考證（中英對照）</h2>
+      <button id="toggleEnBtn" class="ro-theme-btn" type="button" onclick="toggleEnglish()">精簡：隱藏英文原文</button>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Lodish 9e Ch23</span></div>
+      <div class="quote-block">
+        <div class="quote-en">The field of optogenetics is revolutionizing the study of neural circuits. It involves the genetic expression of light-activated cation channels, called channelrhodopsins, in neurons and the use of light to specifically activate or inhibit that population of neurons (see Figure 23-20). In this way, neuroscientists can directly link specific neural circuits with specific behaviors.</div>
+        <div class="quote-tw">光遺傳學領域正在徹底改變神經迴路的研究。它涉及在神經元中基因表現稱為通道視紫紅質的光活化陽離子通道，並使用光來特異性地活化或抑制該神經元群體（見圖 23-20）。透過這種方式，神經科學家可以直接將特定的神經迴路與特定的行為聯繫起來。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Alberts ECB6 Ch12</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Because the approach relies on a light-gated channel that is introduced into cells by genetic engineering techniques (discussed in Chapter 10), the method has been dubbed optogenetics. This tool is revolutionizing neurobiology, allowing investigators to dissect the neural circuits that govern even the most complex behaviors in a variety of animals, from fruit flies to monkeys. But its implications extend beyond these circumscribed studies. As we continue to identify genes associated with various neurological and psychiatric disorders, the ability to exploit light-gated ion channels to study where and how these genes function in model organisms promises to advance our understanding of the molecular and cellular basis of human behavior and could lead to more effective treatments for these often debilitating conditions.</div>
+        <div class="quote-tw">這種方法仰賴以基因工程技術（第 10 章討論）導入細胞的光閘控通道，因此稱為光遺傳學。這項工具正徹底改變神經生物學，使研究人員能解析各種動物中控制最複雜行為的神經迴路，從果蠅到猴子皆可研究。但它的意義不只限於這些範圍明確的研究。隨著人們持續找出與各種神經及精神疾病相關的基因，利用光閘控離子通道研究這些基因在模式生物中於何處、如何發揮功能，有望增進我們對人類行為之分子與細胞基礎的理解，也可能促成更有效的治療方法，改善這些往往使患者失去正常生活能力的疾病。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Lodish 9e Ch01</span></div>
+      <div class="quote-block">
+        <div class="quote-en">One important outcome of the use of this experimental organism came from studies of phototaxis, the behavior in which an organism moves toward or away from a source of light. Chlamydomonas needs to move toward light to undergo photosynthesis and thus generate the energy it needs to grow and divide, but light that is too intense repels it, as it causes damage to the chloroplast. Studies of Chlamydomonas phototaxis led to the discovery of two proteins in its plasma membrane that, when they absorb light, open a channel in the membrane that allows ions such as Ca2+ to flow from the extracellular medium into the cytosol, triggering phototactic responses. As detailed in Chapter 23, recombinant DNA techniques have been used to express one such protein in specific neurons in the mouse brain, allowing investigators to activate just one or a few cells in the brain using a point source of light. Thus studies on this humble alga have led to the development of an important experimental system — optogenetics — for the study of brain function.</div>
+        <div class="quote-tw">使用這種實驗生物的一個重要成果，來自對趨光性（phototaxis，生物朝向或遠離光源移動的行為）的研究。萊茵衣藻需要朝光移動以進行光合作用，從而產生它生長與分裂所需的能量，但過於強烈的光會排斥它，因為強光會對葉綠體造成損傷。對萊茵衣藻趨光性的研究，引導出在其細胞膜中發現了兩個蛋白質：當它們吸收光時，會在膜中打開一個通道，讓 Ca²⁺ 等離子從細胞外介質流入細胞質液，觸發趨光反應。如第 23 章所詳述，重組 DNA 技術已被用來在小鼠腦中的特定神經元裡表現這樣的蛋白質，使研究人員得以用點光源活化腦中僅僅一個或少數幾個細胞。因此，對這種不起眼之藻類的研究，催生出了一個研究腦功能的重要實驗系統——光遺傳學（optogenetics）。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">00 三份官方文件架構差異與教學對照</span></div>
+      <div class="quote-block">
+        <div class="quote-tw">• 簡化驗證：納格爾把基因打進蛙卵，蛙卵膜就產生了光控電流。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Boyden 2005 光遺傳學開山論文</span></div>
+      <div class="quote-block">
+        <div class="quote-tw">(e) 重複光脈衝序列驅動高可靠性的連續放電（圖示為 25 Hz 之連續 4 次光脈衝）。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Boyden 2005 光遺傳學開山論文</span></div>
+      <div class="quote-block">
+        <div class="quote-tw">在尋求引發時間精準的連續動作電位序列之策略時，我們注意到：由短暫（5–15 毫秒）藍光閃爍所誘發的單一動作電位，在各次試驗之間具備極低的時間抖動（jitter），各次試驗放電時間點的標準差僅為 0.5 ± 0.3 毫秒（圖 1d 右圖，n = 10 個神經元的平均值）。這項關鍵觀察促使我們設計了一種「脈衝光策略」，充分利用每次光脈衝起始時所誘發單一脈衝的高保真度與低時間抖動特性。為了達成此目標，ChR2 的電導與開關動力學必須在短於預期脈衝間隔的光脈衝時間內，產生足以達到放電閥值的強大峰值電流。實驗結果證實，交替穿插黑暗間隔的多個光脈衝確實能精確誘發出一連串的連續動作電位（圖 1e；圖示為 25 Hz 頻率下的 4 連脈衝）。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">00 三份官方文件架構差異與教學對照</span></div>
+      <div class="quote-block">
+        <div class="quote-tw">必要性（Necessity, Loss-of-function）：利用 NpHR / ACRs 光照抑制特定細胞，是否足以阻斷正在進行的自然行為？</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">訊息的傳遞與膜電位 備課筆記</span></div>
+      <div class="quote-block">
+        <div class="quote-tw">2. [[動作電位]]是閾值觸發的全有或全無事件：Na⁺ 通道快速開啟→去極化→K⁺ 延遲開啟→再極化→過極化，歷程約數毫秒</div>
+      </div>
+    </div>
+    <div class="callout"><div class="callout-title">🧭 證據邊界</div><ul>
+<li><strong>「ChETA（超快光敏通道變體）」</strong>——全 vault 未出現（grep <code>ChETA</code> 無）。此變體透過基因工程突變縮短了通道去活化常數（τ_off），使哺乳動物神經元能追隨高達 200 Hz 的超高頻放電而不發生去極化阻滯。</li>
+<li><strong>「Cre-LoxP 雙反向開放閱讀框（FLEX / DIO 系統）」</strong>——本卡將神經生物學病毒載體設計規範引進教甄高階分子題，作為區分一般考生與頂尖考生的加分點。未來若要用於正式講義或出題，請再核對一本神經科學正典（如 <em>Kandel: Principles of Neural Science 6e</em>）。</li>
+</ul></div>
+  </section>
+
+  <section id="sec-teaching">
+    <h2><span class="sec-num">08</span> 教學提示與出題角度</h2>
+<ul>
+<li><strong>切入點</strong>：不要讓學生死背 Optogenetics 名詞，而是抓住唯一核心邏輯——<strong>「用外源光通道，把物理光訊號直接翻譯成細胞膜電位」</strong>。</li>
+<li><strong>命題陷阱題</strong>：
+  1. 誤以為 ChR2 運作需要耗費 ATP（錯！它是通道蛋白，離子順電化學梯度流動，屬於<strong>促進性擴散</strong>）。
+  2. 誤以為照光引發的電位變化是由 ChR2 獨自完成動作電位全程（錯！ChR2 只負責前期的<strong>去極化推升至閥電位</strong>，後續動作電位的爆發仍依賴神經元膜上內源性的電位敏感型 Na⁺ 與 K⁺ 通道）。
+  3. 誤以為光遺傳學只能興奮神經（錯！搭配 NpHR 或 ACRs 可以精準抑制神經）。</li>
+<li><strong>去 AI 味與教學說人話</strong>：避免滿口「毫秒級時空保真度」，課堂上改用「就像給特定細胞裝上專屬藍光呼叫器，雷射筆一照它就起立回答問題，光一關立刻坐下」。</li>
+</ul>
+  </section>
+
+<!-- chapter-nav:start（build_chapter_index.py 產生，請勿手改） -->
+<nav class="bw-chapter-nav" aria-label="課本章節導覽">
+  <div class="bw-cn-head"><span class="bw-cn-title">📖 課本章節導覽</span><a class="bw-cn-pos" href="index.html#b3-ch4">龍騰 選修III 4-1｜4-1 神經系統</a></div>
+  <div class="bw-cn-pn"><a class="prev" href="membrane-potential-signaling.html"><small>← 上一篇 · 選修III 4-1</small>刺激越強，動作電位會越大嗎？</a><a class="next" href="ace-ace2-receptor.html"><small>下一篇 · 選修III 4-2 →</small>ACE2 和 ACE 只差一個字，作用卻相反嗎？</a></div>
+  <div class="bw-cn-rel-title">相關章節的文章</div>
+  <div class="bw-cn-rel"><a href="blotting-southern-northern-western.html"><small>相關：選修I 4-5</small>南方、北方、西方印漬術各在偵測什麼？</a><a href="sars-cov-2-spike-mutation.html"><small>相關：選修I 4-5</small>新冠變異株為什麼可用限制酶區分？</a><a href="mrna-expression-methods.html"><small>相關：選修I 4-5</small>要看 mRNA 的量和位置，該用哪種技術？</a><a href="sensory-receptors-hearing.html"><small>同節 選修III 4-1</small>聲音的振動，是在耳朵哪裡變成神經訊號？</a></div>
+</nav>
+<!-- chapter-nav:end -->
+</main>
+
+<button class="ro-bottom-toc" type="button" onclick="roOpenDrawer('roTocDrawer')">📑 本篇段落導覽</button>
+<a class="ro-up-btn" href="#top" aria-label="回到頂部" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑</a>
+
+<script>
+  function roToggleTheme() {
+    var root = document.documentElement;
+    var current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    var next = current === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('biowiki-theme', next); } catch (e) {}
+    roUpdateThemeBtn();
+  }
+  function roUpdateThemeBtn() {
+    var btn = document.getElementById('roThemeBtn');
+    if (!btn) return;
+    var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    btn.innerHTML = isLight ? '🌙 深色' : '☀️ 亮色';
+    btn.setAttribute('aria-label', isLight ? '切換為深色閱讀模式' : '切換為亮色閱讀模式');
+  }
+  roUpdateThemeBtn();
+
+  function roOpenDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.add('open');
+  }
+  function roCloseDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.remove('open');
+  }
+  function openLightbox(src, alt) {
+    var lb = document.getElementById('roLightbox');
+    var img = document.getElementById('roLightboxImg');
+    if (lb && img) {
+      img.src = src;
+      img.alt = alt || '';
+      lb.classList.add('open');
+    }
+  }
+  function toggleEnglish() {
+    document.body.classList.toggle('hide-en');
+    var btn = document.getElementById('toggleEnBtn');
+    if (btn) {
+      btn.textContent = document.body.classList.contains('hide-en')
+        ? '完整：顯示英文原文'
+        : '精簡：隱藏英文原文';
+    }
+  }
+  function switchFigLang(btn, lang) {
+    var card = btn.closest('.figure-card');
+    if (!card) return;
+    card.querySelectorAll('.fig-lang-btn').forEach(function(b) {
+      b.classList.remove('active');
+    });
+    btn.classList.add('active');
+    var zhImg = card.querySelector('.fig-zh');
+    var enImg = card.querySelector('.fig-en');
+    if (zhImg && enImg) {
+      zhImg.classList.toggle('fig-hidden', lang !== 'zh');
+      enImg.classList.toggle('fig-hidden', lang !== 'en');
+    }
+  }
+  (function initReadingOutpostShell() {
+    var tocList = document.getElementById('roTocList');
+    var headings = document.querySelectorAll('h2');
+    if (tocList && headings.length) {
+      headings.forEach(function(h, idx) {
+        if (!h.id) h.id = 'ro-sec-' + (idx + 1);
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent.trim();
+        tocList.appendChild(a);
+      });
+    }
+    document.querySelectorAll('table').forEach(function(table) {
+      var headers = Array.from(table.querySelectorAll('thead th, tr:first-child th')).map(function(th) {
+        return th.innerText.trim().replace(/[\r\n\t ]+/g, ' ');
+      });
+      if (!headers.length) return;
+      table.classList.add('ro-resp-table');
+      table.querySelectorAll('tr').forEach(function(tr) {
+        if (tr.querySelector('th')) return;
+        Array.from(tr.children).forEach(function(td, idx) {
+          if (td.tagName === 'TD' && !td.getAttribute('data-label') && headers[idx]) {
+            td.setAttribute('data-label', headers[idx]);
+          }
+        });
+      });
+    });
+    document.querySelectorAll('main img').forEach(function(img) {
+      img.addEventListener('click', function() {
+        openLightbox(img.src, img.alt);
+      });
+    });
+  })();
+</script>
+<script src="site-nav.js?v=dc7ab526"></script>
+</body>
+</html>
