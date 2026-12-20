@@ -434,6 +434,20 @@
           keywords: '精原細胞 生精作用 精子生成 A型 B型 細精管 支持細胞 萊氏細胞 血睪屏障 ABP 抑制素 細胞質橋 Stra8 Campbell Hole Junqueira Gilbert Vander ｜課本 選修III 5-1 5-1 生殖系統與配子形成'
         }
       ]
+    },
+    {
+      id: 'b4-ch1',
+      icon: '🦠',
+      name: '選修 IV Ch1 生物的演化',
+      shortName: '選IV Ch1',
+      items: [
+        {
+          href: 'abo-dominance-vs-frequency.html',
+          title: 'ABO 血型與顯隱性頻率：O 型為何隱性卻最常見？',
+          tag: '1-2',
+          keywords: 'ABO 血型 O 型 顯性 隱性 等位基因頻率 哈溫定律 創始者效應 瘧疾 霍亂 ｜課本 選修IV 1-2 1-2 族群遺傳'
+        }
+      ]
     }
   ];
 

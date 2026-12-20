@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>ABO 血型與顯隱性頻率：O 型為何隱性卻最常見｜Bio-Wiki</title>
+<script>
+  (function() {
+    try {
+      var saved = localStorage.getItem('biowiki-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root {
+    --bg-primary: #181614;
+    --bg-pillbar: #24201c;
+    --bg-card: #211e1a;
+    --bg-quote: #26221e;
+    --bg-tag: #2d2823;
+    --text-primary: #f6f1ea;
+    --text-body: #ddd5ca;
+    --text-secondary: #bfb5a8;
+    --text-muted: #9a8e80;
+    --primary: #5bc0eb;
+    --primary-light: rgba(91, 192, 235, 0.12);
+    --primary-border: rgba(91, 192, 235, 0.32);
+    --accent: #f4c44e;
+    --accent-light: rgba(244, 196, 78, 0.12);
+    --warn: #f87171;
+    --warn-bg: rgba(248, 113, 113, 0.10);
+    --border-color: rgba(246, 241, 234, 0.09);
+    --border-strong: rgba(246, 241, 234, 0.16);
+    --taupe-fab: rgba(104, 91, 78, 0.94);
+    --radius: 16px;
+    --radius-sm: 12px;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  html[data-theme="light"] {
+    --bg-primary: #fbf8f4;
+    --bg-pillbar: #f0ece3;
+    --bg-card: #ffffff;
+    --bg-quote: #f6f2ea;
+    --bg-tag: #eee8dd;
+    --text-primary: #2f2820;
+    --text-body: #4a3f35;
+    --text-secondary: #5e5043;
+    --text-muted: #756656;
+    --primary: #1b9dce;
+    --primary-light: rgba(27, 157, 206, 0.12);
+    --primary-border: rgba(27, 157, 206, 0.35);
+    --accent: #b86b11;
+    --accent-light: rgba(244, 196, 78, 0.22);
+    --warn: #dc2626;
+    --warn-bg: rgba(220, 38, 38, 0.08);
+    --border-color: rgba(74, 63, 53, 0.12);
+    --border-strong: rgba(74, 63, 53, 0.22);
+    --taupe-fab: rgba(105, 90, 74, 0.94);
+    --shadow: 0 4px 18px rgba(47, 40, 32, 0.08);
+    color-scheme: light;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+  }
+
+  body {
+    font-family: "Noto Sans TC", "PingFang TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-body);
+    font-size: 18px;
+    line-height: 1.78;
+    padding: 0 0 96px 0;
+    -webkit-font-smoothing: antialiased;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .ro-header-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 12px 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(180deg, var(--bg-primary) 70%, rgba(24, 22, 20, 0));
+  }
+
+  html[data-theme="light"] .ro-header-wrap {
+    background: linear-gradient(180deg, #fbf8f4 70%, rgba(251, 248, 244, 0));
+  }
+
+  .ro-pillbar {
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+
+  .ro-brand-group {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+
+  .ro-menu-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #5bc0eb;
+    color: #181614;
+    border: none;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  html[data-theme="light"] .ro-menu-circle {
+    background: #67c3eb;
+    color: #1f1a15;
+  }
+
+  .ro-menu-circle span {
+    display: block;
+    width: 16px;
+    height: 2.2px;
+    background: #181614;
+    border-radius: 2px;
+  }
+
+  .ro-brand-link {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    min-width: 0;
+  }
+
+  .ro-brand-zh {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-brand-en {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+
+  .ro-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .ro-theme-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .ro-cta-pill {
+    appearance: none;
+    background: #f4c44e;
+    color: #1c1814;
+    border: none;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  html[data-theme="light"] .ro-cta-pill {
+    background: #f6c84c;
+    color: #2f2820;
+  }
+
+  main.container {
+    max-width: 700px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 22px 0;
+  }
+
+  .hero {
+    text-align: left;
+    margin-bottom: 32px;
+    padding: 4px 0 20px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .meta-line {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .meta-pill, .meta-pill-muted {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--bg-tag);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+  }
+
+  .meta-pill {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: var(--primary-border);
+  }
+
+  h1 {
+    font-size: clamp(26px, 6.2vw, 34px);
+    line-height: 1.38;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.015em;
+    margin: 6px 0 14px;
+    text-align: left;
+  }
+
+  .subtitle {
+    font-size: 17px;
+    line-height: 1.68;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  section {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin-bottom: 42px;
+    scroll-margin-top: 84px;
+  }
+
+  h2 {
+    font-size: clamp(22px, 5.2vw, 27px);
+    line-height: 1.45;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 44px 0 18px;
+    padding: 0 0 10px 0;
+    border-bottom: 1px solid var(--border-color);
+    display: block;
+  }
+
+  h2 .sec-num {
+    color: var(--accent);
+    margin-right: 6px;
+    font-weight: 800;
+  }
+
+  h3 {
+    font-size: 20px;
+    line-height: 1.5;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 28px 0 12px;
+  }
+
+  p {
+    font-size: 18px;
+    line-height: 1.78;
+    color: var(--text-body);
+    margin-bottom: 18px;
+  }
+
+  ul, ol {
+    margin: 0 0 22px 24px;
+    color: var(--text-body);
+  }
+
+  li {
+    font-size: 18px;
+    line-height: 1.75;
+    margin-bottom: 10px;
+  }
+
+  strong {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.9em;
+    background: var(--bg-tag);
+    color: var(--accent);
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+
+  main a:not(.ro-cta-pill):not(.ro-brand-link) {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  .tldr-card, .source-card, .callout, .callout-warn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin: 20px 0;
+  }
+
+  .tldr-card {
+    border-left: 4px solid var(--accent);
+  }
+
+  .callout {
+    border-left: 4px solid var(--primary);
+  }
+
+  .callout-warn {
+    border-left: 4px solid var(--warn);
+    background: var(--warn-bg);
+  }
+
+  .tldr-label, .callout-title, .source-book {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .callout-warn .callout-title {
+    color: var(--warn);
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .timeline-step {
+    padding-left: 4px;
+    border-bottom: 1px dashed var(--border-color);
+    padding-bottom: 12px;
+  }
+
+  .timeline-step:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .timeline-step-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .timeline-step-title span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #181614;
+    font-size: 14px;
+    font-weight: 800;
+    margin-right: 8px;
+  }
+
+  .figure-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 24px 0;
+  }
+
+  .figure-img-wrap {
+    padding: 14px;
+    background: #f8fafc;
+    cursor: zoom-in;
+  }
+
+  .fig-lang-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--bg-pillbar);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .fig-lang-tabs {
+    display: inline-flex;
+    gap: 6px;
+  }
+
+  .fig-lang-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+
+  .fig-lang-btn.active {
+    background: var(--primary);
+    color: #181614;
+    border-color: var(--primary);
+  }
+
+  html[data-theme="light"] .fig-lang-btn.active {
+    color: #ffffff;
+  }
+
+  .fig-lang-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .figure-img-wrap img.fig-hidden {
+    display: none;
+  }
+
+  main img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    background: #ffffff;
+    padding: 8px;
+    margin: 0 auto;
+    cursor: zoom-in;
+  }
+
+  .zoom-hint {
+    display: block;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    padding: 6px 4px 0;
+  }
+
+  .figure-body {
+    padding: 14px 16px 16px;
+  }
+
+  .figure-title {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .figure-caption {
+    font-size: 15.5px;
+    line-height: 1.68;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+
+  .figure-caption-en {
+    font-size: 13.5px;
+    line-height: 1.58;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 10px;
+  }
+
+  .figure-guide {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--bg-quote);
+    border-left: 3px solid var(--accent);
+    font-size: 15px;
+    line-height: 1.68;
+    color: var(--text-body);
+  }
+
+  .figure-guide strong {
+    color: var(--accent);
+  }
+
+  .source-header {
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .source-loc {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  .quote-block {
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed var(--border-color);
+  }
+
+  .quote-block:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .quote-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .quote-en {
+    background: var(--bg-quote);
+    border-left: 3px solid var(--primary);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 15px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin: 10px 0 12px;
+    word-break: break-word;
+  }
+
+  body.hide-en .quote-en {
+    display: none;
+  }
+
+  .quote-tw {
+    font-size: 17.5px;
+    line-height: 1.78;
+    color: var(--text-body);
+  }
+
+  .quote-tw strong {
+    color: var(--accent);
+    background: rgba(244, 196, 78, 0.10);
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+
+  html[data-theme="light"] .quote-tw strong {
+    color: #8c4d06;
+    background: rgba(246, 200, 76, 0.28);
+  }
+
+  .toggle-en-btn {
+    appearance: none;
+    background: var(--bg-tag);
+    color: var(--accent);
+    border: 1px solid rgba(244, 196, 78, 0.35);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0 26px;
+    font-size: 16px;
+  }
+
+  th, td {
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+    vertical-align: top;
+    color: var(--text-body);
+  }
+
+  th {
+    background: var(--bg-pillbar);
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  @media (max-width: 680px) {
+    table.ro-resp-table,
+    table.ro-resp-table thead,
+    table.ro-resp-table tbody,
+    table.ro-resp-table th,
+    table.ro-resp-table td,
+    table.ro-resp-table tr {
+      display: block;
+      width: 100%;
+    }
+
+    table.ro-resp-table thead {
+      display: none;
+    }
+
+    table.ro-resp-table tr {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    table.ro-resp-table td {
+      border: none;
+      border-bottom: 1px dashed var(--border-color);
+      padding: 8px 0;
+      text-align: left !important;
+    }
+
+    table.ro-resp-table td:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    table.ro-resp-table td:first-child {
+      padding-top: 0;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    table.ro-resp-table td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+  }
+
+  .ro-bottom-toc {
+    position: fixed;
+    left: 16px;
+    bottom: 20px;
+    z-index: 95;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 9px 15px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    max-width: calc(100vw - 88px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-up-btn {
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    z-index: 95;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    text-decoration: none !important;
+  }
+
+  .ro-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 200;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .ro-drawer-backdrop.open {
+    display: flex;
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-backdrop {
+      align-items: center;
+      padding: 24px;
+    }
+  }
+
+  .ro-drawer-panel {
+    width: 100%;
+    max-width: 500px;
+    max-height: 78vh;
+    overflow-y: auto;
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-strong);
+    border-radius: 20px 20px 0 0;
+    padding: 18px 18px 28px;
+    box-shadow: var(--shadow);
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-panel {
+      border-radius: 18px;
+    }
+  }
+
+  .ro-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .ro-drawer-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .ro-drawer-close {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+
+  .ro-drawer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ro-drawer-list a {
+    display: block;
+    text-decoration: none !important;
+    color: var(--text-body) !important;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .ro-drawer-list a.active {
+    color: #181614 !important;
+    background: var(--accent);
+    border-color: var(--accent);
+    font-weight: 800;
+  }
+
+  .ro-lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 300;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    cursor: zoom-out;
+  }
+
+  .ro-lightbox.open {
+    display: flex;
+  }
+
+  .ro-lightbox img {
+    max-width: 100%;
+    max-height: 92vh;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 8px;
+  }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+</style>
+</head>
+<body>
+
+<div class="ro-header-wrap">
+  <div class="ro-pillbar">
+    <div class="ro-brand-group">
+      <button class="ro-menu-circle" type="button" aria-label="開啟專題選單" onclick="roOpenDrawer('roSiteDrawer')">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="ro-brand-link" href="index.html">
+        <span class="ro-brand-zh">400X 的日常切片</span>
+        <span class="ro-brand-en">BIO-WIKI EVIDENCE</span>
+      </a>
+    </div>
+    <div class="ro-top-actions">
+      <button class="ro-theme-btn" id="roThemeBtn" type="button" onclick="roToggleTheme()">☀️ 亮色</button>
+      <button class="ro-cta-pill" type="button" onclick="roOpenDrawer('roSiteDrawer')">專題目錄</button>
+    </div>
+  </div>
+</div>
+
+<!-- Site-Wide Topics Drawer (dynamically populated by site-nav.js) -->
+<div class="ro-drawer-backdrop" id="roSiteDrawer" onclick="if(event.target===this)roCloseDrawer('roSiteDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📚 Bio-Wiki 全站專題</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roSiteDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list">
+      <a href="index.html">🏠 首頁：課本章節總覽</a>
+      <a href="plant-gene-transfer-methods.html" class="active">基改植物如何將目標基因送入植物細胞？</a>
+    </div>
+  </div>
+</div>
+
+<!-- In-Page TOC Drawer -->
+<div class="ro-drawer-backdrop" id="roTocDrawer" onclick="if(event.target===this)roCloseDrawer('roTocDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📑 本篇段落導覽</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roTocDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list" id="roTocList" onclick="roCloseDrawer('roTocDrawer')"></div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="ro-lightbox" id="roLightbox" onclick="this.classList.remove('open')">
+  <img id="roLightboxImg" alt="">
+</div>
+
+<main class="container" id="top">
+
+  <header class="hero">
+    <div class="meta-line">
+      <span class="meta-pill">演化與族群遺傳</span>
+      <span class="meta-pill-muted">龍騰 選修 IV 1-2</span>
+      <span class="meta-pill-muted">7 部原文正典＋高中教材 · 3 張原圖</span>
+    </div>
+    <h1>ABO 血型與顯隱性頻率：為什麼 O 型是隱性，卻是最多人有的血型？</h1>
+    <p class="subtitle">既然 Iᴬ 與 Iᴮ 對 i 都是顯性，為什麼最常見的反而是 O 型？拆開「個體顯隱性」與「族群頻率」兩個層次，並以哈溫定律、病原體天擇與創始者效應說明。</p>
+  </header>
+
+  <section id="sec-tldr">
+    <div class="tldr-card">
+      <div class="tldr-label">⚡ 一句話核心結論</div>
+      <p><strong>「顯性／隱性」描述的是同一個體內兩個等位基因相遇時誰表現出來，與等位基因在族群中的頻率或適應度無關。</strong>有性生殖只負責洗牌、不改變等位基因頻率；O 型之所以最常見，是族群原本 i 頻率就高，再加上病原體天擇與族群遷徙歷史共同塑造的結果。</p>
+      <div class="timeline">
+        <div class="timeline-step">
+          <div class="timeline-step-title"><span>①</span> 兩個層次｜個體 vs. 族群</div>
+          <p>顯隱性看的是異型合子（如 Iᴬi）的表現型；常不常見看的是族群基因庫裡各等位基因的比例。多指（趾）症是顯性卻罕見，O 型是隱性卻常見。</p>
+        </div>
+        <div class="timeline-step">
+          <div class="timeline-step-title"><span>②</span> 洗牌不改頻率｜哈溫定律</div>
+          <p>Iᴬi 的人雖然是 A 型，仍有一半配子帶 i；沒有演化力量介入時，隨機受精不會讓 i 越來越少。i 頻率約 0.68 時，ii 約占 46%。</p>
+        </div>
+        <div class="timeline-step">
+          <div class="timeline-step-title"><span>③</span> 天擇｜病原體挑血型</div>
+          <p>熱帶非洲超過一半人口是 O 型，O 型較少因瘧疾重症；霍亂流行的印度次大陸則 O 型偏少。天擇篩的是適應度，與顯隱性無關。</p>
+        </div>
+        <div class="timeline-step">
+          <div class="timeline-step-title"><span>④</span> 歷史偶然｜創始者效應</div>
+          <p>跨越白令陸橋的早期美洲人群體小、以 i 為主，後代美洲原住民幾乎都是 O 型。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-levels">
+    <h2><span class="sec-num">01</span> 個人顯隱性 vs. 族群頻率：兩個不同層次</h2>
+    <table class="resp-table">
+      <thead><tr><th>比較項目</th><th>顯性／隱性（個體層次）</th><th>等位基因頻率／常見度（族群層次）</th></tr></thead>
+      <tbody>
+        <tr><td data-label="比較項目"><strong>決定對象</strong></td><td data-label="顯性／隱性（個體層次）">異型合子個體（例如 Iᴬi）的表現型</td><td data-label="等位基因頻率／常見度（族群層次）">族群基因庫中各等位基因的占比</td></tr>
+        <tr><td data-label="比較項目"><strong>核心機制</strong></td><td data-label="顯性／隱性（個體層次）">基因產物交互作用（例如醣基轉移酶有無活性）</td><td data-label="等位基因頻率／常見度（族群層次）">族群初始比例、天擇、遺傳漂變、基因流</td></tr>
+        <tr><td data-label="比較項目"><strong>經典反例</strong></td><td data-label="顯性／隱性（個體層次）">多指（趾）症：顯性但極罕見</td><td data-label="等位基因頻率／常見度（族群層次）">五指、O 型血：隱性但極普遍</td></tr>
+      </tbody>
+    </table>
+    <div class="callout callout-warn">
+      <div class="callout-title">⚠️ 常見誤解</div>
+      <p style='margin-bottom:0;'>「A 型（Iᴬi）和 O 型（ii）結婚生出 A 型小孩，久了 i 就會被蓋掉而越來越少。」——Iᴬi 個體雖然表現 A 型，體內仍完整保留 i，減數分裂時有一半配子帶著 i；有性生殖不會消滅隱性等位基因。</p>
+    </div>
+  </section>
+
+  <section id="sec-mechanisms">
+    <h2><span class="sec-num">02</span> O 型血成為多數的三個機制</h2>
+    <h3>1. 有性生殖不改變頻率：基數夠高，隱性也能是最大宗</h3>
+    <p>依哈溫定律，在沒有演化力量介入時，減數分裂與隨機受精不會改變基因庫的等位基因頻率。只要 i 的原始頻率夠高（多個族群約 0.65～0.70），同型合子 ii 的比例便約為 0.68² ≈ 46%，自然成為四種血型中占比最高的一群。</p>
+    <h3>2. 天擇壓力：病原體軍備競賽中的地理消長</h3>
+    <p>Iᴬ 與 Iᴮ 編碼受質專一性不同的醣基轉移酶，在紅血球表面的 H 抗原上接出 A 或 B 抗原；i 是喪失功能的等位基因，紅血球表面只保留 H 抗原。這種表面差異會影響病原體感染與重症風險：熱帶非洲超過一半人口為 O 型，O 型較少受瘧疾重症影響；O 型感染霍亂後發展成重症的機率較高，霍亂長期流行的印度次大陸 O 型比例明顯偏低。</p>
+    <h3>3. 族群歷史的偶然：創始者效應</h3>
+    <p>約 14,000～21,000 年前跨越白令陸橋遷入美洲的早期人類屬於小群體，基因庫恰好以 i 為主。現代美洲原住民絕大多數為 ii 同型合子，這是創始者效應造成的遺傳漂變。</p>
+  </section>
+
+  <section id="sec-highschool">
+    <h2><span class="sec-num">03</span> 高一必修的教學保留原則</h2>
+    <ol>
+      <li><strong>必打穿 1 個迷思</strong>：「顯性 ≠ 常見，也 ≠ 比較強」，搭配課本現成反例：多指（趾）症 vs. O 型血。</li>
+      <li><strong>用洗牌取代公式</strong>：Iᴬi 只是把 i「藏起來」而非消滅，有性生殖像洗撲克牌，不會讓顯性變多。</li>
+      <li><strong>用天擇故事取代分子結構</strong>：不必講 H 抗原與酵素，直接以瘧疾與霍亂說明人數比例是環境挑出來的。</li>
+      <li><strong>視時間選配創始者效應</strong>：花 30 秒提美洲原住民幾乎全為 O 型，自然銜接演化單元。</li>
+    </ol>
+    <div class="callout">
+      <div class="callout-title">💬 課堂口語版</div>
+      <p style='margin-bottom:0;'>「只要沒有天擇、突變或遷徙等外力改變基因比例，生小孩就只是把基因重新洗牌。所以，只要過去讓族群裡 i 的比例本來就比較高，之後就算 i 是隱性，也不會因為被顯性蓋住就越洗越少。」</p>
+    </div>
+  </section>
+
+  <section id="sec-figures">
+    <h2><span class="sec-num">04</span> 經典教科書原圖解析</h2>
+    <p>三張原圖依序對應：三個等位基因如何組成四種血型、i 為喪失功能等位基因的分子基礎、族群層次的等位基因頻率分布。點擊圖片可全螢幕放大。</p>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Campbell13e_Fig14-11_ABO_multiple_alleles.jpg" alt="Campbell 13e ABO 複等位基因">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 1｜Campbell《Biology》13e：ABO 血型的複等位基因</div>
+        <div class="figure-caption">ABO 血型的複等位基因（multiple alleles）。這四種血型源自三個等位基因的不同組合。</div>
+        <div class="figure-caption-en">Multiple alleles for the ABO blood groups. The four blood groups result from different combinations of three alleles.</div>
+        <div class="figure-guide"><strong>判讀重點：</strong>i 等位基因不產生醣類，所以只有 ii 才是 O 型；Iᴬi、Iᴮi 中的 i 被「蓋住」但沒有消失。</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Brooker8e_Fig4-9_ABO_blood_types.png" alt="Brooker 8e 圖 4.9 ABO 血型">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 2｜Brooker《Genetics》8e 圖 4.9：ABO 血型的細胞與分子基礎</div>
+        <div class="figure-caption">(a) 細胞層次的人類血型示意圖；(b) Iᴬi 與 Iᴮi 父母的預期子代；(c) Iᴬ 與 Iᴮ 編碼的醣基轉移酶因活性位不同而辨識不同醣類，i 產生無功能的酶，O 型個體產生的抗原稱為 H 抗原。</div>
+        <div class="figure-caption-en">FIGURE 4.9  ABO blood types.  (a) A schematic representation of human blood types at the cellular level. Note: This is not drawn to scale; a red blood cell is much larger than any oligosaccharide on its surface. (b) The predicted offspring from parents who are IAi and IBi. (c) The glycosyl transferase coded by the IA and IB alleles recognizes different sugars due to changes in its active site. The i allele results in a nonfunctional enzyme. The antigen produced by type O individuals is called H antigen. Humans of all blood types do not usually produce antibodies against H antigen.</div>
+        <div class="figure-guide"><strong>判讀重點：</strong>(b) 的子代比例說明：兩個帶 i 的父母仍可生出 O 型小孩，i 並沒有在 Iᴬi、Iᴮi 中被消滅。</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Hickman19e_Fig6-28_blood_type_B_allele_Europe.jpg" alt="Hickman 19e 圖 6.28 歐洲 B 型等位基因頻率">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 3｜Hickman《Integrated Principles of Zoology》19e 圖 6.28：歐洲 B 型等位基因頻率的地理分布</div>
+        <div class="figure-caption">歐洲人類中 B 血型等位基因的頻率。這個等位基因在東部較常見、在西部較稀少。這個等位基因可能起源於東部，並透過人類族群的遺傳連續性逐漸向西擴散。這個等位基因沒有已知的選擇優勢；它變化的頻率很可能代表隨機遺傳漂變的效應。</div>
+        <div class="figure-caption-en">Figure 6.28 Frequencies of the blood-type B allele among humans in Europe. The allele is more common in the east and rarer in the west. The allele may have arisen in the east and gradually diffused westward through the genetic continuity of human populations. This allele has no known selective advantage; its changing frequency probably represents the effects of random genetic drift.</div>
+        <div class="figure-guide"><strong>判讀重點：</strong>這張圖呈現的是<strong>族群層次</strong>的等位基因頻率，和個體的顯隱性無關；頻率由東向西遞減，可能反映遺傳漂變與遷徙。</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-sources">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+      <h2 style="margin:0;"><span class="sec-num">05</span> 經典教科書原始文獻考證（中英對照）</h2>
+      <button id="toggleEnBtn" class="ro-theme-btn" type="button" onclick="toggleEnglish()">精簡：隱藏英文原文</button>
+    </div>
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">Hickman et al., Integrated Principles of Zoology (19th ed.)</span>
+        <span class="source-ch">Ch06 有機演化</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">Population geneticists study polymorphism by identifying the different allelic forms of a gene present in a population and then measuring the relative frequencies of the different alleles in the population. The relative frequency of a particular allelic form of a gene in a population is called its allelic frequency. For example, in the human population, there are three different allelic forms of the gene encoding the ABO blood types (see Section 35.5). Using the symbol I to denote the gene encoding the ABO blood types, IA and IB denote genetically codominant alleles encoding blood types A and B, respectively. Allele i is a recessive allele encoding blood group O. Therefore genotypes IA IA and IA i produce type A blood, genotypes IB IB and IB i produce type B blood, genotype IA IB produces type AB blood, and genotype ii produces type O blood. Because each individual contains two copies of this gene, the total number of copies present in the population is twice the number of individuals. What fraction of this total is represented by each of the three different allelic forms? In France, we find the following allelic frequencies: IA =.46, IB =.14, and i =.40. In Russia, the corresponding allelic frequencies differ (IA = .38, IB = .28, and i = .34), demonstrating microevolutionary divergence between these populations (Figure 6.28). Although alleles IA and IB are dominant to i, i is nearly as frequent as IA and exceeds the frequency of IB in both populations. Dominance describes the phenotypic effect of an allele in heterozygous individuals, not its relative abundance in a population of individuals. In many human populations, genetically recessive traits, including the O blood type, blond hair, and blue eyes, are very common. We demonstrate that Mendelian inheritance and dominance do not alter allelic frequencies directly or produce evolutionary change in a population.</div>
+        <div class="quote-tw">族群遺傳學家研究多型性的方法，是先辨識一個族群中所存在的某基因的不同等位基因形式，然後量度不同等位基因在族群中的相對頻率。一個基因某特定等位基因形式在族群中的相對頻率，稱為它的等位基因頻率（allelic frequency）。舉例來說，在人類族群中，編碼 AB<strong>O 血型</strong>的基因有三種不同的等位基因形式（見 35.5 節）。以符號 I 來表示編碼 ABO 血型的基因，Iᴬ 與 Iᴮ 表示分別編碼 A 型與 B 型血的遺傳共顯性等位基因。等位基因 i 是編碼 O 血型的隱性等位基因。因此，基因型 IᴬIᴬ 與 Iᴬi 產生 A 型血，基因型 IᴮIᴮ 與 Iᴮi 產生 B 型血，基因型 IᴬIᴮ 產生 AB 型血，而基因型 ii 產生 O 型血。因為每個個體含有這個基因的兩個複本，族群中所存在的複本總數是個體數的兩倍。這個總數中，有多少比例由三種不同的等位基因形式各自代表？在法國，我們發現以下的等位基因頻率：Iᴬ = .46，Iᴮ = .14，i = .40。在俄羅斯，相應的等位基因頻率則不同（Iᴬ = .38，Iᴮ = .28，i = .34），證明了這兩個族群之間的微演化分歧（圖 6.28）。雖然等位基因 Iᴬ 與 Iᴮ 對 i 為顯性，但 i 幾乎與 Iᴬ 一樣頻繁，並且在兩個族群中都超過 Iᴮ 的頻率。顯性描述的是一個等位基因在異型合子個體中的表現型效應，而非它在個體族群中的相對豐度。在許多人類族群中，遺傳上隱性的性狀——包括 O 血型、金髮與藍眼——都非常常見。我們將證明：孟德爾式的遺傳與顯性，<strong>並不會直接改變等位基因頻率</strong>、也不會在一個族群中產生演化改變。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">Campbell et al., Biology (13th ed.)</span>
+        <span class="source-ch">Ch14 孟德爾與基因概念</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">While you might assume that the dominant allele for a particular character would be more common than the recessive allele, this is not always the case. For an example of a rare dominant allele, about one baby out of 400 in the United States is born with extra fingers or toes, a condition known as polydactyly. Some cases are caused by the presence of a dominant allele. The low frequency of these types of polydactyly indicates that the recessive allele, which results in five digits per appendage, is far more prevalent than the dominant allele in the population.</div>
+        <div class="quote-tw">你可能認為特定性狀的顯性等位基因在族群中應該比隱性等位基因更為常見，但情況並非總是如此。以罕見顯性等位基因為例：在美國，約每 400 個嬰兒中就有一個出生時有多餘的手指或腳趾，稱為多指（趾）症，其中一些由顯性等位基因引起。這類多指（趾）症的低頻率，表明造成五指的隱性等位基因在族群中<strong>遠比顯性等位基因普遍</strong>。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">Freeman et al., Biological Science (8th ed.)</span>
+        <span class="source-ch">Ch23 演化的過程</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">Quantitative Methods 23.1 walks through Hardy’s and Weinberg’s calculations to clarify the relationships between allele frequencies and genotype frequencies in different generations when no evolution is occurring. Note that different alleles (R and r) and allele frequencies (p = 0.2 and q = 0.8) are used in this walk through as a contrast to the example in Figure 23.2, to help you recognize the general patterns rather than memorize specific examples. Note, too, that this counterexample shows that dominant alleles are not always the most frequent alleles. Dominance and recessiveness only convey information about how the alleles influence phenotype and do not convey any information about fitness.</div>
+        <div class="quote-tw">「量化方法 23.1」逐步說明 Hardy 與 Weinberg 的計算，以釐清沒有演化發生時，不同世代之等位基因頻率與基因型頻率的關係。請注意，這裡刻意使用不同的等位基因（R 與 r）和等位基因頻率（p = 0.2、q = 0.8），與圖 23.2 的例子形成對照，幫助你辨認一般模式，而不是死背特定例子。也請注意，這個反例顯示顯性等位基因不一定是最常見的等位基因。顯性與隱性只傳達等位基因如何影響表現型的資訊，<strong>完全沒有傳達適應度的資訊</strong>。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">Brooker, Genetics: Analysis and Principles (8th ed.)</span>
+        <span class="source-ch">Ch04 孟德爾遺傳的延伸（本機譯本此段未附英文）</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-tw">i 等位基因對 Iᴬ 與 Iᴮ 都是隱性，這也是 i 以小寫字母標示的原因。ii 同型合子的血型為 O 型，並會產生一種相對較短、稱為 <strong>H 抗原</strong>的寡醣。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">Tortora et al., Microbiology: An Introduction (13th ed.)</span>
+        <span class="source-ch">Ch19 免疫系統相關疾病</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">A relationship between blood types and certain diseases has been observed, which may be related to the natural selection of blood types in the populations of certain geographical areas. For example, individuals with type O blood are more susceptible to the incidence and severity of cholera and other diarrheas, whereas individuals with type B are much less affected. This tendency seems to be reflected in the blood types found in the Indian subcontinent, where type B is common and type O less so. More than half of the population of tropical Africa is of type O, which tends to be less severely affected by malaria.</div>
+        <div class="quote-tw">研究觀察到血型與某些疾病之間存在關聯；這可能與特定地理區域人口的血型受到天擇有關。例如，O 型者更容易罹患霍亂及其他腹瀉疾病，病情也較嚴重；B 型者受到的影響則小得多。這種傾向似乎反映在印度次大陸的血型分布上，當地 B 型常見，O 型較少。熱帶非洲超過一半的人口為 O 型，而 O 型<strong>受到瘧疾的嚴重影響通常較小</strong>。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">Starr et al., Biology: The Unity and Diversity of Life (14th ed.)</span>
+        <span class="source-ch">Ch17 演化的過程</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">A loss of genetic diversity can also occur when a small group of individuals establishes a new population. If the founding group is not representative of the original population in terms of allele frequencies, then the new population will not be representative of it either. This outcome is called the founder effect (Figure 17.15A). Consider that all three ABO alleles for blood type (Section 13.5) are common in most human populations. Native Americans are an exception, with the majority of individuals being homozygous for the O allele. Native Americans are descendants of early humans who migrated from Asia between 14,000 and 21,000 years ago, across a narrow land bridge that once connected Siberia and Alaska.</div>
+        <div class="quote-tw">少數個體建立新族群時，也可能喪失遺傳多樣性。如果創始群體在等位基因頻率上無法代表原族群，新族群也不會具有代表性。這種結果稱為創始者效應（圖 17.15A）。請想想，決定血型的三種 ABO 等位基因，在大多數人類族群中都很常見（第 13.5 節）；美洲原住民則是例外，其中多數個體對 O 等位基因呈同型合子。美洲原住民是早期人類的後代，這些人於 <strong>14,000～21,000 年前</strong>跨越曾把西伯利亞與阿拉斯加相連的狹窄陸橋，從亞洲遷徙而來。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">高中必修生物《生殖與遺傳》跨版本整合</span>
+        <span class="source-ch">三民版課文（中文教材）</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-tw">依此結果，在 F₁ 出現的表徵稱為**顯性表徵（dominant phenotype）**，F₁ 未出現但在 F₂ 重現的稱為**隱性表徵（recessive phenotype）**。這是根據異型組合的表現所作的判定，不代表顯性表徵一定比較常見、比較強或比較有利。在人類 ABO 血型中，臺灣常見的 O 型表徵由隱性組合形成；<strong>六指在族群中少見，卻可以是顯性表徵</strong>。</div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-title">🧭 證據邊界：以下內容來自教科書常識或研究文獻，本機原文書譯本未直接載明</div>
+      <ul style='margin-bottom:0;'><li>人類最常見 O 型等位基因的分子突變（第 261 號鳥嘌呤缺失造成移碼）：本機譯本僅定性描述為失去功能。</li><li>O 型抗重症瘧疾的「玫瑰花結（rosetting）」機制：本機譯本僅描述 O 型受瘧疾重症影響較小。</li><li>1908 年「顯性等位基因會隨隨機交配增加」論辯中的 Yule 人名：Freeman 未點名。</li></ul>
+    </div>
+  </section>
+
+  <section id="sec-teaching">
+    <h2><span class="sec-num">06</span> 教學提示與出題角度</h2>
+    <ul>
+      <li><strong>切入點</strong>：學生問「為什麼隱性反而比較多」，先反問「五根手指是顯性還是隱性？」，再用撲克牌洗牌比喻切入。</li>
+      <li><strong>陷阱題</strong>：考題給「某族群隱性表徵占 64%」，誘使學生以為顯性頻率一定較小或顯性會逐代增加。若族群處於哈溫平衡，q = 0.8、p = 0.2，下一代隱性表徵仍維持 64%。</li>
+      <li><strong>易錯用詞</strong>：使用臺灣審定名詞<strong>等位基因</strong>（勿用「對偶基因」）、表現型、異型合子、同型合子、共顯性。</li>
+      <li><strong>課本位置</strong>：龍騰選修生物 IV 1-2「族群遺傳」；相關必修 2-1.2「孟德爾遺傳法則的延伸」。</li>
+    </ul>
+  </section>
+
+</main>
+
+<button class="ro-bottom-toc" type="button" onclick="roOpenDrawer('roTocDrawer')">📑 本篇段落導覽</button>
+<a class="ro-up-btn" href="#top" aria-label="回到頂部" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑</a>
+
+<script>
+  function roToggleTheme() {
+    var root = document.documentElement;
+    var current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    var next = current === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('biowiki-theme', next); } catch (e) {}
+    roUpdateThemeBtn();
+  }
+  function roUpdateThemeBtn() {
+    var btn = document.getElementById('roThemeBtn');
+    if (!btn) return;
+    var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    btn.innerHTML = isLight ? '🌙 深色' : '☀️ 亮色';
+    btn.setAttribute('aria-label', isLight ? '切換為深色閱讀模式' : '切換為亮色閱讀模式');
+  }
+  roUpdateThemeBtn();
+
+  function roOpenDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.add('open');
+  }
+  function roCloseDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.remove('open');
+  }
+  function openLightbox(src, alt) {
+    var lb = document.getElementById('roLightbox');
+    var img = document.getElementById('roLightboxImg');
+    if (lb && img) {
+      img.src = src;
+      img.alt = alt || '';
+      lb.classList.add('open');
+    }
+  }
+  function toggleEnglish() {
+    document.body.classList.toggle('hide-en');
+    var btn = document.getElementById('toggleEnBtn');
+    if (btn) {
+      btn.textContent = document.body.classList.contains('hide-en')
+        ? '完整：顯示英文原文'
+        : '精簡：隱藏英文原文';
+    }
+  }
+  function switchFigLang(btn, lang) {
+    var card = btn.closest('.figure-card');
+    if (!card) return;
+    card.querySelectorAll('.fig-lang-btn').forEach(function(b) {
+      b.classList.remove('active');
+    });
+    btn.classList.add('active');
+    var zhImg = card.querySelector('.fig-zh');
+    var enImg = card.querySelector('.fig-en');
+    if (zhImg && enImg) {
+      zhImg.classList.toggle('fig-hidden', lang !== 'zh');
+      enImg.classList.toggle('fig-hidden', lang !== 'en');
+    }
+  }
+  (function initReadingOutpostShell() {
+    var tocList = document.getElementById('roTocList');
+    var headings = document.querySelectorAll('h2');
+    if (tocList && headings.length) {
+      headings.forEach(function(h, idx) {
+        if (!h.id) h.id = 'ro-sec-' + (idx + 1);
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent.trim();
+        tocList.appendChild(a);
+      });
+    }
+    document.querySelectorAll('table').forEach(function(table) {
+      var headers = Array.from(table.querySelectorAll('thead th, tr:first-child th')).map(function(th) {
+        return th.innerText.trim().replace(/[\r\n\t ]+/g, ' ');
+      });
+      if (!headers.length) return;
+      table.classList.add('ro-resp-table');
+      table.querySelectorAll('tr').forEach(function(tr) {
+        if (tr.querySelector('th')) return;
+        Array.from(tr.children).forEach(function(td, idx) {
+          if (td.tagName === 'TD' && !td.getAttribute('data-label') && headers[idx]) {
+            td.setAttribute('data-label', headers[idx]);
+          }
+        });
+      });
+    });
+    document.querySelectorAll('main img').forEach(function(img) {
+      img.addEventListener('click', function() {
+        openLightbox(img.src, img.alt);
+      });
+    });
+  })();
+</script>
+<script src="site-nav.js?v=a7345ecf"></script>
+</body>
+</html>
