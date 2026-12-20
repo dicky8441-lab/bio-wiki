@@ -17,7 +17,7 @@
         },
         {
           href: 'chromatin.html',
-          title: '染色質與染色體本質：平時叫染色質，分裂期才叫染色體？',
+          title: '平時叫染色質，分裂期才叫染色體？',
           tag: '1-3.1',
           keywords: '染色質 染色體 chromatin chromosome 間期 分裂期 組蛋白 核小體 Lodish Alberts Cox Becker Weaver Pierce Brooker ｜課本 必修 1-3.1 1-3.1 染色體與染色質'
         },
@@ -55,7 +55,7 @@
         },
         {
           href: 'wheat-polygenic.html',
-          title: '小麥穀粒顏色多基因遺傳：累加模型的表現型類別與機率',
+          title: '三對基因控制粒色，F₂ 會有幾種顏色？',
           tag: '2-1.2',
           keywords: '小麥穀粒顏色 多基因遺傳 polygenic inheritance 累加模型 additive model 數量性狀 二項式分佈 Nilsson-Ehle Campbell Pierce ｜課本 必修 2-1.2 2-1.2 孟德爾遺傳法則的延伸'
         },
@@ -183,7 +183,7 @@
         },
         {
           href: 'griffith-transformation.html',
-          title: 'Griffith 轉形作用：外來 DNA 如何進入 R 型菌並併入染色體？',
+          title: 'R 型菌沒有莢膜，為什麼能接收 S 型菌的 DNA？',
           tag: '3-2',
           keywords: 'Griffith 轉形作用 transformation 肺炎鏈球菌 R型菌 S型菌 莢膜 EndA ComEC RecA 同源重組 單股 DNA Pierce Prescott Klug Cox Weaver ｜課本 選修I 3-2 3-2 攜帶遺傳訊息的分子'
         }
@@ -227,7 +227,7 @@
         },
         {
           href: 'structural-and-regulatory-genes.html',
-          title: '結構基因與調節基因的定義',
+          title: 'lacI 也會轉錄轉譯，為什麼叫調節基因？',
           tag: '4-3',
           keywords: '結構基因 構造基因 調節基因 調控基因 structural gene regulatory gene regulator gene 操縱組 操作子 乳糖 lacI lacZ lacY lacA Campbell Pierce Becker ｜課本 選修I 4-3 4-3 基因表現的調控'
         },
@@ -239,7 +239,7 @@
         },
         {
           href: 'promoter-tata-box.html',
-          title: '啟動子與 TATA 匣：雙股辨識、局部解旋與 DNA 甲基化的調控層次',
+          title: '啟動子容易解開，是因為沒被甲基化嗎？',
           tag: '4-3',
           keywords: '啟動子 promoter TATA box TATA匣 DNA甲基化 methylation 轉錄因子 RNA聚合酶 高中7版跨版本 Alberts Lodish Weaver Campbell ｜課本 選修I 4-3 4-3 基因表現的調控'
         },
@@ -515,7 +515,7 @@
       items: [
         {
           href: 'abo-dominance-vs-frequency.html',
-          title: 'ABO 血型與顯隱性頻率：O 型為何隱性卻最常見？',
+          title: 'O 型是隱性，為什麼反而最多人？',
           tag: '1-2',
           keywords: 'ABO 血型 O 型 顯性 隱性 等位基因頻率 哈溫定律 Hardy-Weinberg 創始者效應 founder effect 瘧疾 霍亂 天擇 多指 族群遺傳 Hickman Campbell Freeman Brooker Tortora Starr ｜課本 選修IV 1-2 1-2 族群遺傳'
         }
