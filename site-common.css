@@ -20,3 +20,7 @@
 .bw-cn-rel { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
 .bw-cn-empty { visibility: hidden; }
 @media (max-width: 560px) { .bw-cn-pn { grid-template-columns: 1fr; } .bw-cn-pn .next { text-align: left; } }
+
+/* 頁首概念名小字（build_chapter_index.py 產生） */
+.hero-eyebrow{margin:0 0 .35rem;font-size:.92rem;font-weight:600;letter-spacing:.02em;opacity:.62}
+.hero .subtitle strong,header .subtitle strong{font-weight:700;opacity:1}

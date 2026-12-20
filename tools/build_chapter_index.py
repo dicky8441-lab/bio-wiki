@@ -369,6 +369,24 @@ for k, n in enumerate(seq):
             pos = t.rindex(anchor) if anchor == "</main>" else t.index(anchor)
             t = t[:pos] + block + t[pos:]
             break
+    # 頁首標題區：與首頁卡片同源（網頁標題＝大標、網頁摘要＝導言，概念名縮為上方小字）
+    fm = n["fm"]
+    if fm.get("網頁標題"):
+        q = html.unescape(re.sub(r"<[^>]+>", "", fm["網頁標題"])).strip()
+        summ = fm.get("網頁摘要", "").strip()
+        concept = n["name"].split("_")[0]
+        concept = re.sub(r"([\u4e00-\u9fff])([A-Za-z0-9])", r"\1 \2", concept)
+        concept = re.sub(r"([A-Za-z0-9])([\u4e00-\u9fff])", r"\1 \2", concept)
+        hero = ('<!-- hero-title:start（build_chapter_index.py 依筆記 frontmatter 產生，請勿手改） -->\n'
+                f'    <p class="hero-eyebrow">{html.escape(concept)}</p>\n'
+                f'    <h1>{html.escape(q)}</h1>\n'
+                + (f'    <p class="subtitle">{summ}</p>\n' if summ else "")
+                + '    <!-- hero-title:end -->')
+        if "<!-- hero-title:start" in t:
+            t = re.sub(r"<!-- hero-title:start.*?<!-- hero-title:end -->", lambda m: hero, t, count=1, flags=re.S)
+        else:
+            t = re.sub(r'<h1[^>]*>.*?</h1>(\s*<p class="subtitle">.*?</p>)?', lambda m: hero, t, count=1, flags=re.S)
+        t = re.sub(r"<title>.*?</title>", lambda m: f"<title>{html.escape(q)}｜Bio-Wiki</title>", t, count=1, flags=re.S)
     link = f'<link rel="stylesheet" href="site-common.css?v={css_ver}">'
     t = re.sub(r'<link rel="stylesheet" href="site-common\.css[^"]*">\n?', "", t)
     t = t.replace("</head>", link + "\n</head>", 1)
