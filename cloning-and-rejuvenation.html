@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>無性生殖會繼承母體的年齡嗎？九層塔扦插與桃莉羊｜Bio-Wiki</title><meta name="description" content="新長出的葉片很嫩，枝條卻可能已經成年。要判斷植物是否回春，得看原本成年的枝條恢復了哪些幼年特徵。桃莉羊的端粒偏短，也不能據此推算牠全身的年齡。">
+<style>
+  :root {
+    --bg-primary: #181614;
+    --bg-pillbar: #24201c;
+    --bg-card: #211e1a;
+    --bg-quote: #26221e;
+    --bg-tag: #2d2823;
+    --text-primary: #f6f1ea;
+    --text-body: #ddd5ca;
+    --text-secondary: #bfb5a8;
+    --text-muted: #9a8e80;
+    --primary: #5bc0eb;
+    --primary-light: rgba(91, 192, 235, 0.12);
+    --primary-border: rgba(91, 192, 235, 0.32);
+    --accent: #f4c44e;
+    --accent-light: rgba(244, 196, 78, 0.12);
+    --border-color: rgba(246, 241, 234, 0.09);
+    --border-strong: rgba(246, 241, 234, 0.16);
+    --taupe-fab: rgba(104, 91, 78, 0.94);
+    --radius: 16px;
+    --radius-sm: 12px;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+  }
+
+  body {
+    font-family: "Noto Sans TC", "PingFang TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-body);
+    font-size: 18px;
+    line-height: 1.78;
+    padding: 0 0 96px 0;
+    -webkit-font-smoothing: antialiased;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Reading Outpost Signature Top Pill Header */
+  .ro-header-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 12px 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(180deg, var(--bg-primary) 70%, rgba(24, 22, 20, 0));
+  }
+
+  .ro-pillbar {
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+
+  .ro-brand-group {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+
+  .ro-menu-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #181614;
+    border: none;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .ro-menu-circle span {
+    display: block;
+    width: 16px;
+    height: 2.2px;
+    background: #181614;
+    border-radius: 2px;
+  }
+
+  .ro-brand-link {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    min-width: 0;
+  }
+
+  .ro-brand-zh {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-brand-en {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+
+  .ro-cta-pill {
+    appearance: none;
+    background: var(--accent);
+    color: #1c1814;
+    border: none;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  /* Main Reading Column (Reading Outpost 16-18 chars/line on mobile) */
+  .container, .wrap, main.container, main.wrap {
+    max-width: 700px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 22px 0;
+  }
+
+  /* Hero / Article Header */
+  header, .hero {
+    text-align: left !important;
+    margin-bottom: 32px;
+    padding: 4px 0 20px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .badge-bar, .meta-line {
+    display: flex;
+    justify-content: flex-start !important;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .badge, .meta-pill, .meta-pill-muted, .eyebrow, .tag {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--bg-tag);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+  }
+
+  .badge-primary, .meta-pill, .eyebrow {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: var(--primary-border);
+  }
+
+  .badge-accent, .badge.red {
+    background: var(--accent-light);
+    color: var(--accent);
+    border-color: rgba(244, 196, 78, 0.32);
+  }
+
+  h1 {
+    font-size: clamp(26px, 6.2vw, 34px);
+    line-height: 1.38;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.015em;
+    margin: 6px 0 14px;
+    text-align: left;
+  }
+
+  .subtitle, .lead, .meta {
+    font-size: 17px;
+    line-height: 1.68;
+    color: var(--text-muted);
+    margin: 0;
+    max-width: none;
+    text-align: left;
+  }
+
+  /* Unboxed Article Flow */
+  section, section.card, .card {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    margin-bottom: 42px;
+    scroll-margin-top: 84px;
+  }
+
+  h2, .card-title {
+    font-size: clamp(22px, 5.2vw, 27px);
+    line-height: 1.45;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 44px 0 18px;
+    padding: 0 0 10px 0;
+    border-bottom: 1px solid var(--border-color);
+    display: block;
+  }
+
+  h2::before {
+    display: none !important;
+  }
+
+  h2 .sec-num {
+    color: var(--accent);
+    margin-right: 6px;
+    font-weight: 800;
+  }
+
+  h3, .step-box h3, .insight-title {
+    font-size: 20px;
+    line-height: 1.5;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 30px 0 12px;
+  }
+
+  p, .summary-item, .insight-point, .hero-text {
+    font-size: 18px;
+    line-height: 1.78;
+    color: var(--text-body);
+    margin-bottom: 18px;
+  }
+
+  ul, ol {
+    margin: 0 0 22px 24px;
+    color: var(--text-body);
+  }
+
+  li {
+    font-size: 18px;
+    line-height: 1.75;
+    margin-bottom: 10px;
+    color: var(--text-body);
+  }
+
+  strong, b {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  /* Reading Outpost Signature Cyan-Underlined Content Links */
+  main a:not(.ro-cta-pill):not(.ro-brand-link),
+  .container a:not(.ro-cta-pill):not(.ro-brand-link),
+  .wrap a:not(.ro-cta-pill):not(.ro-brand-link) {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  /* Soft Warm Sub-cards (Quotes, Takeaways, Callouts) */
+  .tldr-card, .hero-card, .summary-card, .book-card, .source-card,
+  .quote-bilingual, .insight-card, .callout, .callout-mnemo,
+  .question-box, .translation-box, .answer, .boundary, .source,
+  .answer-tile, aside.card, .step-list li {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: var(--radius) !important;
+    padding: 20px 20px !important;
+    margin: 20px 0 !important;
+    box-shadow: none !important;
+  }
+
+  .tldr-card, .hero-card, .callout-mnemo, .answer, .question-box {
+    border-left: 4px solid var(--accent) !important;
+  }
+
+  .callout, .translation-box {
+    border-left: 4px solid var(--primary) !important;
+  }
+
+  .tldr-label, .hero-title, .summary-title, .book-title, .source-book, .callout-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent) !important;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .timeline-step {
+    padding-left: 4px;
+    border-bottom: 1px dashed var(--border-color);
+    padding-bottom: 12px;
+  }
+
+  .timeline-step:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .timeline-step-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .timeline-step-title span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #181614;
+    font-size: 14px;
+    font-weight: 800;
+    margin-right: 8px;
+  }
+
+  .grid-cards, .summary-grid, .two-col, .source-grid, .answer-hero {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin: 20px 0;
+  }
+
+  @media (min-width: 640px) {
+    .grid-cards, .source-grid, .answer-hero {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  /* Bilingual Textbook Quote Blocks */
+  .book-header, .source-header {
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .book-meta, .source-loc, .source-tag, .summary-subtitle, .summary-badge {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  .quote-entry, .quote-block {
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed var(--border-color);
+  }
+
+  .quote-entry:last-child, .quote-block:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .quote-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .en-box, .quote-en, blockquote {
+    background: var(--bg-quote);
+    border-left: 3px solid var(--primary);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 15px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin: 10px 0 12px;
+    word-break: break-word;
+  }
+
+  body.hide-en .en-box,
+  body.hide-en .quote-en {
+    display: none;
+  }
+
+  .zh-box, .quote-tw {
+    font-size: 17.5px;
+    line-height: 1.78;
+    color: var(--text-body);
+  }
+
+  .zh-box strong, .quote-tw strong {
+    color: var(--accent);
+    background: rgba(244, 196, 78, 0.10);
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+
+  .toggle-en-btn {
+    appearance: none;
+    background: var(--bg-tag);
+    color: var(--accent);
+    border: 1px solid rgba(244, 196, 78, 0.35);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+
+  /* Figures & Images */
+  .figure-card, .fig-card, figure, .figure-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 24px 0;
+  }
+
+  .figure-img-wrap, .fig-body, .figure-body {
+    padding: 14px;
+  }
+
+  .figure-img-wrap {
+    background: #f8fafc;
+    cursor: zoom-in;
+  }
+
+  main img, .container img, .wrap img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    background: #ffffff;
+    padding: 8px;
+    margin: 0 auto;
+    cursor: zoom-in;
+  }
+
+  .zoom-hint {
+    display: block;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    padding: 6px 4px 0;
+  }
+
+  .figure-title, .fig-title, .fig-header {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    padding: 12px 16px 4px;
+  }
+
+  .figure-caption, .fig-caption, figcaption {
+    font-size: 15px;
+    line-height: 1.68;
+    color: var(--text-secondary);
+    padding: 6px 16px 14px;
+    background: transparent;
+    border: none;
+  }
+
+  .figure-caption-en {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    font-style: italic;
+    padding: 0 16px 14px;
+  }
+
+  /* Layer List & Flow */
+  .layer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 16px 0 24px;
+  }
+
+  .layer-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    font-size: 17px;
+  }
+
+  .layer-badge {
+    font-size: 13px;
+    font-weight: 700;
+    color: #181614;
+    background: var(--accent);
+    padding: 2px 9px;
+    border-radius: 6px;
+    white-space: nowrap;
+    margin-top: 3px;
+  }
+
+  .flow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    padding: 18px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    margin: 18px 0;
+  }
+
+  .flow span {
+    padding: 6px 11px;
+    border-radius: 8px;
+    background: var(--bg-tag);
+    color: var(--text-primary);
+    font-size: 15px;
+  }
+
+  .flow b {
+    color: var(--accent);
+  }
+
+  .step-list {
+    list-style: none;
+    margin-left: 0;
+  }
+
+  .ans-value {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--accent);
+  }
+
+  .chart-container {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    margin: 20px 0;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 14px;
+  }
+
+  /* Responsive Tables -> Stacked Mobile Cards (< 680px) */
+  .table-wrap, .table-wrapper {
+    width: 100%;
+    margin: 18px 0 26px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0 24px;
+    font-size: 16px;
+  }
+
+  th, td {
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+    vertical-align: top;
+    color: var(--text-body);
+  }
+
+  th {
+    background: var(--bg-pillbar);
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  tr.highlight-tr td {
+    background: rgba(244, 196, 78, 0.12);
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  @media (max-width: 680px) {
+    table.ro-resp-table,
+    table.ro-resp-table thead,
+    table.ro-resp-table tbody,
+    table.ro-resp-table th,
+    table.ro-resp-table td,
+    table.ro-resp-table tr {
+      display: block;
+      width: 100%;
+    }
+
+    table.ro-resp-table thead {
+      display: none;
+    }
+
+    table.ro-resp-table tr {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    table.ro-resp-table td {
+      border: none;
+      border-bottom: 1px dashed var(--border-color);
+      padding: 8px 0;
+      text-align: left !important;
+    }
+
+    table.ro-resp-table td:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    table.ro-resp-table td:first-child {
+      padding-top: 0;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    table.ro-resp-table td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+  }
+
+  /* Reading Outpost Bottom-Left TOC Pill & Bottom-Right Up Button */
+  .ro-bottom-toc {
+    position: fixed;
+    left: 16px;
+    bottom: 20px;
+    z-index: 95;
+    background: var(--taupe-fab);
+    color: var(--text-primary);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 9px 15px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    max-width: calc(100vw - 88px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-up-btn {
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    z-index: 95;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--taupe-fab);
+    color: var(--text-primary);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    text-decoration: none !important;
+  }
+
+  /* Drawers & Lightbox */
+  .ro-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 200;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .ro-drawer-backdrop.open {
+    display: flex;
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-backdrop {
+      align-items: center;
+      padding: 24px;
+    }
+  }
+
+  .ro-drawer-panel {
+    width: 100%;
+    max-width: 500px;
+    max-height: 78vh;
+    overflow-y: auto;
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-strong);
+    border-radius: 20px 20px 0 0;
+    padding: 18px 18px 28px;
+    box-shadow: var(--shadow);
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-panel {
+      border-radius: 18px;
+    }
+  }
+
+  .ro-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .ro-drawer-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .ro-drawer-close {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+
+  .ro-drawer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ro-drawer-list a {
+    display: block;
+    text-decoration: none !important;
+    color: var(--text-body) !important;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .ro-drawer-list a.active {
+    color: #181614 !important;
+    background: var(--accent);
+    border-color: var(--accent);
+    font-weight: 800;
+  }
+
+  .ro-lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 300;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    cursor: zoom-out;
+  }
+
+  .ro-lightbox.open {
+    display: flex;
+  }
+
+  .ro-lightbox img {
+    max-width: 100%;
+    max-height: 92vh;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 8px;
+  }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+
+  .katex-display {
+    overflow-x: auto;
+    overflow-y: hidden;
+    max-width: 100%;
+    padding: 6px 0;
+  }
+
+  html[data-theme="light"] {
+    --bg-primary: #fbf8f4;
+    --bg-pillbar: #f0ece3;
+    --bg-card: #ffffff;
+    --bg-quote: #f6f2ea;
+    --bg-tag: #eee8dd;
+    --text-primary: #2f2820;
+    --text-body: #4a3f35;
+    --text-secondary: #5e5043;
+    --text-muted: #756656;
+    --primary: #1b9dce;
+    --primary-light: rgba(27, 157, 206, 0.12);
+    --primary-border: rgba(27, 157, 206, 0.35);
+    --accent: #b86b11;
+    --accent-light: rgba(244, 196, 78, 0.22);
+    --border-color: rgba(74, 63, 53, 0.12);
+    --border-strong: rgba(74, 63, 53, 0.22);
+    --taupe-fab: rgba(105, 90, 74, 0.94);
+    --shadow: 0 4px 18px rgba(47, 40, 32, 0.08);
+    color-scheme: light;
+  }
+
+  html[data-theme="light"] .ro-header-wrap {
+    background: linear-gradient(180deg, #fbf8f4 70%, rgba(251, 248, 244, 0));
+  }
+
+  html[data-theme="light"] .ro-menu-circle {
+    background: #67c3eb;
+    color: #1f1a15;
+  }
+
+  html[data-theme="light"] .ro-cta-pill {
+    background: #f6c84c;
+    color: #2f2820;
+  }
+
+  html[data-theme="light"] .ro-bottom-toc,
+  html[data-theme="light"] .ro-up-btn {
+    color: #ffffff;
+  }
+
+  html[data-theme="light"] .ro-drawer-list a.active {
+    background: #f6c84c;
+    border-color: #e0b034;
+    color: #2f2820 !important;
+  }
+
+  html[data-theme="light"] .zh-box strong,
+  html[data-theme="light"] .quote-tw strong {
+    color: #8c4d06;
+    background: rgba(246, 200, 76, 0.28);
+  }
+
+  .ro-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .ro-theme-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    transition: transform 0.15s ease;
+  }
+
+  .ro-theme-btn:active {
+    transform: scale(0.96);
+  }
+
+
+main{overflow-wrap:anywhere}main .hero{padding-top:8px}main h1{line-height:1.32;text-wrap:balance} main h2{scroll-margin-top:88px}
+main .tldr-card p,main .callout p{margin:0} main .callout-warn{border-left-color:var(--accent)!important}
+main .figure-img-wrap img{max-height:65vh;object-fit:contain;border-radius:0;padding:0}
+.tools{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap;padding:15px}
+.switch{border:1px solid var(--border-strong);border-radius:22px;padding:8px 12px;cursor:pointer;font:inherit;font-size:14px;background:var(--bg-quote);color:var(--text-body)}
+.switch[aria-pressed="true"]{background:var(--primary);color:var(--bg-primary);font-weight:700}
+main figcaption{padding:18px;font-size:16px;line-height:1.75} main small{display:block;color:var(--text-secondary);margin:8px 0}
+summary{cursor:pointer;color:var(--primary);font-weight:650}summary:hover{text-decoration:underline}
+.source-card summary small{margin:4px 0 0;font-weight:400}
+.source-card[open] summary{margin-bottom:1em}
+main .source-card{padding:15px!important;margin:12px 0!important}main .quote-en{font-style:normal}
+body.hide-en figure details{display:none} .ro-lightbox.open{z-index:99999}
+main details[open] .quote-tw {font-size:16px}
+@media(max-width:720px){table.resp-table,table.resp-table tr,table.resp-table td,table.resp-table tbody{display:block;width:100%}table.resp-table thead{display:none}table.resp-table td:before{content:attr(data-label);display:block;color:var(--primary);font-size:14px}table.resp-table tr{margin-bottom:14px}main h1{font-size:30px!important}.tools{gap:6px}}
+</style>
+<script>
+  (function() {
+    try {
+      var saved = localStorage.getItem('biowiki-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+<link rel="stylesheet" href="site-common.css?v=9c3d131f">
+</head>
+<body id="top">
+<!-- Reading Outpost Dark Style Shell -->
+<div class="ro-header-wrap">
+  <div class="ro-pillbar">
+    <div class="ro-brand-group">
+      <button class="ro-menu-circle" type="button" aria-label="開啟專題選單" onclick="roOpenDrawer('roSiteDrawer')">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="ro-brand-link" href="index.html">
+        <span class="ro-brand-zh">400X 的日常切片</span>
+        <span class="ro-brand-en">BIO-WIKI EVIDENCE</span>
+      </a>
+    </div>
+    <div class="ro-top-actions">
+      <button class="ro-theme-btn" id="roThemeBtn" type="button" onclick="roToggleTheme()">☀️ 亮色</button>
+      <button class="ro-cta-pill" type="button" onclick="roOpenDrawer('roSiteDrawer')">專題目錄</button>
+    </div>
+  </div>
+</div>
+
+<div class="ro-drawer-backdrop" id="roSiteDrawer" onclick="if(event.target===this)roCloseDrawer('roSiteDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📚 Bio-Wiki 全站專題</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roSiteDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list">
+      <a href="index.html">首頁與課本章節總覽</a>
+      <a href="cloning-and-rejuvenation.html">無性生殖會繼承母體的年齡嗎？</a>
+    </div>
+  </div>
+</div>
+
+<div class="ro-drawer-backdrop" id="roTocDrawer" onclick="if(event.target===this)roCloseDrawer('roTocDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📑 本篇段落導覽</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roTocDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list" id="roTocList" onclick="roCloseDrawer('roTocDrawer')"></div>
+  </div>
+</div>
+
+<div class="ro-lightbox" id="roLightbox" onclick="this.classList.remove('open')">
+  <img id="roLightboxImg" alt="">
+</div>
+
+
+<!-- Minimal Sticky Topbar -->
+<!-- In-Page TOC Drawer -->
+<!-- Site-Wide Topics Drawer -->
+<!-- Lightbox for Images -->
+<main class="container">
+<div class="hero"><div class="meta-line"><span class="meta-pill">選修 II　4-1 植物的生殖</span><span class="meta-pill-muted">九層塔與桃莉羊</span></div>
+<h1>無性生殖會繼承母體的年齡嗎？</h1><p class="subtitle">九層塔反覆扦插，總能長出嫩枝。桃莉羊的細胞核來自 6 歲的母羊。這兩個例子裡，我們說的「年齡」各指什麼？</p></div>
+<div class="tldr-card"><div class="tldr-label">整理後的理解</div><p>新長出的葉片很嫩，枝條卻可能已經成年。要判斷植物是否回春，得看原本成年的枝條恢復了哪些幼年特徵。桃莉羊的端粒偏短，也不能據此推算牠全身的年齡。</p></div><section><h2 id="basil">九層塔長出新葉，就回到幼年期了嗎？</h2><p>剪下一段帶芽的九層塔，插條能從莖長出<strong>不定根</strong>，也就是從莖、葉等部位長出的根。原來的頂芽或腋芽則繼續形成枝葉。留在母株上的木質化老莖並沒有變嫩。眼前的嫩葉，是芽最近才長出的器官。</p>
+<p>把問題拆開，就知道該觀察什麼。</p>
+<table class="resp-table">
+<thead>
+<tr>
+<th>想知道什麼</th>
+<th>可以觀察什麼</th>
+<th>能下的結論</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="想知道什麼">這片葉形成多久了？</td>
+<td data-label="可以觀察什麼">標記展葉日期，追蹤葉片展開</td>
+<td data-label="能下的結論">判斷這片葉的新舊</td>
+</tr>
+<tr>
+<td data-label="想知道什麼">插條生長得好嗎？</td>
+<td data-label="可以觀察什麼">比較發根率、新增葉片數或乾重</td>
+<td data-label="能下的結論">判斷發根能力和生長狀況</td>
+</tr>
+<tr>
+<td data-label="想知道什麼">枝條回到幼年期了嗎？</td>
+<td data-label="可以觀察什麼">比較該物種特有的幼年葉形，或在適合開花的條件下測試開花能力</td>
+<td data-label="能下的結論">判斷哪些幼年特徵再次出現</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://mytexas.ag.tamu.edu/publications/basil-from-cuttings-higher-yields-earlier-to-market/">德州農工大學的羅勒試驗</a>中，扦插苗在第 38 天達到採收高度，播種苗晚了 13 天。插條一開始就帶有一段枝條，兩組起點不同。試驗回答了哪一組能較早採收，沒有測量九層塔繼代扦插後的發育階段。</p></section>
+<section><h2 id="ivy">同一株常春藤，為什麼能插出兩種植株？</h2><p><strong>分生組織（meristem）</strong>是植物中能持續產生新細胞的組織。枝頂端的分生組織會形成新的莖和葉，也會隨著發育，從產生幼年型枝葉轉為產生成年型枝葉。這種發育階段的轉換稱為<strong>相變（phase change）</strong>。</p>
+<p>Taiz 第 20 章記載，從同一株成熟英國常春藤的基部取插條，可以長成幼年型植株。若從頂端的成年枝取插條，則長成成年型植株。<a href="https://www.rhs.org.uk/plants/43091/hedera-helix/details/">英國皇家園藝學會</a>也指出，成年枝的插條會長成不攀爬的灌木狀植株。</p>
+<p>基部的節較早形成，當時枝頂還處於幼年期。主枝後來轉為成年期，原先的節和腋芽仍可能保有幼年特徵。因此，<strong>在同一株植物上，形成較早的部位反而可能長出幼年型枝條。</strong></p>
+<aside class="callout">
+<p><strong>整理後的理解</strong>　如果插條原本就來自幼年型的芽，扦插後長出幼年型枝葉，代表這些特徵延續下來。要證明「回春」，還得先確認取材的枝條原已進入成年期。</p>
+</aside><figure class="figure-card">
+<div class="tools"><strong>Campbell 13e · 圖 35.31　同種藤本植物的兩種葉形</strong>
+<div><button class="switch" aria-pressed="true" data-file="images/Campbell13e_Fig35-31_leaf_phase_zhTW.png">繁中標註版</button> <button class="switch" aria-pressed="false" data-file="images/Campbell13e_Fig35-31_leaf_phase.jpg">英文原圖</button></div></div>
+<div class="figure-img-wrap"><img tabindex="0" role="button" src="images/Campbell13e_Fig35-31_leaf_phase_zhTW.png" loading="lazy" alt="上圖為紐西蘭藤本植物 Muehlenbeckia australis 的提琴形幼年型葉，下圖為卵形成年型葉。上圖的葉子長大後不會變成下圖的形狀。這是另一種植物的例子，與前文的常春藤不同。" aria-label="放大圖片，上圖為紐西蘭藤本植物 Muehlenbeckia australis 的提琴形幼年型葉，下圖為卵形成年型葉。上圖的葉子長大後不會變成下圖的形狀。這是另一種植物的例子，與前文的常春藤不同。"></div>
+<figcaption>上圖為紐西蘭藤本植物 Muehlenbeckia australis 的提琴形幼年型葉，下圖為卵形成年型葉。上圖的葉子長大後不會變成下圖的形狀。這是另一種植物的例子，與前文的常春藤不同。<small>繁中版由 AI 依原圖翻譯重製，照片細節請以英文原圖為準。點圖可放大。</small>
+<details><summary>英文原圖說</summary><div class="quote-en" lang="en">Phase change in <em>Muehlenbeckia australis</em>. This native climbing vine of New Zealand has two types of leaves: fiddle-shaped juvenile leaves (top) and oval, smooth-margined mature leaves. This dual foliage reflects a phase change in the development of the apical meristem of each shoot. Once a node forms, the developmental phase—juvenile or adult—is fixed; fiddle-shaped leaves do not mature into oval-shaped leaves.</div></details></figcaption></figure></section>
+<section><h2 id="culture">組織培養能讓哪些特徵回到幼年期？</h2><p><strong>組織培養（tissue culture）</strong>是取出部分植物細胞、組織或器官，在適當的培養基上培養。有些材料會先形成一團增生的細胞，稱為<strong>癒傷組織（callus）</strong>，再長出根和芽。也可以從原本的芽開始培養，不一定都經過癒傷組織。</p>
+<p><strong>回春（rejuvenation）</strong>指已進入成年期的組織重新表現幼年期的特徵。不同特徵恢復的程度可能不同。例如，有些成年芽經過多次培養後，插條變得容易生根。另一項樺木研究則發現，組織培養苗仍比同種的播種苗更早開花，表示它們保留了部分成年特徵。<a href="https://link.springer.com/article/10.1007/s10725-010-9531-4">組織培養與回春的研究回顧</a></p>
+<figure class="figure-card">
+<div class="tools"><strong>Campbell 13e · 圖 38.15　從大蒜的根到再生植株</strong>
+<div><button class="switch" aria-pressed="true" data-file="images/Campbell13e_Fig38-15_garlic_culture_zhTW.png">繁中標註版</button> <button class="switch" aria-pressed="false" data-file="images/Campbell13e_Fig38-15_garlic_culture.jpg">英文原圖</button></div></div>
+<div class="figure-img-wrap"><img tabindex="0" role="button" src="images/Campbell13e_Fig38-15_garlic_culture_zhTW.png" loading="lazy" alt="從左至右，取自蒜瓣的根形成癒傷組織，再長出芽和根。這些照片能看出器官再生，無法判斷新植株要多久才具備開花能力。" aria-label="放大圖片，從左至右，取自蒜瓣的根形成癒傷組織，再長出芽和根。這些照片能看出器官再生，無法判斷新植株要多久才具備開花能力。"></div>
+<figcaption>從左至右，取自蒜瓣的根形成癒傷組織，再長出芽和根。這些照片能看出器官再生，無法判斷新植株要多久才具備開花能力。<small>繁中版由 AI 依原圖翻譯重製，照片細節請以英文原圖為準。點圖可放大。</small>
+<details><summary>英文原圖說</summary><div class="quote-en" lang="en">Cloning a garlic plant. (a) A root from a garlic clove gave rise to this callus culture, a mass of undifferentiated plant cells, which grew on gelled medium containing nutrients and hormones. (b and c) The differentiation of a callus into a plantlet depends on the nutrient levels and hormone concentrations in the artificial medium, as can be seen in these cultures grown for different lengths of time.</div></details></figcaption></figure><h3>研究者怎麼追蹤這些變化？</h3>
+<ul>
+<li><strong>微 RNA（microRNA）</strong>是能調控其他基因表現的小 RNA。阿拉伯芥從幼年期轉向成年期時，miR156 逐漸減少，讓部分促進成年特徵的基因得以表現，miR172 也隨之增加。<a href="https://pubmed.ncbi.nlm.nih.gov/19703400/">Wu 等人，2009</a></li>
+<li><strong>DNA 甲基化與組蛋白修飾</strong>是在 DNA 或包裝 DNA 的蛋白質上加減化學基團，可能改變基因表現。部分物種的幼年與成年組織有不同的修飾狀態。單看這些差異，還無法斷定哪一項變化造成回春。<a href="https://link.springer.com/article/10.1007/s10725-010-9531-4">組織培養研究回顧</a></li>
+<li><strong>端粒（telomere）</strong>是保護線狀染色體末端的 DNA 與蛋白質結構。端粒酶能在末端補上重複的 DNA 序列。<a href="https://pubmed.ncbi.nlm.nih.gov/11607583/">大麥研究</a>發現癒傷組織中的端粒可延長，<a href="https://link.springer.com/article/10.1186/s12870-026-08215-4">油菜研究</a>則觀察到形成癒傷組織期間，端粒長度先增加再下降。這些測量無法直接判定整株植物是否恢復幼年特徵。</li>
+</ul></section>
+<section><h2 id="dolly">桃莉羊一出生就有 6 歲嗎？</h2><p><strong>6 歲是提供乳腺細胞的母羊當時的年齡。</strong> 研究人員用的是體細胞核移植（somatic cell nuclear transfer），將體細胞的細胞核帶入已移除細胞核的卵細胞，由卵細胞質重新調整細胞核內的基因表現，讓胚胎開始發育。扦插則是原有枝條繼續生長，兩者經歷的發育過程不同。</p>
+<p><a href="https://pubmed.ncbi.nlm.nih.gov/16218837/">Shiels 等人（1999）</a>發現桃莉的端粒比同齡羊短。這與供核組織的年齡及細胞在體外培養時端粒耗損的解釋相符。研究者也記載，當時桃莉的其他生理狀態與外觀符合牠的品種和年齡。</p>
+<p><a href="https://www.nature.com/articles/ncomms12359">2016 年的研究</a>評估了 13 隻 7 至 9 歲複製羊的骨骼與肌肉、代謝和血壓，其中 4 隻來自培育桃莉的同一細胞株。這群活到較高齡的羊整體健康狀況良好。這項研究支持複製羊可以正常老化，但研究對象限於存活至受檢年齡的個體。</p>
+<aside class="callout callout-warn">
+<p><strong>常見誤解</strong>　把供核母羊的 6 歲直接加到桃莉的實際年齡。不同細胞的端粒酶活性和分裂歷史都可能不同。就算某些細胞的端粒偏短，也無法把這項測量換算成全身器官的年齡。</p>
+</aside></section>
+<section><h2 id="classroom">教學提示與出題角度</h2><p><strong>教學建議</strong>　先讓學生判斷「一株已開過花的植物，今天又長出一片嫩葉。這片葉很年輕，能不能說這株植物回到了幼年期？」接著才給常春藤的例子，請學生解釋為什麼要記錄插條取自哪一個芽。</p>
+<p><strong>探究設計</strong>　若想檢驗九層塔是否回春，可比較同品種播種苗、成年枝插條和繼代扦插苗。先用同一母株、相近節位的側枝，在適合開花的環境下確認這一類枝條已有開花能力。只知道母株開過花，仍不足以判定每個芽都已成年。記錄取材節位與起始大小，在相同光照、溫度和水分條件下，分別記錄發根、展葉與首次形成花序前新增的節數。每組用多株重複，並留意播種苗的遺傳差異。光看其中一組暫時沒開花，還得排除環境與生長狀態的影響。</p>
+<p><strong>申論練習</strong>　某植物成年枝經組織培養後，插條的發根率接近幼苗，卻仍比播種苗提早開花。能否宣稱完全回春？</p>
+<p><strong>參考作答</strong>　發根能力恢復到接近幼苗的程度，但開花表現仍有差異。這些證據支持部分幼年特徵恢復，尚不足以判定所有特徵都回到幼年期。</p><aside class="callout"><strong>教甄試題連結</strong><p>114 年中正高中問答題第二題第 1 小題要求說明細胞分裂多次後，端粒為何會變短。答題時可從線狀 DNA 末端無法完全複製，以及端粒酶活性是否足以補回缺少的序列談起。</p></aside></section>
+<section><h2 id="comparison">高中 7 版教材怎麼教？</h2><p>以下為核讀的學生課本與紙本頁碼，各版年度不同。這些段落說明再生、器官分化或老化，未直接判定插條是否回到幼年期。</p>
+<table class="resp-table">
+<thead>
+<tr>
+<th>出版社與版本</th>
+<th>冊別與頁碼</th>
+<th>可以支撐的說法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="出版社與版本">三民 113</td>
+<td data-label="冊別與頁碼">選修Ⅱ，第 115 頁</td>
+<td data-label="可以支撐的說法">帶節枝條形成不定根，培養的癒傷組織可形成根與芽。</td>
+</tr>
+<tr>
+<td data-label="出版社與版本">全華 2023</td>
+<td data-label="冊別與頁碼">選修Ⅱ，第 97–98 頁</td>
+<td data-label="可以支撐的說法">以玫瑰、番薯莖插和非洲菫葉插說明營養繁殖。</td>
+</tr>
+<tr>
+<td data-label="出版社與版本">南一 114</td>
+<td data-label="冊別與頁碼">選修Ⅱ，第 93–94、115 頁</td>
+<td data-label="可以支撐的說法">生長素促進不定根形成，蘭花可取頂芽分生組織培養。</td>
+</tr>
+<tr>
+<td data-label="出版社與版本">康熹 103 課綱</td>
+<td data-label="冊別與頁碼">選修上，第 104 頁</td>
+<td data-label="可以支撐的說法">細胞分裂素可延緩離體器官老化，激素比例會影響器官分化。</td>
+</tr>
+<tr>
+<td data-label="出版社與版本">泰宇 115</td>
+<td data-label="冊別與頁碼">選修Ⅱ，第 127、129–130 頁</td>
+<td data-label="可以支撐的說法">以空心菜單節莖說明不定根形成，另介紹組織培養。</td>
+</tr>
+<tr>
+<td data-label="出版社與版本">翰林 113</td>
+<td data-label="冊別與頁碼">選修Ⅱ，第 108、110 頁</td>
+<td data-label="可以支撐的說法">以柳條、甘蔗和甘藷藤說明營養繁殖，另以蘭花示範組培。</td>
+</tr>
+<tr>
+<td data-label="出版社與版本">龍騰 113</td>
+<td data-label="冊別與頁碼">選修Ⅱ，第 125–126 頁</td>
+<td data-label="可以支撐的說法">扦插可形成不定根，組培可調整激素比例誘導分化。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>教師用書補充</strong>　泰宇 115 選修Ⅱ授課指引第 205 頁指出，幼齡植株的組織通常較容易再生芽。翰林 113 選修Ⅱ教師手冊第 366 頁指出，幼年期植物即使遇到適合開花的光週期，也可能尚無開花能力。前者談再生，後者談發育階段。</p></section>
+<section><h2 id="sources">6 部教科書的中英對照</h2><p>展開各段可對照課文。譯文保留原有用詞，「桃麗」和「桃莉」都指 Dolly。</p><button class="toggle-en-btn" id="toggleEnBtn" onclick="toggleEnglish()">精簡：隱藏英文原文</button><details class="source-card"><summary>莖插條如何長根<small>Campbell 13e 第 38 章</small></summary>
+<div class="quote-block"><div class="quote-en" lang="en">Vegetative reproduction occurs naturally in many plants, but it can often be facilitated or induced by humans, in which case it is called vegetative propagation. Most houseplants, landscape shrubs and bushes, and orchard trees are asexually reproduced from plant fragments called cuttings. In most cases, shoot cuttings are used. At the wounded end of the shoot, a mass of dividing, undifferentiated totipotent cells called a callus forms, and roots develop from the callus. If the shoot fragment includes a node, then roots form without a callus stage.</div><div class="quote-tw">營養繁殖在許多植物中自然發生，但人類常常可以促進或誘導它——此時稱為<strong>人工營養繁殖</strong>（vegetative propagation）。大多數室內植物、景觀灌木和果園樹木都是從稱為<strong>插條</strong>（cutting）的植物片段進行無性繁殖。多數情況下使用莖插條：在莖的傷口端，一團分裂的未分化全能性細胞——稱為<strong>愈傷組織</strong>（callus）——形成，根從愈傷組織發育而出。若莖片段含有節，根無需經過愈傷組織階段便直接形成。</div></div></details>
+<details class="source-card"><summary>芽如何持續形成新器官<small>Lodish 9e 第 22 章</small></summary>
+<div class="quote-block"><div class="quote-en" lang="en">Unlike somatic stem cells in metazoan animals, somatic plant stem cells give rise to entire organs, not just specific tissues or lineages. Slowly dividing pluripotent stem cells are located at the apex of the shoot apical meristem, with more rapidly dividing multipotent transit amplifying daughter cells on the periphery. Descendants of the shoot stem cells are displaced to the periphery of the meristem and are recruited to form primordia of new organs, including leaves and stems. Division ceases as these cells acquire the characteristics of specific cell types, and most organ growth occurs by cell expansion and elongation (Figure 22-21a). New shoot stem-cell niches can form in the axils of leaf primordia, which then grow to form lateral branches. Floral meristems give rise to the four floral organs — sepals, stamens, carpels, and petals — that form flowers. Unlike shoot apical meristems, floral meristems gradually become depleted as they give rise to the floral organs.</div><div class="quote-tw">與後生動物（metazoan）中的體幹細胞不同，植物的體幹細胞會產生完整的器官，而不只是特定的組織或譜系。分裂緩慢的多能性幹細胞位於莖頂端分生組織的頂點，而分裂較快的多潛能過渡放大子細胞則位於周邊。莖幹細胞的後代會被推移到分生組織的周邊，並被徵召去形成新器官（包括葉與莖）的原基。當這些細胞取得特定細胞類型的特徵時便停止分裂，而大部分的器官生長是靠細胞膨大與伸長來完成的（圖 22-21a）。新的莖幹細胞區位可在葉原基的腋部形成，隨後生長形成側枝。花分生組織（floral meristems）則產生構成花的四種花器官——萼片、雄蕊、心皮與花瓣。與莖頂端分生組織不同，花分生組織會隨著產生花器官而逐漸被耗竭。</div></div></details>
+<details class="source-card"><summary>腋芽可以保留原先的發育階段<small>Campbell 13e 第 35 章</small></summary>
+<div class="quote-block"><div class="quote-en" lang="en">Multicellular organisms generally pass through developmental stages. In humans, these are infancy, childhood, adolescence, and adulthood, with puberty as the dividing line between the nonreproductive and reproductive stages. Plants also pass through stages, developing from a juvenile stage to an adult vegetative stage to an adult reproductive stage. In animals, the developmental changes take place throughout the entire organism, such as when a larva develops into an adult animal. In contrast, plant developmental stages, called phases, occur within a single region, the shoot apical meristem. The morphological changes that arise from these transitions in shoot apical meristem activity are called phase changes. In the transition from a juvenile phase to an adult phase, some species exhibit conspicuous changes in leaf shape (Figure 35.31). Juvenile nodes and internodes retain their juvenile status even after the shoot apical meristem of the main shoot has changed to the adult phase. Therefore, any new leaves that develop on branches that emerge from axillary buds at juvenile nodes will also be juvenile, even though the apical meristem of the stem’s main axis may have been producing mature nodes for years.</div><div class="quote-tw">多細胞生物通常會經歷各個發育階段。在人類，這些是嬰兒期、兒童期、青春期與成年期，以青春期作為非生殖與生殖階段之間的分界線。植物也會經歷各階段，從幼年期發育到成年營養期，再到成年生殖期。在動物，發育變化發生於整個生物體，例如幼蟲發育成成蟲。相對地，植物的發育階段（稱為<strong>相／phase</strong>）發生於單一區域——枝頂端分生組織。由這些枝頂端分生組織活性轉變所引起的形態變化，稱為<strong>相變（phase change）</strong>。在從幼年相轉變到成年相時，某些物種展現顯著的葉形變化（圖 35.31）。幼年的節與節間，即使在主枝的枝頂端分生組織已轉變為成年相之後，仍保持其幼年狀態。因此，從幼年節的腋芽長出的分枝上所發育的任何新葉也會是幼年的，即使主軸的頂端分生組織可能已產生成熟節多年。</div></div></details>
+<details class="source-card"><summary>英國常春藤不同部位的插條<small>Taiz 7e 第 20 章</small></summary>
+<div class="quote-block"><div class="quote-en" lang="en">Once the adult phase has been attained, it is relatively stable and is maintained during vegetative propagation or grafting. For example, cuttings taken from the basal region of mature plants of English ivy develop into juvenile plants, while those taken from the tip develop into adult plants. When scions were taken from the base of a flowering silver birch (<em>Betula verrucosa</em>) and grafted onto seedling rootstocks, there were no flowers on the grafts for the first 2 years. In contrast, grafts taken from the top of the mature tree flowered freely.</div><div class="quote-tw">一旦達到成年相，這個相相對穩定，並可在營養繁殖或嫁接過程中維持。舉例來說，取自英國常春藤成熟植株基部區域的插條會發育成幼年植株，而取自頂端的插條則發育成成年植株。當接穗取自一棵開花的銀樺（silver birch, <em>Betula verrucosa</em>）基部並嫁接到實生苗砧木上時，這些嫁接體在頭兩年都不開花。相對地，取自成熟樹木頂部的嫁接體則能自由開花。</div></div></details>
+<details class="source-card"><summary>組織培養的取材和培養條件<small>Campbell 13e 第 38 章</small></summary>
+<div class="quote-block"><div class="quote-en" lang="en">Plant biologists have adopted in vitro methods to clone plants for research or horticulture. Whole plants can be obtained by culturing small pieces of tissue from the parent plant on an artificial medium containing nutrients and hormones. The cells or tissues can come from any part of a plant, but growth may vary depending on the plant part, species, and artificial medium. In some media, the cultured cells divide and form a callus of undifferentiated totipotent cells (Figure 38.15a). When the concentrations of hormones and nutrients are manipulated appropriately, a callus can sprout shoots and roots with fully differentiated cells (Figure 38.15b and c). If desired, the cloned plantlets can then be transferred to soil, where they continue their growth.</div><div class="quote-tw">植物生物學家採用體外（in vitro）方法殖製植物以進行研究或園藝。把來自親本植物的小片組織培養在含有養分和激素的人工培養基上，即可獲得完整植株。細胞或組織可來自植物任何部位，但生長可能因植物部位、物種和人工培養基而異。在某些培養基中，培養細胞分裂形成未分化全能性細胞的愈傷組織（圖 38.15a）；當激素和養分的濃度被適當調整時，愈傷組織可萌出具完全分化細胞的莖和根（圖 38.15b 和 c）。若需要，殖製的小植株可轉移到土壤中繼續生長。</div></div></details>
+<details class="source-card"><summary>微 RNA 參與發育階段轉換<small>Taiz 7e 第 20 章</small></summary>
+<div class="quote-block"><div class="quote-en" lang="en">A major class of conserved molecules that control phase transitions in plants is the microRNAs. MicroRNAs are small noncoding RNA molecules that target the mRNA transcripts of other genes through short regions of sequence homology, thus interfering with their function (see Chapter 3). In Arabidopsis and many other plants, including trees, the microRNA156 (miR156) is key for controlling the juvenile-to-adult transition (Figure 20.2). Some of the target genes of miR156 promote the transition to flowering. The level of miR156 decreases over time, and once it falls below a threshold the targeted genes are expressed and phase change becomes possible.</div><div class="quote-tw">控制植物相轉變的一大類保守分子是微 RNA（microRNAs）。微 RNA 是小型的非編碼 RNA 分子，透過短區段的序列同源性來鎖定其他基因的 mRNA 轉錄本，從而干擾其功能（見第 3 章）。在阿拉伯芥與許多其他植物（包括樹木）中，微 RNA156（miR156）是控制幼年到成年過渡的關鍵（圖 20.2）。miR156 的一些標的基因會促進轉向開花。miR156 的量會隨時間下降，一旦低於某個閾值，被鎖定的基因就會表現，相變也隨之成為可能。</div></div></details>
+<details class="source-card"><summary>桃莉的核 DNA 來自哪裡<small>Becker 10e 第 20 章</small></summary>
+<div class="quote-block"><div class="quote-en" lang="en">Wilmut suspected that these previous failures were caused by the state of the chromatin in the donor cells. The secret to his team’s success was that they took mammary gland cells from the udder of a 6-year-old female sheep and starved them in culture to force them into the dormant, G0 phase of the cell cycle. When such a cell was fused with an egg cell lacking a nucleus, it delivered the diploid amount of DNA in a condition that allowed the egg cytoplasm to reprogram the DNA to support normal embryonic development. Implanting such an egg into the uterus of another female sheep led to the birth of a lamb with no father—that is, a lamb whose cells had the same nuclear DNA as the cells of the 6-year-old female sheep that provided the donor nucleus (Figure 20-12). Within a few years of these pioneering experiments, similar techniques had been used to clone other mammals, including livestock, mice, cats, dogs, and monkeys.</div><div class="quote-tw">Wilmut 推測，先前的失敗是由供體細胞中的染色質狀態所造成。他的團隊成功的祕訣，是從一隻 6 歲母羊的乳房取得乳腺細胞，並在培養過程中使細胞缺乏養分，迫使其進入細胞週期的休眠 G0 期。當這種細胞與一顆缺乏細胞核的卵細胞融合時，便以一種能讓卵細胞質重新編程 DNA、進而支持正常胚胎發育的狀態，送入雙套的 DNA 量。將這樣的卵植入另一隻母羊的子宮後，便產生一隻沒有父親的小羊；換言之，這隻小羊細胞中的核 DNA，與提供細胞核之 6 歲母羊細胞中的核 DNA 相同（圖 20-12）。這些開創性實驗之後短短幾年內，類似技術便被用於複製其他哺乳動物，包括家畜、小鼠、貓、狗與猴。</div></div></details>
+<details class="source-card"><summary>細胞種類和分裂歷史影響端粒<small>Alberts ECB 6e 第 6 章</small></summary>
+<div class="quote-block"><div class="quote-en" lang="en">Cells that divide at a rapid rate throughout the life of the organism—those that line the gut or generate blood cells in the bone marrow, for example—keep their telomerase fully active. Many other cell types, however, gradually reduce their telomerase activity. After many rounds of cell division, the telomeres in these descendant cells will shrink, until they essentially disappear. At this point, the cells will cease dividing. In theory, such a mechanism could provide a safeguard against the uncontrolled proliferation of cells—including abnormal cells that have accumulated mutations that could promote the development of cancer.</div><div class="quote-tw">在生物一生中持續快速分裂的細胞——例如腸道內襯細胞或在骨髓中產生血球的細胞——會讓端粒酶保持完全活化。許多其他細胞類型則會逐漸降低端粒酶活性。經過多輪細胞分裂後，這些後代細胞的端粒會縮短，直到幾乎消失；此時細胞便停止分裂。理論上，這種機制可作為防止細胞不受控制增殖的保障，包括已累積可能促進癌症發展之突變的異常細胞。</div></div></details>
+<details class="source-card"><summary>供核母羊的年齡與培養歷史<small>Brooker Genetics 8e 第 21 章</small></summary>
+<div class="quote-block"><div class="quote-en" lang="en">How do we explain these findings? The sheep that donated the mammary cell that produced Dolly was 6 years old, and the mammary cells had been grown in culture for several cell doublings before a mammary cell was fused with an oocyte. This led researchers to postulate that Dolly’s shorter chromosomes were a result of telomere shortening in the somatic cells (i.e., mammary cells) of the sheep that donated the nucleus. In 2003, the Roslin Institute announced the decision to euthanize 6-year-old Dolly after an examination showed progressive lung disease. This diagnosis raised concerns among experts that the techniques used to produce Dolly could have caused premature aging.</div><div class="quote-tw">我們如何解釋這些發現？提供乳腺細胞以產生 Dolly 的綿羊當時是 6 歲，而且乳腺細胞在與卵母細胞融合前，已於培養環境中經歷數次細胞倍增。這使研究人員推測，Dolly 較短的染色體是由提供細胞核之綿羊的體細胞（亦即乳腺細胞）發生端粒縮短所致。2003 年，Roslin Institute 宣布，在檢查發現 Dolly 罹患進行性肺病後，決定對 6 歲的 Dolly 施行安樂死。這項診斷引起專家擔憂：用來產生 Dolly 的技術可能導致提早老化。</div></div></details>
+<details class="source-card"><summary>同一細胞株的其他複製羊<small>Campbell 13e 第 20 章</small></summary>
+<div class="quote-block"><div class="quote-en" lang="en">We have learned from such experiments that cloned animals of the same species are not always identical. For example, in 2016, scientists examined four 7- to 9-year-old clones genetically identical to Dolly and concluded that, unlike Dolly, they were healthy and aging normally. Another example of nonidentity in clones is the first cloned cat, named CC for Carbon Copy (Figure 20.18). The color and pattern of her calico coat differed from that of her single female parent because of random X chromosome inactivation, which is a normal occurrence during embryonic development (see Figure 15.8). And identical human twins, which are naturally occurring "clones," are always slightly different. Clearly, environmental influences and random phenomena play a significant role during development.</div><div class="quote-tw">我們也從這類實驗學到：同種選殖動物不總是相同。例如 2016 年科學家檢視四隻與桃麗基因相同、7 到 9 歲的選殖羊，發現牠們不像桃麗，健康且正常老化。另一個不相同的例子是第一隻選殖貓 <strong>CC</strong>（Carbon Copy，圖 20.18）：牠三色毛的顏色與圖案與其單一母親不同，原因是胚胎發育中正常發生的隨機 <strong>X 染色體去活化</strong>（見圖 15.8）。而天然存在的「選殖體」——同卵雙胞胎——也總是略有差異。可見環境影響與隨機現象在發育中扮演重要角色。</div></div></details>
+</section><section><h2 id="research">提問出處與研究範圍</h2><ul>
+<li>問題來自 <a href="https://www.threads.com/@lunzilai/post/DhJ5Q9zkodX">lunzilai 的九層塔觀察</a>、<a href="https://www.threads.com/@lunzilai/post/DhJ5Q-zkiEq">作者的解釋</a>與<a href="https://www.threads.com/@lunzilai/post/DhJ5Q8XEnsN">書目</a>。貼文提供觀察情境。沒有原始測量，無法判定該株九層塔的發育階段。</li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/11905960/">植物端粒與基因體穩定性回顧</a>說明端粒的功能。<a href="https://pubmed.ncbi.nlm.nih.gov/19703400/">阿拉伯芥研究</a>探討發育時間的調控。兩篇均未直接測試九層塔反覆扦插是否回春。</li>
+<li>羅勒採收時間、組培樺木的開花表現、大麥與油菜的端粒變化，請見各節直接連結的研究。這些研究的物種、取材與測量項目不同，不能合併成所有植物都會經歷的固定過程。</li>
+<li>桃莉原始研究以端粒長度為主要測量項目。後續複製羊研究則評估存活個體的健康。兩者的研究對象與問題不同。</li>
+</ul></section><footer><a href="index.html#b2-ch4">回到選修 II 第 4 章</a>　·　Bio-Wiki</footer><!-- chapter-nav:start（build_chapter_index.py 產生，請勿手改） -->
+<nav class="bw-chapter-nav" aria-label="課本章節導覽">
+  <div class="bw-cn-head"><span class="bw-cn-title">📖 課本章節導覽</span><a class="bw-cn-pos" href="index.html#b2-ch4">龍騰 選修II 4-1｜4-1 植物的生殖</a></div>
+  <div class="bw-cn-pn"><a class="prev" href="c4-photosynthesis-kranz.html"><small>← 上一篇 · 選修II 3-2</small>C4 植物怎麼把光呼吸壓到幾乎沒有？</a><a class="next" href="plant-hormone-timelines-sources.html"><small>下一篇 · 選修II 4-3 →</small>課本的植物激素時程圖，可信度有多高？</a></div>
+</nav>
+<!-- chapter-nav:end -->
+</main><!-- Reading Outpost Bottom Bar & Script -->
+<button class="ro-bottom-toc" type="button" onclick="roOpenDrawer('roTocDrawer')">📑 本篇段落導覽</button>
+<a class="ro-up-btn" href="#top" aria-label="回到頂部" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑</a>
+
+<script>
+  function roToggleTheme() {
+    var root = document.documentElement;
+    var current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    var next = current === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('biowiki-theme', next); } catch (e) {}
+    roUpdateThemeBtn();
+  }
+  function roUpdateThemeBtn() {
+    var btn = document.getElementById('roThemeBtn');
+    if (!btn) return;
+    var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    btn.innerHTML = isLight ? '🌙 深色' : '☀️ 亮色';
+    btn.setAttribute('aria-label', isLight ? '切換為深色閱讀模式' : '切換為亮色閱讀模式');
+  }
+  roUpdateThemeBtn();
+  function roOpenDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.add('open');
+  }
+  function roCloseDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.remove('open');
+  }
+  function openLightbox(src, alt) {
+    var lb = document.getElementById('roLightbox');
+    var img = document.getElementById('roLightboxImg');
+    if (lb && img) {
+      img.src = src;
+      img.alt = alt || '';
+      lb.classList.add('open');
+    }
+  }
+  function toggleEnglish() {
+    document.body.classList.toggle('hide-en');
+    var btn = document.getElementById('toggleEnBtn');
+    if (btn) {
+      btn.textContent = document.body.classList.contains('hide-en')
+        ? '完整：顯示英文原文'
+        : '精簡：隱藏英文原文';
+    }
+  }
+  (function initReadingOutpostShell() {
+    var tocList = document.getElementById('roTocList');
+    var headings = document.querySelectorAll('h2, .card-title');
+    if (tocList && headings.length) {
+      headings.forEach(function(h, idx) {
+        if (!h.id) h.id = 'ro-sec-' + (idx + 1);
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent.trim();
+        tocList.appendChild(a);
+      });
+    }
+    document.querySelectorAll('table').forEach(function(table) {
+      var headers = Array.from(table.querySelectorAll('thead th, tr:first-child th')).map(function(th) {
+        return th.innerText.trim().replace(/[\r\n\t ]+/g, ' ');
+      });
+      if (!headers.length) return;
+      table.classList.add('ro-resp-table');
+      table.querySelectorAll('tr').forEach(function(tr) {
+        if (tr.querySelector('th')) return;
+        Array.from(tr.children).forEach(function(td, idx) {
+          if (td.tagName === 'TD' && !td.getAttribute('data-label') && headers[idx]) {
+            td.setAttribute('data-label', headers[idx]);
+          }
+        });
+      });
+    });
+    document.querySelectorAll('main img, .container img, .wrap img').forEach(function(img) {
+      img.addEventListener('click', function() {
+        openLightbox(img.src, img.alt);
+      });
+    });
+  })();
+</script>
+<script src="site-nav.js?v=c855cbb5"></script>
+<script>
+document.querySelectorAll('.switch').forEach(b=>b.addEventListener('click',()=>{
+const fig=b.closest('figure');fig.querySelector('img').src=b.dataset.file;
+fig.querySelectorAll('.switch').forEach(other=>other.setAttribute('aria-pressed',String(b===other)));}));
+document.querySelectorAll('figure img').forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();i.click()}}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){['roLightbox','roSiteDrawer','roTocDrawer'].forEach(roCloseDrawer)}});
+</script></body>
+</html>

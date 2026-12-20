@@ -372,6 +372,12 @@
       shortName: '選II Ch4',
       items: [
         {
+          href: 'cloning-and-rejuvenation.html',
+          title: '扦插苗和桃莉羊會繼承母體的年齡嗎？',
+          tag: '4-1',
+          keywords: '｜課本 選修II 4-1 4-1 植物的生殖'
+        },
+        {
           href: 'plant-hormone-timelines-sources.html',
           title: '課本的植物激素時程圖，可信度有多高？',
           tag: '4-3',
