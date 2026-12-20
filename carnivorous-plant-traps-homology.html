@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>食肉植物捕器：變態葉同源與捕蟲機制同功之辨｜Bio-Wiki</title>
+<script>
+  (function() {
+    try {
+      var saved = localStorage.getItem('biowiki-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root {
+    --bg-primary: #181614;
+    --bg-pillbar: #24201c;
+    --bg-card: #211e1a;
+    --bg-quote: #26221e;
+    --bg-tag: #2d2823;
+    --text-primary: #f6f1ea;
+    --text-body: #ddd5ca;
+    --text-secondary: #bfb5a8;
+    --text-muted: #9a8e80;
+    --primary: #5bc0eb;
+    --primary-light: rgba(91, 192, 235, 0.12);
+    --primary-border: rgba(91, 192, 235, 0.32);
+    --accent: #f4c44e;
+    --accent-light: rgba(244, 196, 78, 0.12);
+    --warn: #f87171;
+    --warn-bg: rgba(248, 113, 113, 0.10);
+    --border-color: rgba(246, 241, 234, 0.09);
+    --border-strong: rgba(246, 241, 234, 0.16);
+    --taupe-fab: rgba(104, 91, 78, 0.94);
+    --radius: 16px;
+    --radius-sm: 12px;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  html[data-theme="light"] {
+    --bg-primary: #fbf8f4;
+    --bg-pillbar: #f0ece3;
+    --bg-card: #ffffff;
+    --bg-quote: #f6f2ea;
+    --bg-tag: #eee8dd;
+    --text-primary: #2f2820;
+    --text-body: #4a3f35;
+    --text-secondary: #5e5043;
+    --text-muted: #756656;
+    --primary: #1b9dce;
+    --primary-light: rgba(27, 157, 206, 0.12);
+    --primary-border: rgba(27, 157, 206, 0.35);
+    --accent: #b86b11;
+    --accent-light: rgba(244, 196, 78, 0.22);
+    --warn: #dc2626;
+    --warn-bg: rgba(220, 38, 38, 0.08);
+    --border-color: rgba(74, 63, 53, 0.12);
+    --border-strong: rgba(74, 63, 53, 0.22);
+    --taupe-fab: rgba(105, 90, 74, 0.94);
+    --shadow: 0 4px 18px rgba(47, 40, 32, 0.08);
+    color-scheme: light;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+  }
+
+  body {
+    font-family: "Noto Sans TC", "PingFang TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-body);
+    font-size: 18px;
+    line-height: 1.78;
+    padding: 0 0 96px 0;
+    -webkit-font-smoothing: antialiased;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .ro-header-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 12px 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(180deg, var(--bg-primary) 70%, rgba(24, 22, 20, 0));
+  }
+
+  html[data-theme="light"] .ro-header-wrap {
+    background: linear-gradient(180deg, #fbf8f4 70%, rgba(251, 248, 244, 0));
+  }
+
+  .ro-pillbar {
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+
+  .ro-brand-group {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+
+  .ro-menu-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #5bc0eb;
+    color: #181614;
+    border: none;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  html[data-theme="light"] .ro-menu-circle {
+    background: #67c3eb;
+    color: #1f1a15;
+  }
+
+  .ro-menu-circle span {
+    display: block;
+    width: 16px;
+    height: 2.2px;
+    background: #181614;
+    border-radius: 2px;
+  }
+
+  .ro-brand-link {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    min-width: 0;
+  }
+
+  .ro-brand-zh {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-brand-en {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+
+  .ro-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .ro-theme-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .ro-cta-pill {
+    appearance: none;
+    background: #f4c44e;
+    color: #1c1814;
+    border: none;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  html[data-theme="light"] .ro-cta-pill {
+    background: #f6c84c;
+    color: #2f2820;
+  }
+
+  main.container {
+    max-width: 700px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 22px 0;
+  }
+
+  .hero {
+    text-align: left;
+    margin-bottom: 32px;
+    padding: 4px 0 20px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .meta-line {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .meta-pill, .meta-pill-muted {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--bg-tag);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+  }
+
+  .meta-pill {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: var(--primary-border);
+  }
+
+  h1 {
+    font-size: clamp(26px, 6.2vw, 34px);
+    line-height: 1.38;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.015em;
+    margin: 6px 0 14px;
+    text-align: left;
+  }
+
+  .subtitle {
+    font-size: 17px;
+    line-height: 1.68;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  section {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin-bottom: 42px;
+    scroll-margin-top: 84px;
+  }
+
+  h2 {
+    font-size: clamp(22px, 5.2vw, 27px);
+    line-height: 1.45;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 44px 0 18px;
+    padding: 0 0 10px 0;
+    border-bottom: 1px solid var(--border-color);
+    display: block;
+  }
+
+  h2 .sec-num {
+    color: var(--accent);
+    margin-right: 6px;
+    font-weight: 800;
+  }
+
+  h3 {
+    font-size: 20px;
+    line-height: 1.5;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 28px 0 12px;
+  }
+
+  p {
+    font-size: 18px;
+    line-height: 1.78;
+    color: var(--text-body);
+    margin-bottom: 18px;
+  }
+
+  ul, ol {
+    margin: 0 0 22px 24px;
+    color: var(--text-body);
+  }
+
+  li {
+    font-size: 18px;
+    line-height: 1.75;
+    margin-bottom: 10px;
+  }
+
+  strong {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.9em;
+    background: var(--bg-tag);
+    color: var(--accent);
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+
+  main a:not(.ro-cta-pill):not(.ro-brand-link) {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  .tldr-card, .source-card, .callout, .callout-warn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin: 20px 0;
+  }
+
+  .tldr-card {
+    border-left: 4px solid var(--accent);
+  }
+
+  .callout {
+    border-left: 4px solid var(--primary);
+  }
+
+  .callout-warn {
+    border-left: 4px solid var(--warn);
+    background: var(--warn-bg);
+  }
+
+  .tldr-label, .callout-title, .source-book {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .callout-warn .callout-title {
+    color: var(--warn);
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .timeline-step {
+    padding-left: 4px;
+    border-bottom: 1px dashed var(--border-color);
+    padding-bottom: 12px;
+  }
+
+  .timeline-step:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .timeline-step-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .timeline-step-title span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #181614;
+    font-size: 14px;
+    font-weight: 800;
+    margin-right: 8px;
+  }
+
+  .figure-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 24px 0;
+  }
+
+  .figure-img-wrap {
+    padding: 14px;
+    background: #f8fafc;
+    cursor: zoom-in;
+  }
+
+  .fig-lang-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--bg-pillbar);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .fig-lang-tabs {
+    display: inline-flex;
+    gap: 6px;
+  }
+
+  .fig-lang-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+
+  .fig-lang-btn.active {
+    background: var(--primary);
+    color: #181614;
+    border-color: var(--primary);
+  }
+
+  html[data-theme="light"] .fig-lang-btn.active {
+    color: #ffffff;
+  }
+
+  .fig-lang-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .figure-img-wrap img.fig-hidden {
+    display: none;
+  }
+
+  main img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    background: #ffffff;
+    padding: 8px;
+    margin: 0 auto;
+    cursor: zoom-in;
+  }
+
+  .zoom-hint {
+    display: block;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    padding: 6px 4px 0;
+  }
+
+  .figure-body {
+    padding: 14px 16px 16px;
+  }
+
+  .figure-title {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .figure-caption {
+    font-size: 15.5px;
+    line-height: 1.68;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+
+  .figure-caption-en {
+    font-size: 13.5px;
+    line-height: 1.58;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 10px;
+  }
+
+  .figure-guide {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--bg-quote);
+    border-left: 3px solid var(--accent);
+    font-size: 15px;
+    line-height: 1.68;
+    color: var(--text-body);
+  }
+
+  .figure-guide strong {
+    color: var(--accent);
+  }
+
+  .source-header {
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .source-loc {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  .quote-block {
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed var(--border-color);
+  }
+
+  .quote-block:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .quote-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .quote-en {
+    background: var(--bg-quote);
+    border-left: 3px solid var(--primary);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 15px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin: 10px 0 12px;
+    word-break: break-word;
+  }
+
+  body.hide-en .quote-en {
+    display: none;
+  }
+
+  .quote-tw {
+    font-size: 17.5px;
+    line-height: 1.78;
+    color: var(--text-body);
+  }
+
+  .quote-tw strong {
+    color: var(--accent);
+    background: rgba(244, 196, 78, 0.10);
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+
+  html[data-theme="light"] .quote-tw strong {
+    color: #8c4d06;
+    background: rgba(246, 200, 76, 0.28);
+  }
+
+  .toggle-en-btn {
+    appearance: none;
+    background: var(--bg-tag);
+    color: var(--accent);
+    border: 1px solid rgba(244, 196, 78, 0.35);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0 26px;
+    font-size: 16px;
+  }
+
+  th, td {
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+    vertical-align: top;
+    color: var(--text-body);
+  }
+
+  th {
+    background: var(--bg-pillbar);
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  @media (max-width: 680px) {
+    table.ro-resp-table,
+    table.ro-resp-table thead,
+    table.ro-resp-table tbody,
+    table.ro-resp-table th,
+    table.ro-resp-table td,
+    table.ro-resp-table tr {
+      display: block;
+      width: 100%;
+    }
+
+    table.ro-resp-table thead {
+      display: none;
+    }
+
+    table.ro-resp-table tr {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    table.ro-resp-table td {
+      border: none;
+      border-bottom: 1px dashed var(--border-color);
+      padding: 8px 0;
+      text-align: left !important;
+    }
+
+    table.ro-resp-table td:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    table.ro-resp-table td:first-child {
+      padding-top: 0;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    table.ro-resp-table td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+  }
+
+  .ro-bottom-toc {
+    position: fixed;
+    left: 16px;
+    bottom: 20px;
+    z-index: 95;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 9px 15px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    max-width: calc(100vw - 88px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-up-btn {
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    z-index: 95;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    text-decoration: none !important;
+  }
+
+  .ro-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 200;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .ro-drawer-backdrop.open {
+    display: flex;
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-backdrop {
+      align-items: center;
+      padding: 24px;
+    }
+  }
+
+  .ro-drawer-panel {
+    width: 100%;
+    max-width: 500px;
+    max-height: 78vh;
+    overflow-y: auto;
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-strong);
+    border-radius: 20px 20px 0 0;
+    padding: 18px 18px 28px;
+    box-shadow: var(--shadow);
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-panel {
+      border-radius: 18px;
+    }
+  }
+
+  .ro-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .ro-drawer-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .ro-drawer-close {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+
+  .ro-drawer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ro-drawer-list a {
+    display: block;
+    text-decoration: none !important;
+    color: var(--text-body) !important;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .ro-drawer-list a.active {
+    color: #181614 !important;
+    background: var(--accent);
+    border-color: var(--accent);
+    font-weight: 800;
+  }
+
+  .ro-lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 300;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    cursor: zoom-out;
+  }
+
+  .ro-lightbox.open {
+    display: flex;
+  }
+
+  .ro-lightbox img {
+    max-width: 100%;
+    max-height: 92vh;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 8px;
+  }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+</style>
+<link rel="stylesheet" href="site-common.css?v=9c3d131f">
+</head>
+<body>
+
+<div class="ro-header-wrap">
+  <div class="ro-pillbar">
+    <div class="ro-brand-group">
+      <button class="ro-menu-circle" type="button" aria-label="開啟專題選單" onclick="roOpenDrawer('roSiteDrawer')">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="ro-brand-link" href="index.html">
+        <span class="ro-brand-zh">400X 的日常切片</span>
+        <span class="ro-brand-en">BIO-WIKI EVIDENCE</span>
+      </a>
+    </div>
+    <div class="ro-top-actions">
+      <button class="ro-theme-btn" id="roThemeBtn" type="button" onclick="roToggleTheme()">☀️ 亮色</button>
+      <button class="ro-cta-pill" type="button" onclick="roOpenDrawer('roSiteDrawer')">專題目錄</button>
+    </div>
+  </div>
+</div>
+
+<!-- Site-Wide Topics Drawer (dynamically populated by site-nav.js) -->
+<div class="ro-drawer-backdrop" id="roSiteDrawer" onclick="if(event.target===this)roCloseDrawer('roSiteDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📚 Bio-Wiki 全站專題</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roSiteDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list">
+      <a href="index.html">🏠 首頁：課本章節總覽</a>
+      <a href="plant-gene-transfer-methods.html" class="active">基改植物如何將目標基因送入植物細胞？</a>
+    </div>
+  </div>
+</div>
+
+<!-- In-Page TOC Drawer -->
+<div class="ro-drawer-backdrop" id="roTocDrawer" onclick="if(event.target===this)roCloseDrawer('roTocDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📑 本篇段落導覽</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roTocDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list" id="roTocList" onclick="roCloseDrawer('roTocDrawer')"></div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="ro-lightbox" id="roLightbox" onclick="this.classList.remove('open')">
+  <img id="roLightboxImg" alt="">
+</div>
+
+<main class="container" id="top">
+
+  <header class="hero">
+    <div class="meta-line">
+      <span class="meta-pill">演化與生物多樣性</span>
+      <span class="meta-pill-muted">龍騰 選修II 2-2</span>
+      <span class="meta-pill-muted">8 部來源 · 1 張原圖</span>
+    </div>
+    <h1>食肉植物捕器：變態葉同源與捕蟲機制同功之辨</h1>
+    <p class="subtitle">**情境提問**：捕蠅草的捕蟲葉與豬籠草的捕蟲籠，究竟是「同源構造」還是「同功構造」？為什麼題目問捕器時答案是同功，但植物解剖學又說它們都是變態葉？這條分界精準示範了演化生物學中最關鍵的思維——**特徵層次決定了同源與同功的判準**。</p>
+  </header>
+
+  <section id="sec-tldr">
+    <div class="tldr-card">
+      <div class="tldr-label">⚡ 一句話核心結論</div>
+      <p><strong>評判同源或同功取決於比較的「特徵層次」：作為植物營養器官，兩者皆為由葉原基發育而來的「變態葉」（同源構造）；作為食肉捕食特化，兩者是分屬不同譜系在貧氮環境下各自獨立演化出的「夾合陷阱 vs 陷落陷阱」（趨同演化的同功構造）。</strong></p>
+    </div>
+  </section>
+
+  <section id="sec-1">
+    <h2><span class="sec-num">01</span> 專有名詞白話解析</h2>
+<ul>
+<li><strong>同源構造（Homologous Structure）</strong>：</li>
+<li><strong>課本定義</strong>：不同物種中源自共同祖先同一構造、具有相同胚胎發育起源與基本形態解剖架構的構造，功能可因適應不同環境而產生形態分歧。</li>
+<li><strong>白話解釋</strong>：<strong>「系出同門，各奔前程」</strong>。底層骨架與出發點完全一樣（都是被子植物的葉），後代為了適應生活各自分化成不同用途（光合葉、刺、捕蟲葉）。</li>
+<li><strong>同功構造（Analogous Structure）</strong>：</li>
+<li><strong>課本定義</strong>：親緣關係較遠的物種，因承受相似的環境選汰壓力，各自獨立演化出外形相似、執行相似功能但無共同起源的構造，為趨同演化的產物。</li>
+<li><strong>白話解釋</strong>：<strong>「殊途同歸，各憑本事」</strong>。祖先原本沒有這套現成設備，兩者在不同時間、不同地點遇到相同的難題（土壤沒氮），各自演化出功能相似的工具（捕蟲陷阱）。</li>
+<li><strong>變態葉（Modified Leaf）</strong>：</li>
+<li><strong>課本定義</strong>：植物在長期適應特定環境過程中，由基本光合功能的正常葉演變特化，在形態、構造與生理功能上發生顯著改變的葉。</li>
+<li><strong>白話解釋</strong>：長在莖的節上、葉腋有芽的潛能，但長相已經不像普通綠葉，改做攀附（卷鬚）、防禦（仙人掌刺）、保護（芽鱗）或捕食（捕蟲葉、捕蟲籠）。</li>
+<li><strong>趨同演化（Convergent Evolution）</strong>：</li>
+<li><strong>課本定義</strong>：非近緣物種在相似的生態棲位或環境選汰壓力下，獨立演化出相似表型特徵的演化過程。</li>
+<li><strong>白話解釋</strong>：大自然給了不同生物同一張考卷（例如貧瘠缺氮的沼澤），不同生物各自寫出結構不同但能拿到分數的相似答案。</li>
+</ul>
+  </section>
+
+  <section id="sec-2">
+    <h2><span class="sec-num">02</span> 定義與判準：特徵層次的雙重性</h2>
+<p>生物演化學的核心原則：<strong>構造的同源性／同功性並非非黑即白，必須嚴格界定「比較的特徵層次」</strong>。</p>
+<table class="resp-table">
+<thead>
+<tr>
+<th style="text-align: left;">比較特徵層次</th>
+<th style="text-align: left;">判定結果</th>
+<th style="text-align: left;">生物學原理與解剖依據</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="比較特徵層次" style="text-align: left;"><strong>① 器官解剖發育層次</strong><br>（作為植物營養器官）</td>
+<td data-label="判定結果" style="text-align: left;"><strong>同源構造</strong><br>（Homologous）</td>
+<td data-label="生物學原理與解剖依據" style="text-align: left;">兩者皆著生於莖的節上、由頂端分生組織的<strong>葉原基（leaf primordium）</strong>發育而來，具備葉的組織分化（表皮、葉肉、葉脈維管束），在植物形態學上皆屬<strong>變態葉（modified leaves）</strong>。</td>
+</tr>
+<tr>
+<td data-label="比較特徵層次" style="text-align: left;"><strong>② 捕食特化機制層次</strong><br>（作為食肉捕蟲裝置）</td>
+<td data-label="判定結果" style="text-align: left;"><strong>同功構造</strong><br>（Analogous）</td>
+<td data-label="生物學原理與解剖依據" style="text-align: left;">兩者分屬不同科（茅膏菜科 vs. 豬籠草科）且地理隔離。捕食器官是由各自祖先在<strong>缺氮環境壓力下獨立演化</strong>而來（夾合式陷阱 vs. 陷落式陷阱），其食肉捕蟲特徵並非繼承自共同祖先。</td>
+</tr>
+</tbody>
+</table>
+<div class="callout"><p>💡 <strong>經典類比（脊椎動物前肢）</strong>：
+- <strong>鳥的翅膀</strong> vs. <strong>蝙蝠的翅膀</strong>：
+  - 比「<strong>前肢骨骼排列</strong>（肱骨 $\rightarrow$ 橈尺骨 $\rightarrow$ 腕骨 $\rightarrow$ 指骨）」$\rightarrow$ <strong>同源構造</strong>（繼承自四足祖先）。
+  - 比「<strong>飛行翅膀特化</strong>（羽毛附著 vs. 指間皮膜伸展）」$\rightarrow$ <strong>同功構造</strong>（各自獨立演化出飛行能力）。
+- <strong>捕蠅草捕蟲葉</strong> vs. <strong>豬籠草捕蟲籠</strong>：
+  - 比「<strong>植物營養器官本質</strong>（葉原基發育）」$\rightarrow$ <strong>同源構造</strong>。
+  - 比「<strong>食肉陷阱功能構造</strong>（主動電位夾合 vs. 被動滑落深筒）」$\rightarrow$ <strong>同功構造</strong>。</p></div>
+  </section>
+
+  <section id="sec-3">
+    <h2><span class="sec-num">03</span> 機制：食肉特化的演化動力與捕器差異</h2>
+<h3>1. 演化驅動力：貧瘠酸性沼澤的缺氮適應</h3>
+<ul>
+<li><strong>環境限制</strong>：食肉植物多生長於陽光充足、水分充足，但<strong>土壤極度酸性、貧瘠且缺乏無機氮（NO₃⁻、NH₄⁺）與磷酸鹽</strong>的沼澤或濕地。</li>
+<li><strong>生化取捨（Trade-off）</strong>：捕蟲構造的光合作用效率通常低於一般正常葉片，且維持分泌消化酶、動作電位感應毛需耗費代謝能量；但在貧氮土壤中，捕獲昆蟲分解釋出的有機氮與礦物質，提供了不可替代的適應優勢。</li>
+</ul>
+<h3>2. 捕食機制與解剖形態對照</h3>
+<table class="resp-table">
+<thead>
+<tr>
+<th style="text-align: left;">比較項目</th>
+<th style="text-align: left;">捕蠅草（<em>Dionaea muscipula</em>）</th>
+<th style="text-align: left;">豬籠草（<em>Nepenthes</em> spp.）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="比較項目" style="text-align: left;"><strong>分類科別</strong></td>
+<td data-label="捕蠅草（Dionaea muscipula）" style="text-align: left;">茅膏菜科（Droseraceae）</td>
+<td data-label="豬籠草（Nepenthes spp.）" style="text-align: left;">豬籠草科（Nepenthaceae）</td>
+</tr>
+<tr>
+<td data-label="比較項目" style="text-align: left;"><strong>原生分布</strong></td>
+<td data-label="捕蠅草（Dionaea muscipula）" style="text-align: left;">北美洲（北卡與南卡羅來納州沿海沼澤）</td>
+<td data-label="豬籠草（Nepenthes spp.）" style="text-align: left;">熱帶亞洲、馬達加斯加、澳洲等熱帶雨林</td>
+</tr>
+<tr>
+<td data-label="比較項目" style="text-align: left;"><strong>陷阱類型</strong></td>
+<td data-label="捕蠅草（Dionaea muscipula）" style="text-align: left;"><strong>主動夾合式陷阱（Snap trap）</strong></td>
+<td data-label="豬籠草（Nepenthes spp.）" style="text-align: left;"><strong>被動陷落式陷阱（Pitfall trap）</strong></td>
+</tr>
+<tr>
+<td data-label="比較項目" style="text-align: left;"><strong>構造解剖</strong></td>
+<td data-label="捕蠅草（Dionaea muscipula）" style="text-align: left;">葉柄扁平具光合功能，<strong>葉身兩半特化為夾狀</strong>，邊緣具梳狀齒，內側具感覺毛（trichomes）。</td>
+<td data-label="豬籠草（Nepenthes spp.）" style="text-align: left;">葉柄特化為扁平假葉，葉捲鬚延伸，<strong>末端膨大特化為瓶狀捕蟲籠</strong>，頂端具葉蓋防雨水。</td>
+</tr>
+<tr>
+<td data-label="比較項目" style="text-align: left;"><strong>觸發與動作</strong></td>
+<td data-label="捕蠅草（Dionaea muscipula）" style="text-align: left;">昆蟲碰觸感覺毛引起<strong>動作電位 $\rightarrow$ 葉片內外側細胞膨壓改變與幾何翻轉</strong>，瞬時閉合夾扣。</td>
+<td data-label="豬籠草（Nepenthes spp.）" style="text-align: left;">無機械運動，依賴瓶口<strong>滑液、蠟質結晶與向下的剛毛</strong>使昆蟲失足滑入底部。</td>
+</tr>
+<tr>
+<td data-label="比較項目" style="text-align: left;"><strong>消化吸收</strong></td>
+<td data-label="捕蠅草（Dionaea muscipula）" style="text-align: left;">葉表腺體直接分泌<strong>自體蛋白酶、磷酸酶</strong>，並吸收溶出之含氮胺基酸。</td>
+<td data-label="豬籠草（Nepenthes spp.）" style="text-align: left;">瓶底分泌液含<strong>自體消化酶，並常與瓶內共生細菌/原生生物群落協同</strong>分解獵物。</td>
+</tr>
+</tbody>
+</table>
+  </section>
+
+  <section id="sec-4">
+    <h2><span class="sec-num">04</span> 試題剖析與標準作答範本</h2>
+<h3>題目回顧</h3>
+<p>捕蠅草有一親緣關係樹上的遠親，稱為豬籠草，它們同稱為食肉植物，下表為兩者的特性。
+(a) 食肉植物的捕器是否為同功構造？
+(b) 判定的原因為何？</p>
+<h3>滿分作答策略</h3>
+<ol>
+<li><strong>(a) 正面確立答案</strong>：明確回答「<strong>是</strong>」。</li>
+<li><strong>(b) 扣連表格四大線索進行論證</strong>：
+   - <strong>親緣與分布（獨立演化）</strong>：捕蠅草（茅膏菜科，北美洲）與豬籠草（豬籠草科，熱帶亞洲）親緣關係較遠且地理隔離，食肉特徵是兩者在不同地理環境中面對相似的貧氮逆境時，<strong>各自獨立演化（趨同演化）</strong>而來。
+   - <strong>結構與機制（非共祖同型）</strong>：兩者的捕蟲構造形態與生理機制相異（捕蠅草為利用感覺毛引發電位閉合的<strong>主動夾合葉</strong>；豬籠草為利用光滑筒身與浸泡消化的<strong>被動捕蟲籠</strong>），其捕器並非直接繼承自具備該捕器的共同祖先，故屬於同功構造。</li>
+</ol>
+  </section>
+
+  <section id="sec-figures">
+    <h2><span class="sec-num">05</span> 經典教科書原圖解析</h2>
+    <p>以下原書圖取自本頁引用段落所在章節，點擊圖片可全螢幕放大。</p>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Campbell13e_p484_img4_f7825d947d989420c22d6891ba040603.jpg" alt="Campbell 13e Ch22 原書圖 1">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 1｜Campbell 13e Ch22</div>
+        <div class="figure-caption">哺乳動物前肢：同源結構。儘管已適應於不同的功能，所有哺乳動物的前肢都由相同的基本骨骼元件構成：一塊大骨（紫色），連著兩塊較小的骨（橙色與棕褐色），連著數塊小骨（金色），連著數塊掌骨（綠色），連著約五根指頭，每根指頭由多塊指骨（藍色）組成。圖中所示的四個前肢分別來自人、貓、鯨和蝙蝠。</div>
+        <div class="figure-caption-en">Mammalian forelimbs: homologous structures. Even though they have become adapted for different functions, the forelimbs of all mammals are constructed from the same basic skeletal elements: one large bone (purple), attached to two smaller bones (orange and tan), attached to several small bones (gold), attached to several metacarpals (green), attached to approximately five digits, each of which is composed of multiple phalanges (blue). The 4 forelimbs shown are from the following mammals. human, cat, whale, and bat.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-sources">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+      <h2 style="margin:0;"><span class="sec-num">06</span> 經典教科書原始文獻考證（中英對照）</h2>
+      <button id="toggleEnBtn" class="ro-theme-btn" type="button" onclick="toggleEnglish()">精簡：隱藏英文原文</button>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Brooker 4e Ch28</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Many types of fascinating carnivorous (meat-eating) flowering plants occur abundantly in wetlands around the world, even though the soils in these places are often infertile. Using modified leaves that quickly fold shut (see the chapter-opening photo) or that have other unusual shapes, carnivorous plants trap insects and other small animals. As the trapped animals die, the plant leaves absorb essential nutrients released from the animal bodies, allowing plant growth and reproduction by flowers and seeds. The example of carnivorous plants reveals that plant leaves are not just photosynthetic organs but can have additional functions. Many other plants produce leaves, stems, or roots whose distinctive structures likewise foster survival under challenging circumstances.</div>
+        <div class="quote-tw">世界各地的濕地裡大量生長著許多迷人的食蟲（肉食性）開花植物，即使這些地方的土壤往往十分貧瘠。食蟲植物利用會迅速閉合的變態葉（見章首照片），或具有其他特殊形狀的葉，捕捉昆蟲與其他小動物。被捕捉的動物死亡後，植物的葉片會吸收從動物身體釋出的必需養分，使植物得以生長，並藉由花與種子繁殖。食蟲植物的例子顯示，植物的葉片不只是光合作用器官，還能具有其他功能。許多其他植物也會產生具有獨特構造的葉、莖或根，同樣有助於它們在嚴苛環境中生存。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Raven 植物生物學 8e Ch25</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Among the most spectacular of modified or specialized leaves are those of the carnivorous plants, such as the pitcher plant, the sundew, and the Venus flytrap, which capture insects and digest them with secreted enzymes. The nutrients thus made available are then absorbed by the plant (see the essay on page 694).</div>
+        <div class="quote-tw">變態葉中最引人注目的例子，包括瓶子草、茅膏菜與捕蠅草等食蟲植物的葉。這些葉能捕捉昆蟲，以分泌的酵素消化，再吸收因而釋出的養分（見第 694 頁的短文）。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Raven 13e Ch35</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Insectivorous leaves. Almost 200 species of flowering plants are known to have leaves that trap insects; some plants digest the insects’ soft parts. Plants with insectivorous leaves often grow in acidic swamps that are deficient in needed nutrients or contain nutrients in forms not readily available to the plants; this inhibits the plants’ capacities to maintain metabolic processes needed for their growth and reproduction. Their needs are met, however, by the supplementary absorption of nutrients from the insects they capture.</div>
+        <div class="quote-tw">食蟲葉。 已知將近 200 種開花植物的葉能捕捉昆蟲，其中部分植物還能消化昆蟲的柔軟部位。具有食蟲葉的植物，常生長於缺乏必要養分的酸性沼澤，或當地養分以植物不易利用的形式存在，因而限制植物維持生長與生殖所需的代謝作用。這些植物可由捕獲的昆蟲額外吸收養分，補足需求。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Raven 13e Ch37</span></div>
+      <div class="quote-block">
+        <div class="quote-tw">圖說：圖 37.12　食蟲植物之間的親緣關係。瞬閉陷阱機制由捕蠅草與水生捕蟲輪的共同祖先獲得。豬籠草不屬於這個演化支。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Starr 14e Ch27</span></div>
+      <div class="quote-block">
+        <div class="quote-tw">豬籠草屬（Nepenthes）食蟲植物生長在缺氮土壤中。它們會把酸與分解蛋白質的酵素分泌到杯狀變形葉中的液體裡。昆蟲、蛙與小鼠等小型動物會受到液體氣味吸引，隨後溺死其中；酵素則會從這些動物身上釋出氮。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Campbell 13e Ch22</span></div>
+      <div class="quote-block">
+        <div class="quote-en">A second type of evidence for evolution comes from analyzing similarities among different organisms. As we&#x27;ve discussed, evolution is a process of descent with modification: Characteristics present in an ancestral organism are altered (by natural selection) in its descendants over time as they face different environmental conditions. As a result, related species can have characteristics that have an underlying similarity yet function differently. Similarity resulting from common ancestry is known as homology. As we&#x27;ll describe, an understanding of homology can be used to make testable predictions and explain observations that are otherwise puzzling.</div>
+        <div class="quote-tw">第二類演化證據來自分析不同生物之間的相似性。演化是累世修飾的過程：祖先生物所具有的特徵，在後代中隨著面對不同環境條件而受到天擇的改變。因此，親緣關係較近的物種可能擁有具有相同底層起源但功能不同的特徵。因共同祖先而產生的相似性，稱為同源性（homology）。對同源性的理解可以用來做出可被驗證的預測，並解釋一些否則令人困惑的觀察。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">RavenPlants 8e Ch12</span></div>
+      <div class="quote-block">
+        <div class="quote-tw">普通葉、子葉、芽鱗與花部在功能與外觀上大不相同，卻全都是同一種器官，也就是葉的演化變形。這類構造具有共同起源，但功能不一定相同，稱為同源構造⋯⋯仙人掌的刺是特化葉，山楂的刺則是特化莖，兩者也是同功而非同源。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Gilbert 發育生物學 13e Ch01</span></div>
+      <div class="quote-block">
+        <div class="quote-tw">鳥翼與蝙蝠翼作為前肢，彼此同源；但作為翅膀，兩者卻不同源。它們具有共同的前肢骨基本構造，因為鳥類與哺乳類共享一個具有這類骨骼的共同祖先。然而，蝙蝠是由沒有翅膀的哺乳類祖先傳承而來，鳥翼則獨立演化⋯⋯</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Starr 14e Ch18</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Body parts that appear similar in separate lineages because they evolved in a common ancestor are called homologous structures (hom– means “the same”). Homologous structures may be used for different purposes in different groups, but the very same genes direct their development.</div>
+        <div class="quote-tw">不同譜系中的身體部位，若因為演化自共同祖先而呈現相似，稱為 同源構造（homologous structures）（hom– 表示「相同」）。同源構造在不同類群中可能用於不同目的，但其發育都由相同基因引導。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">114_高師大附中_名1_同源構造與同功構造</span></div>
+      <div class="quote-block">
+        <div class="quote-tw">114 全國聯招 32 題官方正解明確肯定「捕蠅草的捕蠅構造」屬於變態葉；114 高師大附中名 1 題詳解確立「特徵層次決定同源或同功」之評分判準。</div>
+      </div>
+    </div>
+    <div class="callout"><div class="callout-title">🧭 證據邊界</div><ul>
+<li><strong>食肉植物在被子植物門內獨立演化至少 10 次以上之分子系統發育學統整</strong> — Vault 各教科書皆述及食肉植物多群獨立演化（如瓶子草 Sarraceniaceae 屬杜鵑花目、土瓶草 Cephalotaceae 屬酢漿草目、狸藻 Lentibulariaceae 屬唇形目、豬籠草/捕蠅草屬石竹目），但<strong>未見整合成「被子植物至少 10 次獨立演化食肉性」的單一總覽圖表</strong>。屬被子植物系統發育專論（APG IV）內容。</li>
+<li><strong>捕蠅草感覺毛機械敏感離子通道（Flycatcher1 / MSL 家族）之分子基因調控</strong> — 原文書翻譯均說明其動作電位與膨壓改變，但未詳述近年鑑定的機械敏感離子通道分子名稱。教學與教甄答題寫至「感覺毛受刺激產生動作電位引起中肋細胞膨壓驟變與曲度幾何翻轉」即屬滿分標準。</li>
+</ul></div>
+  </section>
+
+  <section id="sec-teaching">
+    <h2><span class="sec-num">07</span> 教學提示與出題角度</h2>
+<ul>
+<li><strong>破除二元對立迷思</strong>：學生常背誦「功能相同＝同功、功能不同＝同源」，這會導致誤判。教師應強調：<strong>同源看「共祖起源」，同功看「獨立趨同」</strong>。同源構造的功能可以完全相同（例如人手與黑猩猩手都用來抓握），同功構造在外觀上也可能存在差異。</li>
+<li><strong>高階多選題設計點</strong>：</li>
+<li>「下列關於食肉植物捕器的敘述，何者正確？」<ul>
+<li>(A) 捕蠅草的捕蟲夾與豬籠草的捕蟲籠屬於同源的植物器官（✓，皆為變態葉）</li>
+<li>(B) 兩者的捕食功能屬於趨同演化的同功特徵（✓，獨立起源）</li>
+<li>(C) 兩者捕食主要是為了獲取有機碳以取代光合作用（✗，食肉植物仍行光合作用自營，捕蟲是為了補充氮、磷等礦物質）</li>
+<li>(D) 捕蠅草與豬籠草的共同祖先已具備瞬閉陷阱構造（✗，瞬閉機制僅在茅膏菜科內演化形成）</li>
+</ul>
+</li>
+<li><strong>板書對比口訣</strong>：</li>
+<li>「<strong>看器官本質：都是葉（同源）</strong>」</li>
+<li>「<strong>看捕蟲機制：各演各（同功）</strong>」</li>
+</ul>
+  </section>
+
+<!-- chapter-nav:start（build_chapter_index.py 產生，請勿手改） -->
+<nav class="bw-chapter-nav" aria-label="課本章節導覽">
+  <div class="bw-cn-head"><span class="bw-cn-title">📖 課本章節導覽</span><a class="bw-cn-pos" href="index.html#b2-ch2">龍騰 選修II 2-2｜2-2 營養器官的形態、構造與功能</a></div>
+  <div class="bw-cn-pn"><a class="prev" href="sclerenchyma-programmed-cell-death.html"><small>← 上一篇 · 選修II 2-1</small>厚壁細胞發育與植物程序性細胞死亡（Sclerenchyma Development &amp;amp; Plant PCD）</a><a class="next" href="plant-nitrogen-uptake-ammonium-toxicity.html"><small>下一篇 · 選修II 3-1 →</small>植物氮源吸收與銨毒機制</a></div>
+  <div class="bw-cn-rel-title">相關章節的文章</div>
+  <div class="bw-cn-rel"><a href="evolution-definition-and-luca-evidence.html"><small>相關：必修 3-2</small>演化定義與共祖證據：微演化、當代種化實證與 LUCA 網狀樹根邊界</a></div>
+</nav>
+<!-- chapter-nav:end -->
+</main>
+
+<button class="ro-bottom-toc" type="button" onclick="roOpenDrawer('roTocDrawer')">📑 本篇段落導覽</button>
+<a class="ro-up-btn" href="#top" aria-label="回到頂部" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑</a>
+
+<script>
+  function roToggleTheme() {
+    var root = document.documentElement;
+    var current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    var next = current === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('biowiki-theme', next); } catch (e) {}
+    roUpdateThemeBtn();
+  }
+  function roUpdateThemeBtn() {
+    var btn = document.getElementById('roThemeBtn');
+    if (!btn) return;
+    var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    btn.innerHTML = isLight ? '🌙 深色' : '☀️ 亮色';
+    btn.setAttribute('aria-label', isLight ? '切換為深色閱讀模式' : '切換為亮色閱讀模式');
+  }
+  roUpdateThemeBtn();
+
+  function roOpenDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.add('open');
+  }
+  function roCloseDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.remove('open');
+  }
+  function openLightbox(src, alt) {
+    var lb = document.getElementById('roLightbox');
+    var img = document.getElementById('roLightboxImg');
+    if (lb && img) {
+      img.src = src;
+      img.alt = alt || '';
+      lb.classList.add('open');
+    }
+  }
+  function toggleEnglish() {
+    document.body.classList.toggle('hide-en');
+    var btn = document.getElementById('toggleEnBtn');
+    if (btn) {
+      btn.textContent = document.body.classList.contains('hide-en')
+        ? '完整：顯示英文原文'
+        : '精簡：隱藏英文原文';
+    }
+  }
+  function switchFigLang(btn, lang) {
+    var card = btn.closest('.figure-card');
+    if (!card) return;
+    card.querySelectorAll('.fig-lang-btn').forEach(function(b) {
+      b.classList.remove('active');
+    });
+    btn.classList.add('active');
+    var zhImg = card.querySelector('.fig-zh');
+    var enImg = card.querySelector('.fig-en');
+    if (zhImg && enImg) {
+      zhImg.classList.toggle('fig-hidden', lang !== 'zh');
+      enImg.classList.toggle('fig-hidden', lang !== 'en');
+    }
+  }
+  (function initReadingOutpostShell() {
+    var tocList = document.getElementById('roTocList');
+    var headings = document.querySelectorAll('h2');
+    if (tocList && headings.length) {
+      headings.forEach(function(h, idx) {
+        if (!h.id) h.id = 'ro-sec-' + (idx + 1);
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent.trim();
+        tocList.appendChild(a);
+      });
+    }
+    document.querySelectorAll('table').forEach(function(table) {
+      var headers = Array.from(table.querySelectorAll('thead th, tr:first-child th')).map(function(th) {
+        return th.innerText.trim().replace(/[\r\n\t ]+/g, ' ');
+      });
+      if (!headers.length) return;
+      table.classList.add('ro-resp-table');
+      table.querySelectorAll('tr').forEach(function(tr) {
+        if (tr.querySelector('th')) return;
+        Array.from(tr.children).forEach(function(td, idx) {
+          if (td.tagName === 'TD' && !td.getAttribute('data-label') && headers[idx]) {
+            td.setAttribute('data-label', headers[idx]);
+          }
+        });
+      });
+    });
+    document.querySelectorAll('main img').forEach(function(img) {
+      img.addEventListener('click', function() {
+        openLightbox(img.src, img.alt);
+      });
+    });
+  })();
+</script>
+<script src="site-nav.js?v=d6812408"></script>
+</body>
+</html>

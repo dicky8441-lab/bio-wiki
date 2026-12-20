@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>C4 光合作用：Kranz 構造與光呼吸的抑制｜Bio-Wiki</title>
+<script>
+  (function() {
+    try {
+      var saved = localStorage.getItem('biowiki-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root {
+    --bg-primary: #181614;
+    --bg-pillbar: #24201c;
+    --bg-card: #211e1a;
+    --bg-quote: #26221e;
+    --bg-tag: #2d2823;
+    --text-primary: #f6f1ea;
+    --text-body: #ddd5ca;
+    --text-secondary: #bfb5a8;
+    --text-muted: #9a8e80;
+    --primary: #5bc0eb;
+    --primary-light: rgba(91, 192, 235, 0.12);
+    --primary-border: rgba(91, 192, 235, 0.32);
+    --accent: #f4c44e;
+    --accent-light: rgba(244, 196, 78, 0.12);
+    --warn: #f87171;
+    --warn-bg: rgba(248, 113, 113, 0.10);
+    --border-color: rgba(246, 241, 234, 0.09);
+    --border-strong: rgba(246, 241, 234, 0.16);
+    --taupe-fab: rgba(104, 91, 78, 0.94);
+    --radius: 16px;
+    --radius-sm: 12px;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  html[data-theme="light"] {
+    --bg-primary: #fbf8f4;
+    --bg-pillbar: #f0ece3;
+    --bg-card: #ffffff;
+    --bg-quote: #f6f2ea;
+    --bg-tag: #eee8dd;
+    --text-primary: #2f2820;
+    --text-body: #4a3f35;
+    --text-secondary: #5e5043;
+    --text-muted: #756656;
+    --primary: #1b9dce;
+    --primary-light: rgba(27, 157, 206, 0.12);
+    --primary-border: rgba(27, 157, 206, 0.35);
+    --accent: #b86b11;
+    --accent-light: rgba(244, 196, 78, 0.22);
+    --warn: #dc2626;
+    --warn-bg: rgba(220, 38, 38, 0.08);
+    --border-color: rgba(74, 63, 53, 0.12);
+    --border-strong: rgba(74, 63, 53, 0.22);
+    --taupe-fab: rgba(105, 90, 74, 0.94);
+    --shadow: 0 4px 18px rgba(47, 40, 32, 0.08);
+    color-scheme: light;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+  }
+
+  body {
+    font-family: "Noto Sans TC", "PingFang TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-body);
+    font-size: 18px;
+    line-height: 1.78;
+    padding: 0 0 96px 0;
+    -webkit-font-smoothing: antialiased;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .ro-header-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 12px 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(180deg, var(--bg-primary) 70%, rgba(24, 22, 20, 0));
+  }
+
+  html[data-theme="light"] .ro-header-wrap {
+    background: linear-gradient(180deg, #fbf8f4 70%, rgba(251, 248, 244, 0));
+  }
+
+  .ro-pillbar {
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+
+  .ro-brand-group {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+
+  .ro-menu-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #5bc0eb;
+    color: #181614;
+    border: none;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  html[data-theme="light"] .ro-menu-circle {
+    background: #67c3eb;
+    color: #1f1a15;
+  }
+
+  .ro-menu-circle span {
+    display: block;
+    width: 16px;
+    height: 2.2px;
+    background: #181614;
+    border-radius: 2px;
+  }
+
+  .ro-brand-link {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    min-width: 0;
+  }
+
+  .ro-brand-zh {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-brand-en {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+
+  .ro-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .ro-theme-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .ro-cta-pill {
+    appearance: none;
+    background: #f4c44e;
+    color: #1c1814;
+    border: none;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  html[data-theme="light"] .ro-cta-pill {
+    background: #f6c84c;
+    color: #2f2820;
+  }
+
+  main.container {
+    max-width: 700px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 22px 0;
+  }
+
+  .hero {
+    text-align: left;
+    margin-bottom: 32px;
+    padding: 4px 0 20px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .meta-line {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .meta-pill, .meta-pill-muted {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--bg-tag);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+  }
+
+  .meta-pill {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: var(--primary-border);
+  }
+
+  h1 {
+    font-size: clamp(26px, 6.2vw, 34px);
+    line-height: 1.38;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.015em;
+    margin: 6px 0 14px;
+    text-align: left;
+  }
+
+  .subtitle {
+    font-size: 17px;
+    line-height: 1.68;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  section {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin-bottom: 42px;
+    scroll-margin-top: 84px;
+  }
+
+  h2 {
+    font-size: clamp(22px, 5.2vw, 27px);
+    line-height: 1.45;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 44px 0 18px;
+    padding: 0 0 10px 0;
+    border-bottom: 1px solid var(--border-color);
+    display: block;
+  }
+
+  h2 .sec-num {
+    color: var(--accent);
+    margin-right: 6px;
+    font-weight: 800;
+  }
+
+  h3 {
+    font-size: 20px;
+    line-height: 1.5;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 28px 0 12px;
+  }
+
+  p {
+    font-size: 18px;
+    line-height: 1.78;
+    color: var(--text-body);
+    margin-bottom: 18px;
+  }
+
+  ul, ol {
+    margin: 0 0 22px 24px;
+    color: var(--text-body);
+  }
+
+  li {
+    font-size: 18px;
+    line-height: 1.75;
+    margin-bottom: 10px;
+  }
+
+  strong {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.9em;
+    background: var(--bg-tag);
+    color: var(--accent);
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+
+  main a:not(.ro-cta-pill):not(.ro-brand-link) {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  .tldr-card, .source-card, .callout, .callout-warn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin: 20px 0;
+  }
+
+  .tldr-card {
+    border-left: 4px solid var(--accent);
+  }
+
+  .callout {
+    border-left: 4px solid var(--primary);
+  }
+
+  .callout-warn {
+    border-left: 4px solid var(--warn);
+    background: var(--warn-bg);
+  }
+
+  .tldr-label, .callout-title, .source-book {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .callout-warn .callout-title {
+    color: var(--warn);
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .timeline-step {
+    padding-left: 4px;
+    border-bottom: 1px dashed var(--border-color);
+    padding-bottom: 12px;
+  }
+
+  .timeline-step:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .timeline-step-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .timeline-step-title span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #181614;
+    font-size: 14px;
+    font-weight: 800;
+    margin-right: 8px;
+  }
+
+  .figure-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 24px 0;
+  }
+
+  .figure-img-wrap {
+    padding: 14px;
+    background: #f8fafc;
+    cursor: zoom-in;
+  }
+
+  .fig-lang-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--bg-pillbar);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .fig-lang-tabs {
+    display: inline-flex;
+    gap: 6px;
+  }
+
+  .fig-lang-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+
+  .fig-lang-btn.active {
+    background: var(--primary);
+    color: #181614;
+    border-color: var(--primary);
+  }
+
+  html[data-theme="light"] .fig-lang-btn.active {
+    color: #ffffff;
+  }
+
+  .fig-lang-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .figure-img-wrap img.fig-hidden {
+    display: none;
+  }
+
+  main img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    background: #ffffff;
+    padding: 8px;
+    margin: 0 auto;
+    cursor: zoom-in;
+  }
+
+  .zoom-hint {
+    display: block;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    padding: 6px 4px 0;
+  }
+
+  .figure-body {
+    padding: 14px 16px 16px;
+  }
+
+  .figure-title {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .figure-caption {
+    font-size: 15.5px;
+    line-height: 1.68;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+
+  .figure-caption-en {
+    font-size: 13.5px;
+    line-height: 1.58;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 10px;
+  }
+
+  .figure-guide {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--bg-quote);
+    border-left: 3px solid var(--accent);
+    font-size: 15px;
+    line-height: 1.68;
+    color: var(--text-body);
+  }
+
+  .figure-guide strong {
+    color: var(--accent);
+  }
+
+  .source-header {
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .source-loc {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  .quote-block {
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed var(--border-color);
+  }
+
+  .quote-block:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .quote-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .quote-en {
+    background: var(--bg-quote);
+    border-left: 3px solid var(--primary);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 15px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin: 10px 0 12px;
+    word-break: break-word;
+  }
+
+  body.hide-en .quote-en {
+    display: none;
+  }
+
+  .quote-tw {
+    font-size: 17.5px;
+    line-height: 1.78;
+    color: var(--text-body);
+  }
+
+  .quote-tw strong {
+    color: var(--accent);
+    background: rgba(244, 196, 78, 0.10);
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+
+  html[data-theme="light"] .quote-tw strong {
+    color: #8c4d06;
+    background: rgba(246, 200, 76, 0.28);
+  }
+
+  .toggle-en-btn {
+    appearance: none;
+    background: var(--bg-tag);
+    color: var(--accent);
+    border: 1px solid rgba(244, 196, 78, 0.35);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0 26px;
+    font-size: 16px;
+  }
+
+  th, td {
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+    vertical-align: top;
+    color: var(--text-body);
+  }
+
+  th {
+    background: var(--bg-pillbar);
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  @media (max-width: 680px) {
+    table.ro-resp-table,
+    table.ro-resp-table thead,
+    table.ro-resp-table tbody,
+    table.ro-resp-table th,
+    table.ro-resp-table td,
+    table.ro-resp-table tr {
+      display: block;
+      width: 100%;
+    }
+
+    table.ro-resp-table thead {
+      display: none;
+    }
+
+    table.ro-resp-table tr {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    table.ro-resp-table td {
+      border: none;
+      border-bottom: 1px dashed var(--border-color);
+      padding: 8px 0;
+      text-align: left !important;
+    }
+
+    table.ro-resp-table td:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    table.ro-resp-table td:first-child {
+      padding-top: 0;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    table.ro-resp-table td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+  }
+
+  .ro-bottom-toc {
+    position: fixed;
+    left: 16px;
+    bottom: 20px;
+    z-index: 95;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 9px 15px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    max-width: calc(100vw - 88px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-up-btn {
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    z-index: 95;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    text-decoration: none !important;
+  }
+
+  .ro-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 200;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .ro-drawer-backdrop.open {
+    display: flex;
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-backdrop {
+      align-items: center;
+      padding: 24px;
+    }
+  }
+
+  .ro-drawer-panel {
+    width: 100%;
+    max-width: 500px;
+    max-height: 78vh;
+    overflow-y: auto;
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-strong);
+    border-radius: 20px 20px 0 0;
+    padding: 18px 18px 28px;
+    box-shadow: var(--shadow);
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-panel {
+      border-radius: 18px;
+    }
+  }
+
+  .ro-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .ro-drawer-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .ro-drawer-close {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+
+  .ro-drawer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ro-drawer-list a {
+    display: block;
+    text-decoration: none !important;
+    color: var(--text-body) !important;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .ro-drawer-list a.active {
+    color: #181614 !important;
+    background: var(--accent);
+    border-color: var(--accent);
+    font-weight: 800;
+  }
+
+  .ro-lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 300;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    cursor: zoom-out;
+  }
+
+  .ro-lightbox.open {
+    display: flex;
+  }
+
+  .ro-lightbox img {
+    max-width: 100%;
+    max-height: 92vh;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 8px;
+  }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+</style>
+<link rel="stylesheet" href="site-common.css?v=9c3d131f">
+</head>
+<body>
+
+<div class="ro-header-wrap">
+  <div class="ro-pillbar">
+    <div class="ro-brand-group">
+      <button class="ro-menu-circle" type="button" aria-label="開啟專題選單" onclick="roOpenDrawer('roSiteDrawer')">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="ro-brand-link" href="index.html">
+        <span class="ro-brand-zh">400X 的日常切片</span>
+        <span class="ro-brand-en">BIO-WIKI EVIDENCE</span>
+      </a>
+    </div>
+    <div class="ro-top-actions">
+      <button class="ro-theme-btn" id="roThemeBtn" type="button" onclick="roToggleTheme()">☀️ 亮色</button>
+      <button class="ro-cta-pill" type="button" onclick="roOpenDrawer('roSiteDrawer')">專題目錄</button>
+    </div>
+  </div>
+</div>
+
+<!-- Site-Wide Topics Drawer (dynamically populated by site-nav.js) -->
+<div class="ro-drawer-backdrop" id="roSiteDrawer" onclick="if(event.target===this)roCloseDrawer('roSiteDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📚 Bio-Wiki 全站專題</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roSiteDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list">
+      <a href="index.html">🏠 首頁：課本章節總覽</a>
+      <a href="plant-gene-transfer-methods.html" class="active">基改植物如何將目標基因送入植物細胞？</a>
+    </div>
+  </div>
+</div>
+
+<!-- In-Page TOC Drawer -->
+<div class="ro-drawer-backdrop" id="roTocDrawer" onclick="if(event.target===this)roCloseDrawer('roTocDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📑 本篇段落導覽</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roTocDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list" id="roTocList" onclick="roCloseDrawer('roTocDrawer')"></div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="ro-lightbox" id="roLightbox" onclick="this.classList.remove('open')">
+  <img id="roLightboxImg" alt="">
+</div>
+
+<main class="container" id="top">
+
+  <header class="hero">
+    <div class="meta-line">
+      <span class="meta-pill">植物的構造與功能</span>
+      <span class="meta-pill-muted">龍騰 選修II 3-2</span>
+      <span class="meta-pill-muted">5 部來源 · 1 張原圖</span>
+    </div>
+    <h1>C4 光合作用：Kranz 構造與光呼吸的抑制</h1>
+    <p class="subtitle">以玉米（*Zea mays*）葉片橫切為例，串起三件事：花環構造（Kranz anatomy）長什麼樣、C4 植物如何用「酵素 + 組織結構」兩手把光呼吸壓下去、以及維管束鞘細胞怎麼營造出適合卡爾文循環的環境。</p>
+  </header>
+
+  <section id="sec-tldr">
+    <div class="tldr-card">
+      <div class="tldr-label">⚡ 一句話核心結論</div>
+      <p><strong>PEP 羧化酶負責「不挑到 O₂ 地先抓 CO₂」，Kranz 構造負責「把 CO₂ 集中送到 Rubisco 面前並隔開 O₂」；兩者搭配讓維管束鞘細胞成為高 CO₂、低 O₂ 的密室，卡爾文循環在此高效運轉，光呼吸幾乎不發生。</strong></p>
+    </div>
+  </section>
+
+  <section id="sec-1">
+    <h2><span class="sec-num">01</span> 題目（教甄筆試題）</h2>
+<p>附圖為玉米（<em>Zea mays</em>）葉片的橫切面構造，請回答：</p>
+<ol>
+<li>在圖上標示出何處為 Kranz anatomy？（必要時可文字輔助說明；1 分）</li>
+<li>玉米為 C4 植物。請從<strong>固碳酵素</strong>與<strong>葉片組織結構</strong>兩面向說明：C4 植物透過什麼方式減少光呼吸作用的發生？（4 分）</li>
+<li>請說明：Kranz anatomy 的結構及內部的胞器特色，如何營造有效進行卡爾文循環的環境條件？（2 分）</li>
+</ol>
+  </section>
+
+  <section id="sec-2">
+    <h2><span class="sec-num">02</span> (1) 標示 Kranz anatomy（1 分）</h2>
+<p><strong>標示位置</strong>：圖中每一束維管束（橫切照片裡由一圈大細胞環繞、內含明顯深色葉綠體的圓形構造），在維管束外圍那一圈<strong>大型維管束鞘細胞（bundle sheath cells）</strong>、以及再往外一層環繞它的<strong>葉肉細胞（mesophyll cells）</strong>畫圈標註。</p>
+<p><strong>文字輔助</strong>：這兩層細胞以維管束為中心、同心圓狀排成「花環」，即為 Kranz anatomy（Kranz 是德文「花環」之意）。辨識關鍵＝那圈<strong>維管束鞘細胞特別大、且含又大又多、染色明顯的葉綠體</strong>——這是玉米這類 C4 植物葉片橫切最好認的特徵。</p>
+  </section>
+
+  <section id="sec-3">
+    <h2><span class="sec-num">03</span> (2) 從固碳酵素與組織結構兩面向，減少光呼吸（4 分）</h2>
+<p><strong>光呼吸的根源</strong>：Rubisco 同時具羧化與<strong>加氧活性</strong>；當 CO₂ 少、O₂ 多（炎熱、氣孔關閉時）它會抓 O₂ 而啟動耗能無益的光呼吸。C4 植物用兩個設計擋掉它。</p>
+<h3>① 固碳酵素面向 — 改用 PEP 羧化酶先固碳</h3>
+<ul>
+<li>葉肉細胞第一步固碳的是 <strong>PEP 羧化酶（PEP carboxylase）</strong>，不是 Rubisco。</li>
+<li>PEP 羧化酶對 CO₂（實際受質為水合後的碳酸氫根 HCO₃⁻）親和力高，<strong>完全沒有加氧活性、不辨識 O₂</strong>；即使高溫、氣孔半關、O₂:CO₂ 比升高，它仍只固定 CO₂、不走光呼吸。</li>
+<li>它把 CO₂ 固定成四碳的草醯乙酸（再轉成蘋果酸），先「抓住」碳。</li>
+</ul>
+<h3>② 葉片組織結構面向 — Kranz 構造當 CO₂ 幫浦</h3>
+<ul>
+<li>葉肉細胞把四碳酸經<strong>原生質絲</strong>送入內側的<strong>維管束鞘細胞</strong>，在那裡脫羧、放出 CO₂——等於用 ATP 當動力把 CO₂「泵」進維管束鞘並濃縮。</li>
+<li>Kranz 構造的兩層同心排列形成<strong>擴散障壁</strong>，讓維管束鞘細胞內 CO₂ 濃度衝到約大氣的<strong>十倍以上</strong>；維管束鞘又位於葉片深處、遠離大氣 O₂，且其葉綠體常<strong>缺乏光系統 II、幾乎不放氧</strong>，維持低 O₂。</li>
+<li>於是 Rubisco 周圍成「高 CO₂、低 O₂」環境，被迫只行羧化、不加氧，<strong>光呼吸被壓低到只剩光合作用的 2～3%</strong>。</li>
+</ul>
+<div class="callout"><p>一句話：<strong>酵素端「先抓 CO₂ 且不理 O₂」＋結構端「把 CO₂ 集中送到 Rubisco 面前並隔開 O₂」。</strong> 代價是再生 PEP 額外耗 ATP（每合成一個己糖約 30 ATP，多於 C3 的 18 ATP），但在炎熱、強光、乾旱下仍划算。</p></div>
+  </section>
+
+  <section id="sec-4">
+    <h2><span class="sec-num">04</span> (3) Kranz 結構與胞器特色如何營造卡爾文循環的環境（2 分）</h2>
+<ul>
+<li><strong>結構</strong>：維管束鞘細胞緊密環繞維管束、外面再包一層葉肉細胞，成同心花環；緊密的維管束鞘層形成<strong>擴散障壁</strong>，限制 CO₂ 洩漏回葉肉細胞。</li>
+<li><strong>內部胞器特色（葉綠體）</strong>：維管束鞘細胞含<strong>又大又多的葉綠體</strong>，但類囊體多不堆疊、<strong>缺乏（或極少）光系統 II</strong>，只靠光系統 I 行循環電子流產生 ATP、<strong>幾乎不產 O₂</strong>。</li>
+<li><strong>營造出的環境</strong>：葉肉細胞把 CO₂ 以四碳酸泵入後脫羧，加上擴散障壁不讓 CO₂ 外漏、葉綠體又不放 O₂，於是維管束鞘細胞內成<strong>高 CO₂、低 O₂</strong> 的密閉環境。<strong>卡爾文循環（Rubisco 固碳）就在維管束鞘細胞內進行</strong>，高 CO₂/O₂ 比讓 Rubisco 偏向羧化 RuBP、避免加氧與光呼吸，使卡爾文循環高效運轉。</li>
+</ul>
+<div class="callout"><p>2 分濃縮版：①花環擴散障壁擋 CO₂ 外漏 → ②維管束鞘葉綠體缺 PSII、不放氧 → ③因而高 CO₂ 低 O₂，利於卡爾文循環。</p></div>
+  </section>
+
+  <section id="sec-figures">
+    <h2><span class="sec-num">05</span> 經典教科書原圖解析</h2>
+    <p>以下原書圖取自本頁引用段落所在章節，點擊圖片可全螢幕放大。</p>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Campbell13e_p205_img1_cfbadbf978e1d4b94ba261ff4e133094.jpg" alt="Campbell 13e Ch10 原書圖 1">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 1｜Campbell 13e Ch10</div>
+        <div class="figure-caption">C₄ 葉片的構造與 C₄ 途徑。C₄ 植物葉片的結構與生化功能，是對炎熱乾旱氣候的演化適應。這項適應使維管束鞘細胞（bundle-sheath cells）中維持的 CO₂ 濃度有利於光合作用而非光呼吸。</div>
+        <div class="figure-caption-en">C4 leaf anatomy and the C4 pathway. The structure and biochemical functions of the leaves of C4 plants are an evolutionary adaptation to hot, dry climates. This adaptation maintains a CO₂ concentration in the bundle-sheath cells that favors photosynthesis over photorespiration.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-sources">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+      <h2 style="margin:0;"><span class="sec-num">06</span> 經典教科書原始文獻考證（中英對照）</h2>
+      <button id="toggleEnBtn" class="ro-theme-btn" type="button" onclick="toggleEnglish()">精簡：隱藏英文原文</button>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Taiz Ch10 光合作用碳反應</span></div>
+      <div class="quote-block">
+        <div class="quote-tw">典型的 Kranz 構造在維管束組織外圍展現一圈維管束鞘細胞，以及外層一圈葉肉細胞……產生一道擴散障壁，能把葉肉細胞中 PEPCase 對大氣碳的吸收，與維管束鞘細胞中 Rubisco 對 CO₂ 的同化區隔開來；並限制 CO₂ 由維管束鞘細胞洩漏回葉肉細胞。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">RavenPlants8e Ch07</span></div>
+      <div class="quote-block">
+        <div class="quote-tw">葉肉細胞有秩序地排列在一層大型維管束鞘細胞周圍，兩者共同在維管束周圍形成同心層。這種花環狀的排列稱為花環構造（Kranz anatomy）……維管束鞘細胞的葉綠體則葉綠餅發育不良或完全沒有。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">RavenPlants8e Ch07</span></div>
+      <div class="quote-block">
+        <div class="quote-tw">高 CO₂、低 O₂ 濃度會限制光呼吸……由 C₄ 途徑固定的 CO₂，本質上是從葉肉細胞「輸送」進維管束鞘細胞，從而在 Rubisco 活動的位置維持高的 CO₂/O₂ 比……C₄ 植物消除光呼吸所獲得的效率增益，遠遠補償了 C₄ 途徑的能量成本。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Campbell 13e Ch10</span></div>
+      <div class="quote-block">
+        <div class="quote-en">❸ Within the bundle-sheath cells, an enzyme releases CO₂ from the four-carbon compounds; the CO₂ is re-fixed into organic material by rubisco and the Calvin cycle. The same reaction regenerates pyruvate, which is transported to mesophyll cells. There, ATP is used to convert pyruvate to PEP, which can then accept addition of another CO₂, allowing the reaction cycle to continue. This ATP can be thought of, in a sense, as the &quot;price&quot; of concentrating CO₂ in the bundle-sheath cells. To generate this extra ATP, bundle-sheath cells carry out cyclic electron flow, the process described earlier in this chapter (see Figure 10.15). In fact, these cells contain PS I but no PS II, so cyclic electron flow is their only photosynthetic mode of generating ATP.</div>
+        <div class="quote-tw">❸ 在維管束鞘細胞中，一種酵素從四碳化合物中釋放出 CO₂；CO₂ 被 rubisco 和卡爾文循環重新固定成有機物質。同一反應再生了丙酮酸，丙酮酸被運輸到葉肉細胞。在那裡，ATP 被用來將丙酮酸轉化回 PEP，PEP 就可以再接受一個 CO₂ 的加入，使反應循環繼續。這個 ATP 在某種意義上可以被視為在維管束鞘細胞中濃縮 CO₂ 的「代價」。為了產生這額外的 ATP，維管束鞘細胞進行循環電子流——本章前面已描述過這個過程（見圖 10.15）。事實上，這些細胞含有 PS I 但沒有 PS II，因此循環電子流是它們唯一的光合產 ATP 模式。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Campbell 13e Ch10</span></div>
+      <div class="quote-block">
+        <div class="quote-en">In effect, the mesophyll cells of a C4 plant pump CO₂ into the bundle-sheath cells, keeping the CO₂ concentration in those cells high enough for rubisco to bind CO₂ rather than O₂. The cyclic series of reactions involving PEP carboxylase and the regeneration of PEP can be thought of as an ATP-powered pump that concentrates CO₂ where it can be fixed. In this way, C4 photosynthesis spends ATP energy to minimize photorespiration and enhance sugar production. This adaptation is especially advantageous in hot regions with intense sunlight, and it is in such environments that C4 plants evolved and thrive today.</div>
+        <div class="quote-tw">總效果是，C₄ 植物的葉肉細胞將 CO₂ 泵入維管束鞘細胞，維持那裡的 CO₂ 濃度足夠高，讓 rubisco 結合 CO₂ 而非 O₂。涉及 PEP 羧化酶和 PEP 再生的循環系列反應可以被視為一個以 ATP 為動力的幫浦，將 CO₂ 濃縮在可以被固定的地方。以這種方式，C₄ 光合作用消耗 ATP 能量以最大限度減少光呼吸並增強糖的生產。這種適應在日照強烈的炎熱地區特別有利，正是在這樣的環境中，C₄ 植物演化並繁盛至今。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Sadava Ch10</span></div>
+      <div class="quote-block">
+        <div class="quote-tw">PEP 羧化酵素相對於 rubisco 有兩大優勢：1. 沒有加氧酵素活性。2. 即使在極低 CO₂ 水平下也能固定 CO₂。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Solomon Ch09</span></div>
+      <div class="quote-block">
+        <div class="quote-tw">維管束鞘細胞內的 CO₂ 濃度約為只有 C₃ 路徑之植物的葉肉細胞中濃度的 10 到 60 倍……在 C₄ 植物（例如馬唐）中光呼吸可忽略。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Solomon Ch09</span></div>
+      <div class="quote-block">
+        <div class="quote-tw">合併的 C₃–C₄ 路徑每個己糖牽涉 30 個 ATP 的耗費，而非單獨 C₃ 路徑所用的 18 個 ATP。</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-teaching">
+    <h2><span class="sec-num">07</span> 教學提示與出題角度</h2>
+<ul>
+<li><strong>空間分隔 vs 時間分隔</strong>：C4 把固碳與卡爾文循環分在<strong>不同細胞</strong>（葉肉 vs 維管束鞘）；CAM 則在<strong>同一細胞、不同時間</strong>。常一起考。</li>
+<li><strong>「只有 PSI」考點</strong>：維管束鞘細胞含 PSI 但缺 PSII → 不放 O₂ → 維持低 O₂ 抑制光呼吸。Campbell Concept Check 10.5 正是問這點。</li>
+<li><strong>酵素辨析</strong>：PEP 羧化酶只在葉肉細胞、無加氧活性；Rubisco 只在維管束鞘細胞。別把固碳第一步算到 Rubisco 頭上。</li>
+<li><strong>亞型注意</strong>：明顯缺 PSII 的是 NADP-ME 亞型（玉米、甘蔗屬此型）；高中作答用此型描述即可，不必展開亞型細節。</li>
+<li><strong>典型 C4 植物</strong>：玉米、甘蔗、高粱、馬唐。</li>
+</ul>
+  </section>
+
+<!-- chapter-nav:start（build_chapter_index.py 產生，請勿手改） -->
+<nav class="bw-chapter-nav" aria-label="課本章節導覽">
+  <div class="bw-cn-head"><span class="bw-cn-title">📖 課本章節導覽</span><a class="bw-cn-pos" href="index.html#b2-ch3">龍騰 選修II 3-2｜3-2 光合作用</a></div>
+  <div class="bw-cn-pn"><a class="prev" href="plasmodesmata-callose-symplast-closure.html"><small>← 上一篇 · 選修II 3-1</small>相鄰細胞死亡時原生質絲的變化：胼胝質沉積與共質體封閉</a><a class="next" href="plant-hormone-timelines-sources.html"><small>下一篇 · 選修II 4-3 →</small>植物激素時程圖出處與判讀：全株生長曲線與番茄果實發育</a></div>
+</nav>
+<!-- chapter-nav:end -->
+</main>
+
+<button class="ro-bottom-toc" type="button" onclick="roOpenDrawer('roTocDrawer')">📑 本篇段落導覽</button>
+<a class="ro-up-btn" href="#top" aria-label="回到頂部" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑</a>
+
+<script>
+  function roToggleTheme() {
+    var root = document.documentElement;
+    var current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    var next = current === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('biowiki-theme', next); } catch (e) {}
+    roUpdateThemeBtn();
+  }
+  function roUpdateThemeBtn() {
+    var btn = document.getElementById('roThemeBtn');
+    if (!btn) return;
+    var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    btn.innerHTML = isLight ? '🌙 深色' : '☀️ 亮色';
+    btn.setAttribute('aria-label', isLight ? '切換為深色閱讀模式' : '切換為亮色閱讀模式');
+  }
+  roUpdateThemeBtn();
+
+  function roOpenDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.add('open');
+  }
+  function roCloseDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.remove('open');
+  }
+  function openLightbox(src, alt) {
+    var lb = document.getElementById('roLightbox');
+    var img = document.getElementById('roLightboxImg');
+    if (lb && img) {
+      img.src = src;
+      img.alt = alt || '';
+      lb.classList.add('open');
+    }
+  }
+  function toggleEnglish() {
+    document.body.classList.toggle('hide-en');
+    var btn = document.getElementById('toggleEnBtn');
+    if (btn) {
+      btn.textContent = document.body.classList.contains('hide-en')
+        ? '完整：顯示英文原文'
+        : '精簡：隱藏英文原文';
+    }
+  }
+  function switchFigLang(btn, lang) {
+    var card = btn.closest('.figure-card');
+    if (!card) return;
+    card.querySelectorAll('.fig-lang-btn').forEach(function(b) {
+      b.classList.remove('active');
+    });
+    btn.classList.add('active');
+    var zhImg = card.querySelector('.fig-zh');
+    var enImg = card.querySelector('.fig-en');
+    if (zhImg && enImg) {
+      zhImg.classList.toggle('fig-hidden', lang !== 'zh');
+      enImg.classList.toggle('fig-hidden', lang !== 'en');
+    }
+  }
+  (function initReadingOutpostShell() {
+    var tocList = document.getElementById('roTocList');
+    var headings = document.querySelectorAll('h2');
+    if (tocList && headings.length) {
+      headings.forEach(function(h, idx) {
+        if (!h.id) h.id = 'ro-sec-' + (idx + 1);
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent.trim();
+        tocList.appendChild(a);
+      });
+    }
+    document.querySelectorAll('table').forEach(function(table) {
+      var headers = Array.from(table.querySelectorAll('thead th, tr:first-child th')).map(function(th) {
+        return th.innerText.trim().replace(/[\r\n\t ]+/g, ' ');
+      });
+      if (!headers.length) return;
+      table.classList.add('ro-resp-table');
+      table.querySelectorAll('tr').forEach(function(tr) {
+        if (tr.querySelector('th')) return;
+        Array.from(tr.children).forEach(function(td, idx) {
+          if (td.tagName === 'TD' && !td.getAttribute('data-label') && headers[idx]) {
+            td.setAttribute('data-label', headers[idx]);
+          }
+        });
+      });
+    });
+    document.querySelectorAll('main img').forEach(function(img) {
+      img.addEventListener('click', function() {
+        openLightbox(img.src, img.alt);
+      });
+    });
+  })();
+</script>
+<script src="site-nav.js?v=d6812408"></script>
+</body>
+</html>

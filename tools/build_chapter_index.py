@@ -5,7 +5,7 @@
 用法：python3 tools/build_chapter_index.py <概念問答庫/筆記 資料夾> [repo 路徑]
 章節名稱與排序見 tools/chapters.json（龍騰 113 版）。
 """
-import sys, os, re, json, glob, html
+import sys, os, re, json, glob, html, hashlib
 import yaml
 
 NOTES = sys.argv[1]
@@ -23,8 +23,17 @@ for f in glob.glob(os.path.join(NOTES, "*.md")):
     fm = yaml.safe_load(s[4:s.index("\n---", 4)]) or {}
     if not fm.get("課本位置") or not fm.get("biowiki"):
         continue
+    exist = [h for h in fm["biowiki"] if os.path.exists(os.path.join(REPO, h))]
+    if len(exist) < len(fm["biowiki"]):
+        print("⚠️ 網頁檔不存在，暫不列入：", [h for h in fm["biowiki"] if h not in exist], "（", os.path.basename(f), "）")
+    if not exist:
+        continue
+    fm["biowiki"] = exist
+    body = s[s.index("\n---", 4) + 4:]
+    lead = re.search(r"^# .*?\n+> (.+)$", body, re.M)
     notes.append(dict(name=os.path.basename(f)[:-3], pos=fm["課本位置"], level=fm.get("層次", ""),
-                      group=fm.get("課本小組", ""), hrefs=fm["biowiki"]))
+                      group=fm.get("課本小組", ""), hrefs=fm["biowiki"], fm=fm,
+                      related=fm.get("相關位置") or [], lead=(lead.group(1).strip() if lead else "")))
 
 sec_order, sec_name, sec_chapter = {}, {}, {}
 for ci, ch in enumerate(CFG["chapters"]):
@@ -69,25 +78,31 @@ def page_cover(href):
 
 def book_of(pos): return pos.split(" ")[0]
 
+def md_inline(t):
+    t = html.escape(t, quote=False)
+    return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
+
 def make_card(href, n):
-    if href in cards:
-        c = cards[href]
-    else:  # 沒有首頁卡片的頁面：用側欄資料補一張精簡卡
-        it = navitems.get(href, dict(title=page_title(href), tag="", keywords=""))
-        t = it["title"].replace("\\'", "'")
-        c = (f'<a class="post-card" href="{href}" data-keywords="{html.escape(it["keywords"])}">\n'
-             f'        <div class="post-thumb">\n          <span class="post-thumb-icon">📄</span>\n'
-             f'          <span class="post-thumb-tag">{html.escape(it["tag"])}</span>\n        </div>\n'
-             f'        <div class="post-content">\n          <h3 class="post-title">{html.escape(t)}</h3>\n'
-             f'          <div class="post-meta">\n          </div>\n        </div>\n      </a>')
-    c = re.sub(r'\s*<span class="post-badge chapter">.*?</span>', "", c)
-    c = re.sub(r'\s*<div class="post-cover[^"]*">.*?</div>', "", c, flags=re.S)
+    fm = n["fm"]
+    title = fm.get("網頁標題") or html.escape(page_title(href))
+    excerpt = fm.get("網頁摘要") or md_inline(n["lead"])
+    icon = fm.get("網頁圖示") or "📄"
+    tag = fm.get("網頁標籤") or n["level"]
+    kw = fm.get("網頁關鍵字", "")
     cov = page_cover(href)
-    covhtml = f'\n        <div class="post-cover"><img src="{cov}" alt="" loading="lazy"></div>' if cov else '\n        <div class="post-cover post-cover-empty"><span>📄</span></div>'
-    c = re.sub(r'(<a class="post-card"[^>]*>)', lambda m: m.group(1) + covhtml, c, count=1)
-    badge = f'\n            <span class="post-badge chapter">龍騰 {n["pos"]}</span>'
-    c = re.sub(r'(<div class="post-meta">)', r"\1" + badge, c, count=1)
-    return c
+    covhtml = f'<div class="post-cover"><img src="{cov}" alt="" loading="lazy"></div>' if cov else '<div class="post-cover post-cover-empty"><span>📄</span></div>'
+    badges = [f'<span class="post-badge chapter">龍騰 {html.escape(n["pos"])}</span>']
+    if fm.get("網頁徽章"): badges.append(f'<span class="post-badge accent">{fm["網頁徽章"]}</span>')
+    for b in [x.strip() for x in (fm.get("網頁來源") or "").split("｜") if x.strip()]:
+        badges.append(f'<span class="post-badge">{b}</span>')
+    bh = "\n            ".join(badges)
+    return (f'<a class="post-card" href="{href}" data-keywords="{html.escape(kw)}">\n'
+            f'        {covhtml}\n'
+            f'        <div class="post-thumb">\n          <span class="post-thumb-icon">{icon}</span>\n'
+            f'          <span class="post-thumb-tag">{tag}</span>\n        </div>\n'
+            f'        <div class="post-content">\n          <h3 class="post-title">{title}</h3>\n'
+            f'          <p class="post-excerpt">{excerpt}</p>\n'
+            f'          <div class="post-meta">\n            {bh}\n          </div>\n        </div>\n      </a>')
 
 # ---------- 組 index.html ----------
 by_ch = {}
@@ -300,9 +315,10 @@ for ch in CFG["chapters"]:
     entries = []
     for n in items:
         for h in n["hrefs"]:
-            it = navitems.get(h)
-            title = it["title"] if it else js(page_title(h))
-            kw = (it["keywords"] if it else "") + " ｜課本 " + js(n["pos"]) + " " + js(sec_name[n["pos"]])
+            fm = n["fm"]
+            t = fm.get("網頁側欄標題") or re.sub(r"<[^>]+>", "", fm.get("網頁標題", "")).replace("《", "").replace("》", "：").strip("：") or page_title(h)
+            title = js(t)
+            kw = js(fm.get("網頁關鍵字", "")) + " ｜課本 " + js(n["pos"]) + " " + js(sec_name[n["pos"]])
             tag = n["pos"].split(" ")[1]
             entries.append(f"        {{\n          href: '{h}',\n          title: '{title}',\n          tag: '{tag}',\n          keywords: '{kw.strip()}'\n        }}")
     cid = f"{BOOK_ID[book]}-ch{chn}"
@@ -313,8 +329,52 @@ nav = nav.replace("expandedGroups['operon'] = true;", "expandedGroups[BIO_WIKI_C
 nav = nav.replace("首頁預設展開第一個分類（操縱組）", "首頁預設展開第一個分類").replace("首頁：主題分類總覽", "首頁：課本章節總覽")
 open(nav_path, "w", encoding="utf-8").write(nav)
 
+
+# ---------- 每頁底部：課本章節導覽（相關位置＋上一篇／下一篇）＋全站共用樣式 ----------
+def nav_title(n):
+    fm = n["fm"]
+    return fm.get("網頁側欄標題") or re.sub(r"<[^>]+>", "", fm.get("網頁標題", "")).replace("《", "").replace("》", "：").strip("：") or page_title(n["hrefs"][0])
+css_ver = hashlib.md5(open(os.path.join(REPO, "site-common.css"), "rb").read()).hexdigest()[:8] if os.path.exists(os.path.join(REPO, "site-common.css")) else ""
+seq = [n for n in notes]
+for k, n in enumerate(seq):
+    h = n["hrefs"][0]
+    hp = os.path.join(REPO, h)
+    t = open(hp, encoding="utf-8").read()
+    prev_n = seq[k - 1] if k > 0 else None
+    next_n = seq[k + 1] if k + 1 < len(seq) else None
+    rel = []
+    for m in notes:
+        if m is n: continue
+        if (m is prev_n or m is next_n) and m["pos"] == n["pos"]: continue
+        why = ""
+        if m["pos"] in n["related"]: why = f"相關：{m['pos']}"
+        elif n["pos"] in m["related"]: why = f"延伸自 {m['pos']}"
+        elif m["pos"] == n["pos"]: why = f"同節 {m['pos']}"
+        if why: rel.append((0 if why.startswith(("相關", "延伸")) else 1, why, m))
+    rel = sorted(rel, key=lambda x: (x[0], sec_order[x[2]["pos"]]))[:6]
+    ch = sec_chapter[n["pos"]]
+    bk = book_of(n["pos"]); chn = re.search(r"Ch(\d+)", ch).group(1)
+    pv = f'<a class="prev" href="{prev_n["hrefs"][0]}"><small>← 上一篇 · {html.escape(prev_n["pos"])}</small>{html.escape(nav_title(prev_n))}</a>' if prev_n else '<span class="bw-cn-empty"></span>'
+    nx = f'<a class="next" href="{next_n["hrefs"][0]}"><small>下一篇 · {html.escape(next_n["pos"])} →</small>{html.escape(nav_title(next_n))}</a>' if next_n else '<span class="bw-cn-empty"></span>'
+    rl = "".join(f'<a href="{m["hrefs"][0]}"><small>{html.escape(why)}</small>{html.escape(nav_title(m))}</a>' for _, why, m in rel)
+    block = (f'<!-- chapter-nav:start（build_chapter_index.py 產生，請勿手改） -->\n<nav class="bw-chapter-nav" aria-label="課本章節導覽">\n'
+             f'  <div class="bw-cn-head"><span class="bw-cn-title">📖 課本章節導覽</span>'
+             f'<a class="bw-cn-pos" href="index.html#{BOOK_ID[bk]}-ch{chn}">龍騰 {html.escape(n["pos"])}｜{html.escape(sec_name[n["pos"]])}</a></div>\n'
+             f'  <div class="bw-cn-pn">{pv}{nx}</div>\n'
+             + (f'  <div class="bw-cn-rel-title">相關章節的文章</div>\n  <div class="bw-cn-rel">{rl}</div>\n' if rl else "")
+             + '</nav>\n<!-- chapter-nav:end -->\n')
+    t = re.sub(r"<!-- chapter-nav:start.*?<!-- chapter-nav:end -->\n?", "", t, flags=re.S)
+    for anchor in ("</main>", "<footer", "</body>"):
+        if anchor in t:
+            pos = t.rindex(anchor) if anchor == "</main>" else t.index(anchor)
+            t = t[:pos] + block + t[pos:]
+            break
+    link = f'<link rel="stylesheet" href="site-common.css?v={css_ver}">'
+    t = re.sub(r'<link rel="stylesheet" href="site-common\.css[^"]*">\n?', "", t)
+    t = t.replace("</head>", link + "\n</head>", 1)
+    open(hp, "w", encoding="utf-8").write(t)
+
 # ---------- 快取版本號：site-nav.js 內容一變，各頁引用的 ?v= 就跟著變 ----------
-import hashlib
 ver = hashlib.md5(nav.encode("utf-8")).hexdigest()[:8]
 for hp in glob.glob(os.path.join(REPO, "*.html")):
     t = open(hp, encoding="utf-8").read()

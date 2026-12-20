@@ -1,0 +1,22 @@
+/* Bio-Wiki 全站共用樣式（由 tools/build_chapter_index.py 自動掛到每一頁） */
+/* 1. 舊頁 hero 標籤（badge-bar／badge）補樣式，與 meta-pill 一致 */
+.badge-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.badge-bar .badge { display: inline-block; font-size: 13px; font-weight: 600; padding: 4px 11px; border-radius: 999px;
+  background: var(--bg-tag, #2b2622); color: var(--text-secondary, #c9bfb3); border: 1px solid var(--border-color, #3a332d); }
+.badge-bar .badge.badge-primary { background: var(--primary-light, rgba(91,192,235,.14)); color: var(--primary, #5bc0eb); border-color: var(--primary-border, rgba(91,192,235,.35)); }
+/* 2. 課本章節導覽 */
+.bw-chapter-nav { margin: 48px 0 24px; padding: 18px 18px 14px; border-radius: 18px; background: var(--bg-card, #211e1a); border: 1px solid var(--border-color, #3a332d); }
+.bw-cn-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
+.bw-cn-title { font-size: 16px; font-weight: 800; color: var(--text-primary, #f6f1ea); }
+.bw-cn-pos { font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 999px; text-decoration: none !important;
+  background: var(--primary-light, rgba(91,192,235,.14)); color: var(--primary, #5bc0eb) !important; }
+.bw-cn-pn { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+.bw-cn-pn a, .bw-cn-rel a { display: block; text-decoration: none !important; padding: 10px 12px; border-radius: 12px;
+  background: var(--bg-primary, #181614); border: 1px solid var(--border-color, #3a332d); color: var(--text-body, #ddd5ca) !important; font-size: 14.5px; line-height: 1.5; }
+.bw-cn-pn a:hover, .bw-cn-rel a:hover { border-color: var(--primary, #5bc0eb); }
+.bw-cn-pn .next { text-align: right; }
+.bw-cn-pn small, .bw-cn-rel small { display: block; font-size: 12px; font-weight: 700; color: var(--text-muted, #9a8e80); margin-bottom: 2px; }
+.bw-cn-rel-title { font-size: 13.5px; font-weight: 800; color: var(--text-muted, #9a8e80); margin: 4px 0 8px; }
+.bw-cn-rel { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
+.bw-cn-empty { visibility: hidden; }
+@media (max-width: 560px) { .bw-cn-pn { grid-template-columns: 1fr; } .bw-cn-pn .next { text-align: left; } }

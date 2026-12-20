@@ -31,13 +31,13 @@
           href: 'xy-synapsis-crossing-over.html',
           title: '人類 XY 染色體會聯會、互換並算一個四分體嗎？',
           tag: '1-3.3',
-          keywords: 'XY染色體 性染色體 聯會 互換 易位 偽體染色體區 PAR MSY SRY XX男性 XY女性 四分體 二分體 Goldberg Klug Pierce Brooker Campbell ｜課本 必修 1-3.3 1-3.3 減數分裂與配子形成'
+          keywords: 'XY染色體 性染色體 聯會 互換 易位 偽體染色體區 PAR PAR1 PAR2 MSY SRY XX男性 XY女性 四分體 二分體 二聯染色體 二價體 bivalent tetrad 23個四分體 高中易讀版 Goldberg Klug Pierce Brooker Campbell Solomon Raven Kandel ｜課本 必修 1-3.3 1-3.3 減數分裂與配子形成'
         },
         {
           href: 'oogenesis-interphase-dyad.html',
           title: '卵原細胞何時複製並形成二分體？（出生後初級卵母細胞已複製與男女對照）',
           tag: '1-3.3',
-          keywords: '卵原細胞 初級卵母細胞 卵子生成 間期 S期 DNA複製 出生後已複製 男女對照 2n 4C 4a 二分體 四分體 單分體 聯會 前期I 雙線期 減數分裂 Vander Sherwood Pierce Gilbert Campbell Alberts ｜課本 必修 1-3.3 1-3.3 減數分裂與配子形成'
+          keywords: '卵原細胞 oogonia 初級卵母細胞 primary oocyte 卵子生成 oogenesis 間期 interphase S期 DNA複製 出生後已複製 男女對照 2n 4C 4a 二分體 dyad 四分體 tetrad 單分體 monad 聯會 synapsis 前期I 雙線期 減數分裂 高中生 Vander Sherwood Pierce Gilbert Campbell Alberts Becker Hickman Brooker Hill ｜課本 必修 1-3.3 1-3.3 減數分裂與配子形成'
         }
       ]
     },
@@ -57,13 +57,13 @@
           href: 'wheat-polygenic.html',
           title: '小麥穀粒顏色多基因遺傳：累加模型的表現型類別與機率',
           tag: '2-1.2',
-          keywords: '小麥 穀粒顏色 多基因遺傳 polygenic inheritance 累加模型 數量性狀 二項式分佈 Nilsson-Ehle Campbell Pierce ｜課本 必修 2-1.2 2-1.2 孟德爾遺傳法則的延伸'
+          keywords: '小麥穀粒顏色 多基因遺傳 polygenic inheritance 累加模型 additive model 數量性狀 二項式分佈 Nilsson-Ehle Campbell Pierce ｜課本 必修 2-1.2 2-1.2 孟德爾遺傳法則的延伸'
         },
         {
           href: 'sickle-cell-dominance.html',
           title: '鐮刀型貧血是完全顯性、不完全顯性還是等顯性？',
           tag: '2-1.2',
-          keywords: '鐮刀型貧血 sickle cell 不完全顯性 中間型遺傳 等顯性 共顯性 codominance 血紅素 HbA HbS Campbell Goldberg Griffiths ｜課本 必修 2-1.2 2-1.2 孟德爾遺傳法則的延伸'
+          keywords: '鐮刀型貧血 sickle cell 不完全顯性 中間型遺傳 等顯性 共顯性 codominance incomplete dominance 血紅素 HbA HbS Campbell Goldberg Griffiths Brooker ｜課本 必修 2-1.2 2-1.2 孟德爾遺傳法則的延伸'
         },
         {
           href: 'gene-allele-dna-chromosome.html',
@@ -87,13 +87,13 @@
           href: 'environment-phenotype-vs-gene-regulation.html',
           title: '環境影響表現型＝基因調控嗎？（繡球花、喜馬拉雅兔與雪靴兔）',
           tag: '2-2.4',
-          keywords: '環境影響表現型 表現型可塑性 phenotypic plasticity 反應規範 norm of reaction 基因調控 繡球花 Hydrangea 土壤 pH 游離鋁 花青素 喜馬拉雅兔 Himalayan 暹羅貓 Siamese 酪胺酸酶 tyrosinase 溫度敏感性等位基因 冰袋實驗 雪靴兔 雪鞋兔 snowshoe hare 荷爾蒙 表觀遺傳 高中必修 115新北高中聯招 Campbell Solomon Sadava Raven Starr Pierce Brooker Hickman Evolution ｜課本 必修 2-2.4 2-2.4 遺傳變異與環境因子影響性'
+          keywords: '環境影響表現型 表現型可塑性 phenotypic plasticity 反應規範 norm of reaction 基因調控 繡球花 Hydrangea 土壤 pH 游離鋁 花青素 喜馬拉雅兔 Himalayan 暹羅貓 Siamese 酪胺酸酶 tyrosinase 溫度敏感性等位基因 冰袋實驗 雪靴兔 雪鞋兔 snowshoe hare 荷爾蒙 表觀遺傳 高中必修 龍騰 泰宇 翰林 三民 115新北高中聯招 高中易讀版 Campbell Solomon Sadava Raven Starr Pierce Brooker Hickman Evolution ｜課本 必修 2-2.4 2-2.4 遺傳變異與環境因子影響性'
         },
         {
           href: 'restriction-blunt-vs-sticky-ends.html',
           title: '平端與黏性端是什麼？限制酶切割末端與重組 DNA 接合考證',
           tag: '2-3',
-          keywords: '平端 齊平端 鈍端 黏性端 黏性末端 blunt end sticky end cohesive end 5突出 3突出 overhang 限制酶 restriction enzyme EcoRI HindIII KpnI HaeIII SmaI EcoRV RsaI 迴文序列 DNA連接酶 Goldberg Alberts Becker Sadava Lehninger 高中7版 ｜課本 必修 2-3 2-3 遺傳工程及其應用'
+          keywords: '平端 齊平端 鈍端 黏性端 黏性末端 blunt end sticky end cohesive end 5\'突出 3\'突出 overhang 限制酶 restriction enzyme EcoRI HindIII BamHI KpnI HaeIII SmaI EcoRV RsaI 迴文序列 DNA連接酶 磷酸二酯鍵 氫鍵 重組DNA Goldberg Alberts Becker Sadava Lehninger 高中7版 ｜課本 必修 2-3 2-3 遺傳工程及其應用'
         },
         {
           href: 'plant-gene-transfer-methods.html',
@@ -185,7 +185,7 @@
           href: 'griffith-transformation.html',
           title: 'Griffith 轉形作用：外來 DNA 如何進入 R 型菌並併入染色體？',
           tag: '3-2',
-          keywords: 'Griffith 轉形作用 transformation 肺炎鏈球菌 R型菌 S型菌 莢膜 EndA ComEC RecA 同源重組 Pierce Prescott Klug Cox Weaver ｜課本 選修I 3-2 3-2 攜帶遺傳訊息的分子'
+          keywords: 'Griffith 轉形作用 transformation 肺炎鏈球菌 R型菌 S型菌 莢膜 EndA ComEC RecA 同源重組 單股 DNA Pierce Prescott Klug Cox Weaver ｜課本 選修I 3-2 3-2 攜帶遺傳訊息的分子'
         }
       ]
     },
@@ -211,7 +211,7 @@
           href: 'okazaki-fragments-discovery.html',
           title: '岡崎片段發現科學史：半不連續複製與脈衝追蹤實驗',
           tag: '4-1.2',
-          keywords: '岡崎片段 Okazaki fragments 岡崎令治 岡崎恒子 半不連續複製 semidiscontinuous 領先股 延遲股 脈衝追蹤 pulse-chase 鹼性蔗糖密度梯度 鹼性CsCl 變性梯度離心 T4 噬菌體 DNA連接酶 lig dut1 ung2 RNA引子 Weaver Cox Stryer Freeman Campbell Klug Becker Lehninger ｜課本 選修I 4-1.2 4-1.2 真核細胞的 DNA 複製過程'
+          keywords: '岡崎片段 Okazaki fragments 岡崎令治 岡崎恒子 半不連續複製 semidiscontinuous 領先股 延遲股 脈衝追蹤 pulse-chase 鹼性蔗糖密度梯度 鹼性CsCl 變性梯度離心 T4噬菌體 DNA連接酶 lig dut1 ung2 RNA引子 Weaver Cox Stryer Freeman Campbell Klug Becker Lehninger ｜課本 選修I 4-1.2 4-1.2 真核細胞的 DNA 複製過程'
         },
         {
           href: 'trna-three-representations.html',
@@ -235,61 +235,61 @@
           href: 'lac-operon-sugar-sensing.html',
           title: '大腸桿菌如何感測葡萄糖與乳糖？（含普生 8 套比較）',
           tag: '4-3',
-          keywords: '大腸桿菌 乳糖操縱組 lac operon 葡萄糖 乳糖 感測 基礎滲漏轉錄 leaky basal 通透酶 LacY 異乳糖 allolactose PTS EIIA cAMP CAP CRP 誘導物排除 AND邏輯閘 普通生物學 8套 比較 Brooker Solomon Freeman Raven Campbell Sadava Starr Prescott Cox Pierce Weaver Lehninger ｜課本 選修I 4-3 4-3 基因表現的調控'
+          keywords: '大腸桿菌 乳糖操縱組 lac operon 葡萄糖 乳糖 感測 基礎滲漏轉錄 leaky basal 通透酶 LacY 異乳糖 allolactose PTS 磷酸轉移酶 EIIA 腺苷酸環化酶 cAMP CAP CRP 誘導物排除 inducer exclusion AND邏輯閘 雙相生長 diauxic growth 普通生物學 8套 課本 比較 高中易讀版 Prescott Cox Pierce Weaver Lehninger Freeman Raven Brooker Solomon Campbell Sadava Starr Brock Alberts ｜課本 選修I 4-3 4-3 基因表現的調控'
         },
         {
           href: 'promoter-tata-box.html',
           title: '啟動子與 TATA 匣：雙股辨識、局部解旋與 DNA 甲基化的調控層次',
           tag: '4-3',
-          keywords: '啟動子 promoter TATA box TATA匣 DNA甲基化 methylation 轉錄因子 RNA聚合酶 高中7版 Alberts Lodish Weaver Campbell ｜課本 選修I 4-3 4-3 基因表現的調控'
+          keywords: '啟動子 promoter TATA box TATA匣 DNA甲基化 methylation 轉錄因子 RNA聚合酶 高中7版跨版本 Alberts Lodish Weaver Campbell ｜課本 選修I 4-3 4-3 基因表現的調控'
         },
         {
           href: 'operator-transcription-translation.html',
           title: '操作子會不會被轉錄與轉譯？（基因 vs. 子）',
           tag: '4-3',
-          keywords: '操作子 operator 操縱組 operon 啟動子 調節基因 結構基因 抑制蛋白 轉錄 轉譯 5-UTR O1 O2 O3 基因 vs 子 Cox Goldberg Becker Weaver Klug Pierce Campbell Alberts Sadava Brock ｜課本 選修I 4-3 4-3 基因表現的調控'
+          keywords: '操作子 operator 操縱組 operon 啟動子 promoter 調節基因 regulatory gene 結構基因 抑制蛋白 repressor lacO lacI trpO 轉錄 轉譯 5\'-UTR 非轉譯區 O1 O2 O3 高中易讀版 Cox Goldberg Becker Weaver Klug Pierce Campbell Alberts Sadava Brock ｜課本 選修I 4-3 4-3 基因表現的調控'
         },
         {
           href: 'trp-operon-corepressor.html',
           title: '色胺酸操縱組的抑制蛋白為何平時無活性？（共同抑制物解析）',
           tag: '4-3',
-          keywords: '色胺酸操縱組 trp operon tryptophan 共同抑制物 輔抑制物 corepressor co-repressor 抑制蛋白 repressor 脫輔抑制物 aporepressor trpR 可抑制型 負調控 鏡像 乳糖操縱組 Campbell Freeman Raven Solomon Alberts Becker Weaver Cox Brooker Prescott ｜課本 選修I 4-3 4-3 基因表現的調控'
+          keywords: '色胺酸操縱組 trp operon tryptophan 共同抑制物 輔抑制物 corepressor co-repressor 抑制蛋白 repressor 脫輔抑制物 aporepressor trpR 可抑制型 負調控 鏡像 乳糖操縱組 Campbell Freeman Raven Solomon Alberts Becker Weaver Cox Brooker Prescott 高中易讀版 ｜課本 選修I 4-3 4-3 基因表現的調控'
         },
         {
           href: 'lactose-intolerance-lac-operon.html',
           title: '乳糖不耐症與大腸桿菌 lac 操縱組怎麼接軌？',
           tag: '4-3',
-          keywords: '乳糖不耐症 lactose intolerance 大腸桿菌 lac操縱組 cAMP CAP 黏蛋白 寡醣 短鏈脂肪酸 膳食纖維 Vander Lehninger Prescott Guyton ｜課本 選修I 4-3 4-3 基因表現的調控'
+          keywords: '乳糖不耐症 lactose intolerance 大腸桿菌 E. coli lac操縱組 operon cAMP CAP CRP 黏蛋白 mucin 寡醣 oligosaccharide 短鏈脂肪酸 SCFA 膳食纖維 交叉餵食 Vander Lehninger Prescott Guyton Fox Lodish ｜課本 選修I 4-3 4-3 基因表現的調控'
         },
         {
           href: 'prokaryote-gene-regulation-types.html',
           title: '原核基因調控怎麼分類？（正負 × 持續／誘導／抑制）',
           tag: '4-3',
-          keywords: '原核基因調控 正調控 負調控 持續型 管家基因 可誘導型 可抑制型 positive negative constitutive inducible repressible 2x2 四象限 lac trp ara mal Brooker Pierce Goldberg Klug Solomon Sadava Campbell Raven Freeman ｜課本 選修I 4-3 4-3 基因表現的調控'
+          keywords: '原核基因調控 正調控 負調控 持續型 組成型 管家基因 可誘導型 可抑制型 positive negative constitutive inducible repressible 2x2 四象限 負誘導 負抑制 正誘導 正抑制 lac trp ara mal gal luxICDABE SOS CAP cAMP 輔抑制物 corepressor 誘導物 inducer 抑制蛋白 活化蛋白 Brooker Pierce Goldberg Klug Solomon Sadava Campbell Raven Freeman Starr 高中易讀版 ｜課本 選修I 4-3 4-3 基因表現的調控'
         },
         {
           href: 'operon-deep-questions-cap-fadr-effectors.html',
           title: '原核操縱組進階三問：CAP 結合位、FadR 正抑制與誘導物／輔抑制物邊界',
           tag: '4-3',
-          keywords: 'CAP CRP 結合位 activator-binding site 操作子 operator FadR fabA fabB fabHDG 可抑制型正調控 positive repressible acyl-CoA 誘導物 inducer 受質 IPTG 異乳糖 自誘導物 AHL SOS LexA RecA 輔抑制物 corepressor Fur DtxR Fe2+ MetJ SAM PurR Brock Brooker Pierce Goldberg Campbell Weaver Lehninger 高中7版 翰林 ｜課本 選修I 4-3 4-3 基因表現的調控'
+          keywords: 'CAP CRP 結合位 activator-binding site 操作子 operator FadR fabA fabB fabHDG 可抑制型正調控 positive repressible acyl-CoA 誘導物 inducer 受質 IPTG 異乳糖 自誘導物 AHL SOS LexA RecA 輔抑制物 corepressor Fur DtxR Fe2+ MetJ SAM PurR Brock Brooker Pierce Goldberg Campbell Weaver Lehninger 高中7版 翰林 高中易讀版 ｜課本 選修I 4-3 4-3 基因表現的調控'
         },
         {
           href: 'lac-operon-vs-insulin-exocytosis.html',
           title: '沒吃飯不製造胰島素？lac 操縱組 vs. 調控型胞吐',
           tag: '4-3',
-          keywords: '胰島素 insulin 乳糖操縱組 lac operon 調控型胞吐 持續型胞吐 分泌囊泡 雙相分泌 3-5分鐘 15分鐘 血糖 GLUT2 ATP K+通道 Ca2+ 類固醇激素 皮質醇 Alberts Guyton Vander Campbell Sadava ｜課本 選修I 4-3 4-3 基因表現的調控'
+          keywords: '胰島素 insulin 乳糖操縱組 lac operon 調控型胞吐 regulated exocytosis 持續型胞吐 constitutive exocytosis 分泌囊泡 secretory vesicles 雙相分泌 biphasic 3-5分鐘 15分鐘 血糖 GLUT2 ATP K+通道 Ca2+ 類固醇激素 steroid 皮質醇 跨單元 高中易讀版 Alberts Guyton Vander Campbell Sadava ｜課本 選修I 4-3 4-3 基因表現的調控'
         },
         {
           href: 'why-eukaryotes-lack-operons.html',
           title: '為什麼原核有操縱組，真核卻幾乎沒有？',
           tag: '4-3',
-          keywords: '真核細胞 操縱組 演化 古菌 單順反子 多順反子 5端帽 強化子 調控元件 組合調控 細胞記憶 基因水平轉移 遺傳漂變 核膜 內含子 線蟲 C. elegans 反式剪接 trans-splicing Weaver Alberts Lodish Campbell Prescott Evolution Stryer Freeman ｜課本 選修I 4-3 4-3 基因表現的調控'
+          keywords: '真核細胞 操縱組 operon 演化 古菌 archaea 單順反子 monocistronic 多順反子 polycistronic 5\'端帽 5\' cap 掃描 Shine-Dalgarno 強化子 enhancer 調控元件 回應元件 SRE 皮質醇 組合調控 密碼鎖 細胞記憶 秀麗隱桿線蟲 C. elegans 反式剪接 trans-splicing SL RNA 葉綠體 生化噪音 Igoshin 基因水平轉移 HGT 自私操縱組 遺傳漂變 Lynch 核膜 內含子 高中易讀版 Weaver Alberts Lodish Campbell Sadava Pierce Cox Prescott Stryer Evolution Freeman Becker ｜課本 選修I 4-3 4-3 基因表現的調控'
         },
         {
           href: 'operon-inference-pierce.html',
           title: '乳糖操縱組推論科學史（PaJaMo、部分二倍體到定序）',
           tag: '4-3',
-          keywords: 'Pierce 操縱組 推論 PaJaMo 部分二倍體 partial diploid 局部合子 順式 cis 反式 trans lacI lacIs lacO lacOc lacP Jacob Monod Gilbert 平衡透析 足跡 定序 科學史 ｜課本 選修I 4-3 4-3 基因表現的調控'
+          keywords: 'Pierce 操縱組 operon PaJaMo 部分二倍體 partial diploid 局部合子 merozygote 順式 cis 反式 trans lacI lacIs lacO lacOc lacP Jacob Monod Gilbert 平衡透析 足跡 定序 科學史 ｜課本 選修I 4-3 4-3 基因表現的調控'
         },
         {
           href: 'genetic-recombination-2-23-boundary.html',
@@ -301,7 +301,7 @@
           href: 'chromosome-breakage-cri-du-chat.html',
           title: '染色體為何自然斷裂？貓叫症與專一酵素有關嗎？',
           tag: '4-4.2',
-          keywords: '染色體斷裂 DNA雙股斷裂 DSB 貓叫症 貓哭症 5p缺失 活性含氧物 ROS 輻射 Spo11 RAG 伯基特 脆弱X 紅綠色盲 Brooker Alberts Goldberg ｜課本 選修I 4-4.2 4-4.2 突變'
+          keywords: '染色體斷裂 DNA雙股斷裂 DSB 貓叫症 貓哭症 5p缺失 活性含氧物 ROS 游離輻射 複製叉崩潰 端粒 Spo11 RAG 伯基特淋巴瘤 脆弱X 紅綠色盲 缺失 重複 倒位 易位 高中易讀版 Brooker Alberts Pierce Goldberg Solomon Klug ｜課本 選修I 4-4.2 4-4.2 突變'
         }
       ]
     },
@@ -315,7 +315,53 @@
           href: 'endosymbiosis.html',
           title: '內共生假說的宿主是原核還是真核？從古菌融合到褐藻',
           tag: '1-3',
-          keywords: '內共生 endosymbiosis 粒線體 葉綠體 色素體 Asgard 古菌 初級內共生 次級內共生 褐藻 紅藻 核形體 Campbell Raven Becker Alberts Freeman ｜課本 選修II 1-3 1-3 生命型式的演化歷程（1-3.3 真核細胞的形成）'
+          keywords: '內共生 endosymbiosis 粒線體 葉綠體 色素體 原核 真核 Asgard 古菌 由外而內 由內而外 初級內共生 次級內共生 褐藻 紅藻 不等鞭毛類 核形體 nucleomorph Campbell Raven Becker Alberts Freeman ｜課本 選修II 1-3 1-3 生命型式的演化歷程（1-3.3 真核細胞的形成）'
+        }
+      ]
+    },
+    {
+      id: 'b2-ch2',
+      icon: '🌱',
+      name: '選修 II Ch2 植物體的形態、構造與功能',
+      shortName: '選II Ch2',
+      items: [
+        {
+          href: 'sclerenchyma-programmed-cell-death.html',
+          title: '厚壁細胞發育與植物程序性細胞死亡（Sclerenchyma Development &amp; Plant PCD）',
+          tag: '2-1',
+          keywords: '｜課本 選修II 2-1 2-1 植物體的組成層次'
+        },
+        {
+          href: 'carnivorous-plant-traps-homology.html',
+          title: '食肉植物捕器：變態葉同源與捕蟲機制同功之辨',
+          tag: '2-2',
+          keywords: '｜課本 選修II 2-2 2-2 營養器官的形態、構造與功能'
+        }
+      ]
+    },
+    {
+      id: 'b2-ch3',
+      icon: '🌱',
+      name: '選修 II Ch3 植物體的物質吸收、合成與運輸',
+      shortName: '選II Ch3',
+      items: [
+        {
+          href: 'plant-nitrogen-uptake-ammonium-toxicity.html',
+          title: '植物氮源吸收與銨毒機制',
+          tag: '3-1',
+          keywords: '｜課本 選修II 3-1 3-1 水和礦物質的吸收與運輸'
+        },
+        {
+          href: 'plasmodesmata-callose-symplast-closure.html',
+          title: '相鄰細胞死亡時原生質絲的變化：胼胝質沉積與共質體封閉',
+          tag: '3-1',
+          keywords: '｜課本 選修II 3-1 3-1 水和礦物質的吸收與運輸'
+        },
+        {
+          href: 'c4-photosynthesis-kranz.html',
+          title: 'C4 光合作用：Kranz 構造與光呼吸的抑制',
+          tag: '3-2',
+          keywords: '｜課本 選修II 3-2 3-2 光合作用'
         }
       ]
     },
@@ -365,7 +411,7 @@
           href: 'plant-photoreceptor-photoperiodism.html',
           title: '沒有感官怎麼感知世界？（細菌乳糖 vs. 植物光週期）',
           tag: '4-4.2',
-          keywords: '光敏素 phytochrome Pr Pfr 呈色基團 異構化 隱色素 促向光蛋白 光週期 臨界夜長 暗期中斷 近日時鐘 CO FT 開花素 種子萌發 遮蔭迴避 大腸桿菌 乳糖 Taiz Campbell Hopkins Sadava ｜課本 選修II 4-4.2 4-4.2 植物體對光的反應'
+          keywords: '光敏素 phytochrome Pr Pfr 呈色基團 順反異構化 隱色素 cryptochrome 隱花色素 促向光蛋白 phototropin 向光素 光週期 photoperiodism 臨界夜長 暗期中斷 暗回復 近日時鐘 生物時鐘 circadian 外部一致性模型 CONSTANS CO FT 開花素 florigen 種子萌發 去黃化 遮蔭迴避 避蔭反應 芽休眠 落葉 塊莖 大腸桿菌 乳糖 高中易讀版 Taiz Campbell Hopkins Sadava Pierce ｜課本 選修II 4-4.2 4-4.2 植物體對光的反應'
         },
         {
           href: 'pfr-dark-degradation-reversion.html',
@@ -383,7 +429,27 @@
           href: 'plant-defense-systemic-responses.html',
           title: '植物防禦的生理作用與系統性防禦：物理化學免疫與全株警報機制（附 APA 考證版）',
           tag: '4-4.6',
-          keywords: '植物防禦 系統性防禦 後天性系統抗性 SAR 系統性獲得抗性 ISR 誘導系統性抗性 過敏反應 HR 系統素 systemin 茉莉酸 JA JA-Ile JAZ SCF COI1 水楊酸 SA 水楊酸甲酯 MeSA NHP N-羥基哌可酸 NPR1 PR蛋白 植物防禦素 phytoalexins 蛋白酶抑制劑 PTI ETI PAMP PRR R基因 NLR 抗病體 電訊號 GLR 麩胺酸受體 Ca2+波 ROS波 揮發性有機化合物 HIPV GLV 致敏 priming 擬寄生蜂 siRNA RNAi 韌皮部 木質部 尼古丁 近日節律 APA Taiz Hopkins Campbell Raven Sadava Freeman Brooker 教甄 ｜課本 選修II 4-4.6 4-4.6 植物的防禦'
+          keywords: '植物防禦 系統性防禦 後天性系統抗性 SAR 系統性獲得抗性 ISR 誘導系統性抗性 過敏反應 HR 系統素 systemin 茉莉酸 JA JA-Ile JAZ SCF COI1 水楊酸 SA 水楊酸甲酯 MeSA NHP N-羥基哌可酸 NPR1 PR蛋白 植物防禦素 phytoalexins 蛋白酶抑制劑 PTI ETI PAMP PRR R基因 NLR 抗病體 電訊號 GLR 麩胺酸受體 Ca2+波 ROS波 揮發性有機化合物 HIPV GLV 致敏 priming 擬寄生蜂 siRNA RNAi 韌皮部 木質部 尼古丁 近日節律 Taiz Hopkins Campbell Raven Sadava Freeman Brooker 教甄 ｜課本 選修II 4-4.6 4-4.6 植物的防禦'
+        }
+      ]
+    },
+    {
+      id: 'b3-ch2',
+      icon: '🫀',
+      name: '選修 III Ch2 循環與消化',
+      shortName: '選III Ch2',
+      items: [
+        {
+          href: 'atrioventricular-valve-leaflets.html',
+          title: '房室瓣瓣葉數量與演化適應（左心二尖瓣 vs. 右心三尖瓣）',
+          tag: '2-1',
+          keywords: '｜課本 選修III 2-1 2-1 循環系統'
+        },
+        {
+          href: 'exercise-fueling-blood-flow-osmolarity.html',
+          title: '長距離有氧競賽的補給策略：血液分配 × 養分吸收',
+          tag: '2-2',
+          keywords: '｜課本 選修III 2-2 2-2 消化系統'
         }
       ]
     },
@@ -414,6 +480,12 @@
           keywords: 'ABO 血型 複等位基因 共顯性 等顯性 輸血 全血 濃縮紅血球 成分輸血 血漿 稀釋效應 自體耐受性 中樞耐受 周邊耐受 受體編輯 選殖刪除 無反應狀態 天然抗體 IgM 腸道菌 交叉反應 Rh血型 抗D抗體 醣萼 glycocalyx 帶3蛋白質 血型糖蛋白 分子擬態 軍備競賽 霍亂 瘧疾 平衡多型性 Guyton Hole Fox Vander Tortora Basic Immunology Campbell Stryer Alberts Junqueira Becker ｜課本 選修III 4-3 4-3 免疫'
         },
         {
+          href: 'td-ti-antigens.html',
+          title: 'T 依賴性抗原 vs T 非依賴性抗原（TD / TI antigen）',
+          tag: '4-3',
+          keywords: '｜課本 選修III 4-3 4-3 免疫'
+        },
+        {
           href: 'viral-rapid-tests.html',
           title: '病毒快篩試劑的種類與原理（抗原、抗體與核酸快篩）',
           tag: '4-3',
@@ -431,7 +503,7 @@
           href: 'spermatogonia-hole.html',
           title: '精原細胞分化與生精歷程全貌（血睪屏障與激素回饋）',
           tag: '5-1',
-          keywords: '精原細胞 生精作用 精子生成 A型 B型 細精管 支持細胞 萊氏細胞 血睪屏障 ABP 抑制素 細胞質橋 Stra8 Campbell Hole Junqueira Gilbert Vander ｜課本 選修III 5-1 5-1 生殖系統與配子形成'
+          keywords: '精原細胞 spermatogonia 生精作用 精子生成 spermatogenesis spermiogenesis A型 B型 細精管 曲細精管 支持細胞 賽托立 Sertoli 萊氏細胞 萊迪氏 Leydig 血睪屏障 血睪障壁 ABP 抑制素 inhibin 細胞質橋 Stra8 Cyp26b1 Campbell Hole Junqueira Gilbert Vander Fox Guyton Sherwood Sadava ｜課本 選修III 5-1 5-1 生殖系統與配子形成'
         }
       ]
     },
@@ -445,7 +517,7 @@
           href: 'abo-dominance-vs-frequency.html',
           title: 'ABO 血型與顯隱性頻率：O 型為何隱性卻最常見？',
           tag: '1-2',
-          keywords: 'ABO 血型 O 型 顯性 隱性 等位基因頻率 哈溫定律 創始者效應 瘧疾 霍亂 ｜課本 選修IV 1-2 1-2 族群遺傳'
+          keywords: 'ABO 血型 O 型 顯性 隱性 等位基因頻率 哈溫定律 Hardy-Weinberg 創始者效應 founder effect 瘧疾 霍亂 天擇 多指 族群遺傳 Hickman Campbell Freeman Brooker Tortora Starr ｜課本 選修IV 1-2 1-2 族群遺傳'
         }
       ]
     }

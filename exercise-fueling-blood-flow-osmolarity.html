@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>長距離有氧競賽的補給策略：血液分配 × 養分吸收｜Bio-Wiki</title>
+<script>
+  (function() {
+    try {
+      var saved = localStorage.getItem('biowiki-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root {
+    --bg-primary: #181614;
+    --bg-pillbar: #24201c;
+    --bg-card: #211e1a;
+    --bg-quote: #26221e;
+    --bg-tag: #2d2823;
+    --text-primary: #f6f1ea;
+    --text-body: #ddd5ca;
+    --text-secondary: #bfb5a8;
+    --text-muted: #9a8e80;
+    --primary: #5bc0eb;
+    --primary-light: rgba(91, 192, 235, 0.12);
+    --primary-border: rgba(91, 192, 235, 0.32);
+    --accent: #f4c44e;
+    --accent-light: rgba(244, 196, 78, 0.12);
+    --warn: #f87171;
+    --warn-bg: rgba(248, 113, 113, 0.10);
+    --border-color: rgba(246, 241, 234, 0.09);
+    --border-strong: rgba(246, 241, 234, 0.16);
+    --taupe-fab: rgba(104, 91, 78, 0.94);
+    --radius: 16px;
+    --radius-sm: 12px;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  html[data-theme="light"] {
+    --bg-primary: #fbf8f4;
+    --bg-pillbar: #f0ece3;
+    --bg-card: #ffffff;
+    --bg-quote: #f6f2ea;
+    --bg-tag: #eee8dd;
+    --text-primary: #2f2820;
+    --text-body: #4a3f35;
+    --text-secondary: #5e5043;
+    --text-muted: #756656;
+    --primary: #1b9dce;
+    --primary-light: rgba(27, 157, 206, 0.12);
+    --primary-border: rgba(27, 157, 206, 0.35);
+    --accent: #b86b11;
+    --accent-light: rgba(244, 196, 78, 0.22);
+    --warn: #dc2626;
+    --warn-bg: rgba(220, 38, 38, 0.08);
+    --border-color: rgba(74, 63, 53, 0.12);
+    --border-strong: rgba(74, 63, 53, 0.22);
+    --taupe-fab: rgba(105, 90, 74, 0.94);
+    --shadow: 0 4px 18px rgba(47, 40, 32, 0.08);
+    color-scheme: light;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+  }
+
+  body {
+    font-family: "Noto Sans TC", "PingFang TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-body);
+    font-size: 18px;
+    line-height: 1.78;
+    padding: 0 0 96px 0;
+    -webkit-font-smoothing: antialiased;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .ro-header-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 12px 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(180deg, var(--bg-primary) 70%, rgba(24, 22, 20, 0));
+  }
+
+  html[data-theme="light"] .ro-header-wrap {
+    background: linear-gradient(180deg, #fbf8f4 70%, rgba(251, 248, 244, 0));
+  }
+
+  .ro-pillbar {
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+
+  .ro-brand-group {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+
+  .ro-menu-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #5bc0eb;
+    color: #181614;
+    border: none;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  html[data-theme="light"] .ro-menu-circle {
+    background: #67c3eb;
+    color: #1f1a15;
+  }
+
+  .ro-menu-circle span {
+    display: block;
+    width: 16px;
+    height: 2.2px;
+    background: #181614;
+    border-radius: 2px;
+  }
+
+  .ro-brand-link {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    min-width: 0;
+  }
+
+  .ro-brand-zh {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-brand-en {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+
+  .ro-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .ro-theme-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .ro-cta-pill {
+    appearance: none;
+    background: #f4c44e;
+    color: #1c1814;
+    border: none;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  html[data-theme="light"] .ro-cta-pill {
+    background: #f6c84c;
+    color: #2f2820;
+  }
+
+  main.container {
+    max-width: 700px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 22px 0;
+  }
+
+  .hero {
+    text-align: left;
+    margin-bottom: 32px;
+    padding: 4px 0 20px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .meta-line {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .meta-pill, .meta-pill-muted {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--bg-tag);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+  }
+
+  .meta-pill {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: var(--primary-border);
+  }
+
+  h1 {
+    font-size: clamp(26px, 6.2vw, 34px);
+    line-height: 1.38;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.015em;
+    margin: 6px 0 14px;
+    text-align: left;
+  }
+
+  .subtitle {
+    font-size: 17px;
+    line-height: 1.68;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  section {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin-bottom: 42px;
+    scroll-margin-top: 84px;
+  }
+
+  h2 {
+    font-size: clamp(22px, 5.2vw, 27px);
+    line-height: 1.45;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 44px 0 18px;
+    padding: 0 0 10px 0;
+    border-bottom: 1px solid var(--border-color);
+    display: block;
+  }
+
+  h2 .sec-num {
+    color: var(--accent);
+    margin-right: 6px;
+    font-weight: 800;
+  }
+
+  h3 {
+    font-size: 20px;
+    line-height: 1.5;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 28px 0 12px;
+  }
+
+  p {
+    font-size: 18px;
+    line-height: 1.78;
+    color: var(--text-body);
+    margin-bottom: 18px;
+  }
+
+  ul, ol {
+    margin: 0 0 22px 24px;
+    color: var(--text-body);
+  }
+
+  li {
+    font-size: 18px;
+    line-height: 1.75;
+    margin-bottom: 10px;
+  }
+
+  strong {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.9em;
+    background: var(--bg-tag);
+    color: var(--accent);
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+
+  main a:not(.ro-cta-pill):not(.ro-brand-link) {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  .tldr-card, .source-card, .callout, .callout-warn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin: 20px 0;
+  }
+
+  .tldr-card {
+    border-left: 4px solid var(--accent);
+  }
+
+  .callout {
+    border-left: 4px solid var(--primary);
+  }
+
+  .callout-warn {
+    border-left: 4px solid var(--warn);
+    background: var(--warn-bg);
+  }
+
+  .tldr-label, .callout-title, .source-book {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .callout-warn .callout-title {
+    color: var(--warn);
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .timeline-step {
+    padding-left: 4px;
+    border-bottom: 1px dashed var(--border-color);
+    padding-bottom: 12px;
+  }
+
+  .timeline-step:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .timeline-step-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .timeline-step-title span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #181614;
+    font-size: 14px;
+    font-weight: 800;
+    margin-right: 8px;
+  }
+
+  .figure-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 24px 0;
+  }
+
+  .figure-img-wrap {
+    padding: 14px;
+    background: #f8fafc;
+    cursor: zoom-in;
+  }
+
+  .fig-lang-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--bg-pillbar);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .fig-lang-tabs {
+    display: inline-flex;
+    gap: 6px;
+  }
+
+  .fig-lang-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+
+  .fig-lang-btn.active {
+    background: var(--primary);
+    color: #181614;
+    border-color: var(--primary);
+  }
+
+  html[data-theme="light"] .fig-lang-btn.active {
+    color: #ffffff;
+  }
+
+  .fig-lang-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .figure-img-wrap img.fig-hidden {
+    display: none;
+  }
+
+  main img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    background: #ffffff;
+    padding: 8px;
+    margin: 0 auto;
+    cursor: zoom-in;
+  }
+
+  .zoom-hint {
+    display: block;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    padding: 6px 4px 0;
+  }
+
+  .figure-body {
+    padding: 14px 16px 16px;
+  }
+
+  .figure-title {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .figure-caption {
+    font-size: 15.5px;
+    line-height: 1.68;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+
+  .figure-caption-en {
+    font-size: 13.5px;
+    line-height: 1.58;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 10px;
+  }
+
+  .figure-guide {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--bg-quote);
+    border-left: 3px solid var(--accent);
+    font-size: 15px;
+    line-height: 1.68;
+    color: var(--text-body);
+  }
+
+  .figure-guide strong {
+    color: var(--accent);
+  }
+
+  .source-header {
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .source-loc {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  .quote-block {
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed var(--border-color);
+  }
+
+  .quote-block:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .quote-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .quote-en {
+    background: var(--bg-quote);
+    border-left: 3px solid var(--primary);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 15px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin: 10px 0 12px;
+    word-break: break-word;
+  }
+
+  body.hide-en .quote-en {
+    display: none;
+  }
+
+  .quote-tw {
+    font-size: 17.5px;
+    line-height: 1.78;
+    color: var(--text-body);
+  }
+
+  .quote-tw strong {
+    color: var(--accent);
+    background: rgba(244, 196, 78, 0.10);
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+
+  html[data-theme="light"] .quote-tw strong {
+    color: #8c4d06;
+    background: rgba(246, 200, 76, 0.28);
+  }
+
+  .toggle-en-btn {
+    appearance: none;
+    background: var(--bg-tag);
+    color: var(--accent);
+    border: 1px solid rgba(244, 196, 78, 0.35);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0 26px;
+    font-size: 16px;
+  }
+
+  th, td {
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+    vertical-align: top;
+    color: var(--text-body);
+  }
+
+  th {
+    background: var(--bg-pillbar);
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  @media (max-width: 680px) {
+    table.ro-resp-table,
+    table.ro-resp-table thead,
+    table.ro-resp-table tbody,
+    table.ro-resp-table th,
+    table.ro-resp-table td,
+    table.ro-resp-table tr {
+      display: block;
+      width: 100%;
+    }
+
+    table.ro-resp-table thead {
+      display: none;
+    }
+
+    table.ro-resp-table tr {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    table.ro-resp-table td {
+      border: none;
+      border-bottom: 1px dashed var(--border-color);
+      padding: 8px 0;
+      text-align: left !important;
+    }
+
+    table.ro-resp-table td:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    table.ro-resp-table td:first-child {
+      padding-top: 0;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    table.ro-resp-table td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+  }
+
+  .ro-bottom-toc {
+    position: fixed;
+    left: 16px;
+    bottom: 20px;
+    z-index: 95;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 9px 15px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    max-width: calc(100vw - 88px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-up-btn {
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    z-index: 95;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    text-decoration: none !important;
+  }
+
+  .ro-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 200;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .ro-drawer-backdrop.open {
+    display: flex;
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-backdrop {
+      align-items: center;
+      padding: 24px;
+    }
+  }
+
+  .ro-drawer-panel {
+    width: 100%;
+    max-width: 500px;
+    max-height: 78vh;
+    overflow-y: auto;
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-strong);
+    border-radius: 20px 20px 0 0;
+    padding: 18px 18px 28px;
+    box-shadow: var(--shadow);
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-panel {
+      border-radius: 18px;
+    }
+  }
+
+  .ro-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .ro-drawer-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .ro-drawer-close {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+
+  .ro-drawer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ro-drawer-list a {
+    display: block;
+    text-decoration: none !important;
+    color: var(--text-body) !important;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .ro-drawer-list a.active {
+    color: #181614 !important;
+    background: var(--accent);
+    border-color: var(--accent);
+    font-weight: 800;
+  }
+
+  .ro-lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 300;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    cursor: zoom-out;
+  }
+
+  .ro-lightbox.open {
+    display: flex;
+  }
+
+  .ro-lightbox img {
+    max-width: 100%;
+    max-height: 92vh;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 8px;
+  }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+</style>
+<link rel="stylesheet" href="site-common.css?v=9c3d131f">
+</head>
+<body>
+
+<div class="ro-header-wrap">
+  <div class="ro-pillbar">
+    <div class="ro-brand-group">
+      <button class="ro-menu-circle" type="button" aria-label="開啟專題選單" onclick="roOpenDrawer('roSiteDrawer')">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="ro-brand-link" href="index.html">
+        <span class="ro-brand-zh">400X 的日常切片</span>
+        <span class="ro-brand-en">BIO-WIKI EVIDENCE</span>
+      </a>
+    </div>
+    <div class="ro-top-actions">
+      <button class="ro-theme-btn" id="roThemeBtn" type="button" onclick="roToggleTheme()">☀️ 亮色</button>
+      <button class="ro-cta-pill" type="button" onclick="roOpenDrawer('roSiteDrawer')">專題目錄</button>
+    </div>
+  </div>
+</div>
+
+<!-- Site-Wide Topics Drawer (dynamically populated by site-nav.js) -->
+<div class="ro-drawer-backdrop" id="roSiteDrawer" onclick="if(event.target===this)roCloseDrawer('roSiteDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📚 Bio-Wiki 全站專題</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roSiteDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list">
+      <a href="index.html">🏠 首頁：課本章節總覽</a>
+      <a href="plant-gene-transfer-methods.html" class="active">基改植物如何將目標基因送入植物細胞？</a>
+    </div>
+  </div>
+</div>
+
+<!-- In-Page TOC Drawer -->
+<div class="ro-drawer-backdrop" id="roTocDrawer" onclick="if(event.target===this)roCloseDrawer('roTocDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📑 本篇段落導覽</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roTocDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list" id="roTocList" onclick="roCloseDrawer('roTocDrawer')"></div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="ro-lightbox" id="roLightbox" onclick="this.classList.remove('open')">
+  <img id="roLightboxImg" alt="">
+</div>
+
+<main class="container" id="top">
+
+  <header class="hero">
+    <div class="meta-line">
+      <span class="meta-pill">動物的構造與功能</span>
+      <span class="meta-pill-muted">龍騰 選修III 2-2</span>
+      <span class="meta-pill-muted">4 部來源 · 0 張原圖</span>
+    </div>
+    <h1>長距離有氧競賽的補給策略：血液分配 × 養分吸收</h1>
+    <p class="subtitle">**題目**：在馬拉松、鐵人三項等長距離有氧競賽中，適當的補給策略是維持運動表現的關鍵。若當天氣較熱、水分流失較快，選手除了調整配速轉趨保守、增加水分補給，也會提高電解質的補充量，但**減少葡萄糖的單次補充量**，以避免比賽中拉肚子。請從**運動時的血液分配**與**養分吸收**的角度，解釋選手為何採用上述策略。</p>
+  </header>
+
+  <section id="sec-tldr">
+    <div class="tldr-card">
+      <div class="tldr-label">⚡ 一句話核心結論</div>
+      <p><strong>運動（尤其熱天）時，血液被優先分配給骨骼肌和散熱的皮膚，消化道血流被「讓位」而大減、吸收能力跟著下降；此時若一次灌進太多葡萄糖，來不及吸收的糖會留在腸腔內把滲透壓拉高，水分不但吸不進去、反而被「倒吸」回腸腔，造成滲透性腹瀉。所以要少量多次補糖；而補鈉能靠鈉—葡萄糖共同運輸把糖和水一起帶進體內，同時補回汗水流失的電解質、穩住體液滲透壓與血量。</strong></p>
+    </div>
+  </section>
+
+  <section id="sec-1">
+    <h2><span class="sec-num">01</span> 先把選手的三個動作拆開</h2>
+<table class="resp-table">
+<thead>
+<tr>
+<th style="text-align: left;">動作</th>
+<th style="text-align: left;">直接目的</th>
+<th style="text-align: left;">底層機制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="動作" style="text-align: left;">增加水分補給</td>
+<td data-label="直接目的" style="text-align: left;">補回流汗流失的水、維持血漿量</td>
+<td data-label="底層機制" style="text-align: left;">熱天排汗散熱→水分流失快→血量↓→需補水</td>
+</tr>
+<tr>
+<td data-label="動作" style="text-align: left;">提高電解質補充</td>
+<td data-label="直接目的" style="text-align: left;">補回汗水流失的 Na⁺、Cl⁻，穩住滲透壓與血量</td>
+<td data-label="底層機制" style="text-align: left;">Na⁺ 是細胞外液滲透壓主角，「水跟著 Na⁺ 走」</td>
+</tr>
+<tr>
+<td data-label="動作" style="text-align: left;"><strong>減少單次葡萄糖量</strong></td>
+<td data-label="直接目的" style="text-align: left;"><strong>避免腸腔高張→滲透性腹瀉</strong></td>
+<td data-label="底層機制" style="text-align: left;">運動時消化道血流↓、吸收慢；過量糖滯留腸腔拉水</td>
+</tr>
+</tbody>
+</table>
+<p>前兩個是「補回流失」，第三個是「避開一個陷阱」。這題的重點在第三個——而它要用<strong>血液分配</strong>和<strong>滲透壓吸收</strong>兩條線一起解釋。</p>
+  </section>
+
+  <section id="sec-2">
+    <h2><span class="sec-num">02</span> 血液分配角度：運動時消化道血流被大幅「讓位」</h2>
+<p>運動一開始，交感神經興奮，全身血流重新分配：</p>
+<ul>
+<li><strong>骨骼肌</strong>細胞代謝旺盛（CO₂↑、O₂↓、pH↓），使該處小動脈與微血管前括約肌舒張，血流大增；</li>
+<li>同時<strong>消化道</strong>這種「此刻不急」的器官，血管收縮、血流被繞過。Hole 講得很直白：運動時血液進入骨骼肌微血管網，「<strong>同時，血液可以繞過消化道組織中的某些微血管網絡，因為那裡對血液的需求較不急迫</strong>」。這也是「戰或逃」反應的一環——交感神經把血液<strong>從皮膚和消化器官分流到骨骼肌</strong>。</li>
+</ul>
+<p><strong>熱天會讓消化道更吃虧</strong>：為了散熱，皮膚血流必須增加。於是「運動中的骨骼肌」和「散熱的皮膚」同時來搶血流這塊大餅，消化道分到的血流被壓得更低。</p>
+<p>消化道血流一少，吸收能力就跟著掉——因為吸收進上皮的養分要靠血流即時帶走、維持濃度梯度，血流不足時整條吸收線都變慢。<strong>這就埋下了「補太快會吸不掉」的伏筆</strong>。</p>
+  </section>
+
+  <section id="sec-3">
+    <h2><span class="sec-num">03</span> 養分吸收角度：為什麼葡萄糖不能一次補太多——滲透性腹瀉</h2>
+<p>先看小腸各種東西怎麼被吸收（Hole 表 15.6）：</p>
+<table class="resp-table">
+<thead>
+<tr>
+<th style="text-align: left;">物質</th>
+<th style="text-align: left;">吸收機制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="物質" style="text-align: left;">葡萄糖等單醣</td>
+<td data-label="吸收機制" style="text-align: left;">促進性擴散＋<strong>主動運輸</strong>（與 Na⁺ 共同運輸，見第四節）</td>
+</tr>
+<tr>
+<td data-label="物質" style="text-align: left;">電解質</td>
+<td data-label="吸收機制" style="text-align: left;">擴散＋主動運輸</td>
+</tr>
+<tr>
+<td data-label="物質" style="text-align: left;"><strong>水</strong></td>
+<td data-label="吸收機制" style="text-align: left;"><strong>滲透</strong>（被動跟著溶質走）</td>
+</tr>
+</tbody>
+</table>
+<p>關鍵在最後一列：<strong>腸道吸水是靠滲透，水會往滲透壓高（溶質濃）的那一側流</strong>。正常情況下，養分被吸進上皮側、腸腔滲透壓降低，水就順勢被吸收進體內。</p>
+<p>但如果<strong>單次灌進大量葡萄糖</strong>，而此刻消化道血流少、吸收又慢，糖來不及被吸走，就會<strong>滯留在腸腔、把腸腔內滲透壓拉得比體液還高（變成高張）</strong>。這時滲透的方向<strong>反轉</strong>：水不但吸不進去，反而被「倒吸」進腸腔。腸腔水量暴增、腸壁受刺激而蠕動加快，就是<strong>滲透性腹瀉</strong>。</p>
+<p>這個機制課本有現成範例——<strong>乳糖不耐症</strong>：「未消化的乳糖增加腸內容物的滲透壓，把水分吸進腸道……整體結果是腹脹、腸絞痛和腹瀉。」把「未消化的乳糖」換成「來不及吸收的葡萄糖」，道理一模一樣。另外，一旦強烈蠕動（蠕動衝）把內容物太快掃過小腸，「原本正常會被吸收的水、養分和電解質都來不及吸收，結果是腹瀉」，還會反過來造成水與電解質失衡——對正在流汗失水的選手是雪上加霜。</p>
+<p>所以<strong>「少量多次補糖」＝讓腸腔葡萄糖濃度維持在血流受限的腸道也能即時吸收的範圍，不讓它變成高張的滲透負擔。</strong></p>
+  </section>
+
+  <section id="sec-4">
+    <h2><span class="sec-num">04</span> 養分吸收角度：為什麼要「增加電解質」——鈉把糖和水一起帶進來</h2>
+<p>補鈉有兩層意義：</p>
+<p><strong>（1）補回流失、穩住體液</strong>：流汗會同時流失水和電解質（主要是 Na⁺、Cl⁻）。Na⁺ 是細胞外液滲透壓的主角，補鈉才能維持血漿滲透壓與血量——只補清水不補鈉，反而稀釋血鈉、無助於留住水分。</p>
+<p><strong>（2）鈉—葡萄糖共同運輸，讓糖和水更好吸收</strong>：小腸上皮用<strong>鈉—葡萄糖共同運輸體（SGLT）</strong>把葡萄糖「順著鈉的濃度梯度」一起拉進細胞（次級主動運輸，機制與腎小管近曲小管相同）。鈉被吸收進體側後又墊高該側滲透壓，<strong>水就跟著滲透被吸收</strong>。這正是<strong>口服補液療法／運動飲料</strong>的原理——霍亂補液配方特意做成「高濃度鈉離子＋葡萄糖」，「葡萄糖很重要，因為它會透過 Na⁺／葡萄糖同向運輸蛋白迫使鈉離子回到腸細胞內」，連帶把水吸回體內。</p>
+<div class="callout"><p><strong>📌 名詞小卡：ORS／ORT 是什麼</strong>
+- <strong>ORS = Oral Rehydration Solution（口服補液溶液）</strong>，有時也寫 <strong>Oral Rehydration Salts（口服補液鹽）</strong>——指「那包鹽／那杯溶液」本身。
+- <strong>ORT = Oral Rehydration Therapy（口服補液療法）</strong>——指「用 ORS 來補液」這套療法（Becker Ch23 原文用的就是 ORT）。日常兩者常被混用，但嚴格說 <strong>ORS 是溶液、ORT 是療法</strong>。
+- <strong>定義</strong>：ORS 是世界衛生組織（WHO）與聯合國兒童基金會（UNICEF）推廣的口服溶液，含<strong>適當比例的葡萄糖與電解質（鈉、鉀、氯、檸檬酸鹽）</strong>。它利用小腸的<strong>鈉—葡萄糖共同運輸（SGLT）</strong>——葡萄糖帶著鈉一起被吸收、水再依滲透跟進——把水分與電解質有效補回體內，用來治療腹瀉、霍亂等造成的脫水。因為不需打點滴、成本極低又能自行給予，被視為 20 世紀最重要的公共衛生成就之一。
+- <strong>和運動飲料的關係</strong>：運動飲料是同一原理的「淡化版」——醣類濃度多設在等張或略低張（約 6–8%），讓吸收最快又不致高張致瀉；醫療用 ORS 則另有嚴格的電解質比例，兩者用途不同不可互換。</p></div>
+<p><strong>這帶出一個漂亮的對比</strong>：葡萄糖不是壞東西——<strong>適量</strong>的葡萄糖搭配鈉，反而是把水吸進體內的「幫手」；只有<strong>過量</strong>、超過腸道當下吸收力的葡萄糖，才會變成把水倒吸出去的「滲透負擔」。所以策略是<strong>壓低單次糖量、但不必歸零</strong>，並把電解質補足，讓「鈉—葡萄糖—水」這條吸收鏈順暢運作。</p>
+  </section>
+
+  <section id="sec-5">
+    <h2><span class="sec-num">05</span> 把三條線串起來（熱天的加乘效應）</h2>
+<pre class="ro-pre"><code>天氣熱、流汗快
+   │
+   ├─ 水分流失↑ → 血漿量↓ → ①轉保守配速降代謝產熱 ②增加補水
+   │
+   ├─ 皮膚要散熱 → 皮膚血流↑ ┐
+   │                          ├─ 一起搶血流 → 消化道血流↓↓ → 吸收更慢
+   └─ 骨骼肌運動 → 肌肉血流↑ ┘
+                                   │
+                                   ▼
+             單次葡萄糖若過量 → 腸腔高張 → 水被倒吸入腸腔 → 滲透性腹瀉
+                                   │
+        對策：④減少單次糖量（少量多次） ＋ ⑤增加電解質（補流失＋SGLT 帶糖帶水）
+</code></pre>
+<p>一句話：<strong>熱天把消化道血流壓得更低、吸收力更弱，所以要更小心不讓腸腔變高張——壓低單次糖量、補足電解質，才能在腸道「產能有限」的情況下把水穩穩吸進體內、又不拉肚子。</strong></p>
+  </section>
+
+  <section id="sec-sources">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+      <h2 style="margin:0;"><span class="sec-num">06</span> 經典教科書原始文獻考證（中英對照）</h2>
+      <button id="toggleEnBtn" class="ro-theme-btn" type="button" onclick="toggleEnglish()">精簡：隱藏英文原文</button>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Hole Ch13 心血管系統</span></div>
+      <div class="quote-block">
+        <div class="quote-tw">血流被導向身體不同部位，是由小動脈與微血管前括約肌的血管收縮與血管舒張所致。例如在運動時，血液進入骨骼肌的微血管網絡……同時，血液可以繞過消化道組織中的某些微血管網絡，因為那裡對血液的需求較不急迫。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Hole Ch11 內分泌系統</span></div>
+      <div class="quote-block">
+        <div class="quote-tw">這些機制包括……把血液從皮膚和消化器官分流到骨骼肌……</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Freeman 8e Ch42</span></div>
+      <div class="quote-block">
+        <div class="quote-tw">血液可在運動時被分流到腿部肌肉、餐後到腸道……</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Hole Ch15 消化系統與營養</span></div>
+      <div class="quote-block">
+        <div class="quote-tw">腸絨毛藉由擴散與主動運輸吸收電解質、藉由滲透吸收水，此外也吸收碳水化合物、蛋白質與脂肪消化的產物。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Hole Ch15（乳糖不耐症）</span></div>
+      <div class="quote-block">
+        <div class="quote-tw">未消化的乳糖增加腸內容物的滲透壓，把水分吸進腸道……整體結果是腹脹、腸絞痛和腹瀉。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Hole Ch15（蠕動衝）</span></div>
+      <div class="quote-block">
+        <div class="quote-tw">……快到原本正常會被吸收的水、養分和電解質都來不及吸收。結果是腹瀉……長時間的腹瀉會造成水與電解質濃度的失衡。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Hole Ch17 泌尿系統</span></div>
+      <div class="quote-block">
+        <div class="quote-tw">葡萄糖以叫鈉—葡萄糖共同運輸體（sodium-glucose transporters, SGLTs）的載體蛋白與鈉一起被共同運輸。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Becker Ch23（霍亂補液）</span></div>
+      <div class="quote-block">
+        <div class="quote-tw">……口服補液療法，使用……高濃度氯離子、鈉離子與葡萄糖。葡萄糖很重要，因為它會透過 Na⁺／葡萄糖同向運輸蛋白迫使鈉離子回到腸細胞內。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">體液恆定 跨版本整合</span></div>
+      <div class="quote-block">
+        <div class="quote-tw">鈉離子（Na⁺）是維持細胞外液滲透壓的主要物質……水隨滲透回流。（另三民版 3-2 有「運動排汗 vs 失血比較」素養題可對照）</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-teaching">
+    <h2><span class="sec-num">07</span> 教學提示與出題角度</h2>
+<ul>
+<li><strong>兩條線缺一不可</strong>：只答「血流跑去肌肉、消化變差」不夠，要接到「吸收慢→過量糖滯留→腸腔高張→水倒吸」才算把腹瀉講完整；只答滲透壓也漏掉「為何運動時吸收特別差」的血流前提。</li>
+<li><strong>反直覺點</strong>：學生常以為「補糖＝補能量，愈多愈好」。強調<strong>葡萄糖的雙面性</strong>——適量（配鈉）幫忙吸水、過量造成滲透性腹瀉——是這題最好的思辨切入。</li>
+<li><strong>可連結的課本主幹</strong>：滲透（水往高溶質側流）、次級主動運輸/共同運輸、滲透壓與體液恆定（Na⁺ 是主角、水跟著 Na⁺ 走）、交感神經與血流重分配。適合當<strong>跨章整合素養題</strong>。</li>
+<li><strong>延伸探究</strong>：運動飲料的糖濃度為何多設計在等張或略低張（約 6–8% 醣類）？可帶學生用「腸腔滲透壓 vs. 吸收速率」推導最適濃度，連結 ORS/霍亂補液的科學史。</li>
+<li><strong>陷阱辨析</strong>：把「乳糖不耐症腹瀉」「蠕動衝腹瀉」「滲透性腹瀉（過量糖）」三種機制並列比較，都是「水留在腸腔」但成因不同。</li>
+</ul>
+  </section>
+
+<!-- chapter-nav:start（build_chapter_index.py 產生，請勿手改） -->
+<nav class="bw-chapter-nav" aria-label="課本章節導覽">
+  <div class="bw-cn-head"><span class="bw-cn-title">📖 課本章節導覽</span><a class="bw-cn-pos" href="index.html#b3-ch2">龍騰 選修III 2-2｜2-2 消化系統</a></div>
+  <div class="bw-cn-pn"><a class="prev" href="atrioventricular-valve-leaflets.html"><small>← 上一篇 · 選修III 2-1</small>房室瓣瓣葉數量與演化適應（左心二尖瓣 vs. 右心三尖瓣）</a><a class="next" href="nasal-mucosa-cilia.html"><small>下一篇 · 選修III 3-1 →</small>鼻腔黏膜纖毛：呼吸上皮、三區分界與往咽部擺動</a></div>
+  <div class="bw-cn-rel-title">相關章節的文章</div>
+  <div class="bw-cn-rel"><a href="lactose-intolerance-lac-operon.html"><small>延伸自 選修I 4-3</small>乳糖不耐症與大腸桿菌 lac 操縱組怎麼接軌？</a></div>
+</nav>
+<!-- chapter-nav:end -->
+</main>
+
+<button class="ro-bottom-toc" type="button" onclick="roOpenDrawer('roTocDrawer')">📑 本篇段落導覽</button>
+<a class="ro-up-btn" href="#top" aria-label="回到頂部" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑</a>
+
+<script>
+  function roToggleTheme() {
+    var root = document.documentElement;
+    var current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    var next = current === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('biowiki-theme', next); } catch (e) {}
+    roUpdateThemeBtn();
+  }
+  function roUpdateThemeBtn() {
+    var btn = document.getElementById('roThemeBtn');
+    if (!btn) return;
+    var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    btn.innerHTML = isLight ? '🌙 深色' : '☀️ 亮色';
+    btn.setAttribute('aria-label', isLight ? '切換為深色閱讀模式' : '切換為亮色閱讀模式');
+  }
+  roUpdateThemeBtn();
+
+  function roOpenDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.add('open');
+  }
+  function roCloseDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.remove('open');
+  }
+  function openLightbox(src, alt) {
+    var lb = document.getElementById('roLightbox');
+    var img = document.getElementById('roLightboxImg');
+    if (lb && img) {
+      img.src = src;
+      img.alt = alt || '';
+      lb.classList.add('open');
+    }
+  }
+  function toggleEnglish() {
+    document.body.classList.toggle('hide-en');
+    var btn = document.getElementById('toggleEnBtn');
+    if (btn) {
+      btn.textContent = document.body.classList.contains('hide-en')
+        ? '完整：顯示英文原文'
+        : '精簡：隱藏英文原文';
+    }
+  }
+  function switchFigLang(btn, lang) {
+    var card = btn.closest('.figure-card');
+    if (!card) return;
+    card.querySelectorAll('.fig-lang-btn').forEach(function(b) {
+      b.classList.remove('active');
+    });
+    btn.classList.add('active');
+    var zhImg = card.querySelector('.fig-zh');
+    var enImg = card.querySelector('.fig-en');
+    if (zhImg && enImg) {
+      zhImg.classList.toggle('fig-hidden', lang !== 'zh');
+      enImg.classList.toggle('fig-hidden', lang !== 'en');
+    }
+  }
+  (function initReadingOutpostShell() {
+    var tocList = document.getElementById('roTocList');
+    var headings = document.querySelectorAll('h2');
+    if (tocList && headings.length) {
+      headings.forEach(function(h, idx) {
+        if (!h.id) h.id = 'ro-sec-' + (idx + 1);
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent.trim();
+        tocList.appendChild(a);
+      });
+    }
+    document.querySelectorAll('table').forEach(function(table) {
+      var headers = Array.from(table.querySelectorAll('thead th, tr:first-child th')).map(function(th) {
+        return th.innerText.trim().replace(/[\r\n\t ]+/g, ' ');
+      });
+      if (!headers.length) return;
+      table.classList.add('ro-resp-table');
+      table.querySelectorAll('tr').forEach(function(tr) {
+        if (tr.querySelector('th')) return;
+        Array.from(tr.children).forEach(function(td, idx) {
+          if (td.tagName === 'TD' && !td.getAttribute('data-label') && headers[idx]) {
+            td.setAttribute('data-label', headers[idx]);
+          }
+        });
+      });
+    });
+    document.querySelectorAll('main img').forEach(function(img) {
+      img.addEventListener('click', function() {
+        openLightbox(img.src, img.alt);
+      });
+    });
+  })();
+</script>
+<script src="site-nav.js?v=d6812408"></script>
+</body>
+</html>

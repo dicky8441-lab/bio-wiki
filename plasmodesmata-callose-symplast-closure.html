@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>相鄰細胞死亡時原生質絲的變化：胼胝質沉積與共質體封閉｜Bio-Wiki</title>
+<script>
+  (function() {
+    try {
+      var saved = localStorage.getItem('biowiki-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root {
+    --bg-primary: #181614;
+    --bg-pillbar: #24201c;
+    --bg-card: #211e1a;
+    --bg-quote: #26221e;
+    --bg-tag: #2d2823;
+    --text-primary: #f6f1ea;
+    --text-body: #ddd5ca;
+    --text-secondary: #bfb5a8;
+    --text-muted: #9a8e80;
+    --primary: #5bc0eb;
+    --primary-light: rgba(91, 192, 235, 0.12);
+    --primary-border: rgba(91, 192, 235, 0.32);
+    --accent: #f4c44e;
+    --accent-light: rgba(244, 196, 78, 0.12);
+    --warn: #f87171;
+    --warn-bg: rgba(248, 113, 113, 0.10);
+    --border-color: rgba(246, 241, 234, 0.09);
+    --border-strong: rgba(246, 241, 234, 0.16);
+    --taupe-fab: rgba(104, 91, 78, 0.94);
+    --radius: 16px;
+    --radius-sm: 12px;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  html[data-theme="light"] {
+    --bg-primary: #fbf8f4;
+    --bg-pillbar: #f0ece3;
+    --bg-card: #ffffff;
+    --bg-quote: #f6f2ea;
+    --bg-tag: #eee8dd;
+    --text-primary: #2f2820;
+    --text-body: #4a3f35;
+    --text-secondary: #5e5043;
+    --text-muted: #756656;
+    --primary: #1b9dce;
+    --primary-light: rgba(27, 157, 206, 0.12);
+    --primary-border: rgba(27, 157, 206, 0.35);
+    --accent: #b86b11;
+    --accent-light: rgba(244, 196, 78, 0.22);
+    --warn: #dc2626;
+    --warn-bg: rgba(220, 38, 38, 0.08);
+    --border-color: rgba(74, 63, 53, 0.12);
+    --border-strong: rgba(74, 63, 53, 0.22);
+    --taupe-fab: rgba(105, 90, 74, 0.94);
+    --shadow: 0 4px 18px rgba(47, 40, 32, 0.08);
+    color-scheme: light;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+  }
+
+  body {
+    font-family: "Noto Sans TC", "PingFang TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-body);
+    font-size: 18px;
+    line-height: 1.78;
+    padding: 0 0 96px 0;
+    -webkit-font-smoothing: antialiased;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .ro-header-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 12px 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(180deg, var(--bg-primary) 70%, rgba(24, 22, 20, 0));
+  }
+
+  html[data-theme="light"] .ro-header-wrap {
+    background: linear-gradient(180deg, #fbf8f4 70%, rgba(251, 248, 244, 0));
+  }
+
+  .ro-pillbar {
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+
+  .ro-brand-group {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+
+  .ro-menu-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #5bc0eb;
+    color: #181614;
+    border: none;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  html[data-theme="light"] .ro-menu-circle {
+    background: #67c3eb;
+    color: #1f1a15;
+  }
+
+  .ro-menu-circle span {
+    display: block;
+    width: 16px;
+    height: 2.2px;
+    background: #181614;
+    border-radius: 2px;
+  }
+
+  .ro-brand-link {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    min-width: 0;
+  }
+
+  .ro-brand-zh {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-brand-en {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+
+  .ro-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .ro-theme-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .ro-cta-pill {
+    appearance: none;
+    background: #f4c44e;
+    color: #1c1814;
+    border: none;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  html[data-theme="light"] .ro-cta-pill {
+    background: #f6c84c;
+    color: #2f2820;
+  }
+
+  main.container {
+    max-width: 700px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 22px 0;
+  }
+
+  .hero {
+    text-align: left;
+    margin-bottom: 32px;
+    padding: 4px 0 20px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .meta-line {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .meta-pill, .meta-pill-muted {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--bg-tag);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+  }
+
+  .meta-pill {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: var(--primary-border);
+  }
+
+  h1 {
+    font-size: clamp(26px, 6.2vw, 34px);
+    line-height: 1.38;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.015em;
+    margin: 6px 0 14px;
+    text-align: left;
+  }
+
+  .subtitle {
+    font-size: 17px;
+    line-height: 1.68;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  section {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin-bottom: 42px;
+    scroll-margin-top: 84px;
+  }
+
+  h2 {
+    font-size: clamp(22px, 5.2vw, 27px);
+    line-height: 1.45;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 44px 0 18px;
+    padding: 0 0 10px 0;
+    border-bottom: 1px solid var(--border-color);
+    display: block;
+  }
+
+  h2 .sec-num {
+    color: var(--accent);
+    margin-right: 6px;
+    font-weight: 800;
+  }
+
+  h3 {
+    font-size: 20px;
+    line-height: 1.5;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 28px 0 12px;
+  }
+
+  p {
+    font-size: 18px;
+    line-height: 1.78;
+    color: var(--text-body);
+    margin-bottom: 18px;
+  }
+
+  ul, ol {
+    margin: 0 0 22px 24px;
+    color: var(--text-body);
+  }
+
+  li {
+    font-size: 18px;
+    line-height: 1.75;
+    margin-bottom: 10px;
+  }
+
+  strong {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.9em;
+    background: var(--bg-tag);
+    color: var(--accent);
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+
+  main a:not(.ro-cta-pill):not(.ro-brand-link) {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  .tldr-card, .source-card, .callout, .callout-warn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin: 20px 0;
+  }
+
+  .tldr-card {
+    border-left: 4px solid var(--accent);
+  }
+
+  .callout {
+    border-left: 4px solid var(--primary);
+  }
+
+  .callout-warn {
+    border-left: 4px solid var(--warn);
+    background: var(--warn-bg);
+  }
+
+  .tldr-label, .callout-title, .source-book {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .callout-warn .callout-title {
+    color: var(--warn);
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .timeline-step {
+    padding-left: 4px;
+    border-bottom: 1px dashed var(--border-color);
+    padding-bottom: 12px;
+  }
+
+  .timeline-step:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .timeline-step-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .timeline-step-title span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #181614;
+    font-size: 14px;
+    font-weight: 800;
+    margin-right: 8px;
+  }
+
+  .figure-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 24px 0;
+  }
+
+  .figure-img-wrap {
+    padding: 14px;
+    background: #f8fafc;
+    cursor: zoom-in;
+  }
+
+  .fig-lang-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--bg-pillbar);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .fig-lang-tabs {
+    display: inline-flex;
+    gap: 6px;
+  }
+
+  .fig-lang-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+
+  .fig-lang-btn.active {
+    background: var(--primary);
+    color: #181614;
+    border-color: var(--primary);
+  }
+
+  html[data-theme="light"] .fig-lang-btn.active {
+    color: #ffffff;
+  }
+
+  .fig-lang-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .figure-img-wrap img.fig-hidden {
+    display: none;
+  }
+
+  main img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    background: #ffffff;
+    padding: 8px;
+    margin: 0 auto;
+    cursor: zoom-in;
+  }
+
+  .zoom-hint {
+    display: block;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    padding: 6px 4px 0;
+  }
+
+  .figure-body {
+    padding: 14px 16px 16px;
+  }
+
+  .figure-title {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .figure-caption {
+    font-size: 15.5px;
+    line-height: 1.68;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+
+  .figure-caption-en {
+    font-size: 13.5px;
+    line-height: 1.58;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 10px;
+  }
+
+  .figure-guide {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--bg-quote);
+    border-left: 3px solid var(--accent);
+    font-size: 15px;
+    line-height: 1.68;
+    color: var(--text-body);
+  }
+
+  .figure-guide strong {
+    color: var(--accent);
+  }
+
+  .source-header {
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .source-loc {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  .quote-block {
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed var(--border-color);
+  }
+
+  .quote-block:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .quote-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .quote-en {
+    background: var(--bg-quote);
+    border-left: 3px solid var(--primary);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 15px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin: 10px 0 12px;
+    word-break: break-word;
+  }
+
+  body.hide-en .quote-en {
+    display: none;
+  }
+
+  .quote-tw {
+    font-size: 17.5px;
+    line-height: 1.78;
+    color: var(--text-body);
+  }
+
+  .quote-tw strong {
+    color: var(--accent);
+    background: rgba(244, 196, 78, 0.10);
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+
+  html[data-theme="light"] .quote-tw strong {
+    color: #8c4d06;
+    background: rgba(246, 200, 76, 0.28);
+  }
+
+  .toggle-en-btn {
+    appearance: none;
+    background: var(--bg-tag);
+    color: var(--accent);
+    border: 1px solid rgba(244, 196, 78, 0.35);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0 26px;
+    font-size: 16px;
+  }
+
+  th, td {
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+    vertical-align: top;
+    color: var(--text-body);
+  }
+
+  th {
+    background: var(--bg-pillbar);
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  @media (max-width: 680px) {
+    table.ro-resp-table,
+    table.ro-resp-table thead,
+    table.ro-resp-table tbody,
+    table.ro-resp-table th,
+    table.ro-resp-table td,
+    table.ro-resp-table tr {
+      display: block;
+      width: 100%;
+    }
+
+    table.ro-resp-table thead {
+      display: none;
+    }
+
+    table.ro-resp-table tr {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    table.ro-resp-table td {
+      border: none;
+      border-bottom: 1px dashed var(--border-color);
+      padding: 8px 0;
+      text-align: left !important;
+    }
+
+    table.ro-resp-table td:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    table.ro-resp-table td:first-child {
+      padding-top: 0;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    table.ro-resp-table td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+  }
+
+  .ro-bottom-toc {
+    position: fixed;
+    left: 16px;
+    bottom: 20px;
+    z-index: 95;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 9px 15px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    max-width: calc(100vw - 88px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-up-btn {
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    z-index: 95;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    text-decoration: none !important;
+  }
+
+  .ro-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 200;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .ro-drawer-backdrop.open {
+    display: flex;
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-backdrop {
+      align-items: center;
+      padding: 24px;
+    }
+  }
+
+  .ro-drawer-panel {
+    width: 100%;
+    max-width: 500px;
+    max-height: 78vh;
+    overflow-y: auto;
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-strong);
+    border-radius: 20px 20px 0 0;
+    padding: 18px 18px 28px;
+    box-shadow: var(--shadow);
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-panel {
+      border-radius: 18px;
+    }
+  }
+
+  .ro-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .ro-drawer-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .ro-drawer-close {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+
+  .ro-drawer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ro-drawer-list a {
+    display: block;
+    text-decoration: none !important;
+    color: var(--text-body) !important;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .ro-drawer-list a.active {
+    color: #181614 !important;
+    background: var(--accent);
+    border-color: var(--accent);
+    font-weight: 800;
+  }
+
+  .ro-lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 300;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    cursor: zoom-out;
+  }
+
+  .ro-lightbox.open {
+    display: flex;
+  }
+
+  .ro-lightbox img {
+    max-width: 100%;
+    max-height: 92vh;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 8px;
+  }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+</style>
+<link rel="stylesheet" href="site-common.css?v=9c3d131f">
+</head>
+<body>
+
+<div class="ro-header-wrap">
+  <div class="ro-pillbar">
+    <div class="ro-brand-group">
+      <button class="ro-menu-circle" type="button" aria-label="開啟專題選單" onclick="roOpenDrawer('roSiteDrawer')">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="ro-brand-link" href="index.html">
+        <span class="ro-brand-zh">400X 的日常切片</span>
+        <span class="ro-brand-en">BIO-WIKI EVIDENCE</span>
+      </a>
+    </div>
+    <div class="ro-top-actions">
+      <button class="ro-theme-btn" id="roThemeBtn" type="button" onclick="roToggleTheme()">☀️ 亮色</button>
+      <button class="ro-cta-pill" type="button" onclick="roOpenDrawer('roSiteDrawer')">專題目錄</button>
+    </div>
+  </div>
+</div>
+
+<!-- Site-Wide Topics Drawer (dynamically populated by site-nav.js) -->
+<div class="ro-drawer-backdrop" id="roSiteDrawer" onclick="if(event.target===this)roCloseDrawer('roSiteDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📚 Bio-Wiki 全站專題</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roSiteDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list">
+      <a href="index.html">🏠 首頁：課本章節總覽</a>
+      <a href="plant-gene-transfer-methods.html" class="active">基改植物如何將目標基因送入植物細胞？</a>
+    </div>
+  </div>
+</div>
+
+<!-- In-Page TOC Drawer -->
+<div class="ro-drawer-backdrop" id="roTocDrawer" onclick="if(event.target===this)roCloseDrawer('roTocDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📑 本篇段落導覽</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roTocDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list" id="roTocList" onclick="roCloseDrawer('roTocDrawer')"></div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="ro-lightbox" id="roLightbox" onclick="this.classList.remove('open')">
+  <img id="roLightboxImg" alt="">
+</div>
+
+<main class="container" id="top">
+
+  <header class="hero">
+    <div class="meta-line">
+      <span class="meta-pill">細胞與代謝</span>
+      <span class="meta-pill-muted">龍騰 選修II 3-1</span>
+      <span class="meta-pill-muted">5 部來源 · 4 張原圖</span>
+    </div>
+    <h1>相鄰細胞死亡時原生質絲的變化：胼胝質沉積與共質體封閉</h1>
+    <p class="subtitle">「相鄰的兩個植物細胞，當其中一個細胞受傷或死亡時，連接兩者的原生質絲會發生什麼變化？會自動關閉嗎？如何阻斷物質運輸？」</p>
+  </header>
+
+  <section id="sec-tldr">
+    <div class="tldr-card">
+      <div class="tldr-label">⚡ 一句話核心結論</div>
+      <p><strong>相鄰細胞中若有一方死亡或受損破裂，存活的細胞會因膨壓驟降與胞質 Ca²⁺ 濃度劇增，迅速活化細胞膜上的胼胝質合成酶，於原生質絲頸部大量沉積 β-1,3-葡聚糖（胼胝質），在數分鐘內將原生質絲孔徑物理性縊縮並完全封閉，阻斷共質體運輸以避免細胞內容物外洩並防堵病原蔓延。</strong></p>
+    </div>
+  </section>
+
+  <section id="sec-1">
+    <h2><span class="sec-num">01</span> 原生質絲結構與閉塞實證圖譜（原文書正典）</h2>
+<h3>圖 1：受損組織中胼胝質完全封閉篩板孔與原生質絲之實證（Taiz 7e 圖 12.18）</h3>
+<div class="callout"><p><strong>圖說解析</strong>：
+* <strong>(A) P-蛋白湧塞</strong>：南瓜組織切斷瞬間，P-蛋白絲隨壓力差衝向切口堵住孔道，提供秒級初級物理堵塞。
+* <strong>(B) 苯胺藍螢光染色與 TEM 超微結構</strong>：切斷中柱 48 小時後，上方螢光圖顯示黃綠色胼胝質全面覆蓋篩板與側壁；下方穿透式電子顯微鏡（TEM）直接證實，原先卡在孔道的細胞質物質，隨後被一層厚實緻密的<strong>胼胝質（標示為星號 $*$）由外向內包覆並完全栓塞</strong>。
+* <strong>(C) 活體共軛焦動態時序</strong>：熱刺激葉尖後，10 分鐘即見胼胝質在篩孔處快速堆積，<strong>20 分鐘達成完全閉塞（complete occlusion）</strong>。</p></div>
+<hr />
+<h3>圖 2：植物細胞壁與原生質絲立體超微結構（Taiz 7e 圖 1.4）</h3>
+<div class="callout"><p><strong>圖說解析</strong>：
+* <strong>(B)、(C) 縱切與橫切 TEM 影像</strong>：初生細胞壁中貫穿著管狀原生質絲，橫切面清晰可見「中央連膜小管（desmotubule）＋ 外襯細胞膜 ＋ 中間的細胞質套環（cytoplasmic sleeve）」。
+* <strong>(D) 3D 解剖示意模型</strong>：展示原生質絲中央腔與兩端頸部（neck region），中央小管直接連通相鄰細胞的內質網。
+* <strong>(E)–(G) 活體共軛焦</strong>：展示原生質絲的動態閘控，以及病毒運動蛋白如何利用該通道在細胞間擴散。</p></div>
+<hr />
+<h3>圖 3：原生質絲細胞質套環（Annulus）與分子通透模型（Lodish 9e 圖 20-44）</h3>
+<div class="callout"><p><strong>圖說解析</strong>：
+* 解析由相鄰細胞細胞膜襯覆的管壁，與中央連絲微管（desmotubule）之間形成的<strong>環狀空隙（Annulus / Cytoplasmic sleeve）</strong>。
+* 基態下此套環間隙僅約 <strong>2.5–3 nm</strong>（對應約 1 kDa 大小排阻極限）；當頸部胼胝質沉積時，即壓迫此環狀空隙直至歸零。</p></div>
+  </section>
+
+  <section id="sec-2">
+    <h2><span class="sec-num">02</span> 專有名詞白話解析</h2>
+<ul>
+<li><strong>原生質絲（Plasmodesma，複數 Plasmodesmata）</strong>：</li>
+<li><strong>課本定義</strong>：穿透相鄰植物細胞壁、由細胞膜襯裡並內含連絲微管（desmotubule）的細胞質通道，使相鄰細胞之細胞質液相互連通。</li>
+<li><strong>白話解釋</strong>：植物相鄰兩戶之間的「室內互通門」。讓相鄰細胞不用翻牆（跨越細胞膜與細胞壁），就能在室內直接遞送水分、離子、糖類與訊息分子。</li>
+<li><strong>胼胝質（Callose）</strong>：</li>
+<li><strong>課本定義</strong>：由葡萄糖殘基以 β-1,3-糖苷鍵螺旋纏繞聚合而成的細胞壁多醣，廣泛參與植物受傷封閉、篩管閉塞、花粉發育與胞板形成。</li>
+<li><strong>白話解釋</strong>：植物細胞的「自帶速乾填縫發泡膠」。平時維持低量以保持通道暢通，一旦鄰舍出事（受傷或感染），細胞膜酵素立刻大量噴出這種多醣把門縫徹底糊死。</li>
+<li><strong>大小排阻極限（Size Exclusion Limit, SEL）</strong>：</li>
+<li><strong>課本定義</strong>：原生質絲容許分子自由擴散通過的最大分子量或有效分子流體動力學半徑臨界值（基態通常約為 1 kDa，但可受發育與環境動態調節）。</li>
+<li><strong>白話解釋</strong>：通道的「通行限重／限寬門」。超過這個尺寸的巨分子進不去，而胼胝質沉積就是把限寬門縮緊到零，連小分子也過不去。</li>
+<li><strong>原生質體（Protoplast）— ⚠️ 概念防混淆</strong>：</li>
+<li><strong>課本定義</strong>：植物細胞去掉細胞壁之後、由細胞膜所包覆的所有生活物質總稱。</li>
+<li><strong>白話解釋</strong>：脫去外殼的「整顆裸露植物細胞」。它不是細胞間的通道，也不是填縫物質，絕不可與原生質絲混為一談。</li>
+</ul>
+  </section>
+
+  <section id="sec-3">
+    <h2><span class="sec-num">03</span> 相鄰細胞死亡時原生質絲的動態響應</h2>
+<h3>正常狀態 vs 單側細胞死亡對照</h3>
+<table class="resp-table">
+<thead>
+<tr>
+<th style="text-align: left;">比較維度</th>
+<th style="text-align: left;">正常生理狀態（相鄰兩細胞均存活）</th>
+<th style="text-align: left;">單側細胞死亡／受損時（活細胞側之反應）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="比較維度" style="text-align: left;"><strong>通道狀態</strong></td>
+<td data-label="正常生理狀態（相鄰兩細胞均存活）" style="text-align: left;">開放（Open），受發育與生理訊號動態調控</td>
+<td data-label="單側細胞死亡／受損時（活細胞側之反應）" style="text-align: left;"><strong>迅速縊縮並完全閉合（Closed / Occluded）</strong></td>
+</tr>
+<tr>
+<td data-label="比較維度" style="text-align: left;"><strong>通透極限（SEL）</strong></td>
+<td data-label="正常生理狀態（相鄰兩細胞均存活）" style="text-align: left;">~1 kDa（可容許離子、蔗糖、胺基酸甚至特定訊號分子通過）</td>
+<td data-label="單側細胞死亡／受損時（活細胞側之反應）" style="text-align: left;"><strong>降至 0 kDa（水與溶質完全無法經共質體擴散）</strong></td>
+</tr>
+<tr>
+<td data-label="比較維度" style="text-align: left;"><strong>胼胝質含量</strong></td>
+<td data-label="正常生理狀態（相鄰兩細胞均存活）" style="text-align: left;">極低（由胼胝質水解酶維持低水平平穩）</td>
+<td data-label="單側細胞死亡／受損時（活細胞側之反應）" style="text-align: left;"><strong>急遽升高（由胼胝質合成酶於頸部大量沉積）</strong></td>
+</tr>
+<tr>
+<td data-label="比較維度" style="text-align: left;"><strong>胞質 Ca²⁺ 濃度</strong></td>
+<td data-label="正常生理狀態（相鄰兩細胞均存活）" style="text-align: left;">低濃度基線（約 50–100 nM）</td>
+<td data-label="單側細胞死亡／受損時（活細胞側之反應）" style="text-align: left;"><strong>瞬間暴增（自胞外或死細胞破裂處湧入，形成鈣訊號波）</strong></td>
+</tr>
+<tr>
+<td data-label="比較維度" style="text-align: left;"><strong>兩側膨壓關係</strong></td>
+<td data-label="正常生理狀態（相鄰兩細胞均存活）" style="text-align: left;">兩側細胞維持相近或平衡的膨壓</td>
+<td data-label="單側細胞死亡／受損時（活細胞側之反應）" style="text-align: left;"><strong>死亡側膨壓瞬間歸零，產生巨大跨壁壓力差</strong></td>
+</tr>
+<tr>
+<td data-label="比較維度" style="text-align: left;"><strong>物質運輸方向</strong></td>
+<td data-label="正常生理狀態（相鄰兩細胞均存活）" style="text-align: left;">依濃度梯度雙向擴散或受調控定向運移</td>
+<td data-label="單側細胞死亡／受損時（活細胞側之反應）" style="text-align: left;"><strong>共質體途徑完全阻斷，迫使走質外體或受膜屏障防護</strong></td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-warn"><p>⚠️ <strong>常見迷思辨析</strong>：
+1. <strong>迷思一：死亡細胞會「主動」把門關上？</strong>
+   * 錯。死亡細胞已喪失代謝能量與酵素活性，<strong>封閉原生質絲完全是由「存活的那一方健康細胞」自主執行的主動防禦程序</strong>。
+2. <strong>迷思二：原生質體會增厚形成木栓層？</strong>
+   * 錯。「原生質體」是細胞全體，不會局部加厚；「木栓層」是木栓化組織（細胞壁沉積木栓質 suberin），發生於落葉離區的保護層或周皮。原生質絲處沉積的是<strong>胼胝質（callose）</strong>，而非木栓質。</p></div>
+  </section>
+
+  <section id="sec-4">
+    <h2><span class="sec-num">04</span> 物理性縊縮（Constriction）的生物力學機制：胼胝質括約肌模型</h2>
+<p>在植物超微結構學中，原生質絲的閉合被稱為<strong>「胼胝質括約肌／領圈模型（Callose Sphincter / Collar Model）」</strong>。其超微結構變化如下圖所示：</p>
+<pre class="ro-pre"><code>【狀態 A：正常開放態 (SEL ≈ 1 kDa)】
+           健康細胞 A (細胞質液)
+  ───────────────────────────────────────  細胞膜
+        ▲   [微量胼胝質]   ▲
+        │                 │
+  ======│=================│======  初生細胞壁 (不可壓縮的剛性硬牆)
+        │  細胞質套環通道  │        (空隙約 2.5–3 nm，分子順暢穿流)
+        │  (Annulus open) │
+        │        ║        │        ║ = 中央連膜小管 (Desmotubule)
+        │        ║        │
+  ======│=================│======  初生細胞壁
+        │                 │
+        ▼   [微量胼胝質]   ▼
+  ───────────────────────────────────────  細胞膜
+           健康細胞 B (細胞質液)
+
+
+【狀態 B：單側受傷／死亡時的物理性縊縮閉塞 (SEL = 0 kDa)】
+           存活細胞 A (維持高膨壓)
+  ──────────┐         ┌──────────  細胞膜受壓向內彎曲
+          ████       ████
+        ████████   ████████        ★ 巨大胼胝質領圈 (Callose Collar)
+       ➔ [向內]    [向內] 🠔         吸水膨脹，向唯一無阻力方向擠壓
+  ======████████===████████======  初生細胞壁 (剛性外壁阻擋向外擴張)
+            ▶ 夾死 ◀
+       ─────── ║ ───────           細胞膜被硬生生緊壓在連膜小管上
+            ▶ 封閉 ◀                細胞質套環間隙降為 0 nm (完全夾死)
+  ======████████===████████======  初生細胞壁
+        ████████   ████████
+  ──────────┘         └──────────  細胞膜破裂、膨壓喪失
+      ❌ 死亡細胞 B (破裂外洩)
+</code></pre>
+<h3>為什麼會「向內夾死」，而不是把細胞壁往外推開？</h3>
+<ol>
+<li><strong>初生細胞壁的「硬牆效應」</strong>：
+   * 原生質絲貫穿的細胞壁由高度交聯的纖維素微纖維與果膠基質組成，剛性極高、彈性模數大，<strong>在橫向空間上是不可退讓的堅固硬牆</strong>。</li>
+<li><strong>分泌位置位於壁膜間隙</strong>：
+   * 胼胝質合成酶（CalS）是跨膜蛋白質複合體，它催化葡萄糖聚合，並將 $\beta$-1,3-葡聚糖直接擠出到<strong>「細胞膜外表面與初生細胞壁之間」</strong>。</li>
+<li><strong>膠體向內膨脹力學</strong>：
+   * 胼胝質是一種高度親水的多醣膠體，吸收水份後迅速膨脹。
+   * 由於外側有堅硬的細胞壁阻擋，<strong>膠體膨脹所產生的巨大物理壓強，唯一的釋放方向就是朝向阻力最小的內部——直接壓迫柔軟、具流動性的細胞膜雙層</strong>。</li>
+<li><strong>中央連膜小管作為「剛性砧板」</strong>：
+   * 通道中央貫穿著緻密的連膜小管（desmotubule）。向內隆起的胼胝質領圈，硬生生把細胞膜壓貼在連膜小管表面，<strong>原本 2.5–3 nm 的細胞質套環被徹底壓扁夾死，達成物理性閉塞</strong>。</li>
+</ol>
+  </section>
+
+  <section id="sec-5">
+    <h2><span class="sec-num">05</span> 分子反應時序：三步關閉機制</h2>
+<pre class="ro-pre"><code>[相鄰細胞受傷/死亡] ──(細胞膜破裂、膨壓喪失、細胞質外洩)
+      │
+      ▼
+❶【物理與化學刺激感知】（數秒內）
+      ├─ 存活細胞感知相鄰側膨壓瞬間歸零（機械壓力失衡）
+      └─ 胞外高濃度 Ca²⁺ 與活性氧（ROS）自破損處湧入存活細胞邊緣
+      │
+      ▼
+❷【活化胼胝質合成酶】（數十秒至數分鐘）
+      ├─ 局部的 Ca²⁺ 濃度驟升直接活化細胞膜上的胼胝質合成酶（Callose Synthase, CalS）
+      └─ 胼胝質水解酶（β-1,3-glucanase）活性受抑制
+      │
+      ▼
+❸【頸部領圈沉積與孔徑縊縮】（約 10–20 分鐘達成完全閉塞）
+      ├─ 胼胝質大量沉積於原生質絲頸部（細胞膜與初生壁之間）
+      └─ 形成「胼胝質領圈（callose collar）」，向內擠壓細胞膜管腔，使通道完全堵死
+      │
+      ▼
+【共質體隔絕完成】（防止活細胞養分洩漏，並杜絕病原蔓延）
+</code></pre>
+  </section>
+
+  <section id="sec-6">
+    <h2><span class="sec-num">06</span> 生物學與演化適應意義</h2>
+<p>植物體是藉由原生質絲串聯成一整座連續的「共質體超微網絡（Symplasmic Network）」。這種網絡雖然大幅提升了細胞間物質與訊息交換的效率，但也帶來了致命風險——一處潰堤，全株受災。因此，原生質絲的緊急閉合具備雙重生存意義：</p>
+<h3>1. 「水密隔艙」效應：防護活細胞之水勢與養分</h3>
+<ul>
+<li>死亡細胞失去細胞膜完整性後，胞內溶質迅速流失，膨壓降為零，水勢大幅改變。</li>
+<li>若不立即封閉原生質絲，存活細胞內高濃度的蔗糖、胺基酸、ATP 與水分，將順著龐大的壓力梯度與濃度梯度不斷被抽吸、外洩至死細胞與質外體中，引發連鎖脫水死亡。</li>
+</ul>
+<h3>2. 「戰火隔離區」效應：防杜病原體與水解酵素侵蝕</h3>
+<ul>
+<li>若該細胞是死於病原真菌或病毒感染（例如植物體引發過敏性反應 Hypersensitive Response, HR 時進行的局部計畫性細胞死亡）：</li>
+<li>病毒會利用自身之「運動蛋白（movement proteins）」擴大原生質絲進行全身性感染。</li>
+<li>迅速以胼胝質堵死四周健康細胞的原生質絲，能切斷病毒顆粒擴散路徑，並防止死細胞釋放之自解水解酶侵蝕鄰近組織。</li>
+</ul>
+  </section>
+
+  <section id="sec-7">
+    <h2><span class="sec-num">07</span> 教學提示 / 出題角度</h2>
+<ul>
+<li><strong>切入點</strong>：引導學生思考植物細胞的「連通性」與「防禦孤立」之間的矛盾統一——平常為了運輸連成一體（共質體），出事時為了保命立刻物理切割（胼胝質封閉）。</li>
+<li><strong>名詞辨析陷阱</strong>：</li>
+<li><strong>原生質絲 vs 原生質體</strong>：前者為「細胞壁上的細胞質通道」，後者為「去壁之植物細胞」。</li>
+<li><strong>胼胝質 vs 纖維素 vs 木栓質</strong>：<ul>
+<li>初生細胞壁骨架＝纖維素（$\beta$-1,4-葡聚糖）。</li>
+<li>原生質絲緊急堵塞物／篩板孔閉塞物＝胼胝質（$\beta$-1,3-葡聚糖）。</li>
+<li>卡氏帶／木栓層防水屏障＝木栓質（脂肪族與芳香族聚合物）。</li>
+</ul>
+</li>
+<li><strong>審定術語規範</strong>：</li>
+<li>臺灣審定名一律作<strong>「原生質絲」</strong>（中國用語常作「胞間連絲」）。</li>
+<li>運輸途徑一律作<strong>「共質體途徑」</strong>（非「合質體」）。</li>
+<li>堵塞物一律作<strong>「胼胝質」</strong>（切勿筆誤為腦部構造「胼胝體」）。</li>
+</ul>
+  </section>
+
+  <section id="sec-figures">
+    <h2><span class="sec-num">08</span> 經典教科書原圖解析</h2>
+    <p>以下原書圖取自本頁引用段落所在章節，點擊圖片可全螢幕放大。</p>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/AlbertsECB6_Ch20_Fig20-31.png" alt="Alberts ECB6 Ch20 原書圖 1">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 1｜Alberts ECB6 Ch20</div>
+        <div class="figure-caption">（A）原生質絲的細胞質間通道會穿過植物細胞壁，連通植物體內所有細胞的內部。（B）每條原生質絲都由兩個相連細胞共有的細胞膜襯裡，通常也含有一個源自平滑內質網的細管狀構造，稱為 desmotubule。（C）原生質絲的顯微影像。〔C，L.G. Tilney 惠允。〕</div>
+        <div class="figure-caption-en">Figure 20–31 The cytoplasms of adjacent plant cells are connected via plasmodesmata. (A) The intercytoplasmic channels of plasmodesmata pierce the plant cell walls and connect the interiors of all cells in a plant. (B) Each plasmodesma is lined with plasma membrane common to the two connected cells. It usually also contains a fine tubular structure, the desmotubule, derived from smooth endoplasmic reticulum. (C) Micrograph of a plasmodesma (C, courtesy of L.G. Tilney.)</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Campbell13e_p814_img2_c7c78e43d39b00efe1d0dfb503806303.jpg" alt="Campbell 普通生物學 13e Ch36 原書圖 2">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 2｜Campbell 普通生物學 13e Ch36</div>
+        <div class="figure-caption">病毒顆粒經連接蕪菁葉細胞的原生質絲，在細胞間移動。（穿透式電子顯微鏡 TEM）</div>
+        <div class="figure-caption-en">Virus particles moving cell to cell through plasmodesma connecting turnip leaf cells. (TEM)</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/AlbertsECB6_Ch20_Fig20-30.png" alt="Alberts ECB6 Ch20 原書圖 3">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 3｜Alberts ECB6 Ch20</div>
+        <div class="figure-caption">緊密連接只存在於上皮；其他類型的連接也會以經過修飾的形式出現在各種非上皮組織中。</div>
+        <div class="figure-caption-en">Figure 20–30 Several types of cell junctions are found in epithelia in animals. Whereas tight junctions are found only in epithelia, the other types also occur, in modified forms, in various nonepithelial tissues.</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/RavenPlants8e_Ch03_Fig3-29.png" alt="Raven 植物生物學 8e Ch03 原書圖 4">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 4｜Raven 植物生物學 8e Ch03</div>
+        <div class="figure-caption">圖 3.30　石細胞。偏光下觀察梨（Pyrus communis）果肉中的石細胞（厚壁細胞）。這些石細胞成群存在，造成梨果肉的沙粒口感。石細胞具有非常厚的次生壁，其中有許多簡單紋孔穿過，在細胞壁中呈線狀。偏光下，細胞壁因主要成分纖維素具有結晶性質而顯得明亮。</div>
+        <div class="figure-caption-en">3–30 Stone cells Stone cells (sclereids) from the flesh of a pear (Pyrus communis) seen in polarized light. Clusters of such stone cells are responsible for the gritty texture of this fruit. The stone cells have very thick secondary walls traversed by numerous simple pits, which appear as lines in the walls. The walls appear bright in polarized light because of the crystalline properties of their principal component, cellulose.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-sources">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+      <h2 style="margin:0;"><span class="sec-num">09</span> 經典教科書原始文獻考證（中英對照）</h2>
+      <button id="toggleEnBtn" class="ro-theme-btn" type="button" onclick="toggleEnglish()">精簡：隱藏英文原文</button>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Raven 植物生物學 8e Ch03</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Callose, which is composed of spirally wound chains of glucose residues, is a widely distributed cell wall polysaccharide. It probably is best known for its association with the walls of sieve elements (food-conducting cells) of angiosperm phloem (food-conducting tissue) (see Chapter 23). Callose is deposited rapidly in response to mechanical wounding and environmental- or pathogen-induced stress, sealing the plasmodesmata (cytoplasmic strands) between contiguous cells. It occurs also in the normal course of development in pollen tubes (see Chapter 19) and is transiently associated with the cell plates of dividing cells (see pages 68 to 71).</div>
+        <div class="quote-tw">胼胝質由螺旋纏繞的葡萄糖殘基鏈構成，是分布廣泛的細胞壁多醣。它最為人熟知的情況，可能是與被子植物韌皮部（輸導食物的組織）篩管分子（輸導食物的細胞）的細胞壁相連（見第 23 章）。受到機械傷害，以及環境或病原體引起的逆境時，胼胝質會迅速沉積，封閉相鄰細胞之間的原生質絲（細胞質股索）。它也會在花粉管的正常發育過程中出現（見第 19 章），並短暫出現在分裂中細胞的細胞板上（見第 68–71 頁）。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Raven 植物生物學 8e Ch03</span></div>
+      <div class="quote-block">
+        <div class="quote-en">The protoplasts of adjacent cells are connected to one another by cytoplasmic strands called plasmodesmata, which traverse the cell walls. Plasmodesmata provide pathways for the transport of certain substances between cells. Callose, a widely distributed cell wall polysaccharide, is deposited rapidly in response to wounding, sealing the plasmodesmata.</div>
+        <div class="quote-tw">相鄰細胞的原生質體由稱為原生質絲的細胞質股索彼此連接，這些股索穿過細胞壁。原生質絲提供某些物質在細胞間運輸的路徑。胼胝質是一種廣泛分布的細胞壁多醣，細胞受傷時會快速沉積，封住原生質絲。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Taiz 植物生理與發育 7e Ch12</span></div>
+      <div class="quote-block">
+        <div class="quote-en">A longer-term solution to sieve tube damage is the production of callose in the sieve pores (Figure 12.18B). Callose, a β-1,3-glucan, is synthesized by an enzyme in the plasma membrane (callose synthase) and is deposited between the plasma membrane and the cell wall. Callose is synthesized in functioning sieve elements in response to damage and other stresses, such as mechanical stimulation and high temperatures, or in preparation for normal developmental events, such as dormancy. The deposition of wound callose in the sieve pores efficiently seals off damaged sieve elements from surrounding intact tissue, with complete occlusion occurring about 10 min after injury (Figure 12.18C). In all cases, as sieve elements recover from damage or break dormancy, the callose disappears from the sieve pores; its dissolution is mediated by a callose-hydrolyzing enzyme (see Figure 12.18C). While Arabidopsis and tobacco mutants lacking P-protein show no visible phenotypic changes, Arabidopsis mutants lacking a specific callose synthase show lack of wound-induced callose at sieve plates and disturbance of sieve pore development.</div>
+        <div class="quote-tw">對篩管受損較長期的解決方案，是在篩孔中生成胼胝質（圖 12.18B）。胼胝質是一種 β-1,3-葡聚糖，由細胞膜上的一種酵素（胼胝質合成酶，callose synthase）合成，並沉積於細胞膜與細胞壁之間。功能正常的篩管分子會在受損及其他逆境（例如機械刺激與高溫）反應下合成胼胝質，或在準備進入正常發育事件（例如休眠）時合成。傷口胼胝質沉積於篩孔中，可有效地將受損的篩管分子與周圍完好組織封閉隔離，並在受傷後約 10 分鐘達成完全閉塞（圖 12.18C）。在所有情況下，當篩管分子從損傷中恢復或解除休眠時，胼胝質會從篩孔中消失；其溶解由一種胼胝質水解酶所媒介（見圖 12.18C）。缺乏 P-蛋白的阿拉伯芥與菸草突變株並未表現出可見的表現型改變，但缺乏某一特定胼胝質合成酶的阿拉伯芥突變株，則在篩板處缺乏傷口誘導的胼胝質，且篩孔發育受到擾亂。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Campbell 普通生物學 13e Ch36</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Based mostly on the static images provided by electron microscopy, biologists formerly considered plasmodesmata to be unchanging, pore-like structures. More recent studies, however, have revealed that plasmodesmata are highly dynamic. They can open or close rapidly in response to changes in turgor pressure, cytosolic Ca²⁺ level, or cytosolic pH. Although some plasmodesmata form during cytokinesis, they can also form much later. Moreover, loss of function is common during differentiation. For example, as a leaf matures from a sink to a source, its plasmodesmata either close or are eliminated, causing phloem unloading to cease.</div>
+        <div class="quote-tw">過去生物學家主要根據電子顯微鏡提供的靜態影像，認為原生質絲是不變的、孔狀的構造。然而較近期的研究揭示，原生質絲是高度動態的。它們能因應膨壓、細胞質液 Ca²⁺ 濃度或細胞質液 pH 的變化而迅速開或閉。雖然有些原生質絲在細胞質分裂時形成，但它們也能在很久之後才形成。此外，功能的喪失在分化過程中很常見。例如，當一片葉從匯成熟為源時，它的原生質絲會關閉或被消除，使韌皮部的卸載停止。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Alberts ECB6 Ch20</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Plant tissues lack all the types of cell junctions we have discussed so far, as their cells are held together by their cell walls. Importantly, however, they have a functional counterpart of the gap junction. The cytoplasms of adjacent plant cells are connected via minute channels called plasmodesmata, which span the intervening cell walls. In contrast to gap-junction channels, plasmodesmata are cytoplasmic channels lined with plasma membrane (Figure 20–31). Thus in plants, the cytoplasm is, in principle, continuous from one cell to the next, allowing the passage of both small and some larger molecules—including some proteins and regulatory RNAs. The controlled traffic of transcription regulators and regulatory RNAs from one cell to another is important in plant development.</div>
+        <div class="quote-tw">植物組織缺少目前討論過的所有細胞連接，因為植物細胞由細胞壁維繫在一起。不過，植物有一種功能上相當於間隙連接的構造：相鄰植物細胞的細胞質會經由稱為原生質絲的微小通道相連，原生質絲橫跨介於細胞之間的細胞壁。不同於間隙連接通道，原生質絲是由細胞膜襯裡的細胞質通道（圖 20–31）。因此，植物的細胞質原則上可由一個細胞連續通到下一個細胞，讓小分子及部分較大分子在其中穿行，包括某些蛋白質與調節性 RNA。轉錄調節蛋白質與調節性 RNA 在細胞之間受到控制的運輸，對植物發育十分重要。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">114 松山高中教甄試題筆記</span></div>
+      <div class="quote-block">
+        <div class="quote-tw">| 閘控機制 | 在原生質絲開口沉積胼胝質（callose）→ 關閉；降解胼胝質 → 開啟 |</div>
+      </div>
+    </div>
+    <div class="callout"><div class="callout-title">🧭 證據邊界</div><ul>
+<li><strong>胼胝質合成酶（Callose Synthase, CalS / GSL 家族）的分子亞型分工</strong>：</li>
+<li>在模式植物阿拉伯芥中，共有 12 個 CalS 家族基因。其中 <strong>CalS1</strong> 與 <strong>CalS8</strong> 主要負責創傷反應與基礎的原生質絲通透性控制；而 <strong>CalS12（又稱 PMR4）</strong> 則專責於病原菌侵染（如白粉病菌）引發的乳突（papilla）形成與防禦性原生質絲封鎖。本機知識庫已記載胼胝質之生理現象，但尚未收錄 CalS1–12 亞型之分子遺傳分工細節。</li>
+<li><strong>胞栓／連絲小栓（Plasmodesmal Plug）與細胞骨架之關係</strong>：</li>
+<li>當單側細胞受劇烈機械破壞時，除胼胝質沉積外，肌動蛋白微絲（Actin filaments）與肌球蛋白（Myosin）亦會在數秒內參與原生質絲入口處的物理性收縮與管腔填塞，形成極短期的即時物理屏障，隨後由胼胝質完全接管長效固化。此短暫之細胞骨架動力學細節，屬於高等植物生理學研究前沿，基礎教科書僅略提 Ca²⁺ 調控。</li>
+</ul></div>
+  </section>
+
+<!-- chapter-nav:start（build_chapter_index.py 產生，請勿手改） -->
+<nav class="bw-chapter-nav" aria-label="課本章節導覽">
+  <div class="bw-cn-head"><span class="bw-cn-title">📖 課本章節導覽</span><a class="bw-cn-pos" href="index.html#b2-ch3">龍騰 選修II 3-1｜3-1 水和礦物質的吸收與運輸</a></div>
+  <div class="bw-cn-pn"><a class="prev" href="plant-nitrogen-uptake-ammonium-toxicity.html"><small>← 上一篇 · 選修II 3-1</small>植物氮源吸收與銨毒機制</a><a class="next" href="c4-photosynthesis-kranz.html"><small>下一篇 · 選修II 3-2 →</small>C4 光合作用：Kranz 構造與光呼吸的抑制</a></div>
+  <div class="bw-cn-rel-title">相關章節的文章</div>
+  <div class="bw-cn-rel"><a href="sclerenchyma-programmed-cell-death.html"><small>相關：選修II 2-1</small>厚壁細胞發育與植物程序性細胞死亡（Sclerenchyma Development &amp;amp; Plant PCD）</a></div>
+</nav>
+<!-- chapter-nav:end -->
+</main>
+
+<button class="ro-bottom-toc" type="button" onclick="roOpenDrawer('roTocDrawer')">📑 本篇段落導覽</button>
+<a class="ro-up-btn" href="#top" aria-label="回到頂部" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑</a>
+
+<script>
+  function roToggleTheme() {
+    var root = document.documentElement;
+    var current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    var next = current === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('biowiki-theme', next); } catch (e) {}
+    roUpdateThemeBtn();
+  }
+  function roUpdateThemeBtn() {
+    var btn = document.getElementById('roThemeBtn');
+    if (!btn) return;
+    var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    btn.innerHTML = isLight ? '🌙 深色' : '☀️ 亮色';
+    btn.setAttribute('aria-label', isLight ? '切換為深色閱讀模式' : '切換為亮色閱讀模式');
+  }
+  roUpdateThemeBtn();
+
+  function roOpenDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.add('open');
+  }
+  function roCloseDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.remove('open');
+  }
+  function openLightbox(src, alt) {
+    var lb = document.getElementById('roLightbox');
+    var img = document.getElementById('roLightboxImg');
+    if (lb && img) {
+      img.src = src;
+      img.alt = alt || '';
+      lb.classList.add('open');
+    }
+  }
+  function toggleEnglish() {
+    document.body.classList.toggle('hide-en');
+    var btn = document.getElementById('toggleEnBtn');
+    if (btn) {
+      btn.textContent = document.body.classList.contains('hide-en')
+        ? '完整：顯示英文原文'
+        : '精簡：隱藏英文原文';
+    }
+  }
+  function switchFigLang(btn, lang) {
+    var card = btn.closest('.figure-card');
+    if (!card) return;
+    card.querySelectorAll('.fig-lang-btn').forEach(function(b) {
+      b.classList.remove('active');
+    });
+    btn.classList.add('active');
+    var zhImg = card.querySelector('.fig-zh');
+    var enImg = card.querySelector('.fig-en');
+    if (zhImg && enImg) {
+      zhImg.classList.toggle('fig-hidden', lang !== 'zh');
+      enImg.classList.toggle('fig-hidden', lang !== 'en');
+    }
+  }
+  (function initReadingOutpostShell() {
+    var tocList = document.getElementById('roTocList');
+    var headings = document.querySelectorAll('h2');
+    if (tocList && headings.length) {
+      headings.forEach(function(h, idx) {
+        if (!h.id) h.id = 'ro-sec-' + (idx + 1);
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent.trim();
+        tocList.appendChild(a);
+      });
+    }
+    document.querySelectorAll('table').forEach(function(table) {
+      var headers = Array.from(table.querySelectorAll('thead th, tr:first-child th')).map(function(th) {
+        return th.innerText.trim().replace(/[\r\n\t ]+/g, ' ');
+      });
+      if (!headers.length) return;
+      table.classList.add('ro-resp-table');
+      table.querySelectorAll('tr').forEach(function(tr) {
+        if (tr.querySelector('th')) return;
+        Array.from(tr.children).forEach(function(td, idx) {
+          if (td.tagName === 'TD' && !td.getAttribute('data-label') && headers[idx]) {
+            td.setAttribute('data-label', headers[idx]);
+          }
+        });
+      });
+    });
+    document.querySelectorAll('main img').forEach(function(img) {
+      img.addEventListener('click', function() {
+        openLightbox(img.src, img.alt);
+      });
+    });
+  })();
+</script>
+<script src="site-nav.js?v=d6812408"></script>
+</body>
+</html>

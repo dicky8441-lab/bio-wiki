@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>T 依賴性抗原 vs T 非依賴性抗原｜Bio-Wiki</title>
+<script>
+  (function() {
+    try {
+      var saved = localStorage.getItem('biowiki-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root {
+    --bg-primary: #181614;
+    --bg-pillbar: #24201c;
+    --bg-card: #211e1a;
+    --bg-quote: #26221e;
+    --bg-tag: #2d2823;
+    --text-primary: #f6f1ea;
+    --text-body: #ddd5ca;
+    --text-secondary: #bfb5a8;
+    --text-muted: #9a8e80;
+    --primary: #5bc0eb;
+    --primary-light: rgba(91, 192, 235, 0.12);
+    --primary-border: rgba(91, 192, 235, 0.32);
+    --accent: #f4c44e;
+    --accent-light: rgba(244, 196, 78, 0.12);
+    --warn: #f87171;
+    --warn-bg: rgba(248, 113, 113, 0.10);
+    --border-color: rgba(246, 241, 234, 0.09);
+    --border-strong: rgba(246, 241, 234, 0.16);
+    --taupe-fab: rgba(104, 91, 78, 0.94);
+    --radius: 16px;
+    --radius-sm: 12px;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  html[data-theme="light"] {
+    --bg-primary: #fbf8f4;
+    --bg-pillbar: #f0ece3;
+    --bg-card: #ffffff;
+    --bg-quote: #f6f2ea;
+    --bg-tag: #eee8dd;
+    --text-primary: #2f2820;
+    --text-body: #4a3f35;
+    --text-secondary: #5e5043;
+    --text-muted: #756656;
+    --primary: #1b9dce;
+    --primary-light: rgba(27, 157, 206, 0.12);
+    --primary-border: rgba(27, 157, 206, 0.35);
+    --accent: #b86b11;
+    --accent-light: rgba(244, 196, 78, 0.22);
+    --warn: #dc2626;
+    --warn-bg: rgba(220, 38, 38, 0.08);
+    --border-color: rgba(74, 63, 53, 0.12);
+    --border-strong: rgba(74, 63, 53, 0.22);
+    --taupe-fab: rgba(105, 90, 74, 0.94);
+    --shadow: 0 4px 18px rgba(47, 40, 32, 0.08);
+    color-scheme: light;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+  }
+
+  body {
+    font-family: "Noto Sans TC", "PingFang TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-body);
+    font-size: 18px;
+    line-height: 1.78;
+    padding: 0 0 96px 0;
+    -webkit-font-smoothing: antialiased;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .ro-header-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 12px 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(180deg, var(--bg-primary) 70%, rgba(24, 22, 20, 0));
+  }
+
+  html[data-theme="light"] .ro-header-wrap {
+    background: linear-gradient(180deg, #fbf8f4 70%, rgba(251, 248, 244, 0));
+  }
+
+  .ro-pillbar {
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+
+  .ro-brand-group {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+
+  .ro-menu-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #5bc0eb;
+    color: #181614;
+    border: none;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  html[data-theme="light"] .ro-menu-circle {
+    background: #67c3eb;
+    color: #1f1a15;
+  }
+
+  .ro-menu-circle span {
+    display: block;
+    width: 16px;
+    height: 2.2px;
+    background: #181614;
+    border-radius: 2px;
+  }
+
+  .ro-brand-link {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    min-width: 0;
+  }
+
+  .ro-brand-zh {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-brand-en {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+
+  .ro-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .ro-theme-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .ro-cta-pill {
+    appearance: none;
+    background: #f4c44e;
+    color: #1c1814;
+    border: none;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  html[data-theme="light"] .ro-cta-pill {
+    background: #f6c84c;
+    color: #2f2820;
+  }
+
+  main.container {
+    max-width: 700px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 22px 0;
+  }
+
+  .hero {
+    text-align: left;
+    margin-bottom: 32px;
+    padding: 4px 0 20px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .meta-line {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .meta-pill, .meta-pill-muted {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--bg-tag);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+  }
+
+  .meta-pill {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: var(--primary-border);
+  }
+
+  h1 {
+    font-size: clamp(26px, 6.2vw, 34px);
+    line-height: 1.38;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.015em;
+    margin: 6px 0 14px;
+    text-align: left;
+  }
+
+  .subtitle {
+    font-size: 17px;
+    line-height: 1.68;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  section {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin-bottom: 42px;
+    scroll-margin-top: 84px;
+  }
+
+  h2 {
+    font-size: clamp(22px, 5.2vw, 27px);
+    line-height: 1.45;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 44px 0 18px;
+    padding: 0 0 10px 0;
+    border-bottom: 1px solid var(--border-color);
+    display: block;
+  }
+
+  h2 .sec-num {
+    color: var(--accent);
+    margin-right: 6px;
+    font-weight: 800;
+  }
+
+  h3 {
+    font-size: 20px;
+    line-height: 1.5;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 28px 0 12px;
+  }
+
+  p {
+    font-size: 18px;
+    line-height: 1.78;
+    color: var(--text-body);
+    margin-bottom: 18px;
+  }
+
+  ul, ol {
+    margin: 0 0 22px 24px;
+    color: var(--text-body);
+  }
+
+  li {
+    font-size: 18px;
+    line-height: 1.75;
+    margin-bottom: 10px;
+  }
+
+  strong {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.9em;
+    background: var(--bg-tag);
+    color: var(--accent);
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+
+  main a:not(.ro-cta-pill):not(.ro-brand-link) {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  .tldr-card, .source-card, .callout, .callout-warn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin: 20px 0;
+  }
+
+  .tldr-card {
+    border-left: 4px solid var(--accent);
+  }
+
+  .callout {
+    border-left: 4px solid var(--primary);
+  }
+
+  .callout-warn {
+    border-left: 4px solid var(--warn);
+    background: var(--warn-bg);
+  }
+
+  .tldr-label, .callout-title, .source-book {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .callout-warn .callout-title {
+    color: var(--warn);
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .timeline-step {
+    padding-left: 4px;
+    border-bottom: 1px dashed var(--border-color);
+    padding-bottom: 12px;
+  }
+
+  .timeline-step:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .timeline-step-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .timeline-step-title span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #181614;
+    font-size: 14px;
+    font-weight: 800;
+    margin-right: 8px;
+  }
+
+  .figure-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 24px 0;
+  }
+
+  .figure-img-wrap {
+    padding: 14px;
+    background: #f8fafc;
+    cursor: zoom-in;
+  }
+
+  .fig-lang-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--bg-pillbar);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .fig-lang-tabs {
+    display: inline-flex;
+    gap: 6px;
+  }
+
+  .fig-lang-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+
+  .fig-lang-btn.active {
+    background: var(--primary);
+    color: #181614;
+    border-color: var(--primary);
+  }
+
+  html[data-theme="light"] .fig-lang-btn.active {
+    color: #ffffff;
+  }
+
+  .fig-lang-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .figure-img-wrap img.fig-hidden {
+    display: none;
+  }
+
+  main img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    background: #ffffff;
+    padding: 8px;
+    margin: 0 auto;
+    cursor: zoom-in;
+  }
+
+  .zoom-hint {
+    display: block;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    padding: 6px 4px 0;
+  }
+
+  .figure-body {
+    padding: 14px 16px 16px;
+  }
+
+  .figure-title {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .figure-caption {
+    font-size: 15.5px;
+    line-height: 1.68;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+
+  .figure-caption-en {
+    font-size: 13.5px;
+    line-height: 1.58;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 10px;
+  }
+
+  .figure-guide {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--bg-quote);
+    border-left: 3px solid var(--accent);
+    font-size: 15px;
+    line-height: 1.68;
+    color: var(--text-body);
+  }
+
+  .figure-guide strong {
+    color: var(--accent);
+  }
+
+  .source-header {
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .source-loc {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  .quote-block {
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed var(--border-color);
+  }
+
+  .quote-block:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .quote-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .quote-en {
+    background: var(--bg-quote);
+    border-left: 3px solid var(--primary);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 15px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin: 10px 0 12px;
+    word-break: break-word;
+  }
+
+  body.hide-en .quote-en {
+    display: none;
+  }
+
+  .quote-tw {
+    font-size: 17.5px;
+    line-height: 1.78;
+    color: var(--text-body);
+  }
+
+  .quote-tw strong {
+    color: var(--accent);
+    background: rgba(244, 196, 78, 0.10);
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+
+  html[data-theme="light"] .quote-tw strong {
+    color: #8c4d06;
+    background: rgba(246, 200, 76, 0.28);
+  }
+
+  .toggle-en-btn {
+    appearance: none;
+    background: var(--bg-tag);
+    color: var(--accent);
+    border: 1px solid rgba(244, 196, 78, 0.35);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0 26px;
+    font-size: 16px;
+  }
+
+  th, td {
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+    vertical-align: top;
+    color: var(--text-body);
+  }
+
+  th {
+    background: var(--bg-pillbar);
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  @media (max-width: 680px) {
+    table.ro-resp-table,
+    table.ro-resp-table thead,
+    table.ro-resp-table tbody,
+    table.ro-resp-table th,
+    table.ro-resp-table td,
+    table.ro-resp-table tr {
+      display: block;
+      width: 100%;
+    }
+
+    table.ro-resp-table thead {
+      display: none;
+    }
+
+    table.ro-resp-table tr {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    table.ro-resp-table td {
+      border: none;
+      border-bottom: 1px dashed var(--border-color);
+      padding: 8px 0;
+      text-align: left !important;
+    }
+
+    table.ro-resp-table td:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    table.ro-resp-table td:first-child {
+      padding-top: 0;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    table.ro-resp-table td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+  }
+
+  .ro-bottom-toc {
+    position: fixed;
+    left: 16px;
+    bottom: 20px;
+    z-index: 95;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 9px 15px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    max-width: calc(100vw - 88px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-up-btn {
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    z-index: 95;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    text-decoration: none !important;
+  }
+
+  .ro-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 200;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .ro-drawer-backdrop.open {
+    display: flex;
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-backdrop {
+      align-items: center;
+      padding: 24px;
+    }
+  }
+
+  .ro-drawer-panel {
+    width: 100%;
+    max-width: 500px;
+    max-height: 78vh;
+    overflow-y: auto;
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-strong);
+    border-radius: 20px 20px 0 0;
+    padding: 18px 18px 28px;
+    box-shadow: var(--shadow);
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-panel {
+      border-radius: 18px;
+    }
+  }
+
+  .ro-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .ro-drawer-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .ro-drawer-close {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+
+  .ro-drawer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ro-drawer-list a {
+    display: block;
+    text-decoration: none !important;
+    color: var(--text-body) !important;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .ro-drawer-list a.active {
+    color: #181614 !important;
+    background: var(--accent);
+    border-color: var(--accent);
+    font-weight: 800;
+  }
+
+  .ro-lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 300;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    cursor: zoom-out;
+  }
+
+  .ro-lightbox.open {
+    display: flex;
+  }
+
+  .ro-lightbox img {
+    max-width: 100%;
+    max-height: 92vh;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 8px;
+  }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+</style>
+<link rel="stylesheet" href="site-common.css?v=9c3d131f">
+</head>
+<body>
+
+<div class="ro-header-wrap">
+  <div class="ro-pillbar">
+    <div class="ro-brand-group">
+      <button class="ro-menu-circle" type="button" aria-label="開啟專題選單" onclick="roOpenDrawer('roSiteDrawer')">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="ro-brand-link" href="index.html">
+        <span class="ro-brand-zh">400X 的日常切片</span>
+        <span class="ro-brand-en">BIO-WIKI EVIDENCE</span>
+      </a>
+    </div>
+    <div class="ro-top-actions">
+      <button class="ro-theme-btn" id="roThemeBtn" type="button" onclick="roToggleTheme()">☀️ 亮色</button>
+      <button class="ro-cta-pill" type="button" onclick="roOpenDrawer('roSiteDrawer')">專題目錄</button>
+    </div>
+  </div>
+</div>
+
+<!-- Site-Wide Topics Drawer (dynamically populated by site-nav.js) -->
+<div class="ro-drawer-backdrop" id="roSiteDrawer" onclick="if(event.target===this)roCloseDrawer('roSiteDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📚 Bio-Wiki 全站專題</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roSiteDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list">
+      <a href="index.html">🏠 首頁：課本章節總覽</a>
+      <a href="plant-gene-transfer-methods.html" class="active">基改植物如何將目標基因送入植物細胞？</a>
+    </div>
+  </div>
+</div>
+
+<!-- In-Page TOC Drawer -->
+<div class="ro-drawer-backdrop" id="roTocDrawer" onclick="if(event.target===this)roCloseDrawer('roTocDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📑 本篇段落導覽</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roTocDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list" id="roTocList" onclick="roCloseDrawer('roTocDrawer')"></div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="ro-lightbox" id="roLightbox" onclick="this.classList.remove('open')">
+  <img id="roLightboxImg" alt="">
+</div>
+
+<main class="container" id="top">
+
+  <header class="hero">
+    <div class="meta-line">
+      <span class="meta-pill">動物的構造與功能</span>
+      <span class="meta-pill-muted">龍騰 選修III 4-3</span>
+      <span class="meta-pill-muted">5 部來源 · 3 張原圖</span>
+    </div>
+    <h1>T 依賴性抗原 vs T 非依賴性抗原（TD / TI antigen）</h1>
+    <p class="subtitle">同樣是抗原，為什麼有的一定要輔助 T 細胞（helper T）幫忙才能引發抗體反應、有的 B 細胞自己就能被活化？這條分界，正好解釋了「為什麼小小孩打的細菌多醣疫苗要接一段蛋白質上去」。</p>
+  </header>
+
+  <section id="sec-tldr">
+    <div class="tldr-card">
+      <div class="tldr-label">⚡ 一句話核心結論</div>
+      <p><strong>抗原分成兩類看它「能不能自己搞定 B 細胞」：蛋白質抗原（TD）必須經 helper T 授權，換來的是類別轉換、親和力成熟與免疫記憶這套「精緻的完整版反應」；細菌莢膜多醣這類重複結構抗原（TI）可以直接活化 B 細胞、跳過 T 細胞，但只能拿到「粗糙的陽春版」——幾乎只有 IgM、沒有親和力成熟、記憶很弱。</strong></p>
+    </div>
+  </section>
+
+  <section id="sec-1">
+    <h2><span class="sec-num">01</span> 兩類抗原怎麼分？先看定義與判準</h2>
+<table class="resp-table">
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: left;"><strong>T 依賴性抗原（TD, thymus-dependent）</strong></th>
+<th style="text-align: left;"><strong>T 非依賴性抗原（TI, thymus-independent）</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="項目" style="text-align: left;">一句話定義</td>
+<td data-label="T 依賴性抗原（TD, thymus-dependent）" style="text-align: left;">B 細胞<strong>必須</strong>在輔助 T 細胞協助下才能被活化</td>
+<td data-label="T 非依賴性抗原（TI, thymus-independent）" style="text-align: left;">B 細胞<strong>不需要</strong> T 細胞就能被活化</td>
+</tr>
+<tr>
+<td data-label="項目" style="text-align: left;">典型抗原本質</td>
+<td data-label="T 依賴性抗原（TD, thymus-dependent）" style="text-align: left;"><strong>蛋白質</strong>（結構複雜、抗原決定位多樣）</td>
+<td data-label="T 非依賴性抗原（TI, thymus-independent）" style="text-align: left;"><strong>重複結構的大分子</strong>：細菌<strong>莢膜多醣</strong>、脂多醣（LPS）、鞭毛蛋白聚合體等</td>
+</tr>
+<tr>
+<td data-label="項目" style="text-align: left;">為什麼是這種分子</td>
+<td data-label="T 依賴性抗原（TD, thymus-dependent）" style="text-align: left;">蛋白質可被 B 細胞分解成胜肽、裝到 MHC-II 上呈現給 T</td>
+<td data-label="T 非依賴性抗原（TI, thymus-independent）" style="text-align: left;">多醣分解不出能裝上 MHC-II 的胜肽，走不了 T 細胞這條路；但它表面<strong>同一種決定位重複排列</strong>，能一次架橋(crosslink)大量 BCR 直接活化 B</td>
+</tr>
+</tbody>
+</table>
+<p><strong>最實用的判準</strong>：問「這個抗原能不能被 B 細胞加工成胜肽、透過 MHC-II 呈現給 helper T？」——能（蛋白質）就是 TD；不能、卻靠重複表位硬把 B 細胞受體大量交聯活化（多醣）就是 TI。</p>
+<div class="callout callout-warn"><p>⚠️ 常見誤解：以為「TI 抗原完全不碰任何 T 細胞、也不需要任何第二訊號」。更精確地說，TI 抗原是<strong>不需要抗原專一性的 helper T</strong>；它靠抗原本身的重複結構（TI-2，如莢膜多醣）或本身兼具的分裂原活性（TI-1，如 LPS）提供活化 B 細胞的額外刺激。</p></div>
+  </section>
+
+  <section id="sec-2">
+    <h2><span class="sec-num">02</span> 機制：差別就卡在「B 細胞活化需不需要 T 的第二把鑰匙」</h2>
+<p>vault 的免疫筆記把 TD 這條路寫得很清楚——<strong>B 細胞光結合抗原還不夠，要 helper T 給第二訊號才能完全活化</strong>：</p>
+<ul>
+<li>B 細胞用 BCR 抓到抗原 → 吞入、分解 → 以 <strong>MHC-II</strong> 把抗原胜肽呈現給輔助 T 細胞（B 細胞本身也是抗原呈現細胞）。</li>
+<li>輔助 T 細胞辨識到這個胜肽，分泌<strong>細胞介素</strong>當「第二把鑰匙」→ B 細胞才增殖、分化成<strong>漿細胞</strong>（產抗體）與<strong>記憶 B 細胞</strong>。</li>
+</ul>
+<p>TD 走完全程，才有下游那三樣「精緻加工」：</p>
+<ol>
+<li><strong>類別轉換（class switching）</strong>：從 IgM 換成 IgG / IgA / IgE，抗原專一性不變、但功能與分布改變。</li>
+<li><strong>親和力成熟（affinity maturation）</strong>：B 細胞進<strong>生發中心</strong>經<strong>體細胞超突變</strong>，篩選出結合更緊的 BCR（一種微演化）。</li>
+<li><strong>免疫記憶</strong>：留下記憶 B 細胞，再遇同抗原時反應更快更強（次級反應）。</li>
+</ol>
+<p>TI 這條路<strong>沒有 helper T 的第二訊號</strong>，也就進不了生發中心那套流程，所以上面三樣幾乎都拿不到——反應停在「大量 IgM、短命漿細胞」的層級。</p>
+<div class="callout"><p>🔗 對照 hapten 半抗原：小分子（像青黴素）自己無法引發免疫，要<strong>連結到大分子（載體蛋白）</strong>才被偵測到。這正是第四段「多醣疫苗要接蛋白」的原理雛形——把跑不了 T 細胞路線的東西，設法掛上一個能跑 T 細胞路線的蛋白質。</p></div>
+  </section>
+
+  <section id="sec-3">
+    <h2><span class="sec-num">03</span> 誘發的免疫反應差在哪（完整對照）</h2>
+<table class="resp-table">
+<thead>
+<tr>
+<th style="text-align: left;">反應特徵</th>
+<th style="text-align: left;"><strong>TD 抗原（蛋白質）</strong></th>
+<th style="text-align: left;"><strong>TI 抗原（多醣等）</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="反應特徵" style="text-align: left;">需要 helper T？</td>
+<td data-label="TD 抗原（蛋白質）" style="text-align: left;"><strong>需要</strong>（MHC-II 呈現＋細胞介素第二訊號）</td>
+<td data-label="TI 抗原（多醣等）" style="text-align: left;"><strong>不需要</strong>抗原專一性的 T 協助</td>
+</tr>
+<tr>
+<td data-label="反應特徵" style="text-align: left;">抗體類別</td>
+<td data-label="TD 抗原（蛋白質）" style="text-align: left;"><strong>多種，會類別轉換</strong>（IgM → IgG / IgA / IgE）</td>
+<td data-label="TI 抗原（多醣等）" style="text-align: left;"><strong>幾乎只有 IgM</strong>，很少類別轉換</td>
+</tr>
+<tr>
+<td data-label="反應特徵" style="text-align: left;">親和力成熟</td>
+<td data-label="TD 抗原（蛋白質）" style="text-align: left;"><strong>有</strong>（生發中心＋體細胞超突變）</td>
+<td data-label="TI 抗原（多醣等）" style="text-align: left;"><strong>無或極弱</strong></td>
+</tr>
+<tr>
+<td data-label="反應特徵" style="text-align: left;">免疫記憶</td>
+<td data-label="TD 抗原（蛋白質）" style="text-align: left;"><strong>有</strong>，次級反應更快更強更久</td>
+<td data-label="TI 抗原（多醣等）" style="text-align: left;"><strong>弱或無</strong>，難建立長效記憶</td>
+</tr>
+<tr>
+<td data-label="反應特徵" style="text-align: left;">初次反應速度</td>
+<td data-label="TD 抗原（蛋白質）" style="text-align: left;">較慢（要等 T-B 對話、生發中心成熟）</td>
+<td data-label="TI 抗原（多醣等）" style="text-align: left;">較快（BCR 直接交聯即可）</td>
+</tr>
+<tr>
+<td data-label="反應特徵" style="text-align: left;">幼兒（＜2 歲）反應</td>
+<td data-label="TD 抗原（蛋白質）" style="text-align: left;">正常</td>
+<td data-label="TI 抗原（多醣等）" style="text-align: left;"><strong>差</strong>（負責 TI 反應的邊緣區 B 細胞尚未成熟）</td>
+</tr>
+<tr>
+<td data-label="反應特徵" style="text-align: left;">對疫苗設計的意涵</td>
+<td data-label="TD 抗原（蛋白質）" style="text-align: left;">蛋白質抗原本身就能誘發記憶</td>
+<td data-label="TI 抗原（多醣等）" style="text-align: left;">純多醣疫苗對幼兒無效 → 需<strong>結合蛋白</strong>改造成 TD</td>
+</tr>
+</tbody>
+</table>
+  </section>
+
+  <section id="sec-4">
+    <h2><span class="sec-num">04</span> 臨床意涵：為什麼幼兒的細菌多醣疫苗要「結合」一段蛋白</h2>
+<p>很多致病菌（b 型流感嗜血桿菌 Hib、肺炎鏈球菌、腦膜炎雙球菌）靠<strong>莢膜多醣</strong>逃避免疫。莢膜多醣是典型 TI 抗原——問題是它對兩歲以下幼兒幾乎無效，又建立不了記憶，而這群孩子偏偏是重症高風險族群。</p>
+<p>解法是<strong>結合型疫苗（conjugate vaccine）</strong>：把細菌多醣<strong>共價接到一段載體蛋白</strong>上。這麼一來，B 細胞抓住多醣、卻把接在旁邊的<strong>蛋白質</strong>加工成胜肽呈現給 helper T——等於把一個 TI 抗原「偽裝升級」成 TD 抗原，重新取得 T 細胞協助，於是就有了類別轉換（產 IgG）、親和力成熟與<strong>記憶</strong>。Hib 結合疫苗問世後幼兒侵襲性感染大幅下降，就是這個原理的實證。</p>
+<div class="callout"><p>💡 一句話記法：<strong>「多醣沒有記憶，接上蛋白就有了記憶。」</strong>（把 TI 抗原借蛋白質之力轉成 TD 抗原）</p></div>
+  </section>
+
+  <section id="sec-figures">
+    <h2><span class="sec-num">05</span> 經典教科書原圖解析</h2>
+    <p>以下原書圖取自本頁引用段落所在章節，點擊圖片可全螢幕放大。</p>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Hole15e_Ch14_Fig14-12.png" alt="Hole A&amp;P Ch14 原書圖 1">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 1｜Hole A&amp;P Ch14</div>
+        <div class="figure-caption"></div>
+        <div class="figure-caption-en">Falsely colored scanning electron micrograph of a B cell (6,000x).</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Hole15e_Ch14_Fig14-11.png" alt="Hole A&amp;P Ch14 原書圖 2">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 2｜Hole A&amp;P Ch14</div>
+        <div class="figure-caption"></div>
+        <div class="figure-caption-en">Body defenses against pathogens.</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Hole15e_Ch14_Fig14-14.png" alt="Hole A&amp;P Ch14 原書圖 3">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 3｜Hole A&amp;P Ch14</div>
+        <div class="figure-caption"></div>
+        <div class="figure-caption-en">T and B cell activation. Antigen-presenting cells activate T cells (1–6) and B cells (7–8), triggering an immune response.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-sources">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+      <h2 style="margin:0;"><span class="sec-num">06</span> 經典教科書原始文獻考證（中英對照）</h2>
+      <button id="toggleEnBtn" class="ro-theme-btn" type="button" onclick="toggleEnglish()">精簡：隱藏英文原文</button>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Hole A&amp;P Ch14</span></div>
+      <div class="quote-block">
+        <div class="quote-en">When a B cell encounters an antigen whose molecular shape fits the shape of the B cell&#x27;s antigen receptors, it becomes activated. In response to the receptor-antigen combination, the B cell divides repeatedly, expanding its clone. However, most of the time B cell activation requires T cell &quot;help.&quot;</div>
+        <div class="quote-tw">當 B 細胞遇到一個分子形狀與 B 細胞抗原受體形狀相符的抗原時，它便被活化。為回應這個受體—抗原的結合，B 細胞反覆分裂，擴張它的株。然而，大多數時候 B 細胞的活化需要 T 細胞的「協助」。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">免疫系統 跨版本整合</span></div>
+      <div class="quote-block">
+        <div class="quote-tw">〔共同核心〕 體液免疫（又稱抗體免疫）是藉 B 細胞分泌的抗體進行的免疫反應。B 細胞受體直接辨識體液中的抗原後被初步活化，B 細胞本身也是抗原呈現細胞，會吞入抗原、分解後以 MHC-II 將抗原片段呈現給 TH（見 §7）；在 TH 分泌的細胞介素刺激下，B 細胞增殖、分化為漿細胞與記憶 B 細胞。漿細胞具發達的內質網與高基氏體，可合成並分泌大量能與特定抗原結合的抗體，釋放至血液、淋巴等體液中。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">免疫系統 跨版本整合</span></div>
+      <div class="quote-block">
+        <div class="quote-tw">〔共同核心〕 當 APC（以樹突細胞為主）表面的「抗原—MHC 複合體」與特定 TH 的受體結合、APC 並釋放細胞介素刺激時，TH 大量增殖與分化，少部分成為記憶 TH。活化的 TH 會分泌多種細胞介素，進一步促進 TC、B 細胞等免疫細胞的活化、增殖與分化，是啟動細胞媒介免疫與體液免疫的核心關鍵。〔泰宇詳述〕 B 與 T 細胞的活化都受嚴格調控、除了辨識到抗原外各需額外刺激：T 細胞活化需 APC 提供的刺激訊息（一般體細胞雖也能呈現抗原片段、卻無法提供此額外刺激，故不能活化 T 細胞；有些 TC 還需活化後的 TH 協助），B 細胞活化則需 TH 分泌的化學分子。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Hole A&amp;P Ch14</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Other members of the activated B cell&#x27;s clone differentiate further into memory B cells. Like memory T cells, these memory B cells respond rapidly to subsequent exposure to a specific antigen.</div>
+        <div class="quote-tw">活化 B 細胞株中的其他成員會進一步分化為記憶 B 細胞（memory B cells）。和記憶 T 細胞一樣，這些記憶 B 細胞會對日後再次接觸特定抗原時迅速反應。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Sadava 12e Ch40</span></div>
+      <div class="quote-block">
+        <div class="quote-tw">但類別轉換（class switching）可以發生，即 B 細胞改變所合成的免疫球蛋白類別。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Solomon 12e Ch45</span></div>
+      <div class="quote-block">
+        <div class="quote-tw">……呼應正文「親和力成熟」（結合得更緊的抗體被選擇）的微演化現象。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Freeman 8e Ch48</span></div>
+      <div class="quote-block">
+        <div class="quote-tw">當 B 細胞完全活化時，它們遷移到淋巴結與脾臟中稱為生發中心（germinal center）的特化區域……這個過程稱為體細胞超突變……</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Freeman 8e Ch48</span></div>
+      <div class="quote-block">
+        <div class="quote-tw">B 細胞光是結合抗原還不夠，還必須得到 T_H2 輔助型 T 細胞的「第二把鑰匙」（細胞介素）才能完全活化。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Hole A&amp;P Ch14</span></div>
+      <div class="quote-block">
+        <div class="quote-en">The antigens most effective in eliciting an immune response are large and complex, with few repeating parts. A smaller molecule that cannot by itself stimulate an immune response may combine with a larger molecule, which makes it detectable. Such a small molecule is called a hapten (HAP-ten). Stimulated lymphocytes react either to the hapten or to the larger molecule of the combination. Hapten molecules are in drugs such as penicillin, in household and industrial chemicals, in dust particles, and in animal dander.</div>
+        <div class="quote-tw">最能有效引發免疫反應的抗原，是大型而複雜、重複部分少的分子。一個本身無法刺激免疫反應的較小分子，可能與一個較大分子結合，使它變得可被偵測。這樣的小分子稱為半抗原（hapten）。受刺激的淋巴球會對半抗原、或對該結合中的較大分子起反應。半抗原分子存在於青黴素等藥物中，也存在於家庭與工業化學品、灰塵顆粒和動物皮屑中。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Hole A&amp;P Ch14</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Antigens (AN-tih-jen) are proteins, polysaccharides, glycoproteins, or glycolipids that can elicit an immune response. Before birth, cells inventory the antigens in the body, learning to identify these as &quot;self.&quot; The immune response is to &quot;nonself,&quot; or foreign, antigens, but not normally to self antigens. Receptors on lymphocyte surfaces enable these cells to recognize nonself antigens.</div>
+        <div class="quote-tw">抗原是能引發免疫反應的蛋白質、多醣、醣蛋白或醣脂。在出生前，細胞會盤點體內的抗原，學會把這些辨識為「自我（self）」。免疫反應針對的是「非我（nonself）」或外來的抗原，而正常情況下不針對自我抗原。淋巴球表面的受體使這些細胞能辨識非我抗原。</div>
+      </div>
+    </div>
+    <div class="callout"><div class="callout-title">🧭 證據邊界</div><ul>
+<li>「<strong>T-dependent / T-independent 抗原</strong>」這組<strong>分類名稱與正式定義</strong>，全 vault 未出現（grep <code>T-dependent</code>/<code>胸腺依賴</code> 皆無）。本卡是把 vault 既有的「B 細胞需/不需 T 協助」機制，接上這套外部術語。</li>
+<li>「<strong>TI 抗原幾乎只產 IgM、缺親和力成熟與記憶</strong>」——vault 有類別轉換/親和力成熟/記憶的正面素材（見上 ④⑤⑥），但<strong>沒有</strong>把「多醣抗原 → 只 IgM、無記憶」串起來的段落，屬外部補充。</li>
+<li>「<strong>幼兒對純多醣反應差、結合型疫苗（conjugate vaccine）把 TI 轉成 TD</strong>」（Hib、肺炎鏈球菌、腦膜炎雙球菌）——vault 內<strong>完全查無</strong>（連 conjugate 疫苗、莢膜多醣的免疫學段落都沒有）；最接近的只有 hapten「小分子須連結載體」的概念（⑦）。這段是本題最重要、也最需要外部教材佐證的部分。</li>
+<li>「<strong>TI-1（分裂原型，如 LPS）vs TI-2（重複表位型，如莢膜多醣）</strong>」的細分，為進階免疫學內容，vault 亦無。</li>
+</ul></div>
+  </section>
+
+  <section id="sec-teaching">
+    <h2><span class="sec-num">07</span> 教學提示與出題角度</h2>
+<ul>
+<li><strong>切入點</strong>：不要讓學生死背兩張清單，抓住<strong>唯一的分岔點</strong>——「B 細胞能不能借到 helper T」。下游一切差異（抗體類別、記憶、親和力成熟）都是這個分岔的結果。</li>
+<li><strong>陷阱題</strong>：「TI 抗原完全不需要任何刺激/訊號就能活化 B 細胞」——錯。它不需要的是<strong>抗原專一性的 helper T</strong>，靠的是重複表位大量交聯 BCR（或本身的分裂原活性）。</li>
+<li><strong>經典連結題</strong>：拿「為什麼 Hib、肺炎鏈球菌疫苗要做成 conjugate（結合型）」考 TD/TI 概念，是把免疫學接到公共衛生/疫苗的好題目，也很常出現在教甄與生醫面試。</li>
+<li><strong>與 hapten 對照</strong>：hapten（小分子須接大分子才有免疫原性）和 conjugate 疫苗（多醣須接蛋白才誘發記憶）是同一種「掛載體」邏輯的兩個版本，可並列講。</li>
+<li><strong>易錯用詞</strong>：thymus-dependent／independent 直譯是「胸腺依賴/非依賴」，但意思是「<strong>需不需要 T 細胞協助</strong>」（T 細胞在胸腺成熟，故得名），不是抗原本身跑進胸腺。</li>
+</ul>
+  </section>
+
+<!-- chapter-nav:start（build_chapter_index.py 產生，請勿手改） -->
+<nav class="bw-chapter-nav" aria-label="課本章節導覽">
+  <div class="bw-cn-head"><span class="bw-cn-title">📖 課本章節導覽</span><a class="bw-cn-pos" href="index.html#b3-ch4">龍騰 選修III 4-3｜4-3 免疫</a></div>
+  <div class="bw-cn-pn"><a class="prev" href="abo-transfusion-self-tolerance.html"><small>← 上一篇 · 選修III 4-3</small>ABO 血型輸血、自體耐受與為何本來就有 A 抗原？</a><a class="next" href="viral-rapid-tests.html"><small>下一篇 · 選修III 4-3 →</small>病毒快篩試劑的種類與原理（抗原、抗體與核酸快篩）</a></div>
+  <div class="bw-cn-rel-title">相關章節的文章</div>
+  <div class="bw-cn-rel"><a href="nasal-mucosa-cilia.html"><small>延伸自 選修III 3-1</small>鼻腔黏膜纖毛：呼吸上皮、三區分界與往咽部擺動</a></div>
+</nav>
+<!-- chapter-nav:end -->
+</main>
+
+<button class="ro-bottom-toc" type="button" onclick="roOpenDrawer('roTocDrawer')">📑 本篇段落導覽</button>
+<a class="ro-up-btn" href="#top" aria-label="回到頂部" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑</a>
+
+<script>
+  function roToggleTheme() {
+    var root = document.documentElement;
+    var current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    var next = current === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('biowiki-theme', next); } catch (e) {}
+    roUpdateThemeBtn();
+  }
+  function roUpdateThemeBtn() {
+    var btn = document.getElementById('roThemeBtn');
+    if (!btn) return;
+    var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    btn.innerHTML = isLight ? '🌙 深色' : '☀️ 亮色';
+    btn.setAttribute('aria-label', isLight ? '切換為深色閱讀模式' : '切換為亮色閱讀模式');
+  }
+  roUpdateThemeBtn();
+
+  function roOpenDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.add('open');
+  }
+  function roCloseDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.remove('open');
+  }
+  function openLightbox(src, alt) {
+    var lb = document.getElementById('roLightbox');
+    var img = document.getElementById('roLightboxImg');
+    if (lb && img) {
+      img.src = src;
+      img.alt = alt || '';
+      lb.classList.add('open');
+    }
+  }
+  function toggleEnglish() {
+    document.body.classList.toggle('hide-en');
+    var btn = document.getElementById('toggleEnBtn');
+    if (btn) {
+      btn.textContent = document.body.classList.contains('hide-en')
+        ? '完整：顯示英文原文'
+        : '精簡：隱藏英文原文';
+    }
+  }
+  function switchFigLang(btn, lang) {
+    var card = btn.closest('.figure-card');
+    if (!card) return;
+    card.querySelectorAll('.fig-lang-btn').forEach(function(b) {
+      b.classList.remove('active');
+    });
+    btn.classList.add('active');
+    var zhImg = card.querySelector('.fig-zh');
+    var enImg = card.querySelector('.fig-en');
+    if (zhImg && enImg) {
+      zhImg.classList.toggle('fig-hidden', lang !== 'zh');
+      enImg.classList.toggle('fig-hidden', lang !== 'en');
+    }
+  }
+  (function initReadingOutpostShell() {
+    var tocList = document.getElementById('roTocList');
+    var headings = document.querySelectorAll('h2');
+    if (tocList && headings.length) {
+      headings.forEach(function(h, idx) {
+        if (!h.id) h.id = 'ro-sec-' + (idx + 1);
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent.trim();
+        tocList.appendChild(a);
+      });
+    }
+    document.querySelectorAll('table').forEach(function(table) {
+      var headers = Array.from(table.querySelectorAll('thead th, tr:first-child th')).map(function(th) {
+        return th.innerText.trim().replace(/[\r\n\t ]+/g, ' ');
+      });
+      if (!headers.length) return;
+      table.classList.add('ro-resp-table');
+      table.querySelectorAll('tr').forEach(function(tr) {
+        if (tr.querySelector('th')) return;
+        Array.from(tr.children).forEach(function(td, idx) {
+          if (td.tagName === 'TD' && !td.getAttribute('data-label') && headers[idx]) {
+            td.setAttribute('data-label', headers[idx]);
+          }
+        });
+      });
+    });
+    document.querySelectorAll('main img').forEach(function(img) {
+      img.addEventListener('click', function() {
+        openLightbox(img.src, img.alt);
+      });
+    });
+  })();
+</script>
+<script src="site-nav.js?v=d6812408"></script>
+</body>
+</html>

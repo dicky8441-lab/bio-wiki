@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>厚壁細胞發育與植物程序性細胞死亡｜Bio-Wiki</title>
+<script>
+  (function() {
+    try {
+      var saved = localStorage.getItem('biowiki-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root {
+    --bg-primary: #181614;
+    --bg-pillbar: #24201c;
+    --bg-card: #211e1a;
+    --bg-quote: #26221e;
+    --bg-tag: #2d2823;
+    --text-primary: #f6f1ea;
+    --text-body: #ddd5ca;
+    --text-secondary: #bfb5a8;
+    --text-muted: #9a8e80;
+    --primary: #5bc0eb;
+    --primary-light: rgba(91, 192, 235, 0.12);
+    --primary-border: rgba(91, 192, 235, 0.32);
+    --accent: #f4c44e;
+    --accent-light: rgba(244, 196, 78, 0.12);
+    --warn: #f87171;
+    --warn-bg: rgba(248, 113, 113, 0.10);
+    --border-color: rgba(246, 241, 234, 0.09);
+    --border-strong: rgba(246, 241, 234, 0.16);
+    --taupe-fab: rgba(104, 91, 78, 0.94);
+    --radius: 16px;
+    --radius-sm: 12px;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  html[data-theme="light"] {
+    --bg-primary: #fbf8f4;
+    --bg-pillbar: #f0ece3;
+    --bg-card: #ffffff;
+    --bg-quote: #f6f2ea;
+    --bg-tag: #eee8dd;
+    --text-primary: #2f2820;
+    --text-body: #4a3f35;
+    --text-secondary: #5e5043;
+    --text-muted: #756656;
+    --primary: #1b9dce;
+    --primary-light: rgba(27, 157, 206, 0.12);
+    --primary-border: rgba(27, 157, 206, 0.35);
+    --accent: #b86b11;
+    --accent-light: rgba(244, 196, 78, 0.22);
+    --warn: #dc2626;
+    --warn-bg: rgba(220, 38, 38, 0.08);
+    --border-color: rgba(74, 63, 53, 0.12);
+    --border-strong: rgba(74, 63, 53, 0.22);
+    --taupe-fab: rgba(105, 90, 74, 0.94);
+    --shadow: 0 4px 18px rgba(47, 40, 32, 0.08);
+    color-scheme: light;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+  }
+
+  body {
+    font-family: "Noto Sans TC", "PingFang TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-body);
+    font-size: 18px;
+    line-height: 1.78;
+    padding: 0 0 96px 0;
+    -webkit-font-smoothing: antialiased;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .ro-header-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 12px 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(180deg, var(--bg-primary) 70%, rgba(24, 22, 20, 0));
+  }
+
+  html[data-theme="light"] .ro-header-wrap {
+    background: linear-gradient(180deg, #fbf8f4 70%, rgba(251, 248, 244, 0));
+  }
+
+  .ro-pillbar {
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+
+  .ro-brand-group {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+
+  .ro-menu-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #5bc0eb;
+    color: #181614;
+    border: none;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  html[data-theme="light"] .ro-menu-circle {
+    background: #67c3eb;
+    color: #1f1a15;
+  }
+
+  .ro-menu-circle span {
+    display: block;
+    width: 16px;
+    height: 2.2px;
+    background: #181614;
+    border-radius: 2px;
+  }
+
+  .ro-brand-link {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    min-width: 0;
+  }
+
+  .ro-brand-zh {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-brand-en {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+
+  .ro-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .ro-theme-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .ro-cta-pill {
+    appearance: none;
+    background: #f4c44e;
+    color: #1c1814;
+    border: none;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  html[data-theme="light"] .ro-cta-pill {
+    background: #f6c84c;
+    color: #2f2820;
+  }
+
+  main.container {
+    max-width: 700px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 22px 0;
+  }
+
+  .hero {
+    text-align: left;
+    margin-bottom: 32px;
+    padding: 4px 0 20px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .meta-line {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .meta-pill, .meta-pill-muted {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--bg-tag);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+  }
+
+  .meta-pill {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: var(--primary-border);
+  }
+
+  h1 {
+    font-size: clamp(26px, 6.2vw, 34px);
+    line-height: 1.38;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.015em;
+    margin: 6px 0 14px;
+    text-align: left;
+  }
+
+  .subtitle {
+    font-size: 17px;
+    line-height: 1.68;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  section {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin-bottom: 42px;
+    scroll-margin-top: 84px;
+  }
+
+  h2 {
+    font-size: clamp(22px, 5.2vw, 27px);
+    line-height: 1.45;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 44px 0 18px;
+    padding: 0 0 10px 0;
+    border-bottom: 1px solid var(--border-color);
+    display: block;
+  }
+
+  h2 .sec-num {
+    color: var(--accent);
+    margin-right: 6px;
+    font-weight: 800;
+  }
+
+  h3 {
+    font-size: 20px;
+    line-height: 1.5;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 28px 0 12px;
+  }
+
+  p {
+    font-size: 18px;
+    line-height: 1.78;
+    color: var(--text-body);
+    margin-bottom: 18px;
+  }
+
+  ul, ol {
+    margin: 0 0 22px 24px;
+    color: var(--text-body);
+  }
+
+  li {
+    font-size: 18px;
+    line-height: 1.75;
+    margin-bottom: 10px;
+  }
+
+  strong {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.9em;
+    background: var(--bg-tag);
+    color: var(--accent);
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+
+  main a:not(.ro-cta-pill):not(.ro-brand-link) {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  .tldr-card, .source-card, .callout, .callout-warn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin: 20px 0;
+  }
+
+  .tldr-card {
+    border-left: 4px solid var(--accent);
+  }
+
+  .callout {
+    border-left: 4px solid var(--primary);
+  }
+
+  .callout-warn {
+    border-left: 4px solid var(--warn);
+    background: var(--warn-bg);
+  }
+
+  .tldr-label, .callout-title, .source-book {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .callout-warn .callout-title {
+    color: var(--warn);
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .timeline-step {
+    padding-left: 4px;
+    border-bottom: 1px dashed var(--border-color);
+    padding-bottom: 12px;
+  }
+
+  .timeline-step:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .timeline-step-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .timeline-step-title span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #181614;
+    font-size: 14px;
+    font-weight: 800;
+    margin-right: 8px;
+  }
+
+  .figure-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 24px 0;
+  }
+
+  .figure-img-wrap {
+    padding: 14px;
+    background: #f8fafc;
+    cursor: zoom-in;
+  }
+
+  .fig-lang-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--bg-pillbar);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .fig-lang-tabs {
+    display: inline-flex;
+    gap: 6px;
+  }
+
+  .fig-lang-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+
+  .fig-lang-btn.active {
+    background: var(--primary);
+    color: #181614;
+    border-color: var(--primary);
+  }
+
+  html[data-theme="light"] .fig-lang-btn.active {
+    color: #ffffff;
+  }
+
+  .fig-lang-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .figure-img-wrap img.fig-hidden {
+    display: none;
+  }
+
+  main img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    background: #ffffff;
+    padding: 8px;
+    margin: 0 auto;
+    cursor: zoom-in;
+  }
+
+  .zoom-hint {
+    display: block;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    padding: 6px 4px 0;
+  }
+
+  .figure-body {
+    padding: 14px 16px 16px;
+  }
+
+  .figure-title {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .figure-caption {
+    font-size: 15.5px;
+    line-height: 1.68;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+
+  .figure-caption-en {
+    font-size: 13.5px;
+    line-height: 1.58;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 10px;
+  }
+
+  .figure-guide {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--bg-quote);
+    border-left: 3px solid var(--accent);
+    font-size: 15px;
+    line-height: 1.68;
+    color: var(--text-body);
+  }
+
+  .figure-guide strong {
+    color: var(--accent);
+  }
+
+  .source-header {
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .source-loc {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  .quote-block {
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed var(--border-color);
+  }
+
+  .quote-block:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .quote-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .quote-en {
+    background: var(--bg-quote);
+    border-left: 3px solid var(--primary);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 15px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin: 10px 0 12px;
+    word-break: break-word;
+  }
+
+  body.hide-en .quote-en {
+    display: none;
+  }
+
+  .quote-tw {
+    font-size: 17.5px;
+    line-height: 1.78;
+    color: var(--text-body);
+  }
+
+  .quote-tw strong {
+    color: var(--accent);
+    background: rgba(244, 196, 78, 0.10);
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+
+  html[data-theme="light"] .quote-tw strong {
+    color: #8c4d06;
+    background: rgba(246, 200, 76, 0.28);
+  }
+
+  .toggle-en-btn {
+    appearance: none;
+    background: var(--bg-tag);
+    color: var(--accent);
+    border: 1px solid rgba(244, 196, 78, 0.35);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0 26px;
+    font-size: 16px;
+  }
+
+  th, td {
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+    vertical-align: top;
+    color: var(--text-body);
+  }
+
+  th {
+    background: var(--bg-pillbar);
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  @media (max-width: 680px) {
+    table.ro-resp-table,
+    table.ro-resp-table thead,
+    table.ro-resp-table tbody,
+    table.ro-resp-table th,
+    table.ro-resp-table td,
+    table.ro-resp-table tr {
+      display: block;
+      width: 100%;
+    }
+
+    table.ro-resp-table thead {
+      display: none;
+    }
+
+    table.ro-resp-table tr {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    table.ro-resp-table td {
+      border: none;
+      border-bottom: 1px dashed var(--border-color);
+      padding: 8px 0;
+      text-align: left !important;
+    }
+
+    table.ro-resp-table td:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    table.ro-resp-table td:first-child {
+      padding-top: 0;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    table.ro-resp-table td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+  }
+
+  .ro-bottom-toc {
+    position: fixed;
+    left: 16px;
+    bottom: 20px;
+    z-index: 95;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 9px 15px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    max-width: calc(100vw - 88px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-up-btn {
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    z-index: 95;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    text-decoration: none !important;
+  }
+
+  .ro-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 200;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .ro-drawer-backdrop.open {
+    display: flex;
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-backdrop {
+      align-items: center;
+      padding: 24px;
+    }
+  }
+
+  .ro-drawer-panel {
+    width: 100%;
+    max-width: 500px;
+    max-height: 78vh;
+    overflow-y: auto;
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-strong);
+    border-radius: 20px 20px 0 0;
+    padding: 18px 18px 28px;
+    box-shadow: var(--shadow);
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-panel {
+      border-radius: 18px;
+    }
+  }
+
+  .ro-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .ro-drawer-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .ro-drawer-close {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+
+  .ro-drawer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ro-drawer-list a {
+    display: block;
+    text-decoration: none !important;
+    color: var(--text-body) !important;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .ro-drawer-list a.active {
+    color: #181614 !important;
+    background: var(--accent);
+    border-color: var(--accent);
+    font-weight: 800;
+  }
+
+  .ro-lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 300;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    cursor: zoom-out;
+  }
+
+  .ro-lightbox.open {
+    display: flex;
+  }
+
+  .ro-lightbox img {
+    max-width: 100%;
+    max-height: 92vh;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 8px;
+  }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+</style>
+<link rel="stylesheet" href="site-common.css?v=9c3d131f">
+</head>
+<body>
+
+<div class="ro-header-wrap">
+  <div class="ro-pillbar">
+    <div class="ro-brand-group">
+      <button class="ro-menu-circle" type="button" aria-label="開啟專題選單" onclick="roOpenDrawer('roSiteDrawer')">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="ro-brand-link" href="index.html">
+        <span class="ro-brand-zh">400X 的日常切片</span>
+        <span class="ro-brand-en">BIO-WIKI EVIDENCE</span>
+      </a>
+    </div>
+    <div class="ro-top-actions">
+      <button class="ro-theme-btn" id="roThemeBtn" type="button" onclick="roToggleTheme()">☀️ 亮色</button>
+      <button class="ro-cta-pill" type="button" onclick="roOpenDrawer('roSiteDrawer')">專題目錄</button>
+    </div>
+  </div>
+</div>
+
+<!-- Site-Wide Topics Drawer (dynamically populated by site-nav.js) -->
+<div class="ro-drawer-backdrop" id="roSiteDrawer" onclick="if(event.target===this)roCloseDrawer('roSiteDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📚 Bio-Wiki 全站專題</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roSiteDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list">
+      <a href="index.html">🏠 首頁：課本章節總覽</a>
+      <a href="plant-gene-transfer-methods.html" class="active">基改植物如何將目標基因送入植物細胞？</a>
+    </div>
+  </div>
+</div>
+
+<!-- In-Page TOC Drawer -->
+<div class="ro-drawer-backdrop" id="roTocDrawer" onclick="if(event.target===this)roCloseDrawer('roTocDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📑 本篇段落導覽</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roTocDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list" id="roTocList" onclick="roCloseDrawer('roTocDrawer')"></div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="ro-lightbox" id="roLightbox" onclick="this.classList.remove('open')">
+  <img id="roLightboxImg" alt="">
+</div>
+
+<main class="container" id="top">
+
+  <header class="hero">
+    <div class="meta-line">
+      <span class="meta-pill">植物的構造與功能</span>
+      <span class="meta-pill-muted">龍騰 選修II 2-1</span>
+      <span class="meta-pill-muted">6 部來源 · 4 張原圖</span>
+    </div>
+    <h1>厚壁細胞發育與植物程序性細胞死亡（Sclerenchyma Development &amp; Plant PCD）</h1>
+    <p class="subtitle">厚壁細胞在成熟過程中原生質體消失，究竟是因為細胞壁加厚、木質化阻絕了養分水分而「被動餓死」，還是由基因調控的「主動程序性自毀」？此外，植物到底有沒有動物那種典型的「細胞凋亡（Apoptosis）」？</p>
+  </header>
+
+  <section id="sec-tldr">
+    <div class="tldr-card">
+      <div class="tldr-label">⚡ 一句話核心結論</div>
+      <p><strong>厚壁細胞的死亡絕非被動的「壁厚餓死」，而是次生壁沉積完成後，由發育訊號主動啟動「中央大液胞破裂（tonoplast rupture）」釋放水解酵素進行自體分解的發育性程序性細胞死亡（dPCD）；且因植物具備堅硬細胞壁、不出泡、無凋亡小體、缺乏吞噬細胞、亦無動物型 Caspase，植物只有特化的植物 PCD（液胞型與過敏反應型），在嚴格學術定義下「沒有」動物典型的細胞凋亡（Apoptosis）。</strong></p>
+    </div>
+  </section>
+
+  <section id="sec-1">
+    <h2><span class="sec-num">01</span> 專有名詞白話解析</h2>
+<ul>
+<li><strong>厚壁細胞（Sclerenchyma cell）</strong>：</li>
+<li><strong>課本定義</strong>：植物基本組織中具有均勻增厚且高度木質化次生細胞壁的細胞，依外形分為細長漸尖的「纖維（fibers）」與形狀不規則的「石細胞（sclereids）」，主要為停止伸長的成熟植物器官提供剛性支持與防禦。</li>
+<li><strong>白話解釋</strong>：植物體內的「鋼筋水泥」。在生長停止後，細胞內部主動鋪設厚實堅硬的木質化牆壁；成熟發揮功能時，大部分細胞的原生質體會自我清除，只留下堅固耐壓的中空空殼。</li>
+<li><strong>紋孔與紋孔膜（Pit &amp; Pit membrane）</strong>：</li>
+<li><strong>課本定義</strong>：次生細胞壁沉積時未覆蓋初生細胞壁薄化區（初生紋孔域）所留下的間隙。相鄰細胞相對的紋孔構成「紋孔對」，其間由兩層初生壁與一層中膠層構成的親水多孔結構稱為「紋孔膜」。</li>
+<li><strong>白話解釋</strong>：厚牆上的「透氣窗與防盜紗窗」。牆壁（次生壁）雖然又厚又疏水，但刻意留下了對準鄰居的窗口；雖然原生質絲會隨分化退化，但窗口處的初生壁是親水多孔的，水和養分依然能在活細胞之間自由交換。</li>
+<li><strong>程序性／計畫性細胞死亡（Programmed Cell Death, PCD）</strong>：</li>
+<li><strong>課本定義</strong>：生物體內由特定基因表現調控、主動且耗能執行的細胞自我毀滅程序，用以維持發育型態建成、組織自穩或抵禦外來病原體入侵。</li>
+<li><strong>白話解釋</strong>：細胞的「自毀開關」。不是被外力打死或餓死，而是生命藍圖按時鐘指派的任務——時間一到，細胞按部就班啟動體內的拆解機器把內部清理乾淨。</li>
+<li><strong>細胞凋亡（Apoptosis）</strong>：</li>
+<li><strong>課本定義</strong>：後生動物最經典的一種調控性細胞死亡形式。特徵為細胞皺縮、染色質凝集邊集、細胞膜劇烈出泡（blebbing）、裂解為膜包被的「凋亡小體（apoptotic bodies）」，並由專職吞噬細胞吞噬清除，全程不引起發炎反應；生化上由 Caspase 蛋白酶串聯級聯驅動。</li>
+<li><strong>白話解釋</strong>：動物專屬的「無痕打包回收系統」。細胞自殺時把自己打包成一個個小垃圾袋，叫附近的清潔工（巨噬細胞）一口吃掉，乾淨俐落、不漏出汁液引起發炎。</li>
+<li><strong>後胱天蛋白酶（Metacaspase）</strong>：</li>
+<li><strong>課本定義</strong>：廣泛存在於植物、真菌及原生生物中的半胱胺酸蛋白酶。雖具有類似動物 Caspase 的催化結構域，但在受質特異性上偏好精胺酸（Arg）或賴胺酸（Lys）殘基，與動物 Caspase 專一切割天冬胺酸（Asp）截然不同。</li>
+<li><strong>白話解釋</strong>：植物版的「自毀大剪刀」。它跟動物的剪刀同源，但切割的蛋白質標籤完全不同，是植物調控液胞崩解與細胞清除的關鍵執行者。</li>
+</ul>
+  </section>
+
+  <section id="sec-2">
+    <h2><span class="sec-num">02</span> 迷思破除：為什麼厚壁細胞絕對不是「被壁厚活活餓死」？</h2>
+<p>在高中教學現場，常有「木質素沉積使細胞壁不透水，養分水分送不進去，細胞就被活活餓死」的直覺比喻。這個說法在現代植物生理學與解剖學中被<strong>徹底否證</strong>，教科書提供了三大鐵證：</p>
+<table class="resp-table">
+<thead>
+<tr>
+<th style="text-align: left;">檢驗面向</th>
+<th style="text-align: left;">被動「壁厚餓死」迷思（錯誤）</th>
+<th style="text-align: left;">主動「發育性 PCD」機制（正典事實）</th>
+<th style="text-align: left;">教科書白紙黑字鐵證</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="檢驗面向" style="text-align: left;"><strong>結構通透性</strong></td>
+<td data-label="被動「壁厚餓死」迷思（錯誤）" style="text-align: left;">誤以為細胞被木質化次生壁完全封死、無法進行物質交換。</td>
+<td data-label="主動「發育性 PCD」機制（正典事實）" style="text-align: left;">次生壁刻意保留<strong>紋孔（pits）</strong>，紋孔膜未木質化且富含親水果膠，水與溶質自由進出。</td>
+<td data-label="教科書白紙黑字鐵證" style="text-align: left;"><strong>Solomon 11e Ch33</strong>：「紋孔容許相鄰活厚壁細胞之間交換物質。」</td>
+</tr>
+<tr>
+<td data-label="檢驗面向" style="text-align: left;"><strong>活細胞特例</strong></td>
+<td data-label="被動「壁厚餓死」迷思（錯誤）" style="text-align: left;">誤以為「只要壁厚就必死無疑」。</td>
+<td data-label="主動「發育性 PCD」機制（正典事實）" style="text-align: left;">自然界存在<strong>具厚次生壁但長期存活</strong>的厚壁細胞。</td>
+<td data-label="教科書白紙黑字鐵證" style="text-align: left;"><strong>Solomon 11e 表 33-2</strong>：石細胞「成熟時可能活或死（如櫻桃核切片活石細胞）」；<strong>Raven 8e Ch23</strong>：木質部部分纖維「成熟時仍然存活，具儲藏與支持功能」。</td>
+</tr>
+<tr>
+<td data-label="檢驗面向" style="text-align: left;"><strong>能量與代謝</strong></td>
+<td data-label="被動「壁厚餓死」迷思（錯誤）" style="text-align: left;">誤以為細胞是代謝停滯、枯竭而死。</td>
+<td data-label="主動「發育性 PCD」機制（正典事實）" style="text-align: left;">細胞在死亡前<strong>代謝極度旺盛</strong>，耗費大量 ATP 製造次生壁、合成單木質醇，並主動製造水解自毀酵素。</td>
+<td data-label="教科書白紙黑字鐵證" style="text-align: left;"><strong>Taiz 7e Ch23</strong>：發育激素先備化細胞，NAC 轉錄因子啟動蛋白酶（XCP1/XCP2/MC9）與核酸酶（BFN1）的合成。</td>
+</tr>
+<tr>
+<td data-label="檢驗面向" style="text-align: left;"><strong>死亡事件</strong></td>
+<td data-label="被動「壁厚餓死」迷思（錯誤）" style="text-align: left;">誤以為是隨機壞死、細胞膜破裂失控。</td>
+<td data-label="主動「發育性 PCD」機制（正典事實）" style="text-align: left;">受發育訊號精確定時，<strong>中央大液胞破裂（tonoplast rupture）</strong>釋放水解酶就地進行有序自體分解。</td>
+<td data-label="教科書白紙黑字鐵證" style="text-align: left;"><strong>Taiz 7e Ch23</strong>：液胞型 PCD 透過液胞膜破裂，有秩序清除細胞質（cytoplasmic clearance）。</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-warn"><p>⚠️ <strong>教學提醒</strong>：切勿用「像把自己砌在水泥牆裡餓死」來比喻厚壁細胞或導管分子！細胞是在水泥工序完成後，主動引爆內部定時炸彈自體清空，兩者在因果律上完全相反。</p></div>
+  </section>
+
+  <section id="sec-3">
+    <h2><span class="sec-num">03</span> 厚壁細胞發育與死亡的完整分子與細胞歷程</h2>
+<p>厚壁細胞（纖維、石細胞）與木質部管狀分子（管胞、導管細胞）的發育歷程高度協同，依序經歷四個精密調控的發育階段：</p>
+<pre class="ro-pre"><code>【階段一：停止伸長】
+初生壁細胞擴展定型 → 接收發育分化訊號
+       ↓
+【階段二：次生壁沉積】
+原生質體合成纖維素與木聚醣，在初生壁內側依序沉積 S1、S2、S3 層（避開初生紋孔域）
+       ↓
+【階段三：苯丙烷途徑與木質化】
+合成單木質醇運至壁質外體，過氧化酶／漆酶催化自由基聚合，木質素取代水分浸潤微纖維
+       ↓
+【階段四：發育性 PCD（液胞型細胞死亡）】
+NAC 轉錄因子表現 → 合成 XCP1/XCP2/MC9/BFN1 存於液胞 → 液胞破裂 → 自體分解清空原生質體
+</code></pre>
+<h3>1. 伸長停止與分化啟動</h3>
+<p>未分化的前驅細胞僅有富含果膠、半纖維素的柔軟初生細胞壁。一旦器官整體伸長結束，細胞在生長素與細胞分裂素的比例調控下退出細胞週期，啟動次生壁合成程式。</p>
+<h3>2. 次生細胞壁的有序沉積</h3>
+<p>原生質體利用膜上的纖維素合成酶複合體（CESA），在初生壁與細胞膜之間沉積次生壁。</p>
+<ul>
+<li><strong>分層結構</strong>：通常由外而內分化出 S1（外層）、S2（中層，最厚）、S3（內層），各層纖維素微纖維的排列角度交錯，賦予極高的機械抗拉與抗壓強度。</li>
+<li><strong>保留紋孔</strong>：微管骨架導引合成機器，刻意避開原本原生質絲集中的「初生紋孔域」，形成貫穿次生壁的紋孔。</li>
+</ul>
+<h3>3. 木質化（Lignification）</h3>
+<ul>
+<li>原生質體透過<strong>苯丙烷途徑（phenylpropanoid pathway）</strong>，將苯丙胺酸轉化為三種單木質醇（monolignols）：<strong>松柏醇（coniferyl alcohol）</strong>、<strong>芥子醇（sinapyl alcohol）</strong>與<strong>對香豆醇（p-coumaryl alcohol）</strong>。</li>
+<li>單木質醇被分泌至細胞壁質外體，由<strong>細胞壁過氧化酶（peroxidase）</strong>與<strong>漆酶（laccase）</strong>催化氧化產生酚自由基，進行非酵素性的隨機聚合。木質素疏水且剛硬，徹底取代細胞壁微纖維間的水分。</li>
+<li>木質化通常從中膠層與細胞角隅開始，逐步向內擴展至次生壁各層；甚至在細胞死亡後，相鄰的活薄壁細胞仍可繼續分泌單木質醇，協助死細胞完成最後的木質化鞏固。</li>
+</ul>
+<h3>4. 發育性 PCD：液胞膜破裂與自體分解（Autolysis）</h3>
+<p>木質化接近尾聲時，細胞啟動不可逆的自毀程序：</p>
+<ol>
+<li><strong>轉錄重新編程</strong>：在植物發育激素與 <strong>NAC 轉錄因子家族</strong>（如調控次生木質部發育的 VND/NST 家族）主導下，細胞大量轉錄轉譯水解酵素，包括木質部半胱胺酸肽酶 1 與 2（<strong>XCP1、XCP2</strong>）、後胱天蛋白酶 9（<strong>metacaspase 9, MC9</strong>）以及雙功能核酸酶 1（<strong>BFN1</strong>）。</li>
+<li><strong>酵素前置封裝</strong>：這些致命的水解酵素並非直接散在細胞質中，而是預先運送並封存在<strong>中央大液胞</strong>內，隔離保護細胞質。</li>
+<li><strong>液胞崩解（Tonoplast rupture）</strong>：胞內 Ca²⁺ 濃度驟升、活性氧（ROS）訊號觸發，導致<strong>液胞膜（tonoplast）通透化並破裂</strong>。</li>
+<li><strong>細胞質廓清（Cytoplasmic clearance）</strong>：傾瀉而出的酸性水解酶在細胞質液中全面活化，有秩序地降解細胞核、內膜系統、粒線體、細胞骨架與細胞膜。</li>
+<li><strong>骨架留存</strong>：木質化的次生細胞壁能天然抵抗這些水解酵素的降解，因此完好無損地保留下來，形成堅韌支持的厚壁纖維，或是中空暢通的木質部導管。</li>
+</ol>
+  </section>
+
+  <section id="sec-4">
+    <h2><span class="sec-num">04</span> 植物到底有沒有「細胞凋亡（Apoptosis）」？</h2>
+<p><strong>【學術定性】</strong>：</p>
+<ul>
+<li><strong>程序性細胞死亡（PCD）</strong>：上位概念，涵蓋所有真核生物中受遺傳編碼、主動調控的細胞自毀路徑。</li>
+<li><strong>細胞凋亡（Apoptosis）</strong>：狹義且嚴格的細胞生物學術語，特指<strong>動物</strong>體內一種具有典型形態（出泡、凋亡小體）與生化特徵（Caspase 級聯、吞噬細胞清除）的 PCD 亞型。</li>
+</ul>
+<p>普通生物學入門有時會通俗地將植物 PCD 借用「凋亡」代稱；但在現代細胞生物學正典（如 <em>Lodish 9e</em>）與植物生理學（如 <em>Taiz 7e</em>）中明確指出：<strong>植物細胞因為演化出了堅硬的細胞壁，且體內缺乏自由遊走的吞噬細胞，植物「沒有」動物那種典型的細胞凋亡！</strong></p>
+<h3>植物 PCD 與動物 Apoptosis 的四大根本差異</h3>
+<table class="resp-table">
+<thead>
+<tr>
+<th style="text-align: left;">比較維度</th>
+<th style="text-align: left;">動物典型的細胞凋亡（Apoptosis）</th>
+<th style="text-align: left;">植物程序性細胞死亡（Plant PCD）</th>
+<th style="text-align: left;">生物學原理解析</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="比較維度" style="text-align: left;"><strong>物理限制</strong></td>
+<td data-label="動物典型的細胞凋亡（Apoptosis）" style="text-align: left;"><strong>無細胞壁</strong>。細胞脫離細胞外基質後圓縮。</td>
+<td data-label="植物程序性細胞死亡（Plant PCD）" style="text-align: left;"><strong>受限於堅硬的纖維素/木質素細胞壁</strong>。</td>
+<td data-label="生物學原理解析" style="text-align: left;">植物細胞被質外體牢固錨定，外觀幾何輪廓完全不變，無法自由變形。</td>
+</tr>
+<tr>
+<td data-label="比較維度" style="text-align: left;"><strong>細胞膜形態變化</strong></td>
+<td data-label="動物典型的細胞凋亡（Apoptosis）" style="text-align: left;"><strong>細胞膜劇烈出泡（blebbing）</strong>，分裂為膜包裹的「<strong>凋亡小體（apoptotic bodies）</strong>」。</td>
+<td data-label="植物程序性細胞死亡（Plant PCD）" style="text-align: left;"><strong>不出泡、不形成凋亡小體</strong>。</td>
+<td data-label="生物學原理解析" style="text-align: left;">堅硬的細胞壁阻止了膜向外翻滾起泡；植物細胞死亡時，質膜通常緊貼壁或向內質壁分離。</td>
+</tr>
+<tr>
+<td data-label="比較維度" style="text-align: left;"><strong>殘骸清除機制</strong></td>
+<td data-label="動物典型的細胞凋亡（Apoptosis）" style="text-align: left;"><strong>專職吞噬細胞清除</strong>：巨噬細胞辨識外翻的磷脂醯絲胺酸（PS, Eat-me 訊號），將凋亡小體吞噬並於溶體中消化。</td>
+<td data-label="植物程序性細胞死亡（Plant PCD）" style="text-align: left;"><strong>原地自體分解（Autolysis）</strong>：依賴自身的<strong>中央大液胞破裂</strong>釋放水解酶就地消化細胞質。</td>
+<td data-label="生物學原理解析" style="text-align: left;">植物體內<strong>完全沒有遊走型巨噬細胞</strong>，且細胞壁阻絕吞噬；只能靠細胞內的「液胞自爆」原地消化清空。</td>
+</tr>
+<tr>
+<td data-label="比較維度" style="text-align: left;"><strong>核心蛋白酶系統</strong></td>
+<td data-label="動物典型的細胞凋亡（Apoptosis）" style="text-align: left;"><strong>Caspase 家族</strong>（半胱天冬酶）：催化位點含 Cys，專一切割 <strong>Asp</strong> 殘基 C 端，形成級聯放大。</td>
+<td data-label="植物程序性細胞死亡（Plant PCD）" style="text-align: left;"><strong>無典型 Caspase</strong>！由 <strong>Metacaspase 家族</strong>（後胱天蛋白酶，偏好 <strong>Arg/Lys</strong> 位點）與半胱胺酸肽酶（XCP1/2）執行。</td>
+<td data-label="生物學原理解析" style="text-align: left;">植物基因體中缺乏動物型 Caspase 基因，演化出特有的蛋白水解調控網絡。</td>
+</tr>
+<tr>
+<td data-label="比較維度" style="text-align: left;"><strong>典型生理分類</strong></td>
+<td data-label="動物典型的細胞凋亡（Apoptosis）" style="text-align: left;">內在粒線體路徑 vs 外在死亡受體路徑。</td>
+<td data-label="植物程序性細胞死亡（Plant PCD）" style="text-align: left;">《Taiz 7e》定義為兩大植物特有路徑：<br>1. <strong>液泡型 PCD</strong>（發育性：導管、纖維、通氣組織）<br>2. <strong>過敏反應型 PCD（HR-PCD）</strong>（抗病防禦：病原處快速脫水壞死隔離）</td>
+<td data-label="生物學原理解析" style="text-align: left;">植物將 PCD 與液胞生理及植物免疫（防禦素、ROS 爆發、局部封鎖）深度整合。</td>
+</tr>
+</tbody>
+</table>
+  </section>
+
+  <section id="sec-figures">
+    <h2><span class="sec-num">05</span> 經典教科書原圖解析</h2>
+    <p>以下原書圖取自本頁引用段落所在章節，點擊圖片可全螢幕放大。</p>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Taiz7e_Ch02_Fig2-3.png" alt="Taiz 植物生理與發育 7e Ch02 原書圖 1">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 1｜Taiz 植物生理與發育 7e Ch02</div>
+        <div class="figure-caption">初生細胞壁的三種視圖。(A) 這張洋蔥薄壁組織細胞壁碎片的表面視圖，是用配備 Nomarski 光學（微分干涉）的光學顯微鏡拍攝的。注意在這個尺度下，細胞壁看起來像一張很薄的片，帶有小小的表面凹陷；這些凹陷可能是紋孔域，也就是細胞間原生質絲連接集中的地方。(B) 未經萃取、從未乾燥的洋蔥鱗片表皮壁之內表面，以原子力顯微鏡在水下成像。注意細胞壁的纖維狀質地，以及多層薄層中纖維方向各異的存在。最細的纖維直徑約 3 nm，它們聚集形成較大的束。(C) 生長中的菜豆下胚軸外表皮細胞壁（橫切面）的電子顯微照片。壁中可見多層。內層比外層更厚、更清晰，因為外層是細胞壁較老的區域，已被細胞擴展拉伸並變薄。</div>
+        <div class="figure-caption-en">Figure 2.3 Three views of primary cell walls. (A) This surface view of cell wall fragments from onion parenchyma was taken with a light microscope using Nomarski optics. Note that at this scale the wall looks like a very thin sheet with small surface depressions; these depressions may be pit fields, places where plasmodesmatal connections between cells are concentrated. (B) The inner surface of an unextracted, never-dried wall of onion scale epidermis, imaged underwater by atomic force microscopy. Note the fibrous texture of the wall and the presence of multiple lamellae with fibrils in different orientations. The narrowest fibrils are approximately 3 nm in diameter. They aggregate to form larger bundles. (C) Electron micrograph of the outer epidermal cell wall (cross section) from the growing region of a bean hypocotyl. Multiple layers are visible within the wall. The inner layers are thicker and more defined than the outer layers, because the outer layers are the older regions of the wall and have been stretched and thinned by cell expansion.</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Lodish9e_Ch22_Fig22-34.jpg" alt="Lodish 分子細胞生物學 9e Ch22 原書圖 2">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 2｜Lodish 分子細胞生物學 9e Ch22</div>
+        <div class="figure-caption">圖 22-34　細胞凋亡致死的超微結構特徵。(a) 示意圖描繪凋亡細胞中觀察到的形態變化進程。凋亡早期，緻密的染色體凝聚沿著核周邊發生。細胞本體也皺縮，但大多數胞器仍保持完整。稍後，細胞核與細胞質皆碎裂，形成有膜包被的凋亡小體，這些小體被周圍細胞吞噬，過程中細胞內容物不會滲漏到周圍介質中。(b) 顯微照片比較一個正常的 HeLa 細胞與一個凋亡細胞。後者可清楚看見緻密的、被壓實的染色質球體，此時細胞核正開始碎裂。</div>
+        <div class="figure-caption-en">FIGURE 22-34 Ultrastructural features of cell death by apoptosis. (a) Schematic drawings illustrating the progression of morphological changes observed in apoptotic cells. Early in apoptosis, dense chromosome condensation occurs along the nuclear periphery. The cell body also shrinks, although most organelles remain intact. Later, both the nucleus and the cytoplasm fragment, forming membrane-enveloped apoptotic bodies, which are phagocytosed by surrounding cells without leakage of the cellular contents into the surrounding medium. (b) Photomicrographs comparing a normal HeLa cell and an apoptotic cell. Clearly visible in the latter are dense spheres of compacted chromatin as the nucleus begins to fragment.</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Taiz7e_Ch02_Fig2-2.png" alt="Taiz 植物生理與發育 7e Ch02 原書圖 3">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 3｜Taiz 植物生理與發育 7e Ch02</div>
+        <div class="figure-caption">細胞壁的三層，與它們在細胞起源、生長與分化過程中的沉積時序對齊。中膠層富含果膠，是細胞分裂早期細胞板形成時最先沉積的一層。接著細胞開始加入纖維素與半纖維素，形成初生壁。一旦細胞擴展停止，便產生次生壁。</div>
+        <div class="figure-caption-en">Figure 2.2 The three layers of cell walls, aligned with their time of deposition during the origin, growth, and differentiation of a cell. The middle lamella is pectin-rich and is the first layer deposited during cell plate formation in early cell division. The cell then begins to add cellulose and hemicelluloses, forming the primary cell wall. Once cell expansion has ceased, the secondary cell wall is produced.</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Lodish9e_Ch22_Fig22-37.jpg" alt="Lodish 分子細胞生物學 9e Ch22 原書圖 4">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 4｜Lodish 分子細胞生物學 9e Ch22</div>
+        <div class="figure-caption">圖 22-37　C. elegans 中 CED-3 蛋白酶的活化。EGL-1 是一種「僅含 BH3」蛋白，由觸發細胞死亡的發育訊號誘導產生，它會把一個 CED-4 二聚體從其與 CED-9 的結合中置換出來（步驟 1）。四個被釋放的 CED-4 二聚體結合形成一個 CED-4 八聚體（步驟 2），此八聚體結合兩分子的 CED-3 酶原（一種凋亡蛋白酶在酵素上無活性的前驅物）。把兩個 CED-3 酶原拉在一起，觸發 CED-3 酶原自我切割成有活性的 CED-3 蛋白酶（步驟 3）。這種效應型凋亡蛋白酶接著開始切割多種細胞蛋白，導致細胞死亡（步驟 4）。見 N. Yan et al., 2005, Nature 437:831；及 S. Qi et al., 2010, Cell 141:446。</div>
+        <div class="figure-caption-en">FIGURE 22-37 Activation of CED-3 protease in C. elegans. EGL-1, a BH3-only protein that is produced in response to developmental signals that trigger cell death, displaces a CED-4 dimer from its association with CED-9 (step 1). Four freed CED-4 dimers combine to form a CED-4 octamer (step 2), which binds two molecules of the CED-3 zymogen (an enzymatically inactive precursor of a caspase protease). Bringing the two CED-3 zymogens together triggers the self-cleavage of the CED-3 zymogens into active CED-3 proteases (step 3). This effector caspase then begins to cleave multiple cell proteins, leading to cell death (step 4). See N. Yan et al., 2005, Nature 437:831; and S. Qi et al., 2010, Cell 141:446.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-sources">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+      <h2 style="margin:0;"><span class="sec-num">06</span> 經典教科書原始文獻考證（中英對照）</h2>
+      <button id="toggleEnBtn" class="ro-theme-btn" type="button" onclick="toggleEnglish()">精簡：隱藏英文原文</button>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Solomon 生物學 11e Ch33</span></div>
+      <div class="quote-block">
+        <div class="quote-tw">另一種特化於結構支持的簡單植物組織是厚壁組織，其細胞同時有初級與次生細胞壁。sclerenchyma 一詞源自希臘文 sclero，意為「硬」。厚壁細胞的次生細胞壁因極度增厚而變強硬。紋孔（pits，次級壁未發育的薄區）容許相鄰活厚壁細胞之間交換物質。成熟厚壁細胞無法伸展或延長。當厚壁組織為植物體提供支持的功能成熟時，其細胞常已死亡。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Solomon 生物學 11e Ch33</span></div>
+      <div class="quote-block">
+        <div class="quote-tw">| 石細胞（厚壁細胞） | 成熟時可能活或死；厚的次生細胞壁；紋孔處缺次級壁；功能：強度，富石細胞的組織堅硬不具彈性 | 胡桃與椰子的殼；櫻桃與桃的核；圖示為櫻桃（Prunus avium）核切片中的活石細胞 |</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Raven 植物生物學 8e Ch23</span></div>
+      <div class="quote-block">
+        <div class="quote-en">In addition to tracheids and vessel elements, the xylem tissue contains parenchyma cells that store various substances. Xylem parenchyma cells commonly occur in vertical strands, but in the secondary xylem, they are also found in rays. Xylem can also contain fibers (Figure 23–12e, f), some of which are living at maturity and serve a dual function of storage and support. Sclereids are sometimes also present in xylem. The cell types of the xylem and their principal functions are listed in Table 23–1, page 548.</div>
+        <div class="quote-tw">除了管胞與導管細胞，木質部組織也含有能儲藏各種物質的薄壁細胞。木質部薄壁細胞通常形成垂直的細胞索；在次生木質部中，它們也會出現在射線內。木質部還可能含有纖維（圖 23.12e、f），其中一些纖維成熟時仍然存活，同時具有儲藏與支持功能。木質部有時也含有厚壁細胞。木質部的細胞類型及其主要功能，列於第 548 頁的表 23.1。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Raven 植物生物學 8e Ch23</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Figure 23–16 illustrates some stages of differentiation of a vessel element with helical thickenings. Tracheary element differentiation is an example of programmed cell death (page 48). Programmed cell death, as the name suggests, is the outcome of genetically programmed processes that result in cell death. In the case of the tracheary element, it results in total elimination of the protoplast. The cell walls are retained, except at the perforation sites of the vessel elements. There the entire primary wall disappears, providing uninterrupted conduits for the transport of water and dissolved substances through the vessels (see Chapter 30).</div>
+        <div class="quote-tw">圖 23.16 顯示具有螺旋狀增厚的導管細胞在分化時經歷的幾個階段。管狀分子的分化是計畫性細胞死亡的一個例子（第 48 頁）。顧名思義，計畫性細胞死亡是由遺傳程式所控制、最終導致細胞死亡的一連串過程。對管狀分子而言，這會使原生質體完全消失。細胞壁則會保留下來，但導管細胞的穿孔位置除外；這些位置的整個初生壁都會消失，形成不中斷的通道，讓水與溶解物質能沿導管運輸（見第 30 章）。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Taiz 植物生理與發育 7e Ch02</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Primary cell walls usually are thin and architecturally simple (Figures 2.3A and 2.4A), but some primary walls may be thick and multilayered, such as those found in collenchyma or in the epidermis (Figure 2.3B and C). Secondary walls are formed after cell enlargement stops and thus are usually the youngest cell wall components. They are deposited between the plasma membrane and the primary cell wall. Secondary walls may be highly specialized in structure and composition, reflecting the differentiated state of the cell (Figure 2.4B and C). In the water-conducting tissue (xylem), fiber cells, tracheids, and vessels are notable for possessing thickened, multilayered secondary walls that are strengthened and waterproofed by lignin (discussed later in this and other sections). However, not all secondary walls are lignified or thickened. Pits and pit fields are thin areas of primary cell wall populated with plasmodesmata where there is no secondary wall (see Chapter 6).</div>
+        <div class="quote-tw">初生細胞壁通常薄而結構簡單（圖 2.3A 與 2.4A），但有些初生壁可能厚且多層，例如厚角組織或表皮中所見（圖 2.3B 與 C）。次生壁在細胞增大停止後才形成，因此通常是最年輕的細胞壁組成成分。它們沉積在細胞膜與初生壁之間。次生壁在結構與組成上可能高度特化，反映細胞的分化狀態（圖 2.4B 與 C）。在輸水組織（木質部）中，纖維細胞、管胞與導管以擁有增厚、多層的次生壁而著稱，這些次生壁由木質素強化並防水（本節與其他節會討論）。然而，並非所有次生壁都木質化或增厚。紋孔與紋孔域是初生壁的薄化區域，那裡有原生質絲聚集、沒有次生壁（見第 6 章）。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Taiz 植物生理與發育 7e Ch23</span></div>
+      <div class="quote-block">
+        <div class="quote-en">The two broad types of PCD in plants differ not only in function but in the associated molecular and cytological processes. Plant cells are fundamentally different from animal cells in that they are surrounded by rigid cell walls. Because of the presence of the cell wall, and thus the absence of phagocytes (i.e., animal cells specialized for engulfing and digesting cells targeted for destruction), the cytological changes that occur during apoptosis in animals seldom, if ever, occur in plants. Instead, ultrastructural studies have led to the identification of two plant-specific cytological pathways of PCD: the vacuolar type associated with developmental PCD and the hypersensitive response-type associated with pathogen-triggered PCD (Figure 23.3).</div>
+        <div class="quote-tw">植物中這兩大類 PCD 不僅在功能上不同，在相關的分子與細胞學過程上也不同。植物細胞與動物細胞根本上不同之處，在於它們被堅硬的細胞壁所包圍。由於細胞壁的存在，也因而缺乏吞噬細胞（即動物中專門吞食並消化那些被指定摧毀之細胞的細胞），動物凋亡過程中所發生的細胞學變化在植物中極少發生（若真有的話）。取而代之的是，超微結構研究已鑑定出兩條植物特有的 PCD 細胞學路徑：與發育性 PCD 相關的液泡型（vacuolar type），以及與病原體觸發之 PCD 相關的過敏反應型（hypersensitive response-type）（圖 23.3）。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Taiz 植物生理與發育 7e Ch23</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Vacuolar-type PCD occurs during normal development and reflects the fact that the large central vacuole is the main repository of proteases, nucleases, and other lytic enzymes. The cytological changes associated with tracheary element differentiation, during which cells undergo vacuolar-type PCD, are illustrated in Figure 23.3A. Before PCD commences, however, hormones such as methyl jasmonate (MeJA), ethylene, auxin, and strigolactones help prime the cells for PCD. Hormone signaling directs transcriptional reprogramming, leading to the activation of developmental PCD genes (e.g., genes encoding proteases and nucleases). For example, in Arabidopsis a member of the NAC transcription factor family (TF), a regulator of leaf senescence, induces the enzyme BIFUNCTIONAL NUCLEASE 1 (BFN1), which degrades DNA and RNA. During developmental PCD, the vacuolar membrane, or tonoplast, ruptures and releases the vacuolar contents, including several proteases. For example, the Arabidopsis cysteine proteases XYLEM CYSTEINE PEPTIDASE 1 (XCP1), XCP2, and METACASPASE 9 (MC9) have been shown to promote cytoplasmic clearance in differentiating tracheary elements.</div>
+        <div class="quote-tw">液泡型 PCD 發生在正常發育期間，反映出大型中央液泡是蛋白酶、核酸酶與其他溶解酵素主要儲存所的事實。管狀分子分化時所伴隨的細胞學變化（分化過程中細胞會進行液泡型 PCD）如圖 23.3A 所示。不過在 PCD 開始之前，茉莉酸甲酯（MeJA）、乙烯、生長素與獨腳金內酯等激素會協助讓細胞為 PCD 做好準備。激素訊息傳遞會導引轉錄的重新編程，進而活化發育性 PCD 基因（例如編碼蛋白酶與核酸酶的基因）。舉例來說，在阿拉伯芥中，NAC 轉錄因子家族（TF）的一個成員（一種葉片衰老的調節因子）會誘導雙功能核酸酶 1（BIFUNCTIONAL NUCLEASE 1, BFN1）這種酵素，它會降解 DNA 與 RNA。在發育性 PCD 期間，液泡膜（tonoplast，又稱液泡膜）會破裂，釋出包括多種蛋白酶在內的液泡內容物。舉例來說，已證實阿拉伯芥的半胱胺酸蛋白酶——木質部半胱胺酸肽酶 1（XYLEM CYSTEINE PEPTIDASE 1, XCP1）、XCP2 與後胱天蛋白酶 9（METACASPASE 9, MC9）——能促進分化中管狀分子的細胞質清除。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Taiz 植物生理與發育 7e Ch23</span></div>
+      <div class="quote-block">
+        <div class="quote-en">After hormones have primed cells for developmental PCD, the process may be initiated by various second messengers, including a rise in the Ca2+ concentration, the accumulation of reactive oxygen species (ROS), or a drop in intracellular pH. During vacuolar-type PCD, the vacuole swells and either permeabilizes or ruptures, releasing hydrolases into the cytosol and causing large-scale degradation. The cytosol and all its organelles, as well as the plasma membrane, are completely broken down, and in many cases the cell wall is either partially or completely digested as well, as in endosperm tissue. Cell wall degradation does not occur in cells that have acquired lignified secondary cell walls during the process, such as tracheary elements and fibers. (Senescence-associated cell death involving vacuolar-type PCD is described in WEB TOPIC 23.2.)</div>
+        <div class="quote-tw">在激素讓細胞為發育性 PCD 做好準備後，這個過程可能由各種第二傳訊者所啟動，包括 Ca²⁺ 濃度上升、活性氧（ROS）累積，或細胞內 pH 值下降。在液泡型 PCD 期間，液泡膨脹並發生通透化或破裂，把水解酶釋放到細胞質液中，造成大規模的降解。細胞質液及其所有胞器，連同細胞膜，都被完全分解；而且在許多情況下，細胞壁也會被部分或完全消化，就像在胚乳組織中那樣。至於在此過程中已取得木質化次生細胞壁的細胞（例如管狀分子與纖維），則不會發生細胞壁降解。（牽涉液泡型 PCD 的衰老相關細胞死亡詳見網路主題 23.2。）</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Sadava 生命：生物科學 12e Ch11</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Apoptosis is also used by plant cells in an important defense mechanism called the hypersensitive response. Plants can protect themselves from disease by undergoing apoptosis at the site of infection by a fungus or bacterium. With no living tissue to grow in, the invading organism is not able to spread to other parts of the plant. Because of their rigid cell walls, plant cells do not form blebs the way animal cells do. Instead, they digest their own cell contents in the vacuole and then release the digested components into the vascular system. You will learn more about this in Chapter 37.</div>
+        <div class="quote-tw">植物細胞也會在一項稱為過敏反應的重要防禦機制中運用細胞凋亡。植物可讓真菌或細菌感染處的細胞進行細胞凋亡，以保護自身免受疾病侵害。入侵生物失去可供生長的活組織後，就無法擴散到植物的其他部位。植物細胞具有堅硬的細胞壁，因此不會像動物細胞一樣形成膜泡；它們會改在液泡中消化自己的細胞內容物，再將消化後的成分釋放至維管束系統。第 37 章將進一步說明這項機制。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Lodish 分子細胞生物學 9e Ch22</span></div>
+      <div class="quote-block">
+        <div class="quote-en">The demise of cells by programmed cell death is marked by a well-defined sequence of morphological changes, collectively referred to as apoptosis, a Greek word that means &quot;dropping off&quot; or &quot;falling off,&quot; like leaves from a tree. Dying cells shrink, condense, and then fragment, releasing small membrane-bound apoptotic bodies, which are then engulfed by other cells (Figure 22-34). Within these apoptotic cells, mitochondria undergo fission and lose their membrane potential, nuclei condense, and the DNA is fragmented by nuclease cleavage. Importantly, the intracellular constituents are not released into the extracellular milieu, where they could have deleterious effects by eliciting immune responses, but instead are phagocytosed by neighboring cells. The stereotypical changes that occur during apoptosis, such as condensation of the nucleus and phagocytosis by surrounding cells, suggested to early scientists that this type of cell death was under the control of a strict gene expression program. This program is critical during both embryonic and adult life to maintain normal cell number and composition.</div>
+        <div class="quote-tw">細胞經計畫性細胞死亡而消亡時，會伴隨一系列定義明確的形態變化，統稱為細胞凋亡（apoptosis）——這個希臘字意指「掉落」或「凋落」，就像葉子從樹上落下。垂死的細胞會皺縮、凝聚，然後碎裂，釋放出小的、有膜包裹的凋亡小體（apoptotic bodies），這些小體隨後被其他細胞吞食（圖 22-34）。在這些凋亡細胞內，粒線體會發生分裂並喪失膜電位，細胞核凝聚，DNA 則被核酸酶切割而碎裂。重要的是，細胞內的成分不會釋放到細胞外環境中——若釋放出來，它們可能藉由引發免疫反應而造成有害影響——而是被鄰近細胞吞噬。凋亡過程中出現的這些典型變化（如細胞核凝聚與被周圍細胞吞噬）向早期的科學家暗示：這類細胞死亡受到一套嚴格的基因表現程式所控制。這套程式在胚胎期與成體生命中都至關重要，用以維持正常的細胞數目與組成。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Lodish 分子細胞生物學 9e Ch22</span></div>
+      <div class="quote-block">
+        <div class="quote-en">The key enzymes that mediate apoptosis, the caspases, are so named because they contain a key cysteine residue in the catalytic site and selectively cleave proteins at sites just C-terminal to aspartate residues. Caspases function as homodimers, with one domain of each stabilizing the active site of the other; they mediate apoptosis by proteolytic cleavage of selected substrates that contain their preferred cleavage sites. Their specific intracellular targets include proteins that form the nuclear lamina and cytoskeleton, whose cleavage leads to the demise of a cell. In vertebrates, targets include other pro-apoptotic proteins such as Bid, which in turn promote mitochondrial damage. While apoptosis in C. elegans is executed by a single caspase CED-3, humans have 14 different caspases. In mammalian cells, apoptosis is mediated by a cascade of caspases which sequentially amplifies the initial death signal. All caspases are initially made as procaspases that require either binding to specific protein complexes or a proteolytic cleavage to become active.</div>
+        <div class="quote-tw">介導凋亡的關鍵酵素——凋亡蛋白酶（caspases）——之所以如此命名，是因為它們在催化位點含有一個關鍵的半胱胺酸（cysteine）殘基，且選擇性地在天門冬胺酸（aspartate）殘基緊鄰的 C 端側切割蛋白質。凋亡蛋白酶以同型二聚體（homodimer）形式運作，每個單元的一個結構域穩定另一個單元的活性位點；它們藉由蛋白水解切割含有其偏好切位的特定受質來介導凋亡。它們的特定細胞內標的包括構成核纖層（nuclear lamina）與細胞骨架的蛋白，切割這些蛋白會導致細胞的死亡。在脊椎動物中，標的還包括其他促凋亡蛋白，例如 Bid——切割 Bid 又會進一步促進粒線體受損。C. elegans 的凋亡由單一種凋亡蛋白酶 CED-3 執行，而人類則有 14 種不同的凋亡蛋白酶。在哺乳類細胞中，凋亡由一連串的凋亡蛋白酶級聯（cascade）所介導，這個級聯會依序放大最初的死亡訊號。所有凋亡蛋白酶最初都以前凋亡蛋白酶（procaspase）形式製造，需要結合特定的蛋白質複合體或經過蛋白水解切割才能變成有活性。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">115 嘉科實中 第 06 題</span></div>
+      <div class="quote-block">
+        <div class="quote-tw">解析次生壁螺旋加厚、紋孔與導管計畫性細胞死亡的分化歷程。</div>
+      </div>
+    </div>
+    <div class="callout"><div class="callout-title">🧭 證據邊界</div><ul>
+<li><strong>「VND6 / VND7 與 NST1 / NST3 轉錄因子」</strong>：植物分子生物學中調控木質部導管與厚壁纖維分化的頂層 NAC 主開關（全 vault 未出現特定基因符號，grep <code>VND7</code>、<code>NST1</code> 皆無）。本卡是將 vault 既有的「NAC 轉錄因子引導轉錄重編程」接軌至前沿分生模型。</li>
+<li><strong>「液胞處理酶（Vacuolar Processing Enzyme, VPE）」</strong>：植物中具有類似 Caspase-1（天冬胺酸蛋白水解）活性的特殊酵素，參與植物過敏反應型 PCD 與液胞破裂（全 vault 查無專有名詞 <code>VPE</code>）。未來若用於專題探究或國際生物奧林匹亞培訓，請核對植物分子生物學專門文獻。</li>
+</ul></div>
+  </section>
+
+  <section id="sec-teaching">
+    <h2><span class="sec-num">07</span> 教學提示與出題角度</h2>
+<ul>
+<li><strong>切入點</strong>：引導學生區分「被動受傷壞死（Necrosis）」與「主動調控死亡（PCD）」。抓住核心邏輯：<strong>厚壁細胞與導管是植物的發育工具，其死亡是達成功能的必經工序，絕非環境惡劣被動餓死</strong>。</li>
+<li><strong>陷阱題 1（死亡原因）</strong>：「厚壁細胞沉積次生壁與木質化後，阻斷水分無機鹽通透，導致細胞飢餓死亡。」</li>
+<li>❌ <strong>錯誤</strong>。紋孔對保留了親水通透的紋孔膜；死亡是由 NAC 轉錄因子與液胞破裂主導的發育性 PCD。</li>
+<li><strong>陷阱題 2（全有全無迷思）</strong>：「厚壁組織細胞成熟時均已失去原生質體，全為死細胞。」</li>
+<li>❌ <strong>錯誤</strong>。石細胞成熟時可能活也可能死（如櫻桃核中的活石細胞）；次生木質部中的木質部纖維亦有部分成熟時長期存活，兼具支持與養分儲藏功能。</li>
+<li><strong>陷阱題 3（術語混淆）</strong>：「植物導管分子分化時，細胞膜出泡形成凋亡小體，由鄰近薄壁細胞吞噬完成細胞凋亡。」</li>
+<li>❌ <strong>錯誤</strong>。植物具細胞壁，不出泡、無凋亡小體、無吞噬作用；是藉由中央大液胞破裂釋放水解酶就地進行自體分解（Autolysis）。</li>
+<li><strong>陷阱題 4（教甄試題深度考點）</strong>：「成熟導管細胞具有原生質絲由紋孔通過進行側向物質交換。」（115 嘉科實中教甄試題）</li>
+<li>⚠️ <strong>命題瑕疵辨析</strong>：紋孔處在「發育早期」確實是原生質絲聚集之處（初生紋孔域）；但「成熟」的導管細胞原生質體已經在 PCD 過程中完全清除，已無活的原生質體與細胞膜，故「成熟後」已無原生質絲存在，僅能作為質外體水流的低阻力通道。</li>
+<li><strong>易錯用詞</strong>：</li>
+<li>避免將植物的自毀簡化稱作「Apoptosis（凋亡）」，正式學術與教甄論述應使用「<strong>程序性細胞死亡／計畫性細胞死亡（PCD）</strong>」或「<strong>發育性程序性細胞死亡（dPCD）</strong>」。</li>
+</ul>
+  </section>
+
+<!-- chapter-nav:start（build_chapter_index.py 產生，請勿手改） -->
+<nav class="bw-chapter-nav" aria-label="課本章節導覽">
+  <div class="bw-cn-head"><span class="bw-cn-title">📖 課本章節導覽</span><a class="bw-cn-pos" href="index.html#b2-ch2">龍騰 選修II 2-1｜2-1 植物體的組成層次</a></div>
+  <div class="bw-cn-pn"><a class="prev" href="endosymbiosis.html"><small>← 上一篇 · 選修II 1-3</small>內共生假說的宿主是原核還是真核？從古菌融合到褐藻</a><a class="next" href="carnivorous-plant-traps-homology.html"><small>下一篇 · 選修II 2-2 →</small>食肉植物捕器：變態葉同源與捕蟲機制同功之辨</a></div>
+  <div class="bw-cn-rel-title">相關章節的文章</div>
+  <div class="bw-cn-rel"><a href="liver-regeneration-g0-stem-cells.html"><small>相關：選修I 1-3</small>肝細胞與肝臟幹細胞：為何平時停在 G₀ 期、受傷時才分裂？</a><a href="plasmodesmata-callose-symplast-closure.html"><small>延伸自 選修II 3-1</small>相鄰細胞死亡時原生質絲的變化：胼胝質沉積與共質體封閉</a></div>
+</nav>
+<!-- chapter-nav:end -->
+</main>
+
+<button class="ro-bottom-toc" type="button" onclick="roOpenDrawer('roTocDrawer')">📑 本篇段落導覽</button>
+<a class="ro-up-btn" href="#top" aria-label="回到頂部" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑</a>
+
+<script>
+  function roToggleTheme() {
+    var root = document.documentElement;
+    var current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    var next = current === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('biowiki-theme', next); } catch (e) {}
+    roUpdateThemeBtn();
+  }
+  function roUpdateThemeBtn() {
+    var btn = document.getElementById('roThemeBtn');
+    if (!btn) return;
+    var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    btn.innerHTML = isLight ? '🌙 深色' : '☀️ 亮色';
+    btn.setAttribute('aria-label', isLight ? '切換為深色閱讀模式' : '切換為亮色閱讀模式');
+  }
+  roUpdateThemeBtn();
+
+  function roOpenDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.add('open');
+  }
+  function roCloseDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.remove('open');
+  }
+  function openLightbox(src, alt) {
+    var lb = document.getElementById('roLightbox');
+    var img = document.getElementById('roLightboxImg');
+    if (lb && img) {
+      img.src = src;
+      img.alt = alt || '';
+      lb.classList.add('open');
+    }
+  }
+  function toggleEnglish() {
+    document.body.classList.toggle('hide-en');
+    var btn = document.getElementById('toggleEnBtn');
+    if (btn) {
+      btn.textContent = document.body.classList.contains('hide-en')
+        ? '完整：顯示英文原文'
+        : '精簡：隱藏英文原文';
+    }
+  }
+  function switchFigLang(btn, lang) {
+    var card = btn.closest('.figure-card');
+    if (!card) return;
+    card.querySelectorAll('.fig-lang-btn').forEach(function(b) {
+      b.classList.remove('active');
+    });
+    btn.classList.add('active');
+    var zhImg = card.querySelector('.fig-zh');
+    var enImg = card.querySelector('.fig-en');
+    if (zhImg && enImg) {
+      zhImg.classList.toggle('fig-hidden', lang !== 'zh');
+      enImg.classList.toggle('fig-hidden', lang !== 'en');
+    }
+  }
+  (function initReadingOutpostShell() {
+    var tocList = document.getElementById('roTocList');
+    var headings = document.querySelectorAll('h2');
+    if (tocList && headings.length) {
+      headings.forEach(function(h, idx) {
+        if (!h.id) h.id = 'ro-sec-' + (idx + 1);
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent.trim();
+        tocList.appendChild(a);
+      });
+    }
+    document.querySelectorAll('table').forEach(function(table) {
+      var headers = Array.from(table.querySelectorAll('thead th, tr:first-child th')).map(function(th) {
+        return th.innerText.trim().replace(/[\r\n\t ]+/g, ' ');
+      });
+      if (!headers.length) return;
+      table.classList.add('ro-resp-table');
+      table.querySelectorAll('tr').forEach(function(tr) {
+        if (tr.querySelector('th')) return;
+        Array.from(tr.children).forEach(function(td, idx) {
+          if (td.tagName === 'TD' && !td.getAttribute('data-label') && headers[idx]) {
+            td.setAttribute('data-label', headers[idx]);
+          }
+        });
+      });
+    });
+    document.querySelectorAll('main img').forEach(function(img) {
+      img.addEventListener('click', function() {
+        openLightbox(img.src, img.alt);
+      });
+    });
+  })();
+</script>
+<script src="site-nav.js?v=d6812408"></script>
+</body>
+</html>
