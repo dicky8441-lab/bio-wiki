@@ -55,6 +55,18 @@ def page_title(href):
     except OSError:
         return href
 
+def page_cover(href):
+    try:
+        t = open(os.path.join(REPO, href), encoding="utf-8").read()
+    except OSError:
+        return ""
+    for m in re.finditer(r'<img[^>]+src="(images/[^"]+)"', t):
+        src = m.group(1)
+        if "_zhTW" in src or os.path.exists(os.path.join(REPO, src)):
+            if os.path.exists(os.path.join(REPO, src)):
+                return src
+    return ""
+
 def book_of(pos): return pos.split(" ")[0]
 
 def make_card(href, n):
@@ -69,6 +81,10 @@ def make_card(href, n):
              f'        <div class="post-content">\n          <h3 class="post-title">{html.escape(t)}</h3>\n'
              f'          <div class="post-meta">\n          </div>\n        </div>\n      </a>')
     c = re.sub(r'\s*<span class="post-badge chapter">.*?</span>', "", c)
+    c = re.sub(r'\s*<div class="post-cover[^"]*">.*?</div>', "", c, flags=re.S)
+    cov = page_cover(href)
+    covhtml = f'\n        <div class="post-cover"><img src="{cov}" alt="" loading="lazy"></div>' if cov else '\n        <div class="post-cover post-cover-empty"><span>📄</span></div>'
+    c = re.sub(r'(<a class="post-card"[^>]*>)', lambda m: m.group(1) + covhtml, c, count=1)
     badge = f'\n            <span class="post-badge chapter">龍騰 {n["pos"]}</span>'
     c = re.sub(r'(<div class="post-meta">)', r"\1" + badge, c, count=1)
     return c
@@ -219,6 +235,57 @@ if "sub-group, .post-list" not in idx:
     assert js_old in idx
     idx = idx.replace(js_old, js_new, 1)
 idx = re.sub(r'(<p class="intro-desc">.*?)(\s*</p>)', lambda m: m.group(0) if "龍騰課本冊、章、節" in m.group(1) else m.group(1) + "全站依<strong>龍騰課本冊、章、節</strong>順序排列，同一節內由定義、機制到延伸。" + m.group(2), idx, count=1, flags=re.S)
+
+# ---------- 電腦版格狀檢視 ----------
+toggle = ('<div class="view-toggle" role="group" aria-label="切換檢視方式">'
+          '<button type="button" class="view-btn" data-view="list" onclick="setView(\'list\')">☰ 列表</button>'
+          '<button type="button" class="view-btn" data-view="grid" onclick="setView(\'grid\')">▦ 格狀</button></div>')
+idx = re.sub(r'\s*<div class="view-toggle".*?</div>', "", idx, count=1, flags=re.S)
+idx = re.sub(r'(<div class="filter-pills">.*?\n      </div>)', lambda m: m.group(1) + "\n      " + toggle, idx, count=1, flags=re.S)
+gcss = """
+  /* 格狀檢視（build_chapter_index.py） */
+  .post-cover { display: none; }
+  .view-toggle { display: none; }
+  @media (min-width: 900px) {
+    .view-toggle { display: inline-flex; gap: 4px; margin-top: 12px; padding: 3px; border-radius: 999px; background: var(--bg-primary); border: 1px solid var(--border-color); }
+    .view-btn { appearance: none; border: none; background: transparent; color: var(--text-muted); font-weight: 700; font-size: 13.5px; padding: 6px 14px; border-radius: 999px; cursor: pointer; }
+    .view-btn.active { background: var(--primary); color: #181614; }
+    html[data-theme="light"] .view-btn.active { color: #ffffff; }
+    body.grid-view .container { max-width: 1240px; }
+    body.grid-view .intro-hero, body.grid-view .book-overview { max-width: 820px; margin-left: auto; margin-right: auto; }
+    body.grid-view .post-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+    body.grid-view .post-card { flex-direction: column; align-items: stretch; gap: 0; padding: 0; overflow: hidden; height: 100%; }
+    body.grid-view .post-card:hover { transform: translateY(-2px); }
+    body.grid-view .post-cover { display: flex; width: 100%; align-items: center; justify-content: center; height: 168px; background: #f8fafc; border-bottom: 1px solid var(--border-color); overflow: hidden; }
+    body.grid-view .post-cover img { width: 100%; height: 100%; object-fit: contain; padding: 8px; }
+    body.grid-view .post-cover-empty { background: var(--bg-pillbar); font-size: 40px; }
+    body.grid-view .post-thumb { display: none; }
+    body.grid-view .post-content { padding: 14px 16px 16px; display: flex; flex-direction: column; flex: 1; }
+    body.grid-view .post-title { font-size: 16.5px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    body.grid-view .post-excerpt { font-size: 14px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    body.grid-view .post-meta { margin-top: auto; }
+    body.grid-view .post-badge:not(.chapter):not(.accent) { display: none; }
+    body.grid-view .sub-title { font-size: 1.08rem; }
+  }
+  /* 格狀檢視 end */
+"""
+idx = re.sub(r"\n  /\* 格狀檢視（build_chapter_index.py） \*/.*?(?:/\* 格狀檢視 end \*/\n|\n  }\n(?=</style>))", "", idx, count=1, flags=re.S)
+idx = idx.replace("</style>", gcss + "</style>", 1)
+gjs = """
+  // 格狀／列表檢視（記住使用者選擇）
+  function setView(v) {
+    document.body.classList.toggle('grid-view', v === 'grid');
+    document.querySelectorAll('.view-btn').forEach(function(b) { b.classList.toggle('active', b.getAttribute('data-view') === v); });
+    try { localStorage.setItem('biowikiView', v); } catch (e) {}
+  }
+  (function() {
+    var v = 'list';
+    try { v = localStorage.getItem('biowikiView') || (window.innerWidth >= 1200 ? 'grid' : 'list'); } catch (e) {}
+    if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', function() { setView(v); }); } else { setView(v); }
+  })();
+"""
+if "function setView" not in idx:
+    idx = idx.replace("  function selectCat(cat, btn) {", gjs + "\n  function selectCat(cat, btn) {", 1)
 open(idx_path, "w", encoding="utf-8").write(idx)
 
 # ---------- 組 site-nav.js ----------
