@@ -286,6 +286,12 @@
           keywords: '氯化銫 CsCl 密度梯度離心 平衡密度梯度離心 等密度離心 浮力密度 1.7 蔗糖 sucrose NaCl 氯化鈉 沉降 擴散 260nm 紫外光 UV GC含量 衛星DNA 質體 Becker Karp Stryer Brooker Solomon Weaver Wilson Walker Lodish Klug 梅舍生 史塔爾 ｜課本 選修I 4-1.1 4-1.1 半保留複製模式之驗證'
         },
         {
+          href: 'dna-5-to-3-polymerization.html',
+          title: '為什麼 DNA 的聚合方向只能從 5′ 往 3′？',
+          tag: '4-1.2',
+          keywords: 'DNA聚合方向 5\'往3\' 3\'往5\' DNA聚合酶 校對 proofreading 外切核酸酶 exonuclease 化學死路 chemical dead end dNTP 焦磷酸 PPi 焦磷酸酶 3\'-OH 親核攻擊 α-磷酸 Mg2+ 領先股 延遲股 岡崎片段 引子 Alberts Becker Cooper Lehninger Cox Campbell ｜課本 選修I 4-1.2 4-1.2 真核細胞的 DNA 複製過程'
+        },
+        {
           href: 'okazaki-fragments-discovery.html',
           title: '科學家怎麼證明新合成的 DNA 短片段會接成長鏈？',
           tag: '4-1.2',
