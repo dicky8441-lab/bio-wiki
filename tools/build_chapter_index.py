@@ -245,6 +245,16 @@ nav = re.sub(r"var BIO_WIKI_CATEGORIES = \[.*?\n  \];", lambda m: arr, nav, coun
 nav = nav.replace("expandedGroups['operon'] = true;", "expandedGroups[BIO_WIKI_CATEGORIES[0].id] = true;")
 nav = nav.replace("首頁預設展開第一個分類（操縱組）", "首頁預設展開第一個分類").replace("首頁：主題分類總覽", "首頁：課本章節總覽")
 open(nav_path, "w", encoding="utf-8").write(nav)
+
+# ---------- 快取版本號：site-nav.js 內容一變，各頁引用的 ?v= 就跟著變 ----------
+import hashlib
+ver = hashlib.md5(nav.encode("utf-8")).hexdigest()[:8]
+for hp in glob.glob(os.path.join(REPO, "*.html")):
+    t = open(hp, encoding="utf-8").read()
+    t2 = re.sub(r'src="site-nav\.js(?:\?v=[0-9a-f]+)?"', f'src="site-nav.js?v={ver}"', t)
+    if t2 != t:
+        open(hp, "w", encoding="utf-8").write(t2)
+print("site-nav.js 版本：", ver)
 print(f"筆記 {len(notes)} 則、頁面 {total} 個、章 {len(cats)} 個；書：{book_cnt}")
 missing = sorted(set(os.path.basename(p) for p in glob.glob(os.path.join(REPO, "*.html"))) - {"index.html"} - {h for n in notes for h in n["hrefs"]})
 print("未納入章節樹的頁面：", missing)
