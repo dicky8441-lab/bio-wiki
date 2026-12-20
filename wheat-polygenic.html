@@ -1,28 +1,21 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>小麥穀粒顏色多基因遺傳｜經典考題深度解析</title>
-  
-  <!-- KaTeX for Math Equations -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"
-          onload="renderMathInElement(document.body, {
-            delimiters: [
-              {left: '$$', right: '$$', display: true},
-              {left: '$', right: '$', display: false},
-              {left: '\\(', right: '\\)', display: false},
-              {left: '\\[', right: '\\]', display: true}
-            ],
-            throwOnError: false
-          });"></script>
-
-  <!-- Chart.js for Interactive Distribution -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
-
-  <style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>小麥穀粒顏色多基因遺傳：累加模型的表現型類別與機率｜Bio-Wiki</title>
+<script>
+  (function() {
+    try {
+      var saved = localStorage.getItem('biowiki-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+<style>
   :root {
     --bg-primary: #181614;
     --bg-pillbar: #24201c;
@@ -38,12 +31,38 @@
     --primary-border: rgba(91, 192, 235, 0.32);
     --accent: #f4c44e;
     --accent-light: rgba(244, 196, 78, 0.12);
+    --warn: #f87171;
+    --warn-bg: rgba(248, 113, 113, 0.10);
     --border-color: rgba(246, 241, 234, 0.09);
     --border-strong: rgba(246, 241, 234, 0.16);
     --taupe-fab: rgba(104, 91, 78, 0.94);
     --radius: 16px;
     --radius-sm: 12px;
     --shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  html[data-theme="light"] {
+    --bg-primary: #fbf8f4;
+    --bg-pillbar: #f0ece3;
+    --bg-card: #ffffff;
+    --bg-quote: #f6f2ea;
+    --bg-tag: #eee8dd;
+    --text-primary: #2f2820;
+    --text-body: #4a3f35;
+    --text-secondary: #5e5043;
+    --text-muted: #756656;
+    --primary: #1b9dce;
+    --primary-light: rgba(27, 157, 206, 0.12);
+    --primary-border: rgba(27, 157, 206, 0.35);
+    --accent: #b86b11;
+    --accent-light: rgba(244, 196, 78, 0.22);
+    --warn: #dc2626;
+    --warn-bg: rgba(220, 38, 38, 0.08);
+    --border-color: rgba(74, 63, 53, 0.12);
+    --border-strong: rgba(74, 63, 53, 0.22);
+    --taupe-fab: rgba(105, 90, 74, 0.94);
+    --shadow: 0 4px 18px rgba(47, 40, 32, 0.08);
+    color-scheme: light;
   }
 
   * {
@@ -70,7 +89,6 @@
     -webkit-text-size-adjust: 100%;
   }
 
-  /* Reading Outpost Signature Top Pill Header */
   .ro-header-wrap {
     max-width: 720px;
     margin: 0 auto;
@@ -79,6 +97,10 @@
     top: 0;
     z-index: 100;
     background: linear-gradient(180deg, var(--bg-primary) 70%, rgba(24, 22, 20, 0));
+  }
+
+  html[data-theme="light"] .ro-header-wrap {
+    background: linear-gradient(180deg, #fbf8f4 70%, rgba(251, 248, 244, 0));
   }
 
   .ro-pillbar {
@@ -104,7 +126,7 @@
     width: 38px;
     height: 38px;
     border-radius: 50%;
-    background: var(--primary);
+    background: #5bc0eb;
     color: #181614;
     border: none;
     display: inline-flex;
@@ -114,6 +136,11 @@
     gap: 4px;
     cursor: pointer;
     flex-shrink: 0;
+  }
+
+  html[data-theme="light"] .ro-menu-circle {
+    background: #67c3eb;
+    color: #1f1a15;
   }
 
   .ro-menu-circle span {
@@ -149,9 +176,32 @@
     letter-spacing: 0.08em;
   }
 
+  .ro-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .ro-theme-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
   .ro-cta-pill {
     appearance: none;
-    background: var(--accent);
+    background: #f4c44e;
     color: #1c1814;
     border: none;
     border-radius: 999px;
@@ -163,31 +213,34 @@
     white-space: nowrap;
   }
 
-  /* Main Reading Column (Reading Outpost 16-18 chars/line on mobile) */
-  .container, .wrap, main.container, main.wrap {
+  html[data-theme="light"] .ro-cta-pill {
+    background: #f6c84c;
+    color: #2f2820;
+  }
+
+  main.container {
     max-width: 700px;
     width: 100%;
     margin: 0 auto;
     padding: 20px 22px 0;
   }
 
-  /* Hero / Article Header */
-  header, .hero {
-    text-align: left !important;
+  .hero {
+    text-align: left;
     margin-bottom: 32px;
     padding: 4px 0 20px;
     border-bottom: 1px solid var(--border-color);
   }
 
-  .badge-bar, .meta-line {
+  .meta-line {
     display: flex;
-    justify-content: flex-start !important;
+    justify-content: flex-start;
     flex-wrap: wrap;
     gap: 8px;
     margin-bottom: 14px;
   }
 
-  .badge, .meta-pill, .meta-pill-muted, .eyebrow, .tag {
+  .meta-pill, .meta-pill-muted {
     display: inline-block;
     font-size: 13px;
     font-weight: 600;
@@ -198,16 +251,10 @@
     border: 1px solid var(--border-color);
   }
 
-  .badge-primary, .meta-pill, .eyebrow {
+  .meta-pill {
     background: var(--primary-light);
     color: var(--primary);
     border-color: var(--primary-border);
-  }
-
-  .badge-accent, .badge.red {
-    background: var(--accent-light);
-    color: var(--accent);
-    border-color: rgba(244, 196, 78, 0.32);
   }
 
   h1 {
@@ -220,26 +267,22 @@
     text-align: left;
   }
 
-  .subtitle, .lead, .meta {
+  .subtitle {
     font-size: 17px;
     line-height: 1.68;
     color: var(--text-muted);
     margin: 0;
-    max-width: none;
-    text-align: left;
   }
 
-  /* Unboxed Article Flow */
-  section, section.card, .card {
+  section {
     background: transparent;
     border: none;
-    box-shadow: none;
     padding: 0;
     margin-bottom: 42px;
     scroll-margin-top: 84px;
   }
 
-  h2, .card-title {
+  h2 {
     font-size: clamp(22px, 5.2vw, 27px);
     line-height: 1.45;
     font-weight: 700;
@@ -250,25 +293,21 @@
     display: block;
   }
 
-  h2::before {
-    display: none !important;
-  }
-
   h2 .sec-num {
     color: var(--accent);
     margin-right: 6px;
     font-weight: 800;
   }
 
-  h3, .step-box h3, .insight-title {
+  h3 {
     font-size: 20px;
     line-height: 1.5;
     font-weight: 700;
     color: var(--text-primary);
-    margin: 30px 0 12px;
+    margin: 28px 0 12px;
   }
 
-  p, .summary-item, .insight-point, .hero-text {
+  p {
     font-size: 18px;
     line-height: 1.78;
     color: var(--text-body);
@@ -284,18 +323,23 @@
     font-size: 18px;
     line-height: 1.75;
     margin-bottom: 10px;
-    color: var(--text-body);
   }
 
-  strong, b {
+  strong {
     color: var(--text-primary);
     font-weight: 700;
   }
 
-  /* Reading Outpost Signature Cyan-Underlined Content Links */
-  main a:not(.ro-cta-pill):not(.ro-brand-link),
-  .container a:not(.ro-cta-pill):not(.ro-brand-link),
-  .wrap a:not(.ro-cta-pill):not(.ro-brand-link) {
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.9em;
+    background: var(--bg-tag);
+    color: var(--accent);
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+
+  main a:not(.ro-cta-pill):not(.ro-brand-link) {
     color: var(--text-primary);
     text-decoration: underline;
     text-decoration-color: var(--primary);
@@ -303,37 +347,41 @@
     text-underline-offset: 4px;
   }
 
-  /* Soft Warm Sub-cards (Quotes, Takeaways, Callouts) */
-  .tldr-card, .hero-card, .summary-card, .book-card, .source-card,
-  .quote-bilingual, .insight-card, .callout, .callout-mnemo,
-  .question-box, .translation-box, .answer, .boundary, .source,
-  .answer-tile, aside.card, .step-list li {
-    background: var(--bg-card) !important;
-    border: 1px solid var(--border-color) !important;
-    border-radius: var(--radius) !important;
-    padding: 20px 20px !important;
-    margin: 20px 0 !important;
-    box-shadow: none !important;
+  .tldr-card, .source-card, .callout, .callout-warn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin: 20px 0;
   }
 
-  .tldr-card, .hero-card, .callout-mnemo, .answer, .question-box {
-    border-left: 4px solid var(--accent) !important;
+  .tldr-card {
+    border-left: 4px solid var(--accent);
   }
 
-  .callout, .translation-box {
-    border-left: 4px solid var(--primary) !important;
+  .callout {
+    border-left: 4px solid var(--primary);
   }
 
-  .tldr-label, .hero-title, .summary-title, .book-title, .source-book, .callout-title {
+  .callout-warn {
+    border-left: 4px solid var(--warn);
+    background: var(--warn-bg);
+  }
+
+  .tldr-label, .callout-title, .source-book {
     font-size: 18px;
     font-weight: 700;
-    color: var(--accent) !important;
+    color: var(--accent);
     margin-bottom: 10px;
     display: flex;
     align-items: baseline;
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 6px;
+  }
+
+  .callout-warn .callout-title {
+    color: var(--warn);
   }
 
   .timeline {
@@ -374,98 +422,7 @@
     margin-right: 8px;
   }
 
-  .grid-cards, .summary-grid, .two-col, .source-grid, .answer-hero {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 16px;
-    margin: 20px 0;
-  }
-
-  @media (min-width: 640px) {
-    .grid-cards, .source-grid, .answer-hero {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
-
-  /* Bilingual Textbook Quote Blocks */
-  .book-header, .source-header {
-    padding-bottom: 12px;
-    margin-bottom: 14px;
-    border-bottom: 1px solid var(--border-color);
-  }
-
-  .book-meta, .source-loc, .source-tag, .summary-subtitle, .summary-badge {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--primary);
-  }
-
-  .quote-entry, .quote-block {
-    margin-bottom: 18px;
-    padding-bottom: 18px;
-    border-bottom: 1px dashed var(--border-color);
-  }
-
-  .quote-entry:last-child, .quote-block:last-child {
-    margin-bottom: 0;
-    padding-bottom: 0;
-    border-bottom: none;
-  }
-
-  .quote-label {
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--accent);
-    margin-bottom: 8px;
-  }
-
-  .en-box, .quote-en, blockquote {
-    background: var(--bg-quote);
-    border-left: 3px solid var(--primary);
-    border-radius: 0 10px 10px 0;
-    padding: 12px 15px;
-    font-family: Georgia, "Times New Roman", serif;
-    font-style: italic;
-    font-size: 15.5px;
-    line-height: 1.65;
-    color: var(--text-secondary);
-    margin: 10px 0 12px;
-    word-break: break-word;
-  }
-
-  body.hide-en .en-box,
-  body.hide-en .quote-en {
-    display: none;
-  }
-
-  .zh-box, .quote-tw {
-    font-size: 17.5px;
-    line-height: 1.78;
-    color: var(--text-body);
-  }
-
-  .zh-box strong, .quote-tw strong {
-    color: var(--accent);
-    background: rgba(244, 196, 78, 0.10);
-    padding: 0 4px;
-    border-radius: 4px;
-  }
-
-  .toggle-en-btn {
-    appearance: none;
-    background: var(--bg-tag);
-    color: var(--accent);
-    border: 1px solid rgba(244, 196, 78, 0.35);
-    border-radius: 999px;
-    padding: 6px 14px;
-    font-size: 14px;
-    font-weight: 700;
-    cursor: pointer;
-    margin-top: 6px;
-  }
-
-  /* Figures & Images */
-  .figure-card, .fig-card, figure, .figure-box {
+  .figure-card {
     background: var(--bg-card);
     border: 1px solid var(--border-color);
     border-radius: var(--radius);
@@ -473,16 +430,62 @@
     margin: 24px 0;
   }
 
-  .figure-img-wrap, .fig-body, .figure-body {
-    padding: 14px;
-  }
-
   .figure-img-wrap {
+    padding: 14px;
     background: #f8fafc;
     cursor: zoom-in;
   }
 
-  main img, .container img, .wrap img {
+  .fig-lang-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--bg-pillbar);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .fig-lang-tabs {
+    display: inline-flex;
+    gap: 6px;
+  }
+
+  .fig-lang-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+
+  .fig-lang-btn.active {
+    background: var(--primary);
+    color: #181614;
+    border-color: var(--primary);
+  }
+
+  html[data-theme="light"] .fig-lang-btn.active {
+    color: #ffffff;
+  }
+
+  .fig-lang-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .figure-img-wrap img.fig-hidden {
+    display: none;
+  }
+
+  main img {
     display: block;
     width: 100%;
     max-width: 100%;
@@ -503,115 +506,130 @@
     padding: 6px 4px 0;
   }
 
-  .figure-title, .fig-title, .fig-header {
+  .figure-body {
+    padding: 14px 16px 16px;
+  }
+
+  .figure-title {
     font-size: 16.5px;
     font-weight: 700;
     color: var(--text-primary);
-    padding: 12px 16px 4px;
+    margin-bottom: 6px;
   }
 
-  .figure-caption, .fig-caption, figcaption {
-    font-size: 15px;
+  .figure-caption {
+    font-size: 15.5px;
     line-height: 1.68;
     color: var(--text-secondary);
-    padding: 6px 16px 14px;
-    background: transparent;
-    border: none;
+    margin-bottom: 8px;
   }
 
   .figure-caption-en {
     font-size: 13.5px;
+    line-height: 1.58;
     color: var(--text-muted);
     font-style: italic;
-    padding: 0 16px 14px;
+    margin-bottom: 10px;
   }
 
-  /* Layer List & Flow */
-  .layer-list {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin: 16px 0 24px;
-  }
-
-  .layer-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    background: var(--bg-card);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-sm);
-    padding: 14px 16px;
-    font-size: 17px;
-  }
-
-  .layer-badge {
-    font-size: 13px;
-    font-weight: 700;
-    color: #181614;
-    background: var(--accent);
-    padding: 2px 9px;
-    border-radius: 6px;
-    white-space: nowrap;
-    margin-top: 3px;
-  }
-
-  .flow {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    align-items: center;
-    padding: 18px;
-    background: var(--bg-card);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius);
-    margin: 18px 0;
-  }
-
-  .flow span {
-    padding: 6px 11px;
-    border-radius: 8px;
-    background: var(--bg-tag);
-    color: var(--text-primary);
+  .figure-guide {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--bg-quote);
+    border-left: 3px solid var(--accent);
     font-size: 15px;
+    line-height: 1.68;
+    color: var(--text-body);
   }
 
-  .flow b {
+  .figure-guide strong {
     color: var(--accent);
   }
 
-  .step-list {
-    list-style: none;
-    margin-left: 0;
+  .source-header {
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
   }
 
-  .ans-value {
-    font-size: 32px;
-    font-weight: 800;
+  .source-loc {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  .quote-block {
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed var(--border-color);
+  }
+
+  .quote-block:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .quote-label {
+    font-size: 15px;
+    font-weight: 700;
     color: var(--accent);
+    margin-bottom: 8px;
   }
 
-  .chart-container {
-    position: relative;
-    width: 100%;
-    height: 300px;
-    margin: 20px 0;
-    background: var(--bg-card);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius);
-    padding: 14px;
+  .quote-en {
+    background: var(--bg-quote);
+    border-left: 3px solid var(--primary);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 15px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin: 10px 0 12px;
+    word-break: break-word;
   }
 
-  /* Responsive Tables -> Stacked Mobile Cards (< 680px) */
-  .table-wrap, .table-wrapper {
-    width: 100%;
-    margin: 18px 0 26px;
+  body.hide-en .quote-en {
+    display: none;
+  }
+
+  .quote-tw {
+    font-size: 17.5px;
+    line-height: 1.78;
+    color: var(--text-body);
+  }
+
+  .quote-tw strong {
+    color: var(--accent);
+    background: rgba(244, 196, 78, 0.10);
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+
+  html[data-theme="light"] .quote-tw strong {
+    color: #8c4d06;
+    background: rgba(246, 200, 76, 0.28);
+  }
+
+  .toggle-en-btn {
+    appearance: none;
+    background: var(--bg-tag);
+    color: var(--accent);
+    border: 1px solid rgba(244, 196, 78, 0.35);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
   }
 
   table {
     width: 100%;
     border-collapse: collapse;
-    margin: 16px 0 24px;
+    margin: 18px 0 26px;
     font-size: 16px;
   }
 
@@ -626,12 +644,6 @@
   th {
     background: var(--bg-pillbar);
     color: var(--text-primary);
-    font-weight: 700;
-  }
-
-  tr.highlight-tr td {
-    background: rgba(244, 196, 78, 0.12);
-    color: var(--accent);
     font-weight: 700;
   }
 
@@ -687,14 +699,13 @@
     }
   }
 
-  /* Reading Outpost Bottom-Left TOC Pill & Bottom-Right Up Button */
   .ro-bottom-toc {
     position: fixed;
     left: 16px;
     bottom: 20px;
     z-index: 95;
     background: var(--taupe-fab);
-    color: var(--text-primary);
+    color: #ffffff;
     border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 12px;
     padding: 9px 15px;
@@ -719,7 +730,7 @@
     height: 44px;
     border-radius: 12px;
     background: var(--taupe-fab);
-    color: var(--text-primary);
+    color: #ffffff;
     border: 1px solid rgba(255, 255, 255, 0.12);
     display: inline-flex;
     align-items: center;
@@ -731,7 +742,6 @@
     text-decoration: none !important;
   }
 
-  /* Drawers & Lightbox */
   .ro-drawer-backdrop {
     position: fixed;
     inset: 0;
@@ -852,109 +862,10 @@
     font-size: 14px;
     color: var(--text-muted);
   }
-
-  .katex-display {
-    overflow-x: auto;
-    overflow-y: hidden;
-    max-width: 100%;
-    padding: 6px 0;
-  }
-
-  html[data-theme="light"] {
-    --bg-primary: #fbf8f4;
-    --bg-pillbar: #f0ece3;
-    --bg-card: #ffffff;
-    --bg-quote: #f6f2ea;
-    --bg-tag: #eee8dd;
-    --text-primary: #2f2820;
-    --text-body: #4a3f35;
-    --text-secondary: #5e5043;
-    --text-muted: #756656;
-    --primary: #1b9dce;
-    --primary-light: rgba(27, 157, 206, 0.12);
-    --primary-border: rgba(27, 157, 206, 0.35);
-    --accent: #b86b11;
-    --accent-light: rgba(244, 196, 78, 0.22);
-    --border-color: rgba(74, 63, 53, 0.12);
-    --border-strong: rgba(74, 63, 53, 0.22);
-    --taupe-fab: rgba(105, 90, 74, 0.94);
-    --shadow: 0 4px 18px rgba(47, 40, 32, 0.08);
-    color-scheme: light;
-  }
-
-  html[data-theme="light"] .ro-header-wrap {
-    background: linear-gradient(180deg, #fbf8f4 70%, rgba(251, 248, 244, 0));
-  }
-
-  html[data-theme="light"] .ro-menu-circle {
-    background: #67c3eb;
-    color: #1f1a15;
-  }
-
-  html[data-theme="light"] .ro-cta-pill {
-    background: #f6c84c;
-    color: #2f2820;
-  }
-
-  html[data-theme="light"] .ro-bottom-toc,
-  html[data-theme="light"] .ro-up-btn {
-    color: #ffffff;
-  }
-
-  html[data-theme="light"] .ro-drawer-list a.active {
-    background: #f6c84c;
-    border-color: #e0b034;
-    color: #2f2820 !important;
-  }
-
-  html[data-theme="light"] .zh-box strong,
-  html[data-theme="light"] .quote-tw strong {
-    color: #8c4d06;
-    background: rgba(246, 200, 76, 0.28);
-  }
-
-  .ro-top-actions {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-shrink: 0;
-  }
-
-  .ro-theme-btn {
-    appearance: none;
-    background: var(--bg-card);
-    color: var(--text-primary);
-    border: 1px solid var(--border-strong);
-    border-radius: 999px;
-    padding: 6px 10px;
-    font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    white-space: nowrap;
-    transition: transform 0.15s ease;
-  }
-
-  .ro-theme-btn:active {
-    transform: scale(0.96);
-  }
-
 </style>
-<script>
-  (function() {
-    try {
-      var saved = localStorage.getItem('biowiki-theme');
-      if (saved === 'light' || saved === 'dark') {
-        document.documentElement.setAttribute('data-theme', saved);
-      }
-    } catch (e) {}
-  })();
-</script>
 </head>
 <body>
-<!-- Reading Outpost Dark Style Shell -->
+
 <div class="ro-header-wrap">
   <div class="ro-pillbar">
     <div class="ro-brand-group">
@@ -973,6 +884,7 @@
   </div>
 </div>
 
+<!-- Site-Wide Topics Drawer (dynamically populated by site-nav.js) -->
 <div class="ro-drawer-backdrop" id="roSiteDrawer" onclick="if(event.target===this)roCloseDrawer('roSiteDrawer')">
   <div class="ro-drawer-panel">
     <div class="ro-drawer-head">
@@ -980,32 +892,13 @@
       <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roSiteDrawer')">✕</button>
     </div>
     <div class="ro-drawer-list">
-            <a href="index.html">🏠 首頁：課本章節總覽</a>
-      <a href="chromatin.html">1. 染色質與染色體本質</a>
-      <a href="wheat-polygenic.html" class="active">2. 小麥多基因累加模型 (Campbell 14e)</a>
-      <a href="spermatogonia-hole.html">3. 精原細胞與生精歷程 (跨正典考證)</a>
-      <a href="griffith-transformation.html">4. Griffith 轉形作用</a>
-      <a href="promoter-tata-box.html">5. 啟動子、TATA 匣與甲基化</a>
-      <a href="sickle-cell-dominance.html">6. 鐮刀型貧血顯隱性層次分析</a>
-      <a href="endosymbiosis.html">7. 內共生假說與演化序列</a>
-      <a href="lactose-intolerance-lac-operon.html">8. 乳糖不耐症與大腸桿菌 lac 操縱組</a>
-      <a href="operon-inference-pierce.html">9. Pierce 操縱組推論過程</a>
-      <a href="gene-allele-dna-chromosome.html">10. 遺傳因子、基因、等位基因與染色體</a>
-      <a href="oogenesis-interphase-dyad.html">11. 初級卵母細胞、間期與二分體</a>
-      <a href="xy-synapsis-crossing-over.html">12. 人類 XY 染色體聯會、互換與四分體判定</a>
-      <a href="chromosome-breakage-cri-du-chat.html">13. 染色體斷裂成因與貓叫症（5p 缺失）</a>
-      <a href="operator-transcription-translation.html">14. 操作子會不會被轉錄與轉譯？（基因 vs. 子）</a>
-      <a href="lac-operon-sugar-sensing.html">15. 大腸桿菌如何感測葡萄糖與乳糖？</a>
-      <a href="why-eukaryotes-lack-operons.html">16. 為什麼原核有操縱組，真核卻幾乎沒有？</a>
-      <a href="plant-photoreceptor-photoperiodism.html">17. 沒有感官如何感知世界？（細菌乳糖 vs. 植物光週期）</a>
-      <a href="genbio-8books-lac-detection.html">18. 普生 8 套課本怎麼講大腸桿菌偵測乳糖？</a>
-      <a href="prokaryote-gene-regulation-types.html">19. 原核基因調控分類：正／負 vs. 持續／誘導／抑制</a>
-      <a href="lac-operon-vs-insulin-exocytosis.html">20. 按需供應的兩種速度：lac 操縱組 vs. 胰島素胞吐</a>
-      <a href="prokaryotic-eukaryotic-gene-regulation.html">26. 原核與真核的基因表現調控</a>
+      <a href="index.html">🏠 首頁：課本章節總覽</a>
+      <a href="plant-gene-transfer-methods.html" class="active">基改植物如何將目標基因送入植物細胞？</a>
     </div>
   </div>
 </div>
 
+<!-- In-Page TOC Drawer -->
 <div class="ro-drawer-backdrop" id="roTocDrawer" onclick="if(event.target===this)roCloseDrawer('roTocDrawer')">
   <div class="ro-drawer-panel">
     <div class="ro-drawer-head">
@@ -1016,261 +909,181 @@
   </div>
 </div>
 
+<!-- Lightbox -->
 <div class="ro-lightbox" id="roLightbox" onclick="this.classList.remove('open')">
   <img id="roLightboxImg" alt="">
 </div>
 
+<main class="container" id="top">
 
-  <div class="container">
-    <header>
-      <div class="badge-bar">
-        <span class="badge">遺傳學經典題型</span>
-        <span class="badge red">多基因遺傳 (Polygenic)</span>
-        <span class="badge">數量遺傳學 (Quantitative)</span>
-        <span class="badge">Campbell Biology Ch.14</span>
-      </div>
-      <h1>小麥穀粒顏色遺傳｜累加模型解析</h1>
-      <p class="subtitle">赫爾曼·尼爾森-埃爾（Herman Nilsson-Ehle, 1909）經典實驗計算與第一性原理</p>
-    </header>
+  <header class="hero">
+    <div class="meta-line">
+      <span class="meta-pill">遺傳與分子生物學</span>
+      <span class="meta-pill-muted">龍騰 必修 2-1.2</span>
+      <span class="meta-pill-muted">2 部原文正典 · 3 張原圖</span>
+    </div>
+    <h1>小麥穀粒顏色多基因遺傳：累加模型的表現型類別與機率</h1>
+    <p class="subtitle">三對基因控制小麥穀粒顏色，F₂ 有幾種表現型？與 F₁ 同色的機率多少？答案是 7 種與 20/64。關鍵在於看懂表現型只取決於一件事：貢獻型等位基因有幾個。</p>
+  </header>
 
-    <!-- 題目對照卡片 -->
-    <section class="card">
-      <div class="card-title">📖 題目英中對照</div>
-      
-      <div class="question-box">
-        <p><strong>Original Question:</strong></p>
-        <p>3. The inheritance of grain color in wheat follows the additive model of polygenic inheritance. Assume that the grain color is controlled by 3 genes. The genotype of dark red is <em>AABBCC</em> and the genotype of white is <em>aabbcc</em>. In the parental generation, a white-grained variety is crossed with a dark red-grained variety.</p>
-        <p><strong>(1) How many classes, ranging from white to dark red, are expected in F2 generation? (2%)</strong><br>
-        <strong>(2) What is the expected frequency of "intermediate red" phenotype (same color in F1) in F2? (4%)</strong></p>
-      </div>
-
-      <div class="translation-box">
-        <p><strong>中文翻譯：</strong></p>
-        <p>小麥穀粒顏色的遺傳遵循多基因遺傳的<strong>累加模式（additive model）</strong>。假設穀粒顏色由 3 個基因座控制，深紅色的基因型為 <em>AABBCC</em>，白色的基因型為 <em>aabbcc</em>。在親代（P）中，將白色品種與深紅色品種進行雜交：</p>
-        <p><strong>(1) 在 $F_2$ 世代中，從白色到深紅色預期會出現幾種表現型類別（classes）？（2%）</strong><br>
-        <strong>(2) 在 $F_2$ 世代中，預期出現與 $F_1$ 顏色相同的「中等紅（intermediate red）」表現型的機率為何？（4%）</strong></p>
-      </div>
-
-      <!-- 核心答案 -->
-      <div class="answer-hero">
-        <div class="answer-tile">
-          <div class="q-label">第 (1) 小題答案</div>
-          <div class="ans-value">7 種</div>
-          <div class="ans-sub">類別公式：$2n + 1 = 2(3) + 1$</div>
+  <section id="sec-tldr">
+    <div class="tldr-card">
+      <div class="tldr-label">⚡ 一句話核心結論</div>
+      <p><strong>累加模型中，每個貢獻型等位基因各添加等量效果，表現型只由「貢獻型等位基因的總數」決定：n 對不連鎖基因有 0 到 2n 個可能，所以 F₂ 有 2n + 1 種表現型；含 k 個的機率為 C(2n, k) / 4ⁿ。</strong>基因數增加再加上環境影響，離散的階梯就變成連續的鐘形分布。</p>
+      <div class="timeline">
+        <div class="timeline-step">
+          <div class="timeline-step-title"><span>①</span> 只數大寫字母｜表現型＝貢獻型等位基因總數</div>
+          <p>AaBbCc 與 AABbcc 各含 3 個貢獻型等位基因，表現型相同；是哪一個基因提供的並不重要。</p>
         </div>
-        <div class="answer-tile">
-          <div class="q-label">第 (2) 小題答案</div>
-          <div class="ans-value">20 / 64</div>
-          <div class="ans-sub">約分 $5/16$ 或 $31.25\%$</div>
+        <div class="timeline-step">
+          <div class="timeline-step-title"><span>②</span> 類別數｜2n + 1</div>
+          <p>n 對基因共 2n 個等位基因位置，貢獻型等位基因可以有 0、1……2n 個，所以 n = 3 時 F₂ 有 <strong>7 種</strong>表現型。</p>
+        </div>
+        <div class="timeline-step">
+          <div class="timeline-step-title"><span>③</span> 機率｜二項式係數</div>
+          <p>F₁ 各基因座皆異型合子、基因不連鎖，F₂ 每個位置是貢獻型的機率都是 1/2；與 F₁ 同色（3 個）的機率為 C(6, 3) / 64 = <strong>20/64 = 5/16</strong>。</p>
+        </div>
+        <div class="timeline-step">
+          <div class="timeline-step-title"><span>④</span> 從階梯到鐘形｜基因數＋環境</div>
+          <p>基因數越多，類別越密；日照、營養等環境效應再填平類別之間的間隔，就成為身高、膚色這類連續分布的<strong>多因素性狀</strong>。</p>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- 互動圖表與表現型階梯 -->
-    <section class="card">
-      <div class="card-title">📊 $F_2$ 世代 7 階表現型頻率分佈圖</div>
-      <p style="color: var(--text-muted); font-size: 0.95rem;">
-        在累加模式中，每一對基因的顯性等位基因（A, B, C）均貢獻等量的色素沉澱。$F_2$ 表現型頻率遵循二項式展開 $(A+a)^6$ 的係數：
-      </p>
+  <section id="sec-solution">
+    <h2><span class="sec-num">01</span> 經典題完整解法（n = 3）</h2>
+    <p>親代：AABBCC（深紅）× aabbcc（白）→ F₁ 全為 AaBbCc（中等紅，含 3 個貢獻型等位基因）。F₁ × F₁：每個 F₁ 可產生 2³ = 8 種配子，受精組合共 8 × 8 = 64 種。</p>
+    <table class="resp-table">
+      <thead><tr><th>貢獻型等位基因數</th><th>表現型</th><th>組合數 C(6, k)</th><th>F₂ 機率</th></tr></thead>
+      <tbody>
+        <tr><td data-label="貢獻型等位基因數">6</td><td data-label="表現型">深紅</td><td data-label="組合數 C(6, k)">1</td><td data-label="F₂ 機率">1/64</td></tr>
+        <tr><td data-label="貢獻型等位基因數">5</td><td data-label="表現型">中深紅</td><td data-label="組合數 C(6, k)">6</td><td data-label="F₂ 機率">6/64</td></tr>
+        <tr><td data-label="貢獻型等位基因數">4</td><td data-label="表現型">紅</td><td data-label="組合數 C(6, k)">15</td><td data-label="F₂ 機率">15/64</td></tr>
+        <tr><td data-label="貢獻型等位基因數"><strong>3</strong></td><td data-label="表現型"><strong>中等紅（同 F₁）</strong></td><td data-label="組合數 C(6, k)"><strong>20</strong></td><td data-label="F₂ 機率"><strong>20/64 = 5/16</strong></td></tr>
+        <tr><td data-label="貢獻型等位基因數">2</td><td data-label="表現型">淺紅</td><td data-label="組合數 C(6, k)">15</td><td data-label="F₂ 機率">15/64</td></tr>
+        <tr><td data-label="貢獻型等位基因數">1</td><td data-label="表現型">極淺紅</td><td data-label="組合數 C(6, k)">6</td><td data-label="F₂ 機率">6/64</td></tr>
+        <tr><td data-label="貢獻型等位基因數">0</td><td data-label="表現型">白</td><td data-label="組合數 C(6, k)">1</td><td data-label="F₂ 機率">1/64</td></tr>
+      </tbody>
+    </table>
+    <div class="callout">
+      <div class="callout-title">✅ 答案</div>
+      <ul style='margin-bottom:0;'><li>(1) 表現型類別數：2n + 1 = 2 × 3 + 1 = <strong>7 種</strong></li><li>(2) 與 F₁ 同色的機率：C(6, 3) / 64 = 20/64 = <strong>5/16（31.25%）</strong></li></ul>
+    </div>
+  </section>
 
-      <div class="chart-container">
-        <canvas id="polygenicChart"></canvas>
+  <section id="sec-why">
+    <h2><span class="sec-num">02</span> 為什麼是這兩個公式？</h2>
+    <p><strong>類別數 2n + 1</strong>：每個個體在 n 個基因座共有 2n 個等位基因位置；表現型只看貢獻型等位基因的個數，可能是 0、1、2……2n，共 2n + 1 種。</p>
+    <p><strong>機率 C(2n, k) / 4ⁿ</strong>：F₁ 各基因座皆異型合子，且基因不連鎖，所以 F₂ 每個等位基因位置是貢獻型的機率都是 1/2，彼此獨立。2n 個位置中恰有 k 個為貢獻型，組合數為 C(2n, k)，每種組合機率為 (1/2)²ⁿ = 1/4ⁿ。因此各類別比例就是二項式展開的係數：n = 3 時為 1 : 6 : 15 : 20 : 15 : 6 : 1。</p>
+    <div class="callout callout-warn">
+      <div class="callout-title">⚠️ 公式的適用前提</div>
+      <ul style='margin-bottom:0;'><li>各基因<strong>不連鎖</strong>、獨立分配。</li><li>每個貢獻型等位基因<strong>效果相等</strong>。</li><li>親代為兩端的同型合子，F₁ 各基因座皆為異型合子。</li></ul><p style='margin:8px 0 0;'>題目若給連鎖或效果不等，公式就不能直接套用。</p>
+    </div>
+  </section>
+
+  <section id="sec-continuous">
+    <h2><span class="sec-num">03</span> 從離散階梯到連續的鐘形曲線</h2>
+    <ul>
+      <li><strong>基因數增加</strong>：n = 10 時已有 21 種表現型，直方圖接近平滑曲線。</li>
+      <li><strong>環境效應</strong>：日照、營養等使同一基因型的表現型也有差異，填平了相鄰類別之間的間隔。</li>
+      <li>兩者合起來，就是身高、膚色這類性狀在族群中呈<strong>連續、鐘形分布</strong>的原因；這類性狀也稱為<strong>多因素性狀</strong>。</li>
+    </ul>
+  </section>
+
+  <section id="sec-figures">
+    <h2><span class="sec-num">04</span> 經典教科書原圖解析</h2>
+    <p>三張原圖依序對應：三對基因的模型、Nilsson-Ehle 的實驗、基因數與分布形狀的關係。點擊圖片可全螢幕放大。</p>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Campbell13e_Fig14-13_polygenic_skin_color_model.jpg" alt="Campbell 13e 圖 14.13 膚色多基因遺傳模型">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
       </div>
-
-      <table class="custom-table">
-        <thead>
-          <tr>
-            <th>顯性等位基因數</th>
-            <th>表現型（顏色）</th>
-            <th>組合數</th>
-            <th>$F_2$ 預期頻率</th>
-            <th>百分比</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>6</td>
-            <td>深紅 (Dark Red)</td>
-            <td>$\binom{6}{6} = 1$</td>
-            <td>$1 / 64$</td>
-            <td>1.56%</td>
-          </tr>
-          <tr>
-            <td>5</td>
-            <td>中深紅</td>
-            <td>$\binom{6}{5} = 6$</td>
-            <td>$6 / 64$</td>
-            <td>9.38%</td>
-          </tr>
-          <tr>
-            <td>4</td>
-            <td>紅</td>
-            <td>$\binom{6}{4} = 15$</td>
-            <td>$15 / 64$</td>
-            <td>23.44%</td>
-          </tr>
-          <tr class="highlight-tr">
-            <td>★ 3</td>
-            <td>中等紅 (Intermediate Red, 同 F1)</td>
-            <td>$\binom{6}{3} = 20$</td>
-            <td>20 / 64</td>
-            <td>31.25%</td>
-          </tr>
-          <tr>
-            <td>2</td>
-            <td>淺紅</td>
-            <td>$\binom{6}{2} = 15$</td>
-            <td>$15 / 64$</td>
-            <td>23.44%</td>
-          </tr>
-          <tr>
-            <td>1</td>
-            <td>極淺紅</td>
-            <td>$\binom{6}{1} = 6$</td>
-            <td>$6 / 64$</td>
-            <td>9.38%</td>
-          </tr>
-          <tr>
-            <td>0</td>
-            <td>白 (White)</td>
-            <td>$\binom{6}{0} = 1$</td>
-            <td>$1 / 64$</td>
-            <td>1.56%</td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
-
-    <!-- 第一性原理與原文書深度解析 -->
-    <section class="card">
-      <div class="card-title">🔬 原文書深度解析與第一性原理</div>
-
-      <div class="step-box">
-        <h3>1. 為什麼表現型階梯數是 $2n + 1$？</h3>
-        <p>
-          當一個數量性狀由 $n$ 對各自獨立分配的同源染色體基因座（非連鎖）控制時：
-        </p>
-        <ul>
-          <li>每個個體在 $n$ 個基因座上總共有 $2n$ 個等位基因位置。</li>
-          <li>在累加模式（Additive Model）下，顯性等位基因具有<strong>基因劑量效應（Gene Dosage Effect）</strong>，隱性等位基因此處無貢獻。</li>
-          <li>顯性等位基因的可能持有數，從完全沒有（0 個）到全部填滿（$2n$ 個），可能的情況共有：
-            $$0, 1, 2, \dots, 2n \implies (2n + 1) \text{ 種表現型}$$
-          </li>
-          <li>本題 $n = 3$，因此類別數為 $2(3) + 1 = 7$ 種。</li>
-        </ul>
+      <div class="figure-body">
+        <div class="figure-title">圖 1｜Campbell《Biology》13e 圖 14.13：三對基因的多基因遺傳簡化模型</div>
+        <div class="figure-caption">膚色多基因遺傳（polygenic inheritance）的簡化模型。在此模型中，三個獨立遺傳的基因影響膚色。最上方兩個矩形所代表的異型合子個體（AaBbCc），各帶有三個深色皮膚等位基因與三個淺色皮膚等位基因。其結果以龐尼特氏方格（Punnett square）下方的表現型頻率加以歸納。</div>
+        <div class="figure-caption-en">A simplified model for polygenic inheritance of skin color. In this model, three separately inherited genes affect skin color. The heterozygous individuals (AaBbCc) represented by the two rectangles at the top each carry three dark-skin alleles and three light-skin alleles. The results are summarized by phenotypic frequencies under the Punnett square.</div>
+        <div class="figure-guide"><strong>判讀重點：</strong>龐尼特方格下方的 1 : 6 : 15 : 20 : 15 : 6 : 1，就是本頁 n = 3 的表格；橫軸只標「深色等位基因數 0～6」，正說明表現型只看總數。</div>
       </div>
-
-      <div class="step-box">
-        <h3>2. 為什麼「中等紅」的機率是 $20/64$？</h3>
-        <p>
-          在 $F_1 \times F_1$ 雜交（$AaBbCc \times AaBbCc$）中：
-        </p>
-        <ul>
-          <li>親代配子結合共有 $4 \times 4 \times 4 = 64$ 種可能組合。</li>
-          <li>$F_1$（$AaBbCc$）具有 3 個顯性等位基因（A, B, C），因此其顏色為「中等紅」。</li>
-          <li>要在 6 個等位基因位點中，恰好選出 3 個是顯性等位基因，其數學本質等同於二項式分佈：
-            $$\binom{6}{3} = \frac{6 \times 5 \times 4}{3 \times 2 \times 1} = 20$$
-          </li>
-          <li>因此在 64 種受精組合中，恰有 20 種呈現中等紅，機率為：
-            $$\text{Probability} = \frac{20}{64} = \frac{5}{16} = 31.25\%$$
-          </li>
-        </ul>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Pierce7e_Fig24-4_NilssonEhle_wheat_kernel_color.jpg" alt="Pierce 7e 圖 24.4 Nilsson-Ehle 小麥粒色">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
       </div>
-
-      <div class="callout">
-        <div class="callout-title">💡 教學亮點：從離散階梯到平滑常態分佈</div>
-        <p>
-          <strong>為什麼自然界的數量性狀（如人類身高、膚色）不是階梯狀，而是光滑的鐘形曲線？</strong><br>
-          1. <strong>更多基因座參與</strong>：當控制基因增加到 10 對時，表型類別高達 21 階，直方圖已極為接近連續曲線。<br>
-          2. <strong>環境效應疊加（Environmental Variation）</strong>：營養、日照、荷爾蒙等外在因子，會使每一種特定基因型的表型產生微幅波動，眾多微幅波動相互填補後，便將原本離散的階梯平滑化為連續的常態分佈（Gaussian Bell Curve）。
-        </p>
+      <div class="figure-body">
+        <div class="figure-title">圖 2｜Pierce《Genetics》7e 圖 24.4：Nilsson-Ehle 的小麥粒色雜交</div>
+        <div class="figure-caption">Nilsson-Ehle 證明了小麥粒色按孟德爾遺傳原理遺傳。F₂ 中的表現型比例，可以透過把雙性狀雜交拆解為兩個簡單的單位點雜交、再用乘法定律合併結果來求得。 注意：此圖示範的是兩對基因的版本，F₂ 比例為 1 : 4 : 6 : 4 : 1。</div>
+        <div class="figure-caption-en">Nilsson-Ehle demonstrated that kernel color in wheat is inherited according to Mendelian principles. The ratio of phenotypes in the F₂ can be determined by breaking the dihybrid cross into two simple single-locus crosses and combining the results by using the multiplication rule.</div>
+        <div class="figure-guide"><strong>判讀重點：</strong>把雙性狀雜交拆成兩個單基因雜交，再用乘法定律合併，是推導二項式係數最直觀的方式。</div>
       </div>
-    </section>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Pierce7e_Fig24-5_heterozygote_loci_phenotypic_classes.jpg" alt="Pierce 7e 圖 24.5 基因座數與表現型類別">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 3｜Pierce《Genetics》7e 圖 24.5：基因座數越多，表現型類別越多</div>
+        <div class="figure-caption">讓異型合子在不同數量的影響性狀位點上雜交，會產生不同數量的表現型類別。</div>
+        <div class="figure-caption-en">Crossing heterozygotes for different numbers of loci affecting a characteristic results in different numbers of phenotypic classes.</div>
+        <div class="figure-guide"><strong>判讀重點：</strong>由一對、兩對、五對到許多對基因，類別數依 2n + 1 增加，分布逐漸接近常態曲線。</div>
+      </div>
+    </div>
+  </section>
 
-    <footer>
-      <p>高中生物教師甄試 & 醫學遺傳學專題知識庫</p>
-      <p>Deployed via GitHub Pages · Source: <em>Campbell Biology</em> & <em>Pierce Genetics</em></p>
-    </footer>
-  </div>
+  <section id="sec-sources">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+      <h2 style="margin:0;"><span class="sec-num">05</span> 經典教科書原始文獻考證（中英對照）</h2>
+      <button id="toggleEnBtn" class="ro-theme-btn" type="button" onclick="toggleEnglish()">精簡：隱藏英文原文</button>
+    </div>
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">Pierce, Genetics: A Conceptual Approach (7th ed.)</span>
+        <span class="source-ch">Ch24 數量遺傳學</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">To illustrate how multiple genes acting on a characteristic can produce a continuous range of phenotypes, let&#x27;s examine one of the first demonstrations of polygenic inheritance. Nilsson-Ehle studied kernel color in wheat and found that the intensity of red pigmentation was determined by three unlinked loci, each of which had two alleles.</div>
+        <div class="quote-tw">為了說明多個基因共同作用如何產生連續範圍的表現型，讓我們來看看多基因遺傳最早的一個展示。Nilsson-Ehle 研究了小麥的粒色，發現紅色色素的深淺由<strong>三個不連鎖的位點</strong>共同決定，每個位點各有兩個等位基因。</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">This conflict began to be resolved by the work of Wilhelm Johannsen, who showed that continuous variation in the weight of beans was influenced by both genetic and environmental factors. George Udny Yule, a mathematician, proposed in 1906 that several genes acting together could produce continuous characteristics. This hypothesis was later confirmed by Herman Nilsson-Ehle, working on wheat and tobacco, and by Edward East, working on corn. The argument was finally laid to rest in 1918, when Ronald Fisher demonstrated that the inheritance of quantitative characteristics could indeed be explained by the cumulative effects of many genes, each following Mendel&#x27;s rules.</div>
+        <div class="quote-tw">這一爭論開始由 Wilhelm Johannsen 的研究加以化解——他證明了豆子重量的連續變異同時受遺傳與環境因子影響。數學家 George Udny Yule 在 1906 年提出，<strong>幾個基因共同作用可以產生連續性狀</strong>。這個假說後來由 Herman Nilsson-Ehle（在小麥和菸草上）與 Edward East（在玉米上）的工作所證實。直到 1918 年，Ronald Fisher 論證了數量性狀的遺傳確實可以用許多基因共同作用加以解釋——每個基因都遵循孟德爾定律——這場爭論才最終落幕。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">Campbell et al., Biology (13th ed.)</span>
+        <span class="source-ch">Ch14 孟德爾與基因概念</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">Skin pigmentation in humans is also controlled by many separately inherited genes—378 at latest count, many of which are involved in the production of melanin skin pigments. Here, we&#x27;ll simplify the story in order to understand the concept of polygenic inheritance. Let&#x27;s consider three genes, with a dark-skin allele for each gene (A, B, or C) contributing one &quot;unit&quot; of darkness (also a simplification) to the phenotype and being incompletely dominant to the other, light-skin allele (a, b, or c). In our model, an AABBCC person would be very dark, whereas an aabbcc individual would be very light. An AaBbCc person would have skin of an intermediate shade. Because the alleles have a cumulative effect, the genotypes AaBbCc and AABbcc would make the same genetic contribution (three units) to skin darkness. There are seven skin color phenotypes that could result from a mating between AaBbCc heterozygotes, as shown in Figure 14.13. In a large number of such matings, the majority of offspring would be expected to have intermediate phenotypes (skin color in the middle range). You can graph the predictions from the Punnett square in the Scientific Skills Exercise. Environmental factors, such as exposure to the sun, also affect the skin color phenotype.</div>
+        <div class="quote-tw">人類膚色也受許多獨立遺傳的基因控制——最新統計多達 378 個基因，許多基因參與黑色素的生成。為了理解多基因遺傳的概念，我們用一個簡化模型：考慮三個基因，每個基因各有一個深色皮膚等位基因（A、B 或 C），對表現型各貢獻一個「深色單位」，且對另一個淺色皮膚等位基因（a、b 或 c）<strong>呈不完全顯性</strong>。在此模型中，AABBCC 個體膚色最深，aabbcc 個體膚色最淺，而 AaBbCc 個體則呈中間色調。由於等位基因具有累積效應，AaBbCc 和 AABbcc 的遺傳貢獻相同（各三個深色單位）。<strong>兩個 AaBbCc 異型合子交配可產生七種膚色表現型</strong>（圖 14.13），且在大量此類交配中，大多數後代預期具有中間表現型。你可以在「科學技能練習」中，將龐尼特氏方格的預測繪成圖。環境因素，如日曬，也會影響膚色表現型。</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">Generally, the phenotypic range is broadest for polygenic characters. Environment contributes to the quantitative nature of these characters, as we have seen in the continuous variation of skin color. Geneticists refer to such characters as multifactorial, meaning that many factors, both genetic and environmental, collectively influence phenotype.</div>
+        <div class="quote-tw">一般來說，多基因性狀的表現型範圍最廣。環境促成了這些性狀的量化特性，正如我們在膚色連續變異中所見。遺傳學家把這類性狀稱為**<strong>多因素性狀</strong>**（multifactorial），意指有許多因素——遺傳的和環境的——共同影響表現型。</div>
+      </div>
+    </div>
 
-  <script>
-    // Initialize Chart.js
-    const ctx = document.getElementById('polygenicChart').getContext('2d');
-    new Chart(ctx, {
-      type: 'bar',
-      data: {
-        labels: [
-          '0 顯性\n(白)',
-          '1 顯性\n(極淺紅)',
-          '2 顯性\n(淺紅)',
-          '3 顯性 ★\n(中等紅)',
-          '4 顯性\n(紅)',
-          '5 顯性\n(中深紅)',
-          '6 顯性\n(深紅)'
-        ],
-        datasets: [{
-          label: 'F2 組合頻率 ( /64 )',
-          data: [1, 6, 15, 20, 15, 6, 1],
-          backgroundColor: [
-            '#f1f5f9',
-            '#fee2e2',
-            '#fca5a5',
-            '#ef4444', // Highlight F1 Intermediate Red
-            '#dc2626',
-            '#b91c1c',
-            '#7f1d1d'
-          ],
-          borderColor: [
-            '#cbd5e1',
-            '#f87171',
-            '#ef4444',
-            '#991b1b',
-            '#991b1b',
-            '#7f1d1d',
-            '#450a0a'
-          ],
-          borderWidth: 1.5,
-          borderRadius: 6
-        }]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: {
-          legend: {
-            display: false
-          },
-          tooltip: {
-            callbacks: {
-              afterLabel: function(context) {
-                const ratios = ['1/64 (1.56%)', '6/64 (9.38%)', '15/64 (23.44%)', '20/64 (31.25%) ★ F1表型', '15/64 (23.44%)', '6/64 (9.38%)', '1/64 (1.56%)'];
-                return '頻率: ' + ratios[context.dataIndex];
-              }
-            }
-          }
-        },
-        scales: {
-          y: {
-            beginAtZero: true,
-            max: 24,
-            title: {
-              display: true,
-              text: '組合數 (總數 64)', color: '#bfb5a8'
-            },
-            grid: {
-              color: 'rgba(246, 241, 234, 0.12)'
-            }
-          },
-          x: {
-            grid: {
-              display: false
-            }
-          }
-        }
-      }
-    });
-  </script>
-<!-- Reading Outpost Bottom Bar & Script -->
+    <div class="callout">
+      <div class="callout-title">🧭 證據邊界：以下內容來自教科書常識或研究文獻，本機原文書譯本未直接載明</div>
+      <ul style='margin-bottom:0;'><li>2n + 1 類別公式與 C(2n, k) / 4ⁿ 機率公式：原文書只呈現 n = 2、3 的具體結果，一般化推導屬機率常識。</li><li>Nilsson-Ehle 實驗年代（1909 年）：本機譯本未載明，屬科學史常識。</li><li>本題原為英文教甄試題（additive model of polygenic inheritance），原卷出處未記錄。</li></ul>
+    </div>
+  </section>
+
+  <section id="sec-teaching">
+    <h2><span class="sec-num">06</span> 教學提示與出題角度</h2>
+    <ul>
+      <li><strong>切入點</strong>：先讓學生把 AaBbCc × AaBbCc 化簡成「數大寫字母」，再引出二項式係數，比直接給公式更容易遷移到 n = 2 或 n = 4。</li>
+      <li><strong>常見變化題</strong>：「至少與 F₁ 一樣紅」＝ (20 + 15 + 6 + 1) / 64 = 42/64；給最極端類別比例 1/256 反推 1/4ⁿ → n = 4；給類別數 9 種反推 2n + 1 = 9 → n = 4。</li>
+      <li><strong>易錯用詞</strong>：累加模型的大寫字母常被叫「顯性等位基因」，但 Campbell 把它描述為對淺色等位基因呈<strong>不完全顯性</strong>，建議改稱「貢獻型等位基因」；也別把「多基因遺傳」和「複等位基因」（如 ABO 血型）混淆。</li>
+      <li><strong>課本位置</strong>：龍騰必修 2-1.2「孟德爾遺傳法則的延伸」（手冊列多基因遺傳與中間型遺傳）。</li>
+    </ul>
+  </section>
+
+</main>
+
 <button class="ro-bottom-toc" type="button" onclick="roOpenDrawer('roTocDrawer')">📑 本篇段落導覽</button>
 <a class="ro-up-btn" href="#top" aria-label="回到頂部" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑</a>
 
@@ -1291,6 +1104,7 @@
     btn.setAttribute('aria-label', isLight ? '切換為深色閱讀模式' : '切換為亮色閱讀模式');
   }
   roUpdateThemeBtn();
+
   function roOpenDrawer(id) {
     var el = document.getElementById(id);
     if (el) el.classList.add('open');
@@ -1317,9 +1131,23 @@
         : '精簡：隱藏英文原文';
     }
   }
+  function switchFigLang(btn, lang) {
+    var card = btn.closest('.figure-card');
+    if (!card) return;
+    card.querySelectorAll('.fig-lang-btn').forEach(function(b) {
+      b.classList.remove('active');
+    });
+    btn.classList.add('active');
+    var zhImg = card.querySelector('.fig-zh');
+    var enImg = card.querySelector('.fig-en');
+    if (zhImg && enImg) {
+      zhImg.classList.toggle('fig-hidden', lang !== 'zh');
+      enImg.classList.toggle('fig-hidden', lang !== 'en');
+    }
+  }
   (function initReadingOutpostShell() {
     var tocList = document.getElementById('roTocList');
-    var headings = document.querySelectorAll('h2, .card-title');
+    var headings = document.querySelectorAll('h2');
     if (tocList && headings.length) {
       headings.forEach(function(h, idx) {
         if (!h.id) h.id = 'ro-sec-' + (idx + 1);
@@ -1344,7 +1172,7 @@
         });
       });
     });
-    document.querySelectorAll('main img, .container img, .wrap img').forEach(function(img) {
+    document.querySelectorAll('main img').forEach(function(img) {
       img.addEventListener('click', function() {
         openLightbox(img.src, img.alt);
       });

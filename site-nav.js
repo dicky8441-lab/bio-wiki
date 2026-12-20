@@ -55,7 +55,7 @@
         },
         {
           href: 'wheat-polygenic.html',
-          title: '小麥穀粒顏色的多基因累加模型怎麼推導？',
+          title: '小麥穀粒顏色多基因遺傳：累加模型的表現型類別與機率',
           tag: '2-1.2',
           keywords: '小麥 穀粒顏色 多基因遺傳 polygenic inheritance 累加模型 數量性狀 二項式分佈 Nilsson-Ehle Campbell Pierce ｜課本 必修 2-1.2 2-1.2 孟德爾遺傳法則的延伸'
         },
@@ -183,7 +183,7 @@
         },
         {
           href: 'griffith-transformation.html',
-          title: 'Griffith 轉形作用：外來 DNA 如何進入並重組？',
+          title: 'Griffith 轉形作用：外來 DNA 如何進入 R 型菌並併入染色體？',
           tag: '3-2',
           keywords: 'Griffith 轉形作用 transformation 肺炎鏈球菌 R型菌 S型菌 莢膜 EndA ComEC RecA 同源重組 Pierce Prescott Klug Cox Weaver ｜課本 選修I 3-2 3-2 攜帶遺傳訊息的分子'
         }
@@ -239,7 +239,7 @@
         },
         {
           href: 'promoter-tata-box.html',
-          title: '啟動子、TATA 匣與 DNA 甲基化怎麼調控轉錄？',
+          title: '啟動子與 TATA 匣：雙股辨識、局部解旋與 DNA 甲基化的調控層次',
           tag: '4-3',
           keywords: '啟動子 promoter TATA box TATA匣 DNA甲基化 methylation 轉錄因子 RNA聚合酶 高中7版 Alberts Lodish Weaver Campbell ｜課本 選修I 4-3 4-3 基因表現的調控'
         },

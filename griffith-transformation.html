@@ -1,12 +1,21 @@
-<!doctype html>
-<html lang="zh-Hant">
+<!DOCTYPE html>
+<html lang="zh-TW">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="從原文生物學教科書釐清 Griffith 肺炎鏈球菌轉形：R 型菌的同源序列、EndA、ComEC 與 RecA 同源重組。">
-  <meta name="theme-color" content="#0d3b35">
-  <title>Griffith 轉形作用：DNA 如何進入 R 型菌並重組？</title>
-  <style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Griffith 轉形作用：外來 DNA 如何進入 R 型菌並重組｜Bio-Wiki</title>
+<script>
+  (function() {
+    try {
+      var saved = localStorage.getItem('biowiki-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+<style>
   :root {
     --bg-primary: #181614;
     --bg-pillbar: #24201c;
@@ -22,12 +31,38 @@
     --primary-border: rgba(91, 192, 235, 0.32);
     --accent: #f4c44e;
     --accent-light: rgba(244, 196, 78, 0.12);
+    --warn: #f87171;
+    --warn-bg: rgba(248, 113, 113, 0.10);
     --border-color: rgba(246, 241, 234, 0.09);
     --border-strong: rgba(246, 241, 234, 0.16);
     --taupe-fab: rgba(104, 91, 78, 0.94);
     --radius: 16px;
     --radius-sm: 12px;
     --shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  html[data-theme="light"] {
+    --bg-primary: #fbf8f4;
+    --bg-pillbar: #f0ece3;
+    --bg-card: #ffffff;
+    --bg-quote: #f6f2ea;
+    --bg-tag: #eee8dd;
+    --text-primary: #2f2820;
+    --text-body: #4a3f35;
+    --text-secondary: #5e5043;
+    --text-muted: #756656;
+    --primary: #1b9dce;
+    --primary-light: rgba(27, 157, 206, 0.12);
+    --primary-border: rgba(27, 157, 206, 0.35);
+    --accent: #b86b11;
+    --accent-light: rgba(244, 196, 78, 0.22);
+    --warn: #dc2626;
+    --warn-bg: rgba(220, 38, 38, 0.08);
+    --border-color: rgba(74, 63, 53, 0.12);
+    --border-strong: rgba(74, 63, 53, 0.22);
+    --taupe-fab: rgba(105, 90, 74, 0.94);
+    --shadow: 0 4px 18px rgba(47, 40, 32, 0.08);
+    color-scheme: light;
   }
 
   * {
@@ -54,7 +89,6 @@
     -webkit-text-size-adjust: 100%;
   }
 
-  /* Reading Outpost Signature Top Pill Header */
   .ro-header-wrap {
     max-width: 720px;
     margin: 0 auto;
@@ -63,6 +97,10 @@
     top: 0;
     z-index: 100;
     background: linear-gradient(180deg, var(--bg-primary) 70%, rgba(24, 22, 20, 0));
+  }
+
+  html[data-theme="light"] .ro-header-wrap {
+    background: linear-gradient(180deg, #fbf8f4 70%, rgba(251, 248, 244, 0));
   }
 
   .ro-pillbar {
@@ -88,7 +126,7 @@
     width: 38px;
     height: 38px;
     border-radius: 50%;
-    background: var(--primary);
+    background: #5bc0eb;
     color: #181614;
     border: none;
     display: inline-flex;
@@ -98,6 +136,11 @@
     gap: 4px;
     cursor: pointer;
     flex-shrink: 0;
+  }
+
+  html[data-theme="light"] .ro-menu-circle {
+    background: #67c3eb;
+    color: #1f1a15;
   }
 
   .ro-menu-circle span {
@@ -133,9 +176,32 @@
     letter-spacing: 0.08em;
   }
 
+  .ro-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .ro-theme-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
   .ro-cta-pill {
     appearance: none;
-    background: var(--accent);
+    background: #f4c44e;
     color: #1c1814;
     border: none;
     border-radius: 999px;
@@ -147,31 +213,34 @@
     white-space: nowrap;
   }
 
-  /* Main Reading Column (Reading Outpost 16-18 chars/line on mobile) */
-  .container, .wrap, main.container, main.wrap {
+  html[data-theme="light"] .ro-cta-pill {
+    background: #f6c84c;
+    color: #2f2820;
+  }
+
+  main.container {
     max-width: 700px;
     width: 100%;
     margin: 0 auto;
     padding: 20px 22px 0;
   }
 
-  /* Hero / Article Header */
-  header, .hero {
-    text-align: left !important;
+  .hero {
+    text-align: left;
     margin-bottom: 32px;
     padding: 4px 0 20px;
     border-bottom: 1px solid var(--border-color);
   }
 
-  .badge-bar, .meta-line {
+  .meta-line {
     display: flex;
-    justify-content: flex-start !important;
+    justify-content: flex-start;
     flex-wrap: wrap;
     gap: 8px;
     margin-bottom: 14px;
   }
 
-  .badge, .meta-pill, .meta-pill-muted, .eyebrow, .tag {
+  .meta-pill, .meta-pill-muted {
     display: inline-block;
     font-size: 13px;
     font-weight: 600;
@@ -182,16 +251,10 @@
     border: 1px solid var(--border-color);
   }
 
-  .badge-primary, .meta-pill, .eyebrow {
+  .meta-pill {
     background: var(--primary-light);
     color: var(--primary);
     border-color: var(--primary-border);
-  }
-
-  .badge-accent, .badge.red {
-    background: var(--accent-light);
-    color: var(--accent);
-    border-color: rgba(244, 196, 78, 0.32);
   }
 
   h1 {
@@ -204,26 +267,22 @@
     text-align: left;
   }
 
-  .subtitle, .lead, .meta {
+  .subtitle {
     font-size: 17px;
     line-height: 1.68;
     color: var(--text-muted);
     margin: 0;
-    max-width: none;
-    text-align: left;
   }
 
-  /* Unboxed Article Flow */
-  section, section.card, .card {
+  section {
     background: transparent;
     border: none;
-    box-shadow: none;
     padding: 0;
     margin-bottom: 42px;
     scroll-margin-top: 84px;
   }
 
-  h2, .card-title {
+  h2 {
     font-size: clamp(22px, 5.2vw, 27px);
     line-height: 1.45;
     font-weight: 700;
@@ -234,25 +293,21 @@
     display: block;
   }
 
-  h2::before {
-    display: none !important;
-  }
-
   h2 .sec-num {
     color: var(--accent);
     margin-right: 6px;
     font-weight: 800;
   }
 
-  h3, .step-box h3, .insight-title {
+  h3 {
     font-size: 20px;
     line-height: 1.5;
     font-weight: 700;
     color: var(--text-primary);
-    margin: 30px 0 12px;
+    margin: 28px 0 12px;
   }
 
-  p, .summary-item, .insight-point, .hero-text {
+  p {
     font-size: 18px;
     line-height: 1.78;
     color: var(--text-body);
@@ -268,18 +323,23 @@
     font-size: 18px;
     line-height: 1.75;
     margin-bottom: 10px;
-    color: var(--text-body);
   }
 
-  strong, b {
+  strong {
     color: var(--text-primary);
     font-weight: 700;
   }
 
-  /* Reading Outpost Signature Cyan-Underlined Content Links */
-  main a:not(.ro-cta-pill):not(.ro-brand-link),
-  .container a:not(.ro-cta-pill):not(.ro-brand-link),
-  .wrap a:not(.ro-cta-pill):not(.ro-brand-link) {
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.9em;
+    background: var(--bg-tag);
+    color: var(--accent);
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+
+  main a:not(.ro-cta-pill):not(.ro-brand-link) {
     color: var(--text-primary);
     text-decoration: underline;
     text-decoration-color: var(--primary);
@@ -287,37 +347,41 @@
     text-underline-offset: 4px;
   }
 
-  /* Soft Warm Sub-cards (Quotes, Takeaways, Callouts) */
-  .tldr-card, .hero-card, .summary-card, .book-card, .source-card,
-  .quote-bilingual, .insight-card, .callout, .callout-mnemo,
-  .question-box, .translation-box, .answer, .boundary, .source,
-  .answer-tile, aside.card, .step-list li {
-    background: var(--bg-card) !important;
-    border: 1px solid var(--border-color) !important;
-    border-radius: var(--radius) !important;
-    padding: 20px 20px !important;
-    margin: 20px 0 !important;
-    box-shadow: none !important;
+  .tldr-card, .source-card, .callout, .callout-warn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin: 20px 0;
   }
 
-  .tldr-card, .hero-card, .callout-mnemo, .answer, .question-box {
-    border-left: 4px solid var(--accent) !important;
+  .tldr-card {
+    border-left: 4px solid var(--accent);
   }
 
-  .callout, .translation-box {
-    border-left: 4px solid var(--primary) !important;
+  .callout {
+    border-left: 4px solid var(--primary);
   }
 
-  .tldr-label, .hero-title, .summary-title, .book-title, .source-book, .callout-title {
+  .callout-warn {
+    border-left: 4px solid var(--warn);
+    background: var(--warn-bg);
+  }
+
+  .tldr-label, .callout-title, .source-book {
     font-size: 18px;
     font-weight: 700;
-    color: var(--accent) !important;
+    color: var(--accent);
     margin-bottom: 10px;
     display: flex;
     align-items: baseline;
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 6px;
+  }
+
+  .callout-warn .callout-title {
+    color: var(--warn);
   }
 
   .timeline {
@@ -358,98 +422,7 @@
     margin-right: 8px;
   }
 
-  .grid-cards, .summary-grid, .two-col, .source-grid, .answer-hero {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 16px;
-    margin: 20px 0;
-  }
-
-  @media (min-width: 640px) {
-    .grid-cards, .source-grid, .answer-hero {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
-
-  /* Bilingual Textbook Quote Blocks */
-  .book-header, .source-header {
-    padding-bottom: 12px;
-    margin-bottom: 14px;
-    border-bottom: 1px solid var(--border-color);
-  }
-
-  .book-meta, .source-loc, .source-tag, .summary-subtitle, .summary-badge {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--primary);
-  }
-
-  .quote-entry, .quote-block {
-    margin-bottom: 18px;
-    padding-bottom: 18px;
-    border-bottom: 1px dashed var(--border-color);
-  }
-
-  .quote-entry:last-child, .quote-block:last-child {
-    margin-bottom: 0;
-    padding-bottom: 0;
-    border-bottom: none;
-  }
-
-  .quote-label {
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--accent);
-    margin-bottom: 8px;
-  }
-
-  .en-box, .quote-en, blockquote {
-    background: var(--bg-quote);
-    border-left: 3px solid var(--primary);
-    border-radius: 0 10px 10px 0;
-    padding: 12px 15px;
-    font-family: Georgia, "Times New Roman", serif;
-    font-style: italic;
-    font-size: 15.5px;
-    line-height: 1.65;
-    color: var(--text-secondary);
-    margin: 10px 0 12px;
-    word-break: break-word;
-  }
-
-  body.hide-en .en-box,
-  body.hide-en .quote-en {
-    display: none;
-  }
-
-  .zh-box, .quote-tw {
-    font-size: 17.5px;
-    line-height: 1.78;
-    color: var(--text-body);
-  }
-
-  .zh-box strong, .quote-tw strong {
-    color: var(--accent);
-    background: rgba(244, 196, 78, 0.10);
-    padding: 0 4px;
-    border-radius: 4px;
-  }
-
-  .toggle-en-btn {
-    appearance: none;
-    background: var(--bg-tag);
-    color: var(--accent);
-    border: 1px solid rgba(244, 196, 78, 0.35);
-    border-radius: 999px;
-    padding: 6px 14px;
-    font-size: 14px;
-    font-weight: 700;
-    cursor: pointer;
-    margin-top: 6px;
-  }
-
-  /* Figures & Images */
-  .figure-card, .fig-card, figure, .figure-box {
+  .figure-card {
     background: var(--bg-card);
     border: 1px solid var(--border-color);
     border-radius: var(--radius);
@@ -457,16 +430,62 @@
     margin: 24px 0;
   }
 
-  .figure-img-wrap, .fig-body, .figure-body {
-    padding: 14px;
-  }
-
   .figure-img-wrap {
+    padding: 14px;
     background: #f8fafc;
     cursor: zoom-in;
   }
 
-  main img, .container img, .wrap img {
+  .fig-lang-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--bg-pillbar);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .fig-lang-tabs {
+    display: inline-flex;
+    gap: 6px;
+  }
+
+  .fig-lang-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+
+  .fig-lang-btn.active {
+    background: var(--primary);
+    color: #181614;
+    border-color: var(--primary);
+  }
+
+  html[data-theme="light"] .fig-lang-btn.active {
+    color: #ffffff;
+  }
+
+  .fig-lang-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .figure-img-wrap img.fig-hidden {
+    display: none;
+  }
+
+  main img {
     display: block;
     width: 100%;
     max-width: 100%;
@@ -487,115 +506,130 @@
     padding: 6px 4px 0;
   }
 
-  .figure-title, .fig-title, .fig-header {
+  .figure-body {
+    padding: 14px 16px 16px;
+  }
+
+  .figure-title {
     font-size: 16.5px;
     font-weight: 700;
     color: var(--text-primary);
-    padding: 12px 16px 4px;
+    margin-bottom: 6px;
   }
 
-  .figure-caption, .fig-caption, figcaption {
-    font-size: 15px;
+  .figure-caption {
+    font-size: 15.5px;
     line-height: 1.68;
     color: var(--text-secondary);
-    padding: 6px 16px 14px;
-    background: transparent;
-    border: none;
+    margin-bottom: 8px;
   }
 
   .figure-caption-en {
     font-size: 13.5px;
+    line-height: 1.58;
     color: var(--text-muted);
     font-style: italic;
-    padding: 0 16px 14px;
+    margin-bottom: 10px;
   }
 
-  /* Layer List & Flow */
-  .layer-list {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin: 16px 0 24px;
-  }
-
-  .layer-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    background: var(--bg-card);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-sm);
-    padding: 14px 16px;
-    font-size: 17px;
-  }
-
-  .layer-badge {
-    font-size: 13px;
-    font-weight: 700;
-    color: #181614;
-    background: var(--accent);
-    padding: 2px 9px;
-    border-radius: 6px;
-    white-space: nowrap;
-    margin-top: 3px;
-  }
-
-  .flow {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    align-items: center;
-    padding: 18px;
-    background: var(--bg-card);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius);
-    margin: 18px 0;
-  }
-
-  .flow span {
-    padding: 6px 11px;
-    border-radius: 8px;
-    background: var(--bg-tag);
-    color: var(--text-primary);
+  .figure-guide {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--bg-quote);
+    border-left: 3px solid var(--accent);
     font-size: 15px;
+    line-height: 1.68;
+    color: var(--text-body);
   }
 
-  .flow b {
+  .figure-guide strong {
     color: var(--accent);
   }
 
-  .step-list {
-    list-style: none;
-    margin-left: 0;
+  .source-header {
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
   }
 
-  .ans-value {
-    font-size: 32px;
-    font-weight: 800;
+  .source-loc {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  .quote-block {
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed var(--border-color);
+  }
+
+  .quote-block:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .quote-label {
+    font-size: 15px;
+    font-weight: 700;
     color: var(--accent);
+    margin-bottom: 8px;
   }
 
-  .chart-container {
-    position: relative;
-    width: 100%;
-    height: 300px;
-    margin: 20px 0;
-    background: var(--bg-card);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius);
-    padding: 14px;
+  .quote-en {
+    background: var(--bg-quote);
+    border-left: 3px solid var(--primary);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 15px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin: 10px 0 12px;
+    word-break: break-word;
   }
 
-  /* Responsive Tables -> Stacked Mobile Cards (< 680px) */
-  .table-wrap, .table-wrapper {
-    width: 100%;
-    margin: 18px 0 26px;
+  body.hide-en .quote-en {
+    display: none;
+  }
+
+  .quote-tw {
+    font-size: 17.5px;
+    line-height: 1.78;
+    color: var(--text-body);
+  }
+
+  .quote-tw strong {
+    color: var(--accent);
+    background: rgba(244, 196, 78, 0.10);
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+
+  html[data-theme="light"] .quote-tw strong {
+    color: #8c4d06;
+    background: rgba(246, 200, 76, 0.28);
+  }
+
+  .toggle-en-btn {
+    appearance: none;
+    background: var(--bg-tag);
+    color: var(--accent);
+    border: 1px solid rgba(244, 196, 78, 0.35);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
   }
 
   table {
     width: 100%;
     border-collapse: collapse;
-    margin: 16px 0 24px;
+    margin: 18px 0 26px;
     font-size: 16px;
   }
 
@@ -610,12 +644,6 @@
   th {
     background: var(--bg-pillbar);
     color: var(--text-primary);
-    font-weight: 700;
-  }
-
-  tr.highlight-tr td {
-    background: rgba(244, 196, 78, 0.12);
-    color: var(--accent);
     font-weight: 700;
   }
 
@@ -671,14 +699,13 @@
     }
   }
 
-  /* Reading Outpost Bottom-Left TOC Pill & Bottom-Right Up Button */
   .ro-bottom-toc {
     position: fixed;
     left: 16px;
     bottom: 20px;
     z-index: 95;
     background: var(--taupe-fab);
-    color: var(--text-primary);
+    color: #ffffff;
     border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 12px;
     padding: 9px 15px;
@@ -703,7 +730,7 @@
     height: 44px;
     border-radius: 12px;
     background: var(--taupe-fab);
-    color: var(--text-primary);
+    color: #ffffff;
     border: 1px solid rgba(255, 255, 255, 0.12);
     display: inline-flex;
     align-items: center;
@@ -715,7 +742,6 @@
     text-decoration: none !important;
   }
 
-  /* Drawers & Lightbox */
   .ro-drawer-backdrop {
     position: fixed;
     inset: 0;
@@ -836,109 +862,10 @@
     font-size: 14px;
     color: var(--text-muted);
   }
-
-  .katex-display {
-    overflow-x: auto;
-    overflow-y: hidden;
-    max-width: 100%;
-    padding: 6px 0;
-  }
-
-  html[data-theme="light"] {
-    --bg-primary: #fbf8f4;
-    --bg-pillbar: #f0ece3;
-    --bg-card: #ffffff;
-    --bg-quote: #f6f2ea;
-    --bg-tag: #eee8dd;
-    --text-primary: #2f2820;
-    --text-body: #4a3f35;
-    --text-secondary: #5e5043;
-    --text-muted: #756656;
-    --primary: #1b9dce;
-    --primary-light: rgba(27, 157, 206, 0.12);
-    --primary-border: rgba(27, 157, 206, 0.35);
-    --accent: #b86b11;
-    --accent-light: rgba(244, 196, 78, 0.22);
-    --border-color: rgba(74, 63, 53, 0.12);
-    --border-strong: rgba(74, 63, 53, 0.22);
-    --taupe-fab: rgba(105, 90, 74, 0.94);
-    --shadow: 0 4px 18px rgba(47, 40, 32, 0.08);
-    color-scheme: light;
-  }
-
-  html[data-theme="light"] .ro-header-wrap {
-    background: linear-gradient(180deg, #fbf8f4 70%, rgba(251, 248, 244, 0));
-  }
-
-  html[data-theme="light"] .ro-menu-circle {
-    background: #67c3eb;
-    color: #1f1a15;
-  }
-
-  html[data-theme="light"] .ro-cta-pill {
-    background: #f6c84c;
-    color: #2f2820;
-  }
-
-  html[data-theme="light"] .ro-bottom-toc,
-  html[data-theme="light"] .ro-up-btn {
-    color: #ffffff;
-  }
-
-  html[data-theme="light"] .ro-drawer-list a.active {
-    background: #f6c84c;
-    border-color: #e0b034;
-    color: #2f2820 !important;
-  }
-
-  html[data-theme="light"] .zh-box strong,
-  html[data-theme="light"] .quote-tw strong {
-    color: #8c4d06;
-    background: rgba(246, 200, 76, 0.28);
-  }
-
-  .ro-top-actions {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-shrink: 0;
-  }
-
-  .ro-theme-btn {
-    appearance: none;
-    background: var(--bg-card);
-    color: var(--text-primary);
-    border: 1px solid var(--border-strong);
-    border-radius: 999px;
-    padding: 6px 10px;
-    font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    white-space: nowrap;
-    transition: transform 0.15s ease;
-  }
-
-  .ro-theme-btn:active {
-    transform: scale(0.96);
-  }
-
 </style>
-<script>
-  (function() {
-    try {
-      var saved = localStorage.getItem('biowiki-theme');
-      if (saved === 'light' || saved === 'dark') {
-        document.documentElement.setAttribute('data-theme', saved);
-      }
-    } catch (e) {}
-  })();
-</script>
 </head>
 <body>
-<!-- Reading Outpost Dark Style Shell -->
+
 <div class="ro-header-wrap">
   <div class="ro-pillbar">
     <div class="ro-brand-group">
@@ -957,6 +884,7 @@
   </div>
 </div>
 
+<!-- Site-Wide Topics Drawer (dynamically populated by site-nav.js) -->
 <div class="ro-drawer-backdrop" id="roSiteDrawer" onclick="if(event.target===this)roCloseDrawer('roSiteDrawer')">
   <div class="ro-drawer-panel">
     <div class="ro-drawer-head">
@@ -964,32 +892,13 @@
       <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roSiteDrawer')">✕</button>
     </div>
     <div class="ro-drawer-list">
-            <a href="index.html">🏠 首頁：課本章節總覽</a>
-      <a href="chromatin.html">1. 染色質與染色體本質</a>
-      <a href="wheat-polygenic.html">2. 小麥多基因累加模型 (Campbell 14e)</a>
-      <a href="spermatogonia-hole.html">3. 精原細胞與生精歷程 (跨正典考證)</a>
-      <a href="griffith-transformation.html" class="active">4. Griffith 轉形作用</a>
-      <a href="promoter-tata-box.html">5. 啟動子、TATA 匣與甲基化</a>
-      <a href="sickle-cell-dominance.html">6. 鐮刀型貧血顯隱性層次分析</a>
-      <a href="endosymbiosis.html">7. 內共生假說與演化序列</a>
-      <a href="lactose-intolerance-lac-operon.html">8. 乳糖不耐症與大腸桿菌 lac 操縱組</a>
-      <a href="operon-inference-pierce.html">9. Pierce 操縱組推論過程</a>
-      <a href="gene-allele-dna-chromosome.html">10. 遺傳因子、基因、等位基因與染色體</a>
-      <a href="oogenesis-interphase-dyad.html">11. 初級卵母細胞、間期與二分體</a>
-      <a href="xy-synapsis-crossing-over.html">12. 人類 XY 染色體聯會、互換與四分體判定</a>
-      <a href="chromosome-breakage-cri-du-chat.html">13. 染色體斷裂成因與貓叫症（5p 缺失）</a>
-      <a href="operator-transcription-translation.html">14. 操作子會不會被轉錄與轉譯？（基因 vs. 子）</a>
-      <a href="lac-operon-sugar-sensing.html">15. 大腸桿菌如何感測葡萄糖與乳糖？</a>
-      <a href="why-eukaryotes-lack-operons.html">16. 為什麼原核有操縱組，真核卻幾乎沒有？</a>
-      <a href="plant-photoreceptor-photoperiodism.html">17. 沒有感官如何感知世界？（細菌乳糖 vs. 植物光週期）</a>
-      <a href="genbio-8books-lac-detection.html">18. 普生 8 套課本怎麼講大腸桿菌偵測乳糖？</a>
-      <a href="prokaryote-gene-regulation-types.html">19. 原核基因調控分類：正／負 vs. 持續／誘導／抑制</a>
-      <a href="lac-operon-vs-insulin-exocytosis.html">20. 按需供應的兩種速度：lac 操縱組 vs. 胰島素胞吐</a>
-      <a href="prokaryotic-eukaryotic-gene-regulation.html">26. 原核與真核的基因表現調控</a>
+      <a href="index.html">🏠 首頁：課本章節總覽</a>
+      <a href="plant-gene-transfer-methods.html" class="active">基改植物如何將目標基因送入植物細胞？</a>
     </div>
   </div>
 </div>
 
+<!-- In-Page TOC Drawer -->
 <div class="ro-drawer-backdrop" id="roTocDrawer" onclick="if(event.target===this)roCloseDrawer('roTocDrawer')">
   <div class="ro-drawer-panel">
     <div class="ro-drawer-head">
@@ -1000,235 +909,218 @@
   </div>
 </div>
 
+<!-- Lightbox -->
 <div class="ro-lightbox" id="roLightbox" onclick="this.classList.remove('open')">
   <img id="roLightboxImg" alt="">
 </div>
 
-  <header>
-    <div class="wrap">
-      <div class="eyebrow">原文書譯本 × 分子機制</div>
-      <h1>Griffith 轉形作用：DNA 如何進入 R 型菌並重組？</h1>
-      <p class="lead">釐清 4 個最容易混淆的問題：R 型菌為何仍有同源序列、細胞外核酸酵素由誰製造、雙股 DNA 如何變成單股，以及 RecA 如何把外來 DNA 併入染色體。</p>
-      <p class="meta">整理日期：2026-10-27｜臺灣生物學術語｜附原文書圖像與圖說解析</p>
+<main class="container" id="top">
+
+  <header class="hero">
+    <div class="meta-line">
+      <span class="meta-pill">遺傳與分子生物學</span>
+      <span class="meta-pill-muted">龍騰 選修 I 3-2</span>
+      <span class="meta-pill-muted">4 部原文正典 · 4 張原圖</span>
     </div>
+    <h1>Griffith 轉形作用：外來 DNA 如何進入 R 型菌並併入染色體？</h1>
+    <p class="subtitle">課本只說「死掉的 S 型菌讓 R 型菌轉形」。R 型菌沒有莢膜，憑什麼能和 S 型的 DNA 配對？雙股 DNA 怎麼進到細菌裡？進去之後又怎麼變成 R 型菌自己的基因？對照 Pierce、Brooker、Klug、Prescott 與 Cox 一次釐清。</p>
   </header>
 
-  <main class="wrap">
-    <section id="summary">
-      <h2>先給答案</h2>
-      <div class="summary-grid">
-        <article class="card summary-card">
-          <span class="num">01</span>
-          <h3>不是質體</h3>
-          <p>Griffith／Avery 情境中，供體主要是死去 S 型菌釋出的染色體 DNA 片段。</p>
-        </article>
-        <article class="card summary-card">
-          <span class="num">02</span>
-          <h3>沒有莢膜 ≠ 沒有同源 DNA</h3>
-          <p>R 型是莢膜功能異常的突變株，仍和 S 型共享大量染色體序列。</p>
-        </article>
-        <article class="card summary-card">
-          <span class="num">03</span>
-          <h3>犧牲一股</h3>
-          <p>雙股 DNA 並非拆成兩條完整單股；一股被降解，另一股經 ComEC 進入。</p>
-        </article>
-        <article class="card summary-card">
-          <span class="num">04</span>
-          <h3>RecA 導引整合</h3>
-          <p>RecA 讓外來單股 DNA 尋找同源區、股侵入並形成局部異源雙股 DNA。</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="homology">
-      <h2>一、R 型沒有莢膜，為何仍能和 S 型 DNA 配對？</h2>
-      <div class="two-col">
-        <div>
-          <div class="answer"><strong>關鍵：</strong>「沒有莢膜」描述的是表現型；「能否同源配對」取決於 DNA 序列是否相同或高度相似。這是兩個不同層次的問題。</div>
-          <p>《Weaver Molecular Biology》把 R 型稱為「失去形成莢膜能力的肺炎鏈球菌突變株」；《Pierce Genetics》也說 S 型會偶爾突變成缺乏多醣外被的 R 型。換句話說，R 型不是另一種完全不同的細菌，而是莢膜相關功能出了問題。</p>
-          <blockquote>“A certain mutant strain of <i>S. pneumoniae</i> has lost the ability to form a capsule.”<cite>Weaver, <i>Molecular Biology</i>, 5e, Ch. 2</cite></blockquote>
-          <p>Griffith 實際使用的是<strong>活 IIR 型受體</strong>與<strong>熱殺死 IIIS 型供體</strong>，最後回收到 IIIS 型菌。因此不能把它過度簡化成「同一個莢膜基因的小突變被修回」；它涉及不同莢膜型遺傳資訊的取得。</p>
+  <section id="sec-tldr">
+    <div class="tldr-card">
+      <div class="tldr-label">⚡ 一句話核心結論</div>
+      <p><strong>轉形作用是活的 R 型受體菌主動攝取死亡 S 型菌釋出的染色體 DNA 片段：雙股 DNA 在細胞表面被降解一股，另一股進入細胞質，再藉同源重組取代受體染色體上的對應區段。</strong>「沒有莢膜」是表現型，「能否配對」取決於 DNA 序列，兩者是不同層次的問題。</p>
+      <div class="timeline">
+        <div class="timeline-step">
+          <div class="timeline-step-title"><span>①</span> Griffith 證明什麼｜「轉形原理」存在，而且性狀改變可遺傳</div>
+          <p>活 IIR 型菌與熱殺死 IIIS 型菌一起注入小鼠，小鼠死亡並回收到活的 IIIS 型菌。Griffith 只證明有轉形原理，並<strong>不知道它是 DNA</strong>；確認轉形原理是 DNA 的是 Avery 等人。</p>
         </div>
-        <aside class="card">
-          <h3>同源性存在於哪裡？</h3>
-          <p>R、S 型同屬肺炎鏈球菌，核心基因體的大部分序列相同。即使莢膜合成區本身有突變、缺失或型別差異，片段兩端仍可能有足夠長的共同序列，供同源重組定位。</p>
-          <p class="boundary"><strong>證據邊界：</strong>原文書譯本說明了突變株、同源區及兩次互換，但沒有直接寫出 <i>cps</i> 基因座兩側的 <i>dexB</i>、<i>aliA</i>。這部分來自後續分子研究。</p>
-        </aside>
-      </div>
-
-      <figure>
-        <div class="figure-body">
-          <img class="book-figure" src="images/Pierce7e_Ch10_Fig10-3.jpg" alt="Pierce Genetics 7e 圖 10.3：Griffith 的肺炎鏈球菌轉形實驗">
-          <svg viewBox="0 0 1000 400" role="img" aria-labelledby="fig1-title fig1-desc">
-            <title id="fig1-title">供體與受體莢膜基因區的同源重組</title>
-            <desc id="fig1-desc">受體和供體在莢膜基因區兩側具有共同序列，因此可交換中間的不同區段。</desc>
-            <defs>
-              <marker id="arrow-green" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#0d675a"/></marker>
-              <filter id="soft"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#17312d" flood-opacity=".12"/></filter>
-            </defs>
-            <text x="32" y="52" font-size="24" font-weight="700" fill="#0d3b35">R 型受體染色體</text>
-            <rect x="40" y="82" width="220" height="52" rx="13" fill="#dcefe8"/><text x="150" y="115" text-anchor="middle" font-size="19" fill="#0d3b35">共同左側序列</text>
-            <rect x="260" y="82" width="430" height="52" fill="#f1c6c0"/><text x="475" y="115" text-anchor="middle" font-size="19" fill="#7b332d">無功能／II 型莢膜區</text>
-            <rect x="690" y="82" width="250" height="52" rx="13" fill="#dcefe8"/><text x="815" y="115" text-anchor="middle" font-size="19" fill="#0d3b35">共同右側序列</text>
-
-            <text x="32" y="203" font-size="24" font-weight="700" fill="#0d3b35">S 型供體 DNA</text>
-            <rect x="40" y="232" width="220" height="52" rx="13" fill="#dcefe8"/><text x="150" y="265" text-anchor="middle" font-size="19" fill="#0d3b35">共同左側序列</text>
-            <rect x="260" y="232" width="430" height="52" fill="#f9dda4"/><text x="475" y="265" text-anchor="middle" font-size="19" fill="#6b4b13">可表現的 III 型莢膜區</text>
-            <rect x="690" y="232" width="250" height="52" rx="13" fill="#dcefe8"/><text x="815" y="265" text-anchor="middle" font-size="19" fill="#0d3b35">共同右側序列</text>
-
-            <path d="M150 292 C150 350, 305 350, 305 301" stroke="#0d675a" stroke-width="4" fill="none" marker-end="url(#arrow-green)"/>
-            <path d="M815 292 C815 350, 645 350, 645 301" stroke="#0d675a" stroke-width="4" fill="none" marker-end="url(#arrow-green)"/>
-            <text x="475" y="375" text-anchor="middle" font-size="20" font-weight="700" fill="#0d675a">兩端同源區提供重組定位，中間區段可以不同</text>
-          </svg>
+        <div class="timeline-step">
+          <div class="timeline-step-title"><span>②</span> 為何能配對｜看序列，不看性狀</div>
+          <p>R 型菌是莢膜合成功能異常的突變株，與 S 型菌絕大部分染色體序列相同；外來片段兩端只要有足夠長的共同序列，就能同源定位，換入中間不同的莢膜基因區。</p>
         </div>
-        <figcaption>原文書圖｜Pierce 7e 圖 10.3：Griffith 以活 IIR 型菌與熱殺死 IIIS 型菌得到可遺傳的 IIIS 型轉形菌。此圖建立「性狀轉移」的實驗事實；同源整合機制另見下方 Klug 與 Cox 圖。</figcaption>
-      </figure>
-    </section>
-
-    <section id="enda">
-      <h2>二、「細胞外內切核酸酵素」由誰製造？</h2>
-      <p>《Brooker Genetics》只稱它為「細胞外細菌內切核酸酵素」，沒有在該段指名細菌或酵素；但同節先說感受態受體細胞會表現 DNA 受體與攝取相關蛋白。《Prescott’s Microbiology》則把核酸酵素畫在受體菌的 ComEA、ComEC 攝取裝置旁。</p>
-      <div class="answer"><strong>在肺炎鏈球菌中，它是受體菌製造的 EndA。</strong>EndA 附著於細胞膜、催化區暴露在細胞表面。「細胞外」主要指作用位置，不宜理解成死去的 S 型菌分泌，或一個在環境中自由漂浮的酵素。</div>
-      <p>研究顯示，EndA 在非感受態細胞中已分布於膜上；細胞進入感受態時，EndA 會被 ComEA 招募到 DNA 攝取位置。死去的 S 型供體負責釋出 DNA，活的 R 型受體則提供捕捉、加工與輸送裝置。</p>
-
-      <figure>
-        <div class="figure-body">
-          <img class="book-figure" src="images/Prescott12e_Ch16_Fig16-22.png" alt="Prescott's Microbiology 12e 圖 16.22：肺炎鏈球菌的自然轉形裝置">
-          <svg viewBox="0 0 1000 520" role="img" aria-labelledby="fig2-title fig2-desc">
-            <title id="fig2-title">肺炎鏈球菌的 DNA 攝取裝置</title>
-            <desc id="fig2-desc">DNA 攝取線毛將雙股 DNA 拉到細胞表面，ComEA 捕捉 DNA，EndA 降解一股，另一股經 ComEC 進入。</desc>
-            <defs>
-              <marker id="arrow-gold" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#d99d3e"/></marker>
-              <linearGradient id="membrane" x1="0" x2="1"><stop offset="0" stop-color="#b7ded2"/><stop offset="1" stop-color="#7dbdad"/></linearGradient>
-            </defs>
-            <text x="40" y="52" font-size="22" font-weight="700" fill="#5b706c">細胞外</text>
-            <path d="M80 118 C190 74, 280 158, 390 111 S585 83, 710 123" fill="none" stroke="#704d9a" stroke-width="7"/>
-            <path d="M80 137 C190 93, 280 177, 390 130 S585 102, 710 142" fill="none" stroke="#a982ca" stroke-width="7"/>
-            <text x="85" y="91" font-size="20" fill="#704d9a">外來雙股 DNA</text>
-            <path d="M738 112 C835 88, 874 172, 810 225" fill="none" stroke="#0d675a" stroke-width="9"/>
-            <text x="752" y="78" font-size="19" fill="#0d675a">DNA 攝取線毛</text>
-
-            <rect x="28" y="248" width="944" height="84" rx="38" fill="url(#membrane)"/>
-            <text x="45" y="304" font-size="20" font-weight="700" fill="#0d3b35">細胞膜</text>
-            <rect x="545" y="233" width="100" height="114" rx="22" fill="#0d675a"/>
-            <text x="595" y="297" text-anchor="middle" font-size="20" font-weight="700" fill="white">ComEC</text>
-            <ellipse cx="457" cy="249" rx="58" ry="28" fill="#f1c061"/>
-            <text x="457" y="256" text-anchor="middle" font-size="18" font-weight="700" fill="#5f4312">ComEA</text>
-            <circle cx="690" cy="244" r="49" fill="#c96559"/>
-            <text x="690" y="251" text-anchor="middle" font-size="18" font-weight="700" fill="white">EndA</text>
-
-            <path d="M690 164 L690 191" stroke="#c96559" stroke-width="4" marker-end="url(#arrow-gold)"/>
-            <path d="M710 156 C770 183, 805 201, 840 225" fill="none" stroke="#a982ca" stroke-width="6" stroke-dasharray="12 9"/>
-            <text x="746" y="191" font-size="17" fill="#a1493f">其中一股被降解</text>
-            <path d="M595 169 L595 225" stroke="#704d9a" stroke-width="7"/>
-            <path d="M595 350 L595 438" stroke="#704d9a" stroke-width="7" marker-end="url(#arrow-gold)"/>
-            <text x="620" y="405" font-size="19" fill="#704d9a">另一股進入細胞質</text>
-            <text x="40" y="488" font-size="22" font-weight="700" fill="#5b706c">細胞質</text>
-          </svg>
+        <div class="timeline-step">
+          <div class="timeline-step-title"><span>③</span> 如何進入｜犧牲一股</div>
+          <p>感受態 R 型菌以攝取線毛把雙股 DNA 拉到細胞表面，ComEA 捕捉 DNA，核酸酶<strong>降解其中一股</strong>，另一股以單股經 ComEC 通道進入細胞質。</p>
         </div>
-        <figcaption>原文書圖｜Prescott 12e 圖 16.22：DNA 攝取線毛將 DNA 帶到膜表面；ComEA 導向 ComEC 與核酸酵素，一股穿過通道，另一股被降解。</figcaption>
-      </figure>
-    </section>
-
-    <section id="single-strand">
-      <h2>三、內切核酸酵素是把雙股 DNA「切成一股」嗎？</h2>
-      <div class="two-col">
-        <article class="card">
-          <span class="tag">階段 A｜先切短</span>
-          <h3>長雙股 DNA → 較短雙股片段</h3>
-          <p>《Brooker》先描述細胞外內切核酸酵素在長 DNA 上偶爾隨機切割。這一步完成後，課文明確說片段仍是<strong>雙股 DNA</strong>。</p>
-        </article>
-        <article class="card">
-          <span class="tag">階段 B｜攝取時犧牲一股</span>
-          <h3>雙股片段 → 一股進入＋一股降解</h3>
-          <p>接觸膜蛋白後，其中一股的磷酸二酯骨架被逐步水解；互補股則以單股形式穿過 ComEC。</p>
-        </article>
-      </div>
-      <div class="answer"><strong>因此不是「切開氫鍵後，得到兩條都完整的單股」。</strong>它是破壞其中一股的共價骨架，使那一股變成短片段或核苷酸；只有另一股保留並進入細胞。</div>
-      <blockquote>“One of the DNA strands is degraded, and the other strand enters the bacterial cytoplasm via an uptake system.”<cite>Brooker, <i>Genetics: Analysis and Principles</i>, 8e, Ch. 7</cite></blockquote>
-      <figure>
-        <div class="figure-body">
-          <img class="book-figure" src="images/Klug_Ch06_Fig6-12.png" alt="Klug Genetics 圖 6.12：外源 DNA 使細菌細胞轉形的步驟">
+        <div class="timeline-step">
+          <div class="timeline-step-title"><span>④</span> 如何併入｜RecA 同源重組</div>
+          <p>RecA 包覆外來單股、搜尋互補區並進行股侵入，形成「一股受體＋一股供體」的異源雙股 DNA；經修復、複製與分裂後，供體等位基因才穩定遺傳。</p>
         </div>
-        <figcaption>原文書圖｜Klug 圖 6.12：雙股外源 DNA 只有一股參與轉形；存留的單股與受體染色體互補區對齊、形成異源雙股，經修復、複製與分裂後完成轉形。</figcaption>
-      </figure>
-    </section>
-
-    <section id="recombination">
-      <h2>四、進入的單股 DNA 如何併入染色體？</h2>
-      <ol class="step-list">
-        <li><strong>單股 DNA 進入細胞質</strong>外來雙股 DNA 只保留其中一股穿過 ComEC；另一股已在表面被降解。</li>
-        <li><strong>RecA 形成核蛋白絲</strong>RecA 沿著外來單股 DNA 組裝，形成具有方向性的 RecA—DNA 核蛋白絲。</li>
-        <li><strong>搜尋同源序列</strong>核蛋白絲接觸染色體雙股 DNA，測試外來序列能否與其中一股互補。辨認的是序列相似性，不是「莢膜」這個性狀名稱。</li>
-        <li><strong>聯會與股侵入</strong>找到同源位置後，外來單股和染色體中的互補股形成新鹼基對，同時排開原本的染色體股。</li>
-        <li><strong>股交換向兩側延伸</strong>RecA 可利用 ATP 促進交換區域延伸。這種三股中間體可理解為 D-loop 型結構。</li>
-        <li><strong>形成異源雙股 DNA</strong>局部雙股由一股受體 DNA 和一股供體 DNA 組成；兩菌的序列差異可能造成鹼基錯配。</li>
-        <li><strong>修補、補合與封口</strong>修復酵素、DNA 聚合酶及 DNA 連接酶處理錯配與缺口；未整合的供體 DNA 會被降解。</li>
-        <li><strong>複製與分裂固定性狀</strong>經染色體複製與細胞分裂，供體等位基因才成為可穩定遺傳的染色體內容。</li>
-      </ol>
-
-      <figure>
-        <div class="figure-body">
-          <img class="book-figure" src="images/Cox2e_Ch13_Fig13-10.png" alt="Cox Molecular Biology 2e 圖 13.10：RecA 促進的股侵入與股交換">
-          <svg viewBox="0 0 1000 560" role="img" aria-labelledby="fig3-title fig3-desc">
-            <title id="fig3-title">RecA 促進的單股 DNA 同源重組</title>
-            <desc id="fig3-desc">外來單股 DNA 被 RecA 包覆、搜尋同源序列、侵入染色體雙股並形成異源雙股 DNA。</desc>
-            <defs><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#0d675a"/></marker></defs>
-            <g font-family="-apple-system, BlinkMacSystemFont, sans-serif">
-              <text x="40" y="42" font-size="21" font-weight="700" fill="#0d3b35">1　RecA 包覆外來單股 DNA</text>
-              <path d="M60 95 C160 56, 265 135, 370 93" fill="none" stroke="#704d9a" stroke-width="7"/>
-              <g fill="#d99d3e"><circle cx="96" cy="83" r="15"/><circle cx="145" cy="80" r="15"/><circle cx="194" cy="91" r="15"/><circle cx="243" cy="105" r="15"/><circle cx="292" cy="108" r="15"/><circle cx="341" cy="99" r="15"/></g>
-              <text x="395" y="100" font-size="18" fill="#6b4b13">RecA—ssDNA 核蛋白絲</text>
-
-              <path d="M500 100 L585 100" stroke="#0d675a" stroke-width="4" marker-end="url(#arr)"/>
-              <text x="606" y="42" font-size="21" font-weight="700" fill="#0d3b35">2　搜尋同源位置</text>
-              <path d="M620 87 C710 47, 804 124, 930 78" fill="none" stroke="#2f7f73" stroke-width="7"/>
-              <path d="M620 108 C710 68, 804 145, 930 99" fill="none" stroke="#70b7a8" stroke-width="7"/>
-              <rect x="739" y="61" width="112" height="70" rx="16" fill="none" stroke="#d99d3e" stroke-width="4" stroke-dasharray="8 6"/>
-
-              <path d="M500 180 L500 238" stroke="#0d675a" stroke-width="4" marker-end="url(#arr)"/>
-              <text x="40" y="280" font-size="21" font-weight="700" fill="#0d3b35">3　股侵入：外來單股與互補染色體股配對</text>
-              <path d="M80 360 C208 305, 348 418, 500 347 S766 305, 925 352" fill="none" stroke="#2f7f73" stroke-width="7"/>
-              <path d="M80 383 C208 328, 332 428, 455 383" fill="none" stroke="#70b7a8" stroke-width="7"/>
-              <path d="M455 383 C545 352, 588 302, 687 326" fill="none" stroke="#704d9a" stroke-width="7"/>
-              <path d="M687 326 C774 348, 832 408, 925 375" fill="none" stroke="#70b7a8" stroke-width="7"/>
-              <path d="M455 381 C512 442, 610 455, 690 405" fill="none" stroke="#c96559" stroke-width="5" stroke-dasharray="10 8"/>
-              <text x="506" y="489" font-size="18" fill="#a1493f">被置換的受體 DNA 股</text>
-              <text x="511" y="310" font-size="18" fill="#704d9a">供體 DNA 股</text>
-              <text x="52" y="531" font-size="18" fill="#5b706c">結果：局部形成「一股受體＋一股供體」的異源雙股 DNA，之後再修復、複製與分裂。</text>
-            </g>
-          </svg>
-        </div>
-        <figcaption>原文書圖｜Cox 2e 圖 13.10：RecA 核蛋白絲促進單股 DNA 侵入同源雙股 DNA，並以 ATP 驅動股交換與分支遷移。這是理解轉形 DNA 整合的分子基礎圖。</figcaption>
-      </figure>
-
-      <h3>不要誤套 Holliday junction 模型</h3>
-      <p>肺炎鏈球菌轉形可直接確定的是：外來單股 DNA、RecA 同源搜尋、股侵入、局部股交換與異源雙股形成。經典 RecBCD—雙股斷裂修復、雙 Holliday junction、RuvABC 解析描述的是另一種重組脈絡，不能全部當成 Griffith 轉形的必經步驟。</p>
-
-      <div class="flow" aria-label="完整流程摘要">
-        <span>S 型死菌裂解</span><b>→</b><span>釋出染色體 DNA</span><b>→</b><span>切成雙股片段</span><b>→</b><span>R 型菌捕捉</span><b>→</b><span>EndA 降解一股</span><b>→</b><span>ComEC 輸入另一股</span><b>→</b><span>RecA 同源重組</span><b>→</b><span>修復、複製、分裂</span>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="sources">
-      <h2>原文書與研究來源</h2>
-      <div class="source-grid">
-        <article class="source"><span class="tag">原文書譯本</span><h3>Weaver, <i>Molecular Biology</i>, 5e</h3><p>第 2 章；R 型為失去莢膜形成能力的突變株，圖 2.1–2.2。</p></article>
-        <article class="source"><span class="tag">原文書譯本</span><h3>Pierce, <i>Genetics: A Conceptual Approach</i>, 7e</h3><p>第 9、10 章；IIR＋IIIS 實驗、同源區配對與兩次互換，圖 9.15、10.3。</p></article>
-        <article class="source"><span class="tag">原文書譯本</span><h3>Brooker, <i>Genetics: Analysis and Principles</i>, 8e</h3><p>第 7 章；雙股片段切割、一股降解、異源雙股 DNA，圖 7.11。</p></article>
-        <article class="source"><span class="tag">原文書譯本</span><h3>Prescott’s <i>Microbiology</i>, 12e</h3><p>第 16 章；DNA 攝取線毛、ComEA、ComEC 與核酸酵素，圖 16.22。</p></article>
-        <article class="source"><span class="tag">原文書譯本</span><h3>Klug, <i>Concepts of Genetics</i></h3><p>第 6 章；單股保留、同源配對、異源雙股及分裂後固定，圖 6.12。</p></article>
-        <article class="source"><span class="tag">原文書譯本</span><h3>Cox, <i>Molecular Biology</i>, 2e</h3><p>第 13 章；RecA 核蛋白絲、股侵入與分支遷移，圖 13.9–13.10。</p></article>
-        <article class="source"><span class="tag">研究補充</span><h3>EndA 與 DNA 攝取</h3><p><a href="https://doi.org/10.1093/nar/gkq802">Midon et al., 2011</a>；<a href="https://doi.org/10.1371/journal.ppat.1003596">Bergé et al., 2013</a>；<a href="https://pubmed.ncbi.nlm.nih.gov/8449922/">Méjean & Claverys, 1993</a>。</p></article>
-        <article class="source"><span class="tag">研究補充</span><h3>莢膜基因座置換</h3><p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7457184/">Ganaie et al., 2020</a>：轉形株取得位於 <i>dexB</i> 與 <i>aliA</i> 之間的完整 <i>cps</i> 區域。</p></article>
+  <section id="sec-experiment">
+    <h2><span class="sec-num">01</span> Griffith 實驗證明了什麼、沒證明什麼</h2>
+    <table class="resp-table">
+      <thead><tr><th>比較項目</th><th>Griffith（1928）</th><th>Avery 等人（後續實驗）</th></tr></thead>
+      <tbody>
+        <tr><td data-label="比較項目"><strong>實驗材料</strong></td><td data-label="Griffith（1928）">活 IIR 型菌＋熱殺死 IIIS 型菌注入小鼠</td><td data-label="Avery 等人（後續實驗）">以酵素分別破壞 S 型萃取物的蛋白質、RNA、DNA</td></tr>
+        <tr><td data-label="比較項目"><strong>觀察結果</strong></td><td data-label="Griffith（1928）">小鼠死亡，血液中回收到活的 IIIS 型菌</td><td data-label="Avery 等人（後續實驗）">只有破壞 DNA 時轉形消失</td></tr>
+        <tr><td data-label="比較項目"><strong>能下的結論</strong></td><td data-label="Griffith（1928）">死菌中有某種「轉形原理」，能使活菌產生<strong>可遺傳</strong>的改變</td><td data-label="Avery 等人（後續實驗）">轉形原理是 <strong>DNA</strong></td></tr>
+      </tbody>
+    </table>
+    <div class="callout callout-warn">
+      <div class="callout-title">⚠️ 兩個常見誤解</div>
+      <ul style='margin-bottom:0;'><li>「Griffith 證明 DNA 是遺傳物質」——錯。Griffith 只證明轉形原理存在，不知道它的化學本質。</li><li>「R 型菌只是把壞掉的莢膜基因修好」——不精確。Griffith 用的是 <strong>II 型</strong> R 菌與 <strong>III 型</strong> S 菌，回收的是 III 型 S 菌，代表 R 型菌取得了另一種莢膜型的遺傳資訊。</li></ul>
+    </div>
+  </section>
+
+  <section id="sec-homology">
+    <h2><span class="sec-num">02</span> R 型菌沒有莢膜，為何仍能和 S 型 DNA 配對？</h2>
+    <p>R 型菌是<strong>莢膜合成功能異常的突變株</strong>，與 S 型同屬肺炎鏈球菌，絕大部分染色體序列相同。同源重組需要的是<strong>片段兩端有足夠長的共同序列</strong>：即使中間的莢膜基因區不同（突變、缺失或型別不同），兩側的共同序列仍可讓外來 DNA 定位並換入中間區段。</p>
+    <div class="callout">
+      <div class="callout-title">💡 層次判準</div>
+      <p style='margin-bottom:0;'>「沒有莢膜」描述的是<strong>表現型</strong>；「能否同源配對」取決於 <strong>DNA 序列</strong>。把兩者混為一談，是學生最常見的層次錯誤。</p>
+    </div>
+  </section>
+
+  <section id="sec-uptake">
+    <h2><span class="sec-num">03</span> 雙股 DNA 如何進入細胞：犧牲一股</h2>
+    <ol>
+      <li>S 型死菌裂解，釋出染色體 DNA，斷成大小不一的<strong>雙股片段</strong>（不是質體）。</li>
+      <li>進入感受態的 R 型菌以 DNA 攝取線毛把 DNA 拉到細胞表面，膜上的 ComEA 捕捉 DNA。</li>
+      <li>膜上的核酸酶<strong>降解其中一股</strong>；另一股以<strong>單股</strong>形式經 ComEC 通道進入細胞質。</li>
+    </ol>
+    <div class="callout callout-warn">
+      <div class="callout-title">⚠️ 常見誤解</div>
+      <p style='margin-bottom:0;'>「雙股 DNA 被解開成兩條完整單股，一起進入細胞」——錯。只有一股保留下來，另一股的磷酸二酯骨架被水解成短片段或核苷酸。</p>
+    </div>
+  </section>
+
+  <section id="sec-integration">
+    <h2><span class="sec-num">04</span> 單股 DNA 如何併入染色體</h2>
+    <ol>
+      <li>RecA 沿外來單股 DNA 組裝成核蛋白絲。</li>
+      <li>核蛋白絲搜尋染色體上序列互補的區域。</li>
+      <li>找到後，外來單股與染色體的互補股配對（<strong>股侵入</strong>），排開原本的那一股。</li>
+      <li>形成局部的<strong>異源雙股 DNA</strong>（一股受體＋一股供體）；被排開的原有片段切除並分解。</li>
+      <li>錯配修復、DNA 複製與細胞分裂後，供體的等位基因才成為穩定遺傳的染色體內容。</li>
+    </ol>
+    <div class="callout">
+      <div class="callout-title">📌 一條龍記法</div>
+      <p style='margin-bottom:0;'>S 型死菌裂解 → 雙股片段 → R 型菌捕捉 → 降解一股 → 單股進入 → RecA 同源重組 → 異源雙股 → 複製分裂後固定。</p>
+    </div>
+  </section>
+
+  <section id="sec-figures">
+    <h2><span class="sec-num">05</span> 經典教科書原圖解析</h2>
+    <p>以下四張原書圖依序對應實驗事實、攝取裝置、單股整合與 RecA 分子機制，點擊圖片可全螢幕放大。</p>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Pierce7e_Ch10_Fig10-3.jpg" alt="Pierce 7e 圖 10.3 Griffith 實驗">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
       </div>
-    </section>
-  </main>
+      <div class="figure-body">
+        <div class="figure-title">圖 1｜Pierce《Genetics》7e 圖 10.3：Griffith 的四組小鼠實驗</div>
+        <div class="figure-caption">葛里菲斯的實驗展示了細菌的轉形現象。實驗提問：來自死亡細菌細胞的萃取物能否遺傳性地轉形活細胞？（a）注射活的 IIIS 型（有毒力）細菌 → 小鼠死亡，回收到 IIIS 型細菌。（b）注射 IIR 型（無毒力）細菌 → 小鼠存活，無細菌回收。（c）注射熱殺死的 IIIS 型細菌 → 小鼠存活，無細菌回收。（d）注射活 IIR 型與熱殺死 IIIS 型細菌的混合物 → 小鼠死亡，回收到活的 IIIS 型細菌。結論：熱殺死的有毒力細菌中，某種物質遺傳性地將 IIR 型細菌轉形為活的有毒力 IIIS 型細菌。</div>
+        <div class="figure-caption-en">Griffith&#x27;s experiments demonstrated transformation in bacteria.</div>
+        <div class="figure-guide"><strong>判讀重點：</strong>第 (d) 組是關鍵：兩種單獨注射都不致死的材料混合後，回收到<strong>活的 IIIS 型菌</strong>，且這個性狀可遺傳。</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Prescott12e_Ch16_Fig16-22.png" alt="Prescott 12e 圖 16.22 肺炎鏈球菌轉形">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 2｜Prescott《Microbiology》12e 圖 16.22：肺炎鏈球菌的 DNA 攝取裝置</div>
+        <div class="figure-caption">DNA 攝取線毛接觸到 DNA 後會回縮，把 DNA 帶到細胞膜表面。膜結合的 ComEA 會把 DNA 導向膜通道 ComEC 與一種內切核酸酶。其中一股 DNA 穿過通道進入細胞質，另一股則被降解。</div>
+        <div class="figure-caption-en">Figure 16.22 Transformation in *Streptococcus pneumoniae*. Upon contacting DNA, the DNA uptake pilus retracts to bring it to the plasma membrane surface. Membrane-bound ComEA directs the DNA to a membrane channel (ComEC) and an endonuclease. One strand passes through the channel to the cytoplasm and the other is degraded.</div>
+        <div class="figure-guide"><strong>判讀重點：</strong>攝取線毛、ComEA、ComEC 與內切核酸酶都屬於<strong>受體菌</strong>；死去的 S 型菌只負責提供 DNA。</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Klug_Ch06_Fig6-12.png" alt="Klug 圖 6.12 轉形步驟">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 3｜Klug《Concepts of Genetics》圖 6.12：只有一股參與轉形</div>
+        <div class="figure-caption">圖 6.12　外源 DNA 使細菌細胞轉形的假設步驟。進入細胞的兩股 DNA 中，只有一股參與轉形事件；轉形會在細胞分裂後完成。</div>
+        <div class="figure-caption-en">FIGURE 6.12 Proposed steps for transformation of a bacterial cell by exogenous DNA. Only one of the two strands of the entering DNA is involved in the transformation event, which is completed following cell division.</div>
+        <div class="figure-guide"><strong>判讀重點：</strong>注意圖中雙股進入後一股被分解，留下的單股與染色體互補區對齊形成異源雙股，<strong>細胞分裂後</strong>才得到純合的轉形菌。</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Cox2e_Ch13_Fig13-10.png" alt="Cox 2e 圖 13.10 RecA 反應">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 4｜Cox《Molecular Biology》2e 圖 13.10：RecA 促進的股侵入與股交換</div>
+        <div class="figure-caption">大腸桿菌 RecA 蛋白促進的重組相關反應：(a) 3′ 單股延伸進行股侵入形成 D 環；(b) 三股 DNA 的股交換，RecA 並促進單向分支遷移。</div>
+        <div class="figure-caption-en">FIGURE 13-10 Recombination-related reactions promoted by the RecA protein of E. coli. (a) Strand invasion involving a 3&#x27; single-stranded extension to form a D-loop. Here, RecA is promoting the strand invasion reaction outlined in Figure 13-2. (b) A DNA strand exchange involving three DNA strands. The substrates shown here are often used in research because the products are readily separated and visualized by agarose …</div>
+        <div class="figure-guide"><strong>判讀重點：</strong>圖 (a)(b) 是理解外來單股如何侵入受體雙股的分子基礎；Holliday 交叉等雙股斷裂修復模型不是轉形的必經步驟。</div>
+      </div>
+    </div>
+  </section>
 
-  <footer>
-    <div class="wrap">本頁以教學釐清與原文書考證為目的；圖像分別引自 Pierce 7e、Prescott 12e、Klug Genetics 與 Cox 2e，並附來源與教學解析。</div>
-  </footer>
-<!-- Reading Outpost Bottom Bar & Script -->
+  <section id="sec-sources">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+      <h2 style="margin:0;"><span class="sec-num">06</span> 經典教科書原始文獻考證（中英對照）</h2>
+      <button id="toggleEnBtn" class="ro-theme-btn" type="button" onclick="toggleEnglish()">精簡：隱藏英文原文</button>
+    </div>
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">Pierce, Genetics: A Conceptual Approach (7th ed.)</span>
+        <span class="source-ch">Ch10 DNA：基因的化學本質</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">Griffith observed that small amounts of living type IIIS bacteria injected into mice caused the mice to develop pneumonia and die; when he examined the dead mice, he found large amounts of type IIIS bacteria in their blood (Figure 10.3a). When Griffith injected type IIR bacteria into mice, the mice lived, and no bacteria were recovered from their blood (Figure 10.3b). Griffith knew that boiling killed all bacteria and destroyed their virulence; when he injected large amounts of heat-killed type IIIS bacteria into mice, the mice lived, and no type IIIS bacteria were recovered from their blood (Figure 10.3c). The results of these experiments were not unusual. However, Griffith got a surprise when he injected his mice with a small amount of living type IIR bacteria along with a large amount of heat-killed type IIIS bacteria. Because both the type IIR bacteria and the heat-killed type IIIS bacteria were nonvirulent, he expected these mice to live. Surprisingly, 5 days after the injections, the mice developed pneumonia and died (Figure 10.3d). When Griffith examined blood from the hearts of these mice, he observed live type IIIS bacteria. Furthermore, these bacteria retained their type IIIS characteristics through several generations: their virulence was heritable. Griffith concluded that the type IIR bacteria had somehow been transformed, acquiring the genetic virulence of the dead type IIIS bacteria, and that this transformation had produced a permanent genetic change in the bacteria. Although Griffith didn&#x27;t understand the nature of this transformation, he theorized that some substance in the dead bacteria might be responsible. He called this substance the transforming principle. ❯ TRY PROBLEM 19</div>
+        <div class="quote-tw">葛里菲斯發現：向小鼠注射活的 IIIS 型細菌，小鼠罹患肺炎並死亡（圖 10.3a）；注射 IIR 型細菌，小鼠存活（圖 10.3b）；注射熱殺死的 IIIS 型細菌，小鼠存活（圖 10.3c）。然而，將少量活 IIR 型細菌與大量熱殺死 IIIS 型細菌混合後注射，小鼠在 5 天後罹患肺炎並死亡，從血液中分離出活的 IIIS 型細菌（圖 10.3d）。這種轉變且可遺傳的性狀使葛里菲斯得出結論：某種「<strong>轉形原理（transforming principle）</strong>」將 IIR 型細菌轉形為有毒力的 IIIS 型。（➜ 練習題第 19 題）</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">Brooker, Genetics: Analysis and Principles (8th ed.)</span>
+        <span class="source-ch">Ch07 細菌的遺傳轉移與定位</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">3. In the next step, the DNA fragment begins its entry into the bacterial cytoplasm. For this to occur, the double-stranded DNA interacts with proteins in the bacterial membrane. One of the DNA strands is degraded, and the other strand enters the bacterial cytoplasm via an uptake system, which is structurally similar to the exporter involved in conjugation (shown in Figure 7.4a) but is involved with DNA uptake rather than export.</div>
+        <div class="quote-tw">3. 下一步中，DNA 片段開始進入細菌細胞質。為了達成此事，雙股 DNA 會與細菌膜中的蛋白質互動。<strong>其中一股 DNA 被降解</strong>，另一股則經由攝取系統進入細菌細胞質。此系統在結構上與參與接合的輸出系統相似（如圖 7.4a），但它參與的是 DNA 攝入，而非輸出。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">Klug et al., Concepts of Genetics</span>
+        <span class="source-ch">Ch06 細菌與噬菌體的遺傳分析及定位</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">Soon after entry, one of the two strands of the double helix is digested by nucleases, leaving only a single strand to participate in transformation (Figure 6.12, steps 2 and 3). The surviving DNA strand aligns with the complementary region of the bacterial chromosome. In a process involving several enzymes, this segment of DNA replaces its counterpart in the chromosome (step 4), which is excised and degraded.</div>
+        <div class="quote-tw">DNA 進入細胞後不久，雙螺旋的其中一股會被核酸酶分解，<strong>只留下單股 DNA 參與轉形</strong>〔圖 6.12，步驟 2、3〕。存留下來的 DNA 股會與細菌染色體中的互補區域對齊。在數種酵素參與的過程中，這段 DNA 會取代染色體中原有的對應片段〔步驟 4〕；被取代的片段隨後切除並分解。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">Prescott's Microbiology (12th ed.)</span>
+        <span class="source-ch">Ch16 遺傳變異的機制（圖 16.22 圖說）</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">Figure 16.22 Transformation in *Streptococcus pneumoniae*. Upon contacting DNA, the DNA uptake pilus retracts to bring it to the plasma membrane surface. Membrane-bound ComEA directs the DNA to a membrane channel (ComEC) and an endonuclease. One strand passes through the channel to the cytoplasm and the other is degraded.</div>
+        <div class="quote-tw">DNA 攝取線毛接觸到 DNA 後會回縮，把 DNA 帶到細胞膜表面。膜結合的 ComEA 會把 DNA 導向膜通道 ComEC 與一種內切核酸酶。<strong>其中一股 DNA 穿過通道進入細胞質</strong>，另一股則被降解。</div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-title">🧭 證據邊界：以下內容來自教科書常識或研究文獻，本機原文書譯本未直接載明</div>
+      <ul style='margin-bottom:0;'><li>R 型菌為莢膜合成能力喪失的突變株：Weaver《Molecular Biology》5e 第 2 章有此敘述，本次未在本機譯本加錨點。</li><li>肺炎鏈球菌表面的核酸酶為受體菌自身製造的 EndA，並由 ComEA 招募至攝取位置：研究文獻（Midon et al., 2011；Bergé et al., 2013）。</li><li>轉形株取得位於 <em>dexB</em> 與 <em>aliA</em> 之間的完整 <em>cps</em> 莢膜基因區：Ganaie et al., 2020。</li><li>Avery 等人的實驗年代（1944 年）屬科學史常識。</li></ul>
+    </div>
+  </section>
+
+  <section id="sec-teaching">
+    <h2><span class="sec-num">07</span> 教學提示與出題角度</h2>
+    <ul>
+      <li><strong>切入點</strong>：抓住「性狀（有無莢膜）」與「序列（能否配對）」是兩個層次，第二節的疑問就解開了。</li>
+      <li><strong>陷阱題</strong>：「Griffith 證明 DNA 是遺傳物質」「進入細胞的是質體」「雙股 DNA 完整進入細胞」三者皆錯。</li>
+      <li><strong>易錯用詞</strong>：transformation 的臺灣審定名詞為「<strong>轉形作用</strong>」（《生命科學名詞》），勿寫成「轉化作用」；動物細胞的 transformation 另指癌化。</li>
+      <li><strong>課本位置</strong>：龍騰選修生物 I 3-2「攜帶遺傳訊息的分子」；必修 2-2.2 只以「經由一連串的實驗」帶過，可在此補問：「染色體有 DNA 也有蛋白質，你會怎麼設計實驗分辨？」</li>
+    </ul>
+  </section>
+
+</main>
+
 <button class="ro-bottom-toc" type="button" onclick="roOpenDrawer('roTocDrawer')">📑 本篇段落導覽</button>
 <a class="ro-up-btn" href="#top" aria-label="回到頂部" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑</a>
 
@@ -1249,6 +1141,7 @@
     btn.setAttribute('aria-label', isLight ? '切換為深色閱讀模式' : '切換為亮色閱讀模式');
   }
   roUpdateThemeBtn();
+
   function roOpenDrawer(id) {
     var el = document.getElementById(id);
     if (el) el.classList.add('open');
@@ -1275,9 +1168,23 @@
         : '精簡：隱藏英文原文';
     }
   }
+  function switchFigLang(btn, lang) {
+    var card = btn.closest('.figure-card');
+    if (!card) return;
+    card.querySelectorAll('.fig-lang-btn').forEach(function(b) {
+      b.classList.remove('active');
+    });
+    btn.classList.add('active');
+    var zhImg = card.querySelector('.fig-zh');
+    var enImg = card.querySelector('.fig-en');
+    if (zhImg && enImg) {
+      zhImg.classList.toggle('fig-hidden', lang !== 'zh');
+      enImg.classList.toggle('fig-hidden', lang !== 'en');
+    }
+  }
   (function initReadingOutpostShell() {
     var tocList = document.getElementById('roTocList');
-    var headings = document.querySelectorAll('h2, .card-title');
+    var headings = document.querySelectorAll('h2');
     if (tocList && headings.length) {
       headings.forEach(function(h, idx) {
         if (!h.id) h.id = 'ro-sec-' + (idx + 1);
@@ -1302,7 +1209,7 @@
         });
       });
     });
-    document.querySelectorAll('main img, .container img, .wrap img').forEach(function(img) {
+    document.querySelectorAll('main img').forEach(function(img) {
       img.addEventListener('click', function() {
         openLightbox(img.src, img.alt);
       });
