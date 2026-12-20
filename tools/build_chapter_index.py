@@ -121,7 +121,7 @@ for b in CFG["book_order"]:
         pills.append(f'<button class="filter-pill" type="button" data-cat="{BOOK_ID[b]}" onclick="selectCat(\'{BOOK_ID[b]}\', this)">{b} ({book_cnt.get(b, 0)})</button>')
 idx = re.sub(r'(<div class="filter-pills">).*?(\n      </div>)', lambda m: m.group(1) + "\n        " + "\n        ".join(pills) + m.group(2), idx, count=1, flags=re.S)
 
-start = idx.index('<section class="category-section"')
+start = idx.index('<section class="book-overview"') if '<section class="book-overview"' in idx else idx.index('<section class="category-section"')
 cstart = idx.rfind("<!--", 0, start)
 if cstart != -1 and idx[cstart:start].strip().endswith("-->") and "\n" not in idx[cstart:start].strip()[:-3].split("-->")[0][-200:]:
     start = cstart
@@ -131,12 +131,31 @@ while True:
     m2 = mm.match(idx, last)
     if not m2: break
     last = m2.end()
+# ---------- 五冊主題總覽 ----------
+ch_cnt = {}
+for n in notes:
+    k = (book_of(n["pos"]), "Ch" + n["pos"].split(" ")[1].split("-")[0])
+    ch_cnt[k] = ch_cnt.get(k, 0) + len(n["hrefs"])
+ov = ['  <section class="book-overview" id="book-overview">\n    <h2 class="book-overview-title">📚 五冊主題總覽</h2>\n    <p class="book-overview-desc">依龍騰 113 版列出每一冊的章與節；灰色的章尚無專題，點選有專題的章可直接跳到該區。</p>']
+for bk in CFG["books"]:
+    b = bk["book"]; rows = []
+    for c in bk["chapters"]:
+        k = ch_cnt.get((b, c["ch"]), 0)
+        secs = "｜".join(html.escape(x) for x in c["sections"])
+        label = f'<span><span class="ov-ch">{c["ch"]}</span> {html.escape(c["name"])}</span>'
+        cnt = f'<span class="ov-count">{k} 篇</span>' if k else '<span class="ov-count ov-zero">尚無</span>'
+        inner = f'<div class="ov-row-head">{label}{cnt}</div><div class="ov-secs">{secs}</div>'
+        rows.append(f'      <a class="ov-row" href="#{BOOK_ID[b]}-ch{c["ch"][2:]}">{inner}</a>' if k else f'      <div class="ov-row ov-empty">{inner}</div>')
+    tot = book_cnt.get(b, 0)
+    ov.append(f'    <details class="book-overview-card" data-book="{BOOK_ID[b]}">\n      <summary><span>{BOOK_ICON[b]} {b}</span><span class="ov-sum-meta">{len(bk["chapters"])} 章 · {tot} 篇</span></summary>\n' + "\n".join(rows) + "\n    </details>")
+ov.append("  </section>")
+sections_html.insert(0, "\n".join(ov))
 for b in CFG["book_order"]:
     if not book_cnt.get(b):
         sections_html.append(f'  <div class="book-empty" data-book="{BOOK_ID[b]}" style="display:none;">\n    <p>📭 {b}目前尚無已上站的專題，新增後會自動出現在這裡。</p>\n  </div>')
 idx = idx[:start] + "<!-- 章節樹：由 tools/build_chapter_index.py 依筆記 frontmatter 產生，請勿手動編輯此區 -->\n" + "\n\n".join(sections_html) + idx[last:]
 
-tl = "\n".join(f'      <a href="#{c}">{i} {html.escape(t)}（{k} 篇）</a>' for c, i, t, k in toc)
+tl = '      <a href="#book-overview">📚 五冊主題總覽</a>\n' + "\n".join(f'      <a href="#{c}">{i} {html.escape(t)}（{k} 篇）</a>' for c, i, t, k in toc)
 idx = re.sub(r"(<div class=\"ro-drawer-list\" onclick=\"roCloseDrawer\('roTocDrawer'\)\">).*?(\n    </div>)", lambda m: m.group(1) + "\n" + tl + m.group(2), idx, count=1, flags=re.S)
 idx = idx.replace("七大主題分類跳轉", "課本章節跳轉").replace("主題分類跳轉", "課本章節跳轉")
 css = """
@@ -145,8 +164,28 @@ css = """
   .sub-title { font-size: 1.02rem; font-weight: 800; color: var(--text-primary); margin: 18px 0 10px; padding-left: 10px; border-left: 4px solid var(--accent); }
   .sub-group-title { font-size: 0.92rem; font-weight: 700; color: var(--text-muted); margin: 14px 0 8px; }
   .book-empty { text-align: center; padding: 40px 16px; color: var(--text-muted); font-size: 16px; border: 1px dashed var(--border-color); border-radius: 16px; margin: 24px 0; }
+  .book-overview { margin: 8px 0 34px; }
+  .book-overview-title { font-size: 1.3rem; font-weight: 800; color: var(--text-primary); margin: 0 0 6px; }
+  .book-overview-desc { color: var(--text-muted); font-size: 15px; margin: 0 0 14px; }
+  .book-overview-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; margin-bottom: 10px; overflow: hidden; }
+  .book-overview-card summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; padding: 13px 16px; font-weight: 800; font-size: 17px; color: var(--text-primary); }
+  .book-overview-card summary::-webkit-details-marker { display: none; }
+  .book-overview-card summary::after { content: "▸"; color: var(--text-muted); margin-left: 10px; transition: transform .18s; }
+  .book-overview-card[open] summary::after { transform: rotate(90deg); color: var(--accent); }
+  .ov-sum-meta { margin-left: auto; font-size: 13px; font-weight: 700; color: var(--text-muted); }
+  .ov-row { display: block; padding: 10px 16px; border-top: 1px dashed var(--border-color); text-decoration: none !important; color: var(--text-body) !important; }
+  a.ov-row:hover { background: var(--bg-tag); }
+  .ov-row-head { display: flex; justify-content: space-between; gap: 10px; font-weight: 700; font-size: 15.5px; color: var(--text-primary); }
+  .ov-ch { color: var(--primary); margin-right: 4px; }
+  .ov-count { flex-shrink: 0; font-size: 12px; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: var(--primary-light); color: var(--primary); }
+  .ov-zero { background: var(--bg-tag); color: var(--text-muted); }
+  .ov-secs { font-size: 13.5px; color: var(--text-muted); margin-top: 3px; line-height: 1.6; }
+  .ov-empty .ov-row-head, .ov-empty .ov-ch { color: var(--text-muted); }
   .post-badge.chapter { background: var(--primary-light); color: var(--primary); border-color: var(--primary-border); font-weight: 700; }
 """
+css2 = "\n".join(l for l in css.splitlines() if "book-overview" in l or ".ov-" in l) + "\n"
+if "/* 章節樹" in idx and ".book-overview {" not in idx:
+    idx = idx.replace("  /* 章節樹（build_chapter_index.py） */", "  /* 章節樹（build_chapter_index.py） */\n" + css2, 1)
 if "/* 章節樹" not in idx:
     idx = idx.replace("</style>", css + "</style>", 1)
 js_old = "      sec.style.display = secVisible > 0 ? 'block' : 'none';"
@@ -162,6 +201,18 @@ js_be_new = ("    var bookEmpty = null;\n"
              "      if (on) bookEmpty = el;\n"
              "    });\n"
              "    document.getElementById('emptyState').style.display = (totalVisible === 0 && !bookEmpty) ? 'block' : 'none';")
+js_ov = ("    var qq = (document.getElementById('searchInput').value || '').trim();\n"
+         "    var ovSec = document.getElementById('book-overview');\n"
+         "    if (ovSec) ovSec.style.display = qq ? 'none' : '';\n"
+         "    document.querySelectorAll('.book-overview-card').forEach(function(el) {\n"
+         "      var b = el.getAttribute('data-book');\n"
+         "      el.style.display = (activeCategory === 'all' || activeCategory === b) ? '' : 'none';\n"
+         "      if (activeCategory === b) el.open = true;\n"
+         "    });\n")
+if "book-overview-card" not in idx.split("<script>")[-1] and js_be_old in idx:
+    js_be_new = js_ov + js_be_new
+if "var qq" not in idx and "    var bookEmpty = null;" in idx:
+    idx = idx.replace("    var bookEmpty = null;", js_ov + "    var bookEmpty = null;", 1)
 if "book-empty" not in idx.split("<script>")[-1] and js_be_old in idx:
     idx = idx.replace(js_be_old, js_be_new, 1)
 if "sub-group, .post-list" not in idx:
