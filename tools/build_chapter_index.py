@@ -1,0 +1,180 @@
+#!/usr/bin/env python3
+"""依概念問答庫筆記 frontmatter（課本位置／層次／課本小組／biowiki）重建：
+  1. index.html 的篩選膠囊與分類區（冊 → 章 → 節，保留原有卡片 HTML）
+  2. site-nav.js 的 BIO_WIKI_CATEGORIES（全站側欄目錄，依章分組）
+用法：python3 tools/build_chapter_index.py <概念問答庫/筆記 資料夾> [repo 路徑]
+章節名稱與排序見 tools/chapters.json（龍騰 113 版）。
+"""
+import sys, os, re, json, glob, html
+import yaml
+
+NOTES = sys.argv[1]
+REPO = sys.argv[2] if len(sys.argv) > 2 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CFG = json.load(open(os.path.join(REPO, "tools", "chapters.json"), encoding="utf-8"))
+BOOK_ID = {"必修": "b0", "選修I": "b1", "選修II": "b2", "選修III": "b3", "選修IV": "b4"}
+BOOK_ICON = {"必修": "📗", "選修I": "🧬", "選修II": "🌱", "選修III": "🫀", "選修IV": "🦠"}
+
+# ---------- 讀筆記 ----------
+notes = []
+for f in glob.glob(os.path.join(NOTES, "*.md")):
+    s = open(f, encoding="utf-8").read()
+    if not s.startswith("---\n"):
+        continue
+    fm = yaml.safe_load(s[4:s.index("\n---", 4)]) or {}
+    if not fm.get("課本位置") or not fm.get("biowiki"):
+        continue
+    notes.append(dict(name=os.path.basename(f)[:-3], pos=fm["課本位置"], level=fm.get("層次", ""),
+                      group=fm.get("課本小組", ""), hrefs=fm["biowiki"]))
+
+sec_order, sec_name, sec_chapter = {}, {}, {}
+for ci, ch in enumerate(CFG["chapters"]):
+    for si, sc in enumerate(ch["sections"]):
+        sec_order[sc["code"]] = (ci, si)
+        sec_name[sc["code"]] = sc["name"]
+        sec_chapter[sc["code"]] = ch["chapter"]
+lv = {k: i for i, k in enumerate(CFG["level_order"])}
+for n in notes:
+    assert n["pos"] in sec_order, f"未知課本位置 {n['pos']}（{n['name']}）"
+notes.sort(key=lambda n: (sec_order[n["pos"]], lv.get(n["level"], 9), n["name"]))
+
+# ---------- 既有卡片與側欄資料 ----------
+idx_path = os.path.join(REPO, "index.html")
+idx = open(idx_path, encoding="utf-8").read()
+cards = {m.group(1): m.group(0) for m in re.finditer(r'<a class="post-card" href="([^"]+)".*?</a>', idx, re.S)}
+nav_path = os.path.join(REPO, "site-nav.js")
+nav = open(nav_path, encoding="utf-8").read()
+navitems = {}
+for m in re.finditer(r"href:\s*'([^']+)',\s*title:\s*'((?:[^'\\]|\\.)*)',\s*tag:\s*'((?:[^'\\]|\\.)*)'(?:,\s*series:\s*'(?:[^'\\]|\\.)*')?,\s*keywords:\s*'((?:[^'\\]|\\.)*)'", nav):
+    navitems[m.group(1)] = dict(title=m.group(2), tag=m.group(3), keywords=m.group(4).split("｜課本 ")[0].strip())
+
+def page_title(href):
+    try:
+        t = open(os.path.join(REPO, href), encoding="utf-8").read()
+        m = re.search(r"<h1[^>]*>(.*?)</h1>", t, re.S) or re.search(r"<title>(.*?)</title>", t, re.S)
+        return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", m.group(1))).strip() if m else href
+    except OSError:
+        return href
+
+def book_of(pos): return pos.split(" ")[0]
+
+def make_card(href, n):
+    if href in cards:
+        c = cards[href]
+    else:  # 沒有首頁卡片的頁面：用側欄資料補一張精簡卡
+        it = navitems.get(href, dict(title=page_title(href), tag="", keywords=""))
+        t = it["title"].replace("\\'", "'")
+        c = (f'<a class="post-card" href="{href}" data-keywords="{html.escape(it["keywords"])}">\n'
+             f'        <div class="post-thumb">\n          <span class="post-thumb-icon">📄</span>\n'
+             f'          <span class="post-thumb-tag">{html.escape(it["tag"])}</span>\n        </div>\n'
+             f'        <div class="post-content">\n          <h3 class="post-title">{html.escape(t)}</h3>\n'
+             f'          <div class="post-meta">\n          </div>\n        </div>\n      </a>')
+    c = re.sub(r'\s*<span class="post-badge chapter">.*?</span>', "", c)
+    badge = f'\n            <span class="post-badge chapter">龍騰 {n["pos"]}</span>'
+    c = re.sub(r'(<div class="post-meta">)', r"\1" + badge, c, count=1)
+    return c
+
+# ---------- 組 index.html ----------
+by_ch = {}
+for n in notes:
+    by_ch.setdefault(sec_chapter[n["pos"]], []).append(n)
+book_cnt = {}
+for n in notes:
+    book_cnt[book_of(n["pos"])] = book_cnt.get(book_of(n["pos"]), 0) + len(n["hrefs"])
+total = sum(book_cnt.values())
+
+sections_html = []
+toc = []
+for ch in CFG["chapters"]:
+    items = by_ch.get(ch["chapter"])
+    if not items:
+        continue
+    book = book_of(items[0]["pos"])
+    secs = []
+    for sc in ch["sections"]:
+        its = [n for n in items if n["pos"] == sc["code"]]
+        if not its:
+            continue
+        groups = [("", its)]
+        go = CFG["group_order"].get(sc["code"])
+        if go:
+            groups = [(g, [n for n in its if n["group"] == g]) for g in go]
+            rest = [n for n in its if n["group"] not in go]
+            if rest: groups.append(("其他", rest))
+        parts = []
+        for g, gi in groups:
+            if not gi: continue
+            cardshtml = "\n\n      ".join(make_card(h, n) for n in gi for h in n["hrefs"])
+            gt = f'<h4 class="sub-group-title">{g}</h4>\n      ' if g else ""
+            parts.append(f'{gt}<div class="post-list">\n      {cardshtml}\n      </div>')
+        secs.append(f'    <div class="sub-group">\n      <h3 class="sub-title">{html.escape(sc["name"])}</h3>\n      ' + "\n      ".join(parts) + "\n    </div>")
+    chn = re.search(r"Ch(\d+)", ch["chapter"]).group(1)
+    cid = f"{BOOK_ID[book]}-ch{chn}"
+    toc.append((cid, BOOK_ICON[book], ch["chapter"], sum(len(n["hrefs"]) for n in items)))
+    sections_html.append(
+        f'  <section class="category-section" id="{cid}" data-cat-section="{BOOK_ID[book]}">\n'
+        f'    <div class="category-header">\n      <h2 class="category-title">{html.escape(ch["chapter"])}</h2>\n'
+        f'      <div class="category-divider"></div>\n    </div>\n\n' + "\n\n".join(secs) + "\n  </section>")
+
+pills = [f'<button class="filter-pill active" type="button" data-cat="all" onclick="selectCat(\'all\', this)">全部專題 ({total})</button>']
+for b in CFG["book_order"]:
+    if book_cnt.get(b):
+        pills.append(f'<button class="filter-pill" type="button" data-cat="{BOOK_ID[b]}" onclick="selectCat(\'{BOOK_ID[b]}\', this)">{b} ({book_cnt[b]})</button>')
+idx = re.sub(r'(<div class="filter-pills">).*?(\n      </div>)', lambda m: m.group(1) + "\n        " + "\n        ".join(pills) + m.group(2), idx, count=1, flags=re.S)
+
+start = idx.index('<section class="category-section"')
+cstart = idx.rfind("<!--", 0, start)
+if cstart != -1 and idx[cstart:start].strip().endswith("-->") and "\n" not in idx[cstart:start].strip()[:-3].split("-->")[0][-200:]:
+    start = cstart
+last = [m.end() for m in re.finditer(r'<section class="category-section".*?</section>', idx, re.S)][-1]
+idx = idx[:start] + "<!-- 章節樹：由 tools/build_chapter_index.py 依筆記 frontmatter 產生，請勿手動編輯此區 -->\n" + "\n\n".join(sections_html) + idx[last:]
+
+tl = "\n".join(f'      <a href="#{c}">{i} {html.escape(t)}（{k} 篇）</a>' for c, i, t, k in toc)
+idx = re.sub(r"(<div class=\"ro-drawer-list\" onclick=\"roCloseDrawer\('roTocDrawer'\)\">).*?(\n    </div>)", lambda m: m.group(1) + "\n" + tl + m.group(2), idx, count=1, flags=re.S)
+idx = idx.replace("七大主題分類跳轉", "課本章節跳轉").replace("主題分類跳轉", "課本章節跳轉")
+css = """
+  /* 章節樹（build_chapter_index.py） */
+  .sub-group { margin: 0 0 26px; }
+  .sub-title { font-size: 1.02rem; font-weight: 800; color: var(--text-primary); margin: 18px 0 10px; padding-left: 10px; border-left: 4px solid var(--accent); }
+  .sub-group-title { font-size: 0.92rem; font-weight: 700; color: var(--text-muted); margin: 14px 0 8px; }
+  .post-badge.chapter { background: var(--primary-light); color: var(--primary); border-color: var(--primary-border); font-weight: 700; }
+"""
+if "/* 章節樹" not in idx:
+    idx = idx.replace("</style>", css + "</style>", 1)
+js_old = "      sec.style.display = secVisible > 0 ? 'block' : 'none';"
+js_new = ("      sec.querySelectorAll('.sub-group, .post-list').forEach(function(g) {\n"
+          "        var any = Array.prototype.some.call(g.querySelectorAll('.post-card'), function(c) { return c.style.display !== 'none'; });\n"
+          "        g.style.display = any ? '' : 'none';\n"
+          "      });\n" + js_old)
+if "sub-group, .post-list" not in idx:
+    assert js_old in idx
+    idx = idx.replace(js_old, js_new, 1)
+idx = re.sub(r'(<p class="intro-desc">.*?)(\s*</p>)', lambda m: m.group(0) if "龍騰課本冊、章、節" in m.group(1) else m.group(1) + "全站依<strong>龍騰課本冊、章、節</strong>順序排列，同一節內由定義、機制到延伸。" + m.group(2), idx, count=1, flags=re.S)
+open(idx_path, "w", encoding="utf-8").write(idx)
+
+# ---------- 組 site-nav.js ----------
+def js(s): return s.replace("\\", "\\\\").replace("'", "\\'")
+cats = []
+for ch in CFG["chapters"]:
+    items = by_ch.get(ch["chapter"])
+    if not items: continue
+    book = book_of(items[0]["pos"])
+    chn = re.search(r"Ch(\d+)", ch["chapter"]).group(1)
+    short = f'{book.replace("選修", "選")} Ch{chn}'
+    entries = []
+    for n in items:
+        for h in n["hrefs"]:
+            it = navitems.get(h)
+            title = it["title"] if it else js(page_title(h))
+            kw = (it["keywords"] if it else "") + " ｜課本 " + js(n["pos"]) + " " + js(sec_name[n["pos"]])
+            tag = n["pos"].split(" ")[1]
+            entries.append(f"        {{\n          href: '{h}',\n          title: '{title}',\n          tag: '{tag}',\n          keywords: '{kw.strip()}'\n        }}")
+    cid = f"{BOOK_ID[book]}-ch{chn}"
+    cats.append(f"    {{\n      id: '{cid}',\n      icon: '{BOOK_ICON[book]}',\n      name: '{js(ch['chapter'])}',\n      shortName: '{js(short)}',\n      items: [\n" + ",\n".join(entries) + "\n      ]\n    }")
+arr = "var BIO_WIKI_CATEGORIES = [\n" + ",\n".join(cats) + "\n  ];"
+nav = re.sub(r"var BIO_WIKI_CATEGORIES = \[.*?\n  \];", lambda m: arr, nav, count=1, flags=re.S)
+nav = nav.replace("expandedGroups['operon'] = true;", "expandedGroups[BIO_WIKI_CATEGORIES[0].id] = true;")
+nav = nav.replace("首頁預設展開第一個分類（操縱組）", "首頁預設展開第一個分類").replace("首頁：主題分類總覽", "首頁：課本章節總覽")
+open(nav_path, "w", encoding="utf-8").write(nav)
+print(f"筆記 {len(notes)} 則、頁面 {total} 個、章 {len(cats)} 個；書：{book_cnt}")
+missing = sorted(set(os.path.basename(p) for p in glob.glob(os.path.join(REPO, "*.html"))) - {"index.html"} - {h for n in notes for h in n["hrefs"]})
+print("未納入章節樹的頁面：", missing)
