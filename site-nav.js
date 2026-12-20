@@ -326,6 +326,12 @@
       shortName: '選II Ch4',
       items: [
         {
+          href: 'cloning-and-rejuvenation.html',
+          title: '無性生殖會繼承母體的年齡嗎？從九層塔扦插、組織培養到桃莉羊',
+          tag: '4-1',
+          keywords: '無性生殖 老化 九層塔 羅勒 扦插 營養繁殖 插條 組織培養 幼年期 成年期 回春 常春藤 分生組織 發育 相變 桃莉羊 桃麗羊 Dolly 端粒 端粒酶 體細胞核移植 miR156 miR172 rejuvenation Campbell Taiz Becker Brooker Alberts Lodish ｜課本 選修II 4-1 4-1 植物的生殖'
+        },
+        {
           href: 'plant-hormone-timelines-sources.html',
           title: '植物激素時程圖出處與判讀：全株生長曲線與番茄果實發育',
           tag: '4-3',
