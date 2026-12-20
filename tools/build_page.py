@@ -35,10 +35,10 @@ if not re.fullmatch(r"[a-z0-9][a-z0-9-]*\.html", slug):
 
 # ---------- 錨點索引 ----------
 def anchor_index():
-    out = subprocess.run(["grep", "-rnE", "--include=*.md", r" \^[A-Za-z0-9_-]+\s*$", KROOT], capture_output=True, text=True).stdout
+    out = subprocess.run(["grep", "-rnE", "--include=*.md", r" \^[^][|#[:space:]]+[[:space:]]*$", KROOT], capture_output=True, text=True).stdout
     idx = {}
     for line in out.splitlines():
-        m = re.match(r"(.+?):(\d+):.*\^([A-Za-z0-9_-]+)\s*$", line)
+        m = re.match(r"(.+?):(\d+):.*\^([^\s\]|#]+)\s*$", line)
         if m and "/_work/" not in m.group(1):
             idx.setdefault(m.group(3), (m.group(1), int(m.group(2))))
     return idx
@@ -46,7 +46,7 @@ AIDX = anchor_index()
 
 def quote_at(f, n):
     L = open(f, encoding="utf-8").read().split("\n")
-    tw = re.sub(r"\s\^[A-Za-z0-9_-]+\s*$", "", L[n - 1]).lstrip("->* ").strip()
+    tw = re.sub(r"\s\^[^\s\]|#]+\s*$", "", L[n - 1]).lstrip("->* ").strip()
     tw = tw.replace("**圖說**：", "").replace("**", "")
     en = ""
     for j in range(n, min(len(L), n + 6)):
