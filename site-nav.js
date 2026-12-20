@@ -10,16 +10,16 @@
       shortName: '必修 Ch1',
       items: [
         {
-          href: 'chromatin.html',
-          title: '染色質與染色體的本質差別是什麼？',
-          tag: '1-3.1',
-          keywords: '染色質 染色體 chromatin chromosome 間期 分裂期 組蛋白 核小體 Lodish Alberts Cox Becker Weaver Pierce Brooker ｜課本 必修 1-3.1 1-3.1 染色體與染色質'
-        },
-        {
           href: 'chromatin-chromosome-spindle-staining.html',
           title: '染色質、染色體與紡錘絲：材料、實體與核染劑判準（含佛萊明原文）',
           tag: '1-3.1',
           keywords: '染色質 染色體 紡錘絲 chromatin chromosome achromatin achromatic threads spindle fiber 佛萊明 弗萊明 Walther Flemming Waldeyer 核染劑 nuclear stains 染色像 無色像 染色體疆域 chromosome territories 布料 衣服 間期 分裂期 Campbell Alberts Lodish Becker ｜課本 必修 1-3.1 1-3.1 染色體與染色質'
+        },
+        {
+          href: 'chromatin.html',
+          title: '染色質與染色體本質：平時叫染色質，分裂期才叫染色體？',
+          tag: '1-3.1',
+          keywords: '染色質 染色體 chromatin chromosome 間期 分裂期 組蛋白 核小體 Lodish Alberts Cox Becker Weaver Pierce Brooker ｜課本 必修 1-3.1 1-3.1 染色體與染色質'
         },
         {
           href: 'homologs-diploid-aabb-crossover.html',

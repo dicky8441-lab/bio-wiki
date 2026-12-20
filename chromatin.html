@@ -3,8 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
-<title>染色質與染色體的本質定義與原文對照</title>
+<meta name="color-scheme" content="dark">
+<title>染色質與染色體本質：材料層次與間期染色體的存在｜Bio-Wiki</title>
+<script>
+  (function() {
+    try {
+      var saved = localStorage.getItem('biowiki-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
 <style>
   :root {
     --bg-primary: #181614;
@@ -21,12 +31,38 @@
     --primary-border: rgba(91, 192, 235, 0.32);
     --accent: #f4c44e;
     --accent-light: rgba(244, 196, 78, 0.12);
+    --warn: #f87171;
+    --warn-bg: rgba(248, 113, 113, 0.10);
     --border-color: rgba(246, 241, 234, 0.09);
     --border-strong: rgba(246, 241, 234, 0.16);
     --taupe-fab: rgba(104, 91, 78, 0.94);
     --radius: 16px;
     --radius-sm: 12px;
     --shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  html[data-theme="light"] {
+    --bg-primary: #fbf8f4;
+    --bg-pillbar: #f0ece3;
+    --bg-card: #ffffff;
+    --bg-quote: #f6f2ea;
+    --bg-tag: #eee8dd;
+    --text-primary: #2f2820;
+    --text-body: #4a3f35;
+    --text-secondary: #5e5043;
+    --text-muted: #756656;
+    --primary: #1b9dce;
+    --primary-light: rgba(27, 157, 206, 0.12);
+    --primary-border: rgba(27, 157, 206, 0.35);
+    --accent: #b86b11;
+    --accent-light: rgba(244, 196, 78, 0.22);
+    --warn: #dc2626;
+    --warn-bg: rgba(220, 38, 38, 0.08);
+    --border-color: rgba(74, 63, 53, 0.12);
+    --border-strong: rgba(74, 63, 53, 0.22);
+    --taupe-fab: rgba(105, 90, 74, 0.94);
+    --shadow: 0 4px 18px rgba(47, 40, 32, 0.08);
+    color-scheme: light;
   }
 
   * {
@@ -53,7 +89,6 @@
     -webkit-text-size-adjust: 100%;
   }
 
-  /* Reading Outpost Signature Top Pill Header */
   .ro-header-wrap {
     max-width: 720px;
     margin: 0 auto;
@@ -62,6 +97,10 @@
     top: 0;
     z-index: 100;
     background: linear-gradient(180deg, var(--bg-primary) 70%, rgba(24, 22, 20, 0));
+  }
+
+  html[data-theme="light"] .ro-header-wrap {
+    background: linear-gradient(180deg, #fbf8f4 70%, rgba(251, 248, 244, 0));
   }
 
   .ro-pillbar {
@@ -87,7 +126,7 @@
     width: 38px;
     height: 38px;
     border-radius: 50%;
-    background: var(--primary);
+    background: #5bc0eb;
     color: #181614;
     border: none;
     display: inline-flex;
@@ -97,6 +136,11 @@
     gap: 4px;
     cursor: pointer;
     flex-shrink: 0;
+  }
+
+  html[data-theme="light"] .ro-menu-circle {
+    background: #67c3eb;
+    color: #1f1a15;
   }
 
   .ro-menu-circle span {
@@ -132,9 +176,32 @@
     letter-spacing: 0.08em;
   }
 
+  .ro-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .ro-theme-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
   .ro-cta-pill {
     appearance: none;
-    background: var(--accent);
+    background: #f4c44e;
     color: #1c1814;
     border: none;
     border-radius: 999px;
@@ -146,31 +213,34 @@
     white-space: nowrap;
   }
 
-  /* Main Reading Column (Reading Outpost 16-18 chars/line on mobile) */
-  .container, .wrap, main.container, main.wrap {
+  html[data-theme="light"] .ro-cta-pill {
+    background: #f6c84c;
+    color: #2f2820;
+  }
+
+  main.container {
     max-width: 700px;
     width: 100%;
     margin: 0 auto;
     padding: 20px 22px 0;
   }
 
-  /* Hero / Article Header */
-  header, .hero {
-    text-align: left !important;
+  .hero {
+    text-align: left;
     margin-bottom: 32px;
     padding: 4px 0 20px;
     border-bottom: 1px solid var(--border-color);
   }
 
-  .badge-bar, .meta-line {
+  .meta-line {
     display: flex;
-    justify-content: flex-start !important;
+    justify-content: flex-start;
     flex-wrap: wrap;
     gap: 8px;
     margin-bottom: 14px;
   }
 
-  .badge, .meta-pill, .meta-pill-muted, .eyebrow, .tag {
+  .meta-pill, .meta-pill-muted {
     display: inline-block;
     font-size: 13px;
     font-weight: 600;
@@ -181,16 +251,10 @@
     border: 1px solid var(--border-color);
   }
 
-  .badge-primary, .meta-pill, .eyebrow {
+  .meta-pill {
     background: var(--primary-light);
     color: var(--primary);
     border-color: var(--primary-border);
-  }
-
-  .badge-accent, .badge.red {
-    background: var(--accent-light);
-    color: var(--accent);
-    border-color: rgba(244, 196, 78, 0.32);
   }
 
   h1 {
@@ -203,26 +267,22 @@
     text-align: left;
   }
 
-  .subtitle, .lead, .meta {
+  .subtitle {
     font-size: 17px;
     line-height: 1.68;
     color: var(--text-muted);
     margin: 0;
-    max-width: none;
-    text-align: left;
   }
 
-  /* Unboxed Article Flow */
-  section, section.card, .card {
+  section {
     background: transparent;
     border: none;
-    box-shadow: none;
     padding: 0;
     margin-bottom: 42px;
     scroll-margin-top: 84px;
   }
 
-  h2, .card-title {
+  h2 {
     font-size: clamp(22px, 5.2vw, 27px);
     line-height: 1.45;
     font-weight: 700;
@@ -233,25 +293,21 @@
     display: block;
   }
 
-  h2::before {
-    display: none !important;
-  }
-
   h2 .sec-num {
     color: var(--accent);
     margin-right: 6px;
     font-weight: 800;
   }
 
-  h3, .step-box h3, .insight-title {
+  h3 {
     font-size: 20px;
     line-height: 1.5;
     font-weight: 700;
     color: var(--text-primary);
-    margin: 30px 0 12px;
+    margin: 28px 0 12px;
   }
 
-  p, .summary-item, .insight-point, .hero-text {
+  p {
     font-size: 18px;
     line-height: 1.78;
     color: var(--text-body);
@@ -267,18 +323,23 @@
     font-size: 18px;
     line-height: 1.75;
     margin-bottom: 10px;
-    color: var(--text-body);
   }
 
-  strong, b {
+  strong {
     color: var(--text-primary);
     font-weight: 700;
   }
 
-  /* Reading Outpost Signature Cyan-Underlined Content Links */
-  main a:not(.ro-cta-pill):not(.ro-brand-link),
-  .container a:not(.ro-cta-pill):not(.ro-brand-link),
-  .wrap a:not(.ro-cta-pill):not(.ro-brand-link) {
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.9em;
+    background: var(--bg-tag);
+    color: var(--accent);
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+
+  main a:not(.ro-cta-pill):not(.ro-brand-link) {
     color: var(--text-primary);
     text-decoration: underline;
     text-decoration-color: var(--primary);
@@ -286,37 +347,41 @@
     text-underline-offset: 4px;
   }
 
-  /* Soft Warm Sub-cards (Quotes, Takeaways, Callouts) */
-  .tldr-card, .hero-card, .summary-card, .book-card, .source-card,
-  .quote-bilingual, .insight-card, .callout, .callout-mnemo,
-  .question-box, .translation-box, .answer, .boundary, .source,
-  .answer-tile, aside.card, .step-list li {
-    background: var(--bg-card) !important;
-    border: 1px solid var(--border-color) !important;
-    border-radius: var(--radius) !important;
-    padding: 20px 20px !important;
-    margin: 20px 0 !important;
-    box-shadow: none !important;
+  .tldr-card, .source-card, .callout, .callout-warn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin: 20px 0;
   }
 
-  .tldr-card, .hero-card, .callout-mnemo, .answer, .question-box {
-    border-left: 4px solid var(--accent) !important;
+  .tldr-card {
+    border-left: 4px solid var(--accent);
   }
 
-  .callout, .translation-box {
-    border-left: 4px solid var(--primary) !important;
+  .callout {
+    border-left: 4px solid var(--primary);
   }
 
-  .tldr-label, .hero-title, .summary-title, .book-title, .source-book, .callout-title {
+  .callout-warn {
+    border-left: 4px solid var(--warn);
+    background: var(--warn-bg);
+  }
+
+  .tldr-label, .callout-title, .source-book {
     font-size: 18px;
     font-weight: 700;
-    color: var(--accent) !important;
+    color: var(--accent);
     margin-bottom: 10px;
     display: flex;
     align-items: baseline;
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 6px;
+  }
+
+  .callout-warn .callout-title {
+    color: var(--warn);
   }
 
   .timeline {
@@ -357,98 +422,7 @@
     margin-right: 8px;
   }
 
-  .grid-cards, .summary-grid, .two-col, .source-grid, .answer-hero {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 16px;
-    margin: 20px 0;
-  }
-
-  @media (min-width: 640px) {
-    .grid-cards, .source-grid, .answer-hero {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
-
-  /* Bilingual Textbook Quote Blocks */
-  .book-header, .source-header {
-    padding-bottom: 12px;
-    margin-bottom: 14px;
-    border-bottom: 1px solid var(--border-color);
-  }
-
-  .book-meta, .source-loc, .source-tag, .summary-subtitle, .summary-badge {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--primary);
-  }
-
-  .quote-entry, .quote-block {
-    margin-bottom: 18px;
-    padding-bottom: 18px;
-    border-bottom: 1px dashed var(--border-color);
-  }
-
-  .quote-entry:last-child, .quote-block:last-child {
-    margin-bottom: 0;
-    padding-bottom: 0;
-    border-bottom: none;
-  }
-
-  .quote-label {
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--accent);
-    margin-bottom: 8px;
-  }
-
-  .en-box, .quote-en, blockquote {
-    background: var(--bg-quote);
-    border-left: 3px solid var(--primary);
-    border-radius: 0 10px 10px 0;
-    padding: 12px 15px;
-    font-family: Georgia, "Times New Roman", serif;
-    font-style: italic;
-    font-size: 15.5px;
-    line-height: 1.65;
-    color: var(--text-secondary);
-    margin: 10px 0 12px;
-    word-break: break-word;
-  }
-
-  body.hide-en .en-box,
-  body.hide-en .quote-en {
-    display: none;
-  }
-
-  .zh-box, .quote-tw {
-    font-size: 17.5px;
-    line-height: 1.78;
-    color: var(--text-body);
-  }
-
-  .zh-box strong, .quote-tw strong {
-    color: var(--accent);
-    background: rgba(244, 196, 78, 0.10);
-    padding: 0 4px;
-    border-radius: 4px;
-  }
-
-  .toggle-en-btn {
-    appearance: none;
-    background: var(--bg-tag);
-    color: var(--accent);
-    border: 1px solid rgba(244, 196, 78, 0.35);
-    border-radius: 999px;
-    padding: 6px 14px;
-    font-size: 14px;
-    font-weight: 700;
-    cursor: pointer;
-    margin-top: 6px;
-  }
-
-  /* Figures & Images */
-  .figure-card, .fig-card, figure, .figure-box {
+  .figure-card {
     background: var(--bg-card);
     border: 1px solid var(--border-color);
     border-radius: var(--radius);
@@ -456,16 +430,62 @@
     margin: 24px 0;
   }
 
-  .figure-img-wrap, .fig-body, .figure-body {
-    padding: 14px;
-  }
-
   .figure-img-wrap {
+    padding: 14px;
     background: #f8fafc;
     cursor: zoom-in;
   }
 
-  main img, .container img, .wrap img {
+  .fig-lang-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--bg-pillbar);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .fig-lang-tabs {
+    display: inline-flex;
+    gap: 6px;
+  }
+
+  .fig-lang-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+
+  .fig-lang-btn.active {
+    background: var(--primary);
+    color: #181614;
+    border-color: var(--primary);
+  }
+
+  html[data-theme="light"] .fig-lang-btn.active {
+    color: #ffffff;
+  }
+
+  .fig-lang-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .figure-img-wrap img.fig-hidden {
+    display: none;
+  }
+
+  main img {
     display: block;
     width: 100%;
     max-width: 100%;
@@ -486,115 +506,130 @@
     padding: 6px 4px 0;
   }
 
-  .figure-title, .fig-title, .fig-header {
+  .figure-body {
+    padding: 14px 16px 16px;
+  }
+
+  .figure-title {
     font-size: 16.5px;
     font-weight: 700;
     color: var(--text-primary);
-    padding: 12px 16px 4px;
+    margin-bottom: 6px;
   }
 
-  .figure-caption, .fig-caption, figcaption {
-    font-size: 15px;
+  .figure-caption {
+    font-size: 15.5px;
     line-height: 1.68;
     color: var(--text-secondary);
-    padding: 6px 16px 14px;
-    background: transparent;
-    border: none;
+    margin-bottom: 8px;
   }
 
   .figure-caption-en {
     font-size: 13.5px;
+    line-height: 1.58;
     color: var(--text-muted);
     font-style: italic;
-    padding: 0 16px 14px;
+    margin-bottom: 10px;
   }
 
-  /* Layer List & Flow */
-  .layer-list {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin: 16px 0 24px;
-  }
-
-  .layer-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    background: var(--bg-card);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-sm);
-    padding: 14px 16px;
-    font-size: 17px;
-  }
-
-  .layer-badge {
-    font-size: 13px;
-    font-weight: 700;
-    color: #181614;
-    background: var(--accent);
-    padding: 2px 9px;
-    border-radius: 6px;
-    white-space: nowrap;
-    margin-top: 3px;
-  }
-
-  .flow {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    align-items: center;
-    padding: 18px;
-    background: var(--bg-card);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius);
-    margin: 18px 0;
-  }
-
-  .flow span {
-    padding: 6px 11px;
-    border-radius: 8px;
-    background: var(--bg-tag);
-    color: var(--text-primary);
+  .figure-guide {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--bg-quote);
+    border-left: 3px solid var(--accent);
     font-size: 15px;
+    line-height: 1.68;
+    color: var(--text-body);
   }
 
-  .flow b {
+  .figure-guide strong {
     color: var(--accent);
   }
 
-  .step-list {
-    list-style: none;
-    margin-left: 0;
+  .source-header {
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
   }
 
-  .ans-value {
-    font-size: 32px;
-    font-weight: 800;
+  .source-loc {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  .quote-block {
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed var(--border-color);
+  }
+
+  .quote-block:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .quote-label {
+    font-size: 15px;
+    font-weight: 700;
     color: var(--accent);
+    margin-bottom: 8px;
   }
 
-  .chart-container {
-    position: relative;
-    width: 100%;
-    height: 300px;
-    margin: 20px 0;
-    background: var(--bg-card);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius);
-    padding: 14px;
+  .quote-en {
+    background: var(--bg-quote);
+    border-left: 3px solid var(--primary);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 15px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin: 10px 0 12px;
+    word-break: break-word;
   }
 
-  /* Responsive Tables -> Stacked Mobile Cards (< 680px) */
-  .table-wrap, .table-wrapper {
-    width: 100%;
-    margin: 18px 0 26px;
+  body.hide-en .quote-en {
+    display: none;
+  }
+
+  .quote-tw {
+    font-size: 17.5px;
+    line-height: 1.78;
+    color: var(--text-body);
+  }
+
+  .quote-tw strong {
+    color: var(--accent);
+    background: rgba(244, 196, 78, 0.10);
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+
+  html[data-theme="light"] .quote-tw strong {
+    color: #8c4d06;
+    background: rgba(246, 200, 76, 0.28);
+  }
+
+  .toggle-en-btn {
+    appearance: none;
+    background: var(--bg-tag);
+    color: var(--accent);
+    border: 1px solid rgba(244, 196, 78, 0.35);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
   }
 
   table {
     width: 100%;
     border-collapse: collapse;
-    margin: 16px 0 24px;
+    margin: 18px 0 26px;
     font-size: 16px;
   }
 
@@ -609,12 +644,6 @@
   th {
     background: var(--bg-pillbar);
     color: var(--text-primary);
-    font-weight: 700;
-  }
-
-  tr.highlight-tr td {
-    background: rgba(244, 196, 78, 0.12);
-    color: var(--accent);
     font-weight: 700;
   }
 
@@ -670,14 +699,13 @@
     }
   }
 
-  /* Reading Outpost Bottom-Left TOC Pill & Bottom-Right Up Button */
   .ro-bottom-toc {
     position: fixed;
     left: 16px;
     bottom: 20px;
     z-index: 95;
     background: var(--taupe-fab);
-    color: var(--text-primary);
+    color: #ffffff;
     border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 12px;
     padding: 9px 15px;
@@ -702,7 +730,7 @@
     height: 44px;
     border-radius: 12px;
     background: var(--taupe-fab);
-    color: var(--text-primary);
+    color: #ffffff;
     border: 1px solid rgba(255, 255, 255, 0.12);
     display: inline-flex;
     align-items: center;
@@ -714,7 +742,6 @@
     text-decoration: none !important;
   }
 
-  /* Drawers & Lightbox */
   .ro-drawer-backdrop {
     position: fixed;
     inset: 0;
@@ -835,109 +862,10 @@
     font-size: 14px;
     color: var(--text-muted);
   }
-
-  .katex-display {
-    overflow-x: auto;
-    overflow-y: hidden;
-    max-width: 100%;
-    padding: 6px 0;
-  }
-
-  html[data-theme="light"] {
-    --bg-primary: #fbf8f4;
-    --bg-pillbar: #f0ece3;
-    --bg-card: #ffffff;
-    --bg-quote: #f6f2ea;
-    --bg-tag: #eee8dd;
-    --text-primary: #2f2820;
-    --text-body: #4a3f35;
-    --text-secondary: #5e5043;
-    --text-muted: #756656;
-    --primary: #1b9dce;
-    --primary-light: rgba(27, 157, 206, 0.12);
-    --primary-border: rgba(27, 157, 206, 0.35);
-    --accent: #b86b11;
-    --accent-light: rgba(244, 196, 78, 0.22);
-    --border-color: rgba(74, 63, 53, 0.12);
-    --border-strong: rgba(74, 63, 53, 0.22);
-    --taupe-fab: rgba(105, 90, 74, 0.94);
-    --shadow: 0 4px 18px rgba(47, 40, 32, 0.08);
-    color-scheme: light;
-  }
-
-  html[data-theme="light"] .ro-header-wrap {
-    background: linear-gradient(180deg, #fbf8f4 70%, rgba(251, 248, 244, 0));
-  }
-
-  html[data-theme="light"] .ro-menu-circle {
-    background: #67c3eb;
-    color: #1f1a15;
-  }
-
-  html[data-theme="light"] .ro-cta-pill {
-    background: #f6c84c;
-    color: #2f2820;
-  }
-
-  html[data-theme="light"] .ro-bottom-toc,
-  html[data-theme="light"] .ro-up-btn {
-    color: #ffffff;
-  }
-
-  html[data-theme="light"] .ro-drawer-list a.active {
-    background: #f6c84c;
-    border-color: #e0b034;
-    color: #2f2820 !important;
-  }
-
-  html[data-theme="light"] .zh-box strong,
-  html[data-theme="light"] .quote-tw strong {
-    color: #8c4d06;
-    background: rgba(246, 200, 76, 0.28);
-  }
-
-  .ro-top-actions {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-shrink: 0;
-  }
-
-  .ro-theme-btn {
-    appearance: none;
-    background: var(--bg-card);
-    color: var(--text-primary);
-    border: 1px solid var(--border-strong);
-    border-radius: 999px;
-    padding: 6px 10px;
-    font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    white-space: nowrap;
-    transition: transform 0.15s ease;
-  }
-
-  .ro-theme-btn:active {
-    transform: scale(0.96);
-  }
-
 </style>
-<script>
-  (function() {
-    try {
-      var saved = localStorage.getItem('biowiki-theme');
-      if (saved === 'light' || saved === 'dark') {
-        document.documentElement.setAttribute('data-theme', saved);
-      }
-    } catch (e) {}
-  })();
-</script>
 </head>
 <body>
-<!-- Reading Outpost Dark Style Shell -->
+
 <div class="ro-header-wrap">
   <div class="ro-pillbar">
     <div class="ro-brand-group">
@@ -956,6 +884,7 @@
   </div>
 </div>
 
+<!-- Site-Wide Topics Drawer (dynamically populated by site-nav.js) -->
 <div class="ro-drawer-backdrop" id="roSiteDrawer" onclick="if(event.target===this)roCloseDrawer('roSiteDrawer')">
   <div class="ro-drawer-panel">
     <div class="ro-drawer-head">
@@ -963,32 +892,13 @@
       <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roSiteDrawer')">✕</button>
     </div>
     <div class="ro-drawer-list">
-            <a href="index.html">🏠 首頁：課本章節總覽</a>
-      <a href="chromatin.html" class="active">1. 染色質與染色體本質</a>
-      <a href="wheat-polygenic.html">2. 小麥多基因累加模型 (Campbell 14e)</a>
-      <a href="spermatogonia-hole.html">3. 精原細胞與生精歷程 (跨正典考證)</a>
-      <a href="griffith-transformation.html">4. Griffith 轉形作用</a>
-      <a href="promoter-tata-box.html">5. 啟動子、TATA 匣與甲基化</a>
-      <a href="sickle-cell-dominance.html">6. 鐮刀型貧血顯隱性層次分析</a>
-      <a href="endosymbiosis.html">7. 內共生假說與演化序列</a>
-      <a href="lactose-intolerance-lac-operon.html">8. 乳糖不耐症與大腸桿菌 lac 操縱組</a>
-      <a href="operon-inference-pierce.html">9. Pierce 操縱組推論過程</a>
-      <a href="gene-allele-dna-chromosome.html">10. 遺傳因子、基因、等位基因與染色體</a>
-      <a href="oogenesis-interphase-dyad.html">11. 初級卵母細胞、間期與二分體</a>
-      <a href="xy-synapsis-crossing-over.html">12. 人類 XY 染色體聯會、互換與四分體判定</a>
-      <a href="chromosome-breakage-cri-du-chat.html">13. 染色體斷裂成因與貓叫症（5p 缺失）</a>
-      <a href="operator-transcription-translation.html">14. 操作子會不會被轉錄與轉譯？（基因 vs. 子）</a>
-      <a href="lac-operon-sugar-sensing.html">15. 大腸桿菌如何感測葡萄糖與乳糖？</a>
-      <a href="why-eukaryotes-lack-operons.html">16. 為什麼原核有操縱組，真核卻幾乎沒有？</a>
-      <a href="plant-photoreceptor-photoperiodism.html">17. 沒有感官如何感知世界？（細菌乳糖 vs. 植物光週期）</a>
-      <a href="genbio-8books-lac-detection.html">18. 普生 8 套課本怎麼講大腸桿菌偵測乳糖？</a>
-      <a href="prokaryote-gene-regulation-types.html">19. 原核基因調控分類：正／負 vs. 持續／誘導／抑制</a>
-      <a href="lac-operon-vs-insulin-exocytosis.html">20. 按需供應的兩種速度：lac 操縱組 vs. 胰島素胞吐</a>
-      <a href="prokaryotic-eukaryotic-gene-regulation.html">26. 原核與真核的基因表現調控</a>
+      <a href="index.html">🏠 首頁：課本章節總覽</a>
+      <a href="plant-gene-transfer-methods.html" class="active">基改植物如何將目標基因送入植物細胞？</a>
     </div>
   </div>
 </div>
 
+<!-- In-Page TOC Drawer -->
 <div class="ro-drawer-backdrop" id="roTocDrawer" onclick="if(event.target===this)roCloseDrawer('roTocDrawer')">
   <div class="ro-drawer-panel">
     <div class="ro-drawer-head">
@@ -999,252 +909,221 @@
   </div>
 </div>
 
+<!-- Lightbox -->
 <div class="ro-lightbox" id="roLightbox" onclick="this.classList.remove('open')">
   <img id="roLightboxImg" alt="">
 </div>
 
+<main class="container" id="top">
 
-<div class="container">
-
-  <header>
-    <div class="badge-bar">
-      <span class="badge badge-primary">生物概念查證</span>
-      <span class="badge">原文書精確對照</span>
-      <span class="badge">臺灣審定術語</span>
+  <header class="hero">
+    <div class="meta-line">
+      <span class="meta-pill">細胞與遺傳</span>
+      <span class="meta-pill-muted">龍騰 必修 1-3.1</span>
+      <span class="meta-pill-muted">6 部原文正典 · 3 張原圖</span>
     </div>
-    <h1>染色質與染色體的本質定義與原文對照</h1>
-    <div class="subtitle">考證文獻：Lodish 9e、Alberts ECB6、Cox 2e、Becker 10e、Weaver 5e、Pierce 7e、Brooker 8e</div>
+    <h1>染色質與染色體本質：平時叫染色質，分裂期才叫染色體？</h1>
+    <p class="subtitle">學生最常背「間期叫染色質，分裂期叫染色體」。可是間期細胞核裡的染色體去哪了？對照 Alberts、Becker、Pierce、Brooker、Campbell 與 Klug 原文與原圖，拆解材料層次與實體層次。</p>
   </header>
 
-  <h2>一、核心概念總覽</h2>
-  <div class="grid-cards">
-    <!-- 染色質 -->
-    <div class="summary-card">
-      <div class="summary-title">
-        <span>染色質</span>
-        <span class="summary-subtitle">Chromatin</span>
-      </div>
-      <div class="summary-item"><strong>本質層次：</strong>生化複合物／材料層次（Substance）</div>
-      <div class="summary-item"><strong>原文核心：</strong>Complex of DNA and proteins（DNA 與組蛋白及非組蛋白之複合物）。</div>
-      <div class="summary-item"><strong>存在時機：</strong>全程存在。為構成染色體的物質基礎，並非特定時期才出現。</div>
-    </div>
-    <!-- 染色體 -->
-    <div class="summary-card">
-      <div class="summary-title">
-        <span>染色體</span>
-        <span class="summary-subtitle">Chromosome</span>
-      </div>
-      <div class="summary-item"><strong>本質層次：</strong>離散遺傳與結構實體（Structural Unit）</div>
-      <div class="summary-item"><strong>原文核心：</strong>A single large DNA molecule and its associated proteins（單一連續大型 DNA 及其包裝蛋白）。</div>
-      <div class="summary-item"><strong>存在時機：</strong>全程存在。間期呈伸展瀰散態；分裂期凝縮為光鏡下可見實體。</div>
-    </div>
-  </div>
-
-  <h2>二、經典教科書原文段落考證</h2>
-
-  <!-- 1. Lodish -->
-  <div class="book-card">
-    <div class="book-header">
-      <div class="book-title">1. 《Molecular Cell Biology》（Lodish 9e）</div>
-      <div class="book-meta">Chapter 7: Genes, Chromatin, and Chromosomes</div>
-    </div>
-    <div class="book-body">
-      <div class="quote-entry">
-        <div class="quote-label">染色質與染色體的核心區分（Section 7.0）</div>
-        <div class="en-box">
-          "The chapter is organized around two major topics: (1) the organization and evolution of genetic information and (2) the structure and function of chromatin and chromosomes; the former being the complex of nuclear DNA and abundant nuclear proteins, and the latter being those structures that condense and become visible by light microscopy during mitosis."
+  <section id="sec-tldr">
+    <div class="tldr-card">
+      <div class="tldr-label">⚡ 一句話核心結論</div>
+      <p><strong>染色質是材料（DNA 與蛋白質的複合體），染色體是由一條 DNA 分子及其蛋白質構成的可計數實體；兩者不是同一東西在不同時期的兩個名字。</strong>染色體在間期依然存在、數目不變，只是伸展而看不出個別輪廓，分裂期凝縮後才在光學顯微鏡下成為可辨認的棒狀構造。</p>
+      <div class="timeline">
+        <div class="timeline-step">
+          <div class="timeline-step-title"><span>①</span> 材料 vs. 實體｜毛線與毛衣</div>
+          <p>染色質是不可數的材料名稱；染色體是一條一條可以數的構造。說「染色質變成染色體」，是把材料和實體放在同一個維度互換。</p>
         </div>
-        <div class="zh-box">
-          「本章圍繞兩大主題開展：(1) 遺傳資訊的組織與演化，以及 (2) 染色質與染色體的結構與功能；<strong>前者（染色質）是細胞核 DNA 與豐富細胞核蛋白質的複合體</strong>，而<strong>後者（染色體）則是在有絲分裂期間凝縮、並能在光學顯微鏡下觀察到的結構</strong>。」
+        <div class="timeline-step">
+          <div class="timeline-step-title"><span>②</span> 間期染色體在哪｜一直都在</div>
+          <p>Alberts 圖 5-1 的未分裂細胞含有<strong>相同的一組染色體</strong>，只是 DNA 構形伸展而無法區分；人類體細胞在 G₁ 期仍是 46 條。</p>
         </div>
-      </div>
-
-      <div class="quote-entry">
-        <div class="quote-label">染色質的實體與觀察狀態（Section 7.0）</div>
-        <div class="en-box">
-          "In eukaryotes, the complex of DNA and the proteins that bind and organize the DNA is called chromatin. During mitosis, chromatin can be visualized by light microscopy as individual chromosomes."
+        <div class="timeline-step">
+          <div class="timeline-step-title"><span>③</span> 間期也有秩序｜染色體領域</div>
+          <p>染色體塗色顯示，間期細胞核內每條染色體各自占據一個<strong>染色體領域</strong>，不是一碗糾纏的麵條。</p>
         </div>
-        <div class="zh-box">
-          「在真核生物中，DNA 與結合並組織 DNA 的蛋白質所構成的複合體稱為<strong>染色質</strong>。在有絲分裂期間，染色質可在光學顯微鏡下被觀察為個別的<strong>染色體</strong>。」
-        </div>
-      </div>
-
-      <div class="quote-entry">
-        <div class="quote-label">染色體的構成基礎（Figure 7-1 Legend）</div>
-        <div class="en-box">
-          "Each chromosome consists of a single, long molecule of DNA (as long as 280 Mb in humans), organized into nucleosomes that fold and interact to generate various levels of chromatin condensation... The combination of a DNA molecule, histone proteins, and nonhistone proteins is called chromatin."
-        </div>
-        <div class="zh-box">
-          「每一條染色體由單一條長 DNA 分子構成...組織成核小體並摺疊產生各層級的染色質凝縮。<strong>DNA 分子、組蛋白與非組蛋白蛋白質三者的組合，就稱為染色質。</strong>」
+        <div class="timeline-step">
+          <div class="timeline-step-title"><span>④</span> 口訣怎麼改｜穿得比較鬆</div>
+          <p>與其背「間期叫染色質、分裂期叫染色體」，不如說「<strong>染色體一直都在，間期穿得比較鬆，分裂期捲得比較緊</strong>」。</p>
         </div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <!-- 2. Alberts -->
-  <div class="book-card">
-    <div class="book-header">
-      <div class="book-title">2. 《Essential Cell Biology》（Alberts ECB6）</div>
-      <div class="book-meta">Chapter 5: DNA and Chromosomes</div>
+  <section id="sec-compare">
+    <h2><span class="sec-num">01</span> 材料層次 vs. 實體層次</h2>
+    <table class="resp-table">
+      <thead><tr><th>比較項目</th><th>染色質（chromatin）</th><th>染色體（chromosome）</th></tr></thead>
+      <tbody>
+        <tr><td data-label="比較項目"><strong>層次</strong></td><td data-label="染色質（chromatin）">材料（不可數的物質）</td><td data-label="染色體（chromosome）">實體（可計數的構造單位）</td></tr>
+        <tr><td data-label="比較項目"><strong>組成</strong></td><td data-label="染色質（chromatin）">DNA＋組蛋白＋非組蛋白</td><td data-label="染色體（chromosome）">一條 DNA 分子＋其結合的蛋白質</td></tr>
+        <tr><td data-label="比較項目"><strong>存在時期</strong></td><td data-label="染色質（chromatin）">全程存在</td><td data-label="染色體（chromosome）">全程存在；間期伸展、分裂期凝縮</td></tr>
+        <tr><td data-label="比較項目"><strong>光學顯微鏡下</strong></td><td data-label="染色質（chromatin）">間期呈瀰散的網狀或斑塊</td><td data-label="染色體（chromosome）">分裂期凝縮後才可個別辨認</td></tr>
+        <tr><td data-label="比較項目"><strong>生活類比</strong></td><td data-label="染色質（chromatin）">毛線</td><td data-label="染色體（chromosome）">毛衣</td></tr>
+      </tbody>
+    </table>
+    <div class="callout callout-warn">
+      <div class="callout-title">⚠️ 常見誤解</div>
+      <p style='margin-bottom:0;'>「染色質在分裂期變成染色體」把材料名稱和實體名稱互相替代。比較精確的說法是：「<strong>染色體在分裂期由伸展狀態凝縮</strong>，染色質纖維摺疊得更緊密。」</p>
     </div>
-    <div class="book-body">
-      <div class="quote-entry">
-        <div class="quote-label">染色質與染色體的內文定義（Section 5.1）</div>
-        <div class="en-box">
-          "In eukaryotes, such as ourselves, nuclear DNA is distributed among a set of different chromosomes... Each of these chromosomes consists of a single, enormously long, linear DNA molecule associated with proteins that fold and pack the fine thread of DNA into a more compact structure. This complex of DNA and protein is called chromatin."
-        </div>
-        <div class="zh-box">
-          「在真核生物中，細胞核 DNA 分配在一組不同的染色體中...每一條染色體都由一條極長、線性的單一 DNA 分子所組成，並與摺疊且包裝細緻 DNA 絲的蛋白質結合。<strong>這種 DNA 與蛋白質的複合體稱為染色質。</strong>」
-        </div>
-      </div>
+  </section>
 
-      <div class="quote-entry">
-        <div class="quote-label">辭彙表正式定義（Glossary）</div>
-        <div class="en-box">
-          "chromatin: Complex of DNA and proteins that makes up the chromosomes in a eukaryotic cell."
-        </div>
-        <div class="zh-box">
-          「<strong>染色質</strong>：構成真核細胞染色體的 DNA 與蛋白質複合體。」
-        </div>
-      </div>
-
-      <div class="quote-entry">
-        <div class="quote-label">未分裂細胞中的染色體狀態（Figure 5-1 Legend）</div>
-        <div class="en-box">
-          "The DNA, which is labeled with a fluorescent dye, is packaged into multiple chromosomes; these become visible as distinct structures only when they condense in preparation for cell division... The cell on the right, which is not dividing, contains the identical chromosomes, but they cannot be distinguished as individual entities because the DNA is in a much more extended conformation at this phase in the cell’s division cycle."
-        </div>
-        <div class="zh-box">
-          「DNA 包裝成多條染色體；只有當染色體為分裂凝縮時才會成為可區分的結構...未分裂的細胞<strong>含有完全相同的一組染色體</strong>，但無法被區分為個別實體，因為此階段 DNA 處於遠為伸展的構形。」
-        </div>
-      </div>
+  <section id="sec-evidence">
+    <h2><span class="sec-num">02</span> 間期染色體依然存在的證據</h2>
+    <ol>
+      <li><strong>顯微觀察</strong>：Alberts 圖 5-1 並排兩個植物細胞，分裂中的細胞看得到個別染色體；未分裂的細胞含有相同的一組染色體，只是 DNA 構形伸展而無法區分。</li>
+      <li><strong>染色體塗色</strong>：以不同螢光探針標記個別染色體，間期細胞核內每條染色體各自占據一個染色體領域，彼此並不混雜。</li>
+      <li><strong>邏輯推論</strong>：DNA 複製發生在間期的 S 期，複製的對象就是一條條染色體；複製後形成兩條姊妹染色分體，分裂期才凝縮可見。若間期沒有染色體，這個過程無從說起。</li>
+    </ol>
+    <div class="callout">
+      <div class="callout-title">🔗 延伸閱讀</div>
+      <p style='margin-bottom:0;'>佛萊明「可染色物質」原始文獻與紡錘絲的核染判準，見 <a href="chromatin-chromosome-spindle-staining.html">《染色質、染色體與紡錘絲》</a>。</p>
     </div>
-  </div>
+  </section>
 
-  <!-- 3. Cox -->
-  <div class="book-card">
-    <div class="book-header">
-      <div class="book-title">3. 《Molecular Biology: Principles and Practice》（Cox 2e）</div>
-      <div class="book-meta">Glossary 專有名詞辭彙表</div>
-    </div>
-    <div class="book-body">
-      <div class="quote-entry">
-        <div class="quote-label">染色質（Chromatin）詞條</div>
-        <div class="en-box">
-          "chromatin: A filamentous complex of DNA, histones, and other proteins, constituting the eukaryotic chromosome."
-        </div>
-        <div class="zh-box">
-          「<strong>染色質</strong>：由 DNA、組蛋白及其他蛋白質組成的絲狀複合體，構成真核染色體。」
-        </div>
+  <section id="sec-wording">
+    <h2><span class="sec-num">03</span> 課本措辭為什麼容易讓人誤會？</h2>
+    <ul>
+      <li>有些教科書會寫「細胞未分裂時，構成染色體的遺傳物質展開成網狀構造，一般稱為染色質」（Klug）。這句話本身沒錯，它說的是「<strong>看起來</strong>是瀰散的染色質」，並沒有說染色體消失。</li>
+      <li>學生把「看不到個別染色體」理解成「沒有染色體」，再把「染色質」當成間期染色體的別名，就形成「間期叫染色質、分裂期叫染色體」的口訣。</li>
+      <li>教學上可補一句：「<strong>染色體一直都在，只是間期穿得比較鬆。</strong>」</li>
+    </ul>
+  </section>
+
+  <section id="sec-figures">
+    <h2><span class="sec-num">04</span> 經典教科書原圖解析</h2>
+    <p>三張原圖依序對應：同一組染色體在分裂與未分裂細胞中的樣貌、材料與實體兩個層次、間期染色體的空間組織。點擊圖片可全螢幕放大。</p>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Alberts_ECB6_Fig5-1_chromosomes_visible_when_dividing.png" alt="Alberts ECB6 圖 5-1 分裂與未分裂細胞的染色體">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
       </div>
-
-      <div class="quote-entry">
-        <div class="quote-label">染色體（Chromosome）詞條</div>
-        <div class="en-box">
-          "chromosome: A single large DNA molecule and its associated proteins, containing many genes; stores and transmits genetic information."
-        </div>
-        <div class="zh-box">
-          「<strong>染色體</strong>：單一大型 DNA 分子及其相關蛋白質，含有許多基因；可儲存並傳遞遺傳資訊。」
-        </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 1｜Alberts《Essential Cell Biology》6e 圖 5–1：染色體在細胞準備分裂時才變得可見</div>
+        <div class="figure-caption">真核細胞準備分裂時，染色體會變得可見。（A）以螢光顯微鏡拍攝的兩個相鄰植物細胞。以螢光染劑標記的 DNA 包裝成多條染色體；只有當染色體為準備細胞分裂而凝縮時，才會成為可區分的結構，如左側細胞所示。為求清楚，分裂中細胞的一條染色體以棕色標示。右側細胞並未分裂，含有與左側細胞相同的一組染色體；但在細胞分裂週期的此階段，DNA 構形遠為伸展，因此無法把染色體區分為個別實體。（B）兩個細胞及其染色體輪廓的示意圖。（A，Peter Shaw 提供。）</div>
+        <div class="figure-caption-en">Figure 5–1 Chromosomes become visible as eukaryotic cells prepare to divide. (A) Two adjacent plant cells photographed using a fluorescence microscope. The DNA, which is labeled with a fluorescent dye, is packaged into multiple chromosomes; these become visible as distinct structures only when they condense in preparation for cell division, as can be seen in the cell on the left. For clarity, a single chromosome has been shaded (brown) in the dividing cell. The cell on the right, which is not dividing, contains the identical chromosomes, but they cannot be distinguished as individual entities because the DNA is in a much more extended conformation at this phase in the cell’s division cycle. (B) Schematic diagram of the outlines of the two cells and their chromosomes. (A, courtesy of Peter Shaw.)</div>
+        <div class="figure-guide"><strong>判讀重點：</strong>左右兩個細胞含有<strong>相同的一組染色體</strong>；差別只在凝縮程度。這張圖是反駁「間期沒有染色體」最直接的證據。</div>
       </div>
     </div>
-  </div>
-
-  <!-- 4. Becker -->
-  <div class="book-card">
-    <div class="book-header">
-      <div class="book-title">4. 《Becker's World of the Cell》（Becker 10e）</div>
-      <div class="book-meta">Chapter 16: The Structural Basis of Cellular Information</div>
-    </div>
-    <div class="book-body">
-      <div class="quote-entry">
-        <div class="quote-label">真核 DNA 包裝與個別染色體</div>
-        <div class="en-box">
-          "Each eukaryotic chromosome contains a single, linear DNA molecule of enormous size... When bound to these proteins, the DNA is known as chromatin, which forms fibers 10–30 nm in diameter that are normally dispersed throughout the nucleus. At the time of cell division (and in a few other situations), these fibers condense and fold into much larger, compact structures that become recognizable as individual chromosomes."
-        </div>
-        <div class="zh-box">
-          「每一條真核染色體都含有一條巨大的單一線性 DNA 分子...當 DNA 與這些蛋白質結合時稱為<strong>染色質</strong>，平時分散在核中。細胞分裂時，這些纖維進一步凝縮摺疊，成為可識別的個別<strong>染色體</strong>。」
-        </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Pierce7e_Fig2-3_chromatin_material_of_chromosomes.jpg" alt="Pierce 7e 圖 2.3 染色質與染色體">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
       </div>
-      <div class="quote-entry">
-        <div class="quote-label">染色體的實體功能定義</div>
-        <div class="en-box">
-          "...and the chromosome as the physical means of packaging DNA within cells."
-        </div>
-        <div class="zh-box">
-          「...<strong>染色體</strong>是細胞內包裝 DNA 的物理實體形式。」
-        </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 2｜Pierce《Genetics》7e 圖 2.3：染色質是構成染色體的物質</div>
+        <div class="figure-caption">真核染色體由 DNA 和組蛋白蛋白質構成。(a) DNA 纏繞在組蛋白蛋白質上形成染色質，即構成染色體的物質。(b) 一條真核染色體。</div>
+        <div class="figure-caption-en">Eukaryotic chromosomes consist of DNA and histone proteins. (a) DNA wraps around the histone proteins to form chromatin, the material that makes up chromosomes. (b) A eukaryotic chromosome.</div>
+        <div class="figure-guide"><strong>判讀重點：</strong>(a) 是材料層次（DNA 纏繞組蛋白形成染色質），(b) 是實體層次（一條染色體）；正好對應本頁第 1 節的對照表。</div>
       </div>
     </div>
-  </div>
-
-  <!-- 5. Weaver & Pierce / Brooker -->
-  <div class="book-card">
-    <div class="book-header">
-      <div class="book-title">5. 《Weaver 5e》與遺傳學權威教材（Pierce 7e / Brooker 8e）</div>
-      <div class="book-meta">分生與遺傳學視角考證</div>
-    </div>
-    <div class="book-body">
-      <div class="quote-entry">
-        <div class="quote-label">染色質是物質原料（Weaver 5e, Ch13）</div>
-        <div class="en-box">
-          "Eukaryotic genes do not exist naturally as naked DNA molecules, or even as DNA molecules bound only to transcription factors. Instead, they are complexed with an equal mass of other proteins to form a substance known as chromatin."
-        </div>
-        <div class="zh-box">
-          「真核基因在自然狀態下並非以裸露 DNA 存在，而是與等質量的其他蛋白質結合成一種稱為<strong>染色質</strong>的物質。」
-        </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Alberts_ECB6_Fig5-16_interphase_chromosome_territories.png" alt="Alberts ECB6 圖 5-16 間期染色體領域">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
       </div>
-
-      <div class="quote-entry">
-        <div class="quote-label">染色質是染色體的原料（Pierce 7e, Ch02）</div>
-        <div class="en-box">
-          "This complex of DNA and histone proteins, called chromatin, is the stuff of eukaryotic chromosomes."
-        </div>
-        <div class="zh-box">
-          「這種 DNA 與組蛋白的複合物稱為<strong>染色質</strong>，是構成真核染色體的物質原料（the stuff）。」
-        </div>
-      </div>
-
-      <div class="quote-entry">
-        <div class="quote-label">染色體在間期的結構（Brooker 8e, Ch10）</div>
-        <div class="en-box">
-          "The DNA-protein complex found within eukaryotic chromosomes is termed chromatin... In this section, we will consider the structures of chromosomes during interphase."
-        </div>
-        <div class="zh-box">
-          「真核染色體內的 DNA-蛋白質複合體被稱為<strong>染色質</strong>...在本節中我們將探討<strong>染色體在間期時的結構</strong>。」
-        </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 3｜Alberts《Essential Cell Biology》6e 圖 5–16：間期染色體在細胞核內各自占據領域</div>
+        <div class="figure-caption">間期染色體在細胞核內各自占據不同領域。使用接上不同螢光標記的 DNA 探針，為人類細胞中的個別間期染色體塗色。（A）以螢光顯微鏡觀察時，細胞核呈現由不同顏色區塊拼成的圖樣。（B）特別標示三組染色體（第 3、5 與 11 號），以突顯其不同位置。請注意，同源染色體對——例如兩條第 3 號染色體（綠色）——通常不位於相同位置。（改編自 M.R. Hübner and D.L. Spector, *Annu. Rev. Biophys.* 39:471–489, 2010。）</div>
+        <div class="figure-caption-en">Figure 5–16 Interphase chromosomes occupy their own distinct territories within the nucleus. DNA probes coupled with different fluorescent markers are used to paint individual interphase chromosomes in a human cell. (A) Viewed in a fluorescence microscope, the nucleus is seen to be filled with a patchwork of discrete colors. (B) To highlight their distinct locations, three sets of chromosomes (3, 5, and 11) are singled out. Note that pairs of homologous chromosomes, such as the two copies of chromosome 3 (green), are not generally located in the same position. (Adapted from M.R. Hübner and D.L. Spector, Annu. Rev. Biophys. 39:471–489, 2010.)</div>
+        <div class="figure-guide"><strong>判讀重點：</strong>不同顏色代表不同染色體；即使在間期，它們仍各自成區，數目與身分都沒有消失。</div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <h2>三、生物教學關鍵釐清</h2>
-  <div class="insight-card">
-    <div class="insight-title">常見迷思剖析：平時叫染色質，分裂期才叫染色體？</div>
-    
-    <div class="insight-point">
-      <strong>1. 材料層次 vs. 實體層次（層次範疇錯誤）：</strong><br>
-      • <strong>染色質</strong>是不可數的名詞／材料，如同「毛線」或「鋼筋混凝土」。<br>
-      • <strong>染色體</strong>是離散可數的結構單元，如同「毛衣」或「大樓」。<br>
-      若說「染色質在分裂期變成染色體」，語病在於將材料名稱與物體名稱放在同一個維度互相替代。
+  <section id="sec-sources">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+      <h2 style="margin:0;"><span class="sec-num">05</span> 經典教科書原始文獻考證（中英對照）</h2>
+      <button id="toggleEnBtn" class="ro-theme-btn" type="button" onclick="toggleEnglish()">精簡：隱藏英文原文</button>
+    </div>
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">Alberts et al., Essential Cell Biology (6th ed.)</span>
+        <span class="source-ch">Ch05 DNA 與染色體</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">In eukaryotes, such as ourselves, nuclear DNA is distributed among a set of different chromosomes. The DNA in a human nucleus, for example, is parceled out into 23 or 24 different types of chromosome, depending on an individual’s sex (males, with their Y chromosome, have an extra type of chromosome that females do not have). Each of these chromosomes consists of a single, enormously long, linear DNA molecule associated with proteins that fold and pack the fine thread of DNA into a more compact structure. This complex of DNA and protein is called chromatin. In addition to the proteins involved in packaging the DNA, chromosomes also associate with many other proteins involved in DNA replication, DNA repair, and gene expression.</div>
+        <div class="quote-tw">以人類為例，真核生物的核 DNA 分布在一組不同染色體上。人類細胞核內的 DNA 依個體性別，分配在 23 或 24 種不同染色體中（男性具有女性沒有的 Y 染色體，因此多一種染色體）。每條染色體都由一個極長的線性 DNA 分子及相關蛋白質構成；這些蛋白質會摺疊並包裝纖細的 DNA 長絲，使其成為較緊密的結構。<strong>這種 DNA 與蛋白質的複合體稱為染色質</strong>。除了負責包裝 DNA 的蛋白質，染色體也與許多參與 DNA 複製、DNA 修復及基因表現的其他蛋白質結合。</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">Although interphase chromosomes are much longer and finer than mitotic chromosomes, they are not simply heaped in a jumble inside the nucleus. Instead, they are spatially organized in several ways. First, although interphase chromosomes are constantly undergoing structural and spatial changes in their organization, each tends to occupy a particular region, or territory, of the interphase nucleus (Figure 5–16). This loose organization prevents interphase chromosomes from becoming extensively entangled, like spaghetti in a bowl. In addition, some chromosomal regions are physically attached to particular sites on the nuclear envelope—the pair of concentric membranes that surround the nucleus—or to the underlying nuclear lamina, the protein meshwork that supports the envelope (discussed in Chapter 17). These attachments also help interphase chromosomes remain within their distinct territories.</div>
+        <div class="quote-tw">間期染色體雖比有絲分裂染色體更長、更細，<strong>卻不是胡亂堆積在細胞核內</strong>，而是以數種方式進行空間組織。首先，間期染色體的組織雖持續發生結構與空間變化，每條染色體仍傾向占據間期細胞核中的特定區域，也就是染色體領域（圖 5–16）。這種鬆散組織可避免間期染色體像碗裡的義大利麵般嚴重糾纏。此外，某些染色體區域會實際附著於核膜的特定位置，或附著在其下方的核蛋白纖層。核膜是包圍細胞核的一對同心膜；核蛋白纖層則是支撐核膜的蛋白質網狀結構（第 17 章討論）。這些附著也有助於間期染色體維持各自的領域。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">Becker's World of the Cell (10th ed.)</span>
+        <span class="source-ch">Ch16 細胞資訊的結構基礎</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">When we turn from bacteria to eukaryotes, DNA packaging becomes more complicated. First, substantially larger amounts of DNA are involved. Each eukaryotic chromosome contains a single, linear DNA molecule of enormous size. In human cells, for example, just one of these DNA molecules may be 10 cm or more in length—roughly 100 times the size of the DNA molecule found in a typical bacterial chromosome. Second, greater structural complexity is introduced by the association of eukaryotic DNA with greater amounts and numbers of proteins. When bound to these proteins, the DNA is known as chromatin, which forms fibers 10–30 nm in diameter that are normally dispersed throughout the nucleus. At the time of cell division (and in a few other situations), these fibers condense and fold into much larger, compact structures that become recognizable as individual chromosomes.</div>
+        <div class="quote-tw">從細菌轉向真核生物時，DNA 的包裝變得更加複雜。首先，所涉及的 DNA 量大幅增加。每條真核染色體都含有一條極為巨大的線狀 DNA 分子。例如，在人類細胞中，光是其中一條 DNA 分子的長度就可能達 10 cm 以上——約為典型細菌染色體中 DNA 分子的 100 倍。其次，真核 DNA 會與數量更多、種類也更多的蛋白質結合，因而帶來更高的結構複雜度。DNA 與這些蛋白質結合時稱為染色質；染色質形成直徑 10–30 nm 的纖維，<strong>通常分散於整個細胞核中</strong>。在細胞分裂時（以及少數其他情況下），這些纖維會凝縮並摺疊成更大、更緊密的構造，因而<strong>可辨認為一條條獨立的染色體</strong>。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">Pierce, Genetics: A Conceptual Approach (7th ed.)</span>
+        <span class="source-ch">Ch02 染色體與細胞生殖</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">Another fundamental difference between prokaryotes and eukaryotes lies in the packaging of their DNA. In eukaryotes, DNA associates closely with a special class of proteins, the histones, to form tightly packed chromosomes (Figure 2.3). This complex of DNA and histone proteins, called chromatin, is the stuff of eukaryotic chromosomes. Histone proteins help regulate the accessibility of DNA to enzymes and other proteins that copy and read the DNA (see Chapter 17), and they also enable the DNA to fit into the nucleus of a eukaryotic cell (Chapter 11). Archaea also have some histone proteins that complex with DNA. The histones found in archaea are related to but distinct from those found in eukaryotes, and the structure of archaeal chromatin is different from that found in eukaryotes. Bacteria do not possess histones, and their DNA does not exist in the highly ordered, tightly packed arrangement found in eukaryotic cells. The copying and reading of DNA are therefore simpler processes in bacteria.</div>
+        <div class="quote-tw">原核生物和真核生物之間另一個根本差異，在於其 DNA 的包裝方式。在真核生物中，DNA 與一類稱為組蛋白（histone）的特殊蛋白質緊密結合，形成緊密排列的染色體（圖 2.3）。這種 DNA 與組蛋白的複合體稱為染色質（chromatin），<strong>是真核染色體的組成物質</strong>。組蛋白有助於調控 DNA 對酶和其他讀取、複製 DNA 的蛋白質的可及性（見第 17 章），同時也使 DNA 能夠容納在真核細胞的細胞核中（第 11 章）。古菌也有一些與 DNA 結合的組蛋白；古菌中的組蛋白與真核生物的組蛋白相關但有所不同，古菌染色質的結構也與真核生物不同。細菌不具有組蛋白，其 DNA 也不存在於真核細胞中那種高度有序、緊密排列的狀態，因此 DNA 的複製和讀取在細菌中是相對更簡單的過程。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">Brooker, Genetics: Analysis and Principles (8th ed.)</span>
+        <span class="source-ch">Ch10 染色體與轉位元件的分子結構</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">The DNA-protein complex found within eukaryotic chromosomes is termed chromatin. In recent years, it has become increasingly clear that the proteins bound to chromosomal DNA are subject to change over the life of the cell. These changes in protein composition, in turn, affect the degree of compaction of the chromatin. As discussed in Chapter 17, non-coding RNA molecules also play a role in chromatin structure. In this section, we will consider the structures of chromosomes during interphase—the period of the cell cycle that includes the G1, S, and G2 phases. In Section 10.7, we will examine the additional compaction that is necessary to produce the highly condensed chromosomes present during M phase.</div>
+        <div class="quote-tw">真核染色體內的 DNA—蛋白質複合體稱為染色質（chromatin）。近年來愈來愈清楚的是，結合至染色體 DNA 的蛋白質會在細胞一生中改變；蛋白質組成的這些改變，會影響染色質的壓縮程度。如第 17 章所述，非編碼 RNA 分子也在染色質結構中扮演角色。本節將探討間期——細胞週期中包括 G1、S 與 G2 期的時期——<strong>之染色體結構</strong>。在第 10.7 節，將檢視形成 M 期高度凝縮染色體所需的額外壓縮。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">Campbell et al., Biology (13th ed.)</span>
+        <span class="source-ch">Ch12 細胞週期（章末摘要）</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">The genetic material (DNA) of a cell—its genome—is partitioned among chromosomes. Each eukaryotic chromosome consists of one DNA molecule associated with many proteins. Together, the complex of DNA and associated proteins is called chromatin. The chromatin of a chromosome exists in different states of condensation at different times. In animals, gametes have one set of chromosomes and somatic cells have two sets.</div>
+        <div class="quote-tw">細胞的遺傳物質（DNA），也就是其基因體，分布於染色體中。每條真核染色體由一個 DNA 分子與大量蛋白質組成，整體稱為染色質。<strong>染色質在不同時期有不同的凝縮程度</strong>。動物中，配子含一組染色體，體細胞含兩組。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header">
+        <span class="source-book">Klug et al., Concepts of Genetics</span>
+        <span class="source-ch">Ch17 真核生物的轉錄調控；Ch02 有絲分裂與減數分裂</span>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">Despite the widespread analogy that chromosomes within the nucleus look like a bowl of cooked spaghetti, the nucleus has an elegant architecture. Chromosome-labeling techniques have revealed that each chromosome within the interphase nucleus occupies a discrete domain called a chromosome territory and stays separate from other chromosomes (see the chapter-opening image on page 393). Channels between chromosomes contain little or no DNA and are called interchromatin compartments.</div>
+        <div class="quote-tw">雖然人們常把細胞核內的染色體比喻成一碗煮熟的義大利麵，但細胞核其實具有精巧的架構。染色體標記技術顯示，間期細胞核內的每條染色體都占據一個稱為<strong>染色體領域（chromosome territory）</strong>的獨立區域，並與其他染色體分開（見第 393 頁章首影像）。染色體之間的通道含有很少或完全沒有 DNA，稱為染色質間區室（interchromatin compartments）。</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-en">Normally, chromosomes are visible only during mitosis and meiosis. When cells are not undergoing division, the genetic material making up chromosomes unfolds and uncoils into a diffuse network within the nucleus, generally referred to as chromatin. Before describing mitosis and meiosis, we will briefly review the structure of cells, emphasizing components that are of particular significance to genetic function. We will also compare the structural differences between the prokaryotic (nonnucleated) cells of bacteria and the eukaryotic cells of higher organisms. We then devote the remainder of the chapter to the behavior of chromosomes during cell division.</div>
+        <div class="quote-tw">通常只有在有絲分裂與減數分裂期間才能看見染色體。細胞未進行分裂時，構成染色體的遺傳物質會展開並鬆開，成為細胞核內瀰漫的網狀構造，<strong>一般稱為染色質</strong>。在說明有絲分裂與減數分裂以前，我們會先簡要複習細胞的構造，並著重於對遺傳功能特別重要的組成成分。我們也會比較細菌的原核（無核）細胞與高等生物的真核細胞在構造上的差異。之後，本章其餘部分將探討細胞分裂期間染色體的行為。</div>
+      </div>
     </div>
 
-    <div class="insight-point">
-      <strong>2. 間期細胞核內染色體依然完整存在：</strong><br>
-      未分裂細胞中擁有完整且數目恆定的染色體。現代 3C/Hi-C 技術與 FISH 螢光標定證實，間期核內的每條染色體都佔據專屬的「染色體領域」（chromosome territories），彼此並不混雜成一團，只是構形處於伸展、解凝縮的「染色質纖維狀態」。
+    <div class="callout">
+      <div class="callout-title">🧭 證據邊界：以下內容來自教科書常識或研究文獻，本機原文書譯本未直接載明</div>
+      <ul style='margin-bottom:0;'><li>Hi-C／3C 染色體構象捕獲技術證實間期染色體的空間組織：分子生物學常識，本頁未附原文。</li><li>Klug Ch02 的「一般稱為染色質」是常見的簡化寫法，列在上方作為對照；它描述的是外觀，並未主張間期沒有染色體。</li><li>臺灣高中各版課本對「染色質／染色體」的措辭，本次未逐版查核。</li></ul>
     </div>
+  </section>
 
-    <div class="callout-mnemo">
-      💡 教學精確口訣：<br>
-      「染色體是遺傳實體，染色質是成分材料；間期染色體伸展如絲，分裂期染色體凝縮成棒。」
-    </div>
-  </div>
+  <section id="sec-teaching">
+    <h2><span class="sec-num">06</span> 教學提示與出題角度</h2>
+    <ul>
+      <li><strong>切入點</strong>：先問「人類體細胞在 G₁ 期有幾條染色體？」答案是 46 條。學生若回答「間期沒有染色體」，正好引出本頁的迷思。</li>
+      <li><strong>陷阱題</strong>：「染色質與染色體是同一物質在不同時期的不同形態」常見於考題，但嚴格來說應寫成「同一條染色體在不同時期的凝縮程度不同」；「間期細胞核內沒有染色體」則是錯的。</li>
+      <li><strong>探究題</strong>：給學生 Alberts 圖 5-1 的兩個細胞，請他們推論右邊細胞的染色體數目並說明理由。</li>
+      <li><strong>課本位置</strong>：龍騰必修 1-3.1「染色體與染色質」；相關必修 2-2.2「染色體、DNA 與基因」。</li>
+    </ul>
+  </section>
 
-  <footer>
-    Ze-Agent 概念考證庫 • 繁體中文與審定名詞遵循臺灣教育部規範
-  </footer>
+</main>
 
-</div>
-
-<!-- Reading Outpost Bottom Bar & Script -->
 <button class="ro-bottom-toc" type="button" onclick="roOpenDrawer('roTocDrawer')">📑 本篇段落導覽</button>
 <a class="ro-up-btn" href="#top" aria-label="回到頂部" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑</a>
 
@@ -1265,6 +1144,7 @@
     btn.setAttribute('aria-label', isLight ? '切換為深色閱讀模式' : '切換為亮色閱讀模式');
   }
   roUpdateThemeBtn();
+
   function roOpenDrawer(id) {
     var el = document.getElementById(id);
     if (el) el.classList.add('open');
@@ -1291,9 +1171,23 @@
         : '精簡：隱藏英文原文';
     }
   }
+  function switchFigLang(btn, lang) {
+    var card = btn.closest('.figure-card');
+    if (!card) return;
+    card.querySelectorAll('.fig-lang-btn').forEach(function(b) {
+      b.classList.remove('active');
+    });
+    btn.classList.add('active');
+    var zhImg = card.querySelector('.fig-zh');
+    var enImg = card.querySelector('.fig-en');
+    if (zhImg && enImg) {
+      zhImg.classList.toggle('fig-hidden', lang !== 'zh');
+      enImg.classList.toggle('fig-hidden', lang !== 'en');
+    }
+  }
   (function initReadingOutpostShell() {
     var tocList = document.getElementById('roTocList');
-    var headings = document.querySelectorAll('h2, .card-title');
+    var headings = document.querySelectorAll('h2');
     if (tocList && headings.length) {
       headings.forEach(function(h, idx) {
         if (!h.id) h.id = 'ro-sec-' + (idx + 1);
@@ -1318,13 +1212,13 @@
         });
       });
     });
-    document.querySelectorAll('main img, .container img, .wrap img').forEach(function(img) {
+    document.querySelectorAll('main img').forEach(function(img) {
       img.addEventListener('click', function() {
         openLightbox(img.src, img.alt);
       });
     });
   })();
 </script>
-<script src="site-nav.js?v=117f045f"></script>
+<script src="site-nav.js?v=ab00a0e9"></script>
 </body>
 </html>
