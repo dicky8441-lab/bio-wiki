@@ -862,6 +862,8 @@
     font-size: 14px;
     color: var(--text-muted);
   }
+  pre.ro-pre { max-width: 100%; white-space: pre-wrap; overflow-wrap: anywhere; overflow-x: auto; }
+  pre.ro-pre code { white-space: inherit; overflow-wrap: inherit; }
 </style>
 <link rel="stylesheet" href="figure-language.css">
 <link rel="stylesheet" href="site-common.css?v=fea672ed">
@@ -1113,23 +1115,11 @@
     <div class="figure-card">
       <div class="bw-languages" role="group" aria-label="圖片語言"><button type="button" data-lang="zh" aria-pressed="true">繁中標註版</button><button type="button" data-lang="en" aria-pressed="false">英文原圖</button></div>
       <div class="figure-img-wrap">
-        <img data-bw-en="images/WilsonWalker8e_Ch04_Fig4-62.png" src="images/WilsonWalker8e_Ch04_Fig4-62_zhTW.jpg" alt="Wilson &amp; Walker 8e Ch04 原書圖 3">
+        <img data-bw-en="images/Lodish9e_Ch07_Fig7-37.jpg" src="images/Lodish9e_Ch07_Fig7-37_zhTW.jpg" alt="Lodish 9e Ch07 原書圖 3">
         <span class="zoom-hint">點擊圖片放大查看細節</span>
       </div>
       <div class="figure-body">
-        <div class="figure-title">圖 3｜Wilson &amp; Walker 8e Ch04</div>
-        <div class="figure-caption">圖 4.62　利用 Ti 質體在植物細胞中進行選殖的流程。</div>
-        <div class="figure-caption-en">Figure 4.62 Scheme for cloning in plant cells using the Ti plasmid.</div>
-      </div>
-    </div>
-    <div class="figure-card">
-      <div class="bw-languages" role="group" aria-label="圖片語言"><button type="button" data-lang="zh" aria-pressed="true">繁中標註版</button><button type="button" data-lang="en" aria-pressed="false">英文原圖</button></div>
-      <div class="figure-img-wrap">
-        <img data-bw-en="images/Lodish9e_Ch07_Fig7-37.jpg" src="images/Lodish9e_Ch07_Fig7-37_zhTW.jpg" alt="Lodish 9e Ch07 原書圖 4">
-        <span class="zoom-hint">點擊圖片放大查看細節</span>
-      </div>
-      <div class="figure-body">
-        <div class="figure-title">圖 4｜Lodish 9e Ch07</div>
+        <div class="figure-title">圖 3｜Lodish 9e Ch07</div>
         <div class="figure-caption">實驗圖 7-37　酵母菌轉形實驗被用來辨識正常染色體複製與分配所需的功能性染色體元件。在這些實驗中，研究人員建構含有來自正常酵母菌細胞之 LEU 基因的質體，並藉由轉染（transfection）導入 leu⁻ 細胞中。如果質體能在 leu⁻ 細胞中維持下來，這些細胞就會因質體上的 LEU 基因而被轉形為 LEU⁺ 細胞，並能在缺乏白胺酸（leucine）的培養基上形成菌落。(a) 能讓質體自主複製的序列（autonomous replication sequence, ARS）之所以被辨識出來，是因為把它們插入含有選殖之 LEU 基因的質體載體後，會使轉形為 LEU⁺ 的頻率大幅提高。然而，即使是帶有 ARS 的質體，在有絲分裂時的分配情況仍然很差，因此並不會出現在每一個子細胞中。(b) 當把隨機斷裂的酵母菌 DNA 片段插入含有 ARS 與 LEU 的質體中時，部分後續被轉染的細胞會產生大型菌落，這表示其質體之間有絲分裂分配的高效率正在促成子細胞的持續生長。從這些大型菌落的質體中回收到的 DNA，含有酵母菌的中節（CEN）序列。(c) 當 leu⁻ 酵母菌細胞被含有 LEU、ARS 與 CEN 的線狀質體轉染時，並不會長出菌落。在線狀 DNA 的末端加上端粒（TEL）序列後，便賦予了這些線狀質體像新染色體般複製的能力，其行為在有絲分裂與減數分裂中都非常類似正常染色體。見 A. W. Murray and J. W. Szostak, 1983, Nature 305:189，以及 L. Clarke and J. Carbon, 1985, Ann. Rev. Genet. 19:29。</div>
         <div class="figure-caption-en">EXPERIMENTAL FIGURE 7-37 Yeast transformation experiments were used to identify the functional chromosomal elements necessary for normal chromosome replication and segregation. In these experiments, plasmids containing the LEU gene from normal yeast cells are constructed and introduced into leu− cells by transfection. If the plasmid is maintained in the leu− cells, they are transformed to LEU + cells by the LEU gene on the plasmid and can form colonies on medium lacking leucine. (a) Sequences that allow autonomous replication (ARS) of a plasmid were identified because their insertion into a plasmid vector containing a cloned LEU gene resulted in a high frequency of transformation to LEU +. However, even plasmids with an ARS exhibit poor segregation during mitosis and therefore do not appear in each of the daughter cells. (b) When randomly broken pieces of yeast DNA are inserted into plasmids containing ARS and LEU, some of the subsequently transfected cells produce large colonies, indicating that a high rate of mitotic segregation among their plasmids is facilitating the continuous growth of daughter cells. The DNA recovered from plasmids in these large colonies contains yeast centromere (CEN) sequences. (c) When leu− yeast cells are transfected with linearized plasmids containing LEU, ARS, and CEN, no colonies grow. Addition of telomere (TEL) sequences to the ends of the linear DNA gives the linearized plasmids the ability to replicate as new chromosomes that behave very much like a normal chromosome in both mitosis and meiosis. See A. W. Murray and J. W. Szostak, 1983, Nature 305:189, and L. Clarke and J. Carbon, 1985, Ann. Rev. Genet. 19:29.</div>
       </div>
@@ -1194,7 +1184,7 @@
 <li>影片圖本身沒有畫出 ARS、CEN、選擇標記、細菌 ORI 或 ampʳ；本卡依 Lodish 與 Wilson &amp; Walker 的酵母載體內容，補出實驗得以成立所需的載體背景。</li>
 <li>不能由影片簡圖判斷該實驗使用的確切載體類型，也不能斷定一定含有 CEN；只可確定載體必須能在酵母菌中維持並表現插入片段。</li>
 <li>實際檢索關鍵字：<code>酵母 質體</code>、<code>酵母菌 質體</code>、<code>yeast plasmid</code>、<code>穿梭載體</code>、<code>shuttle vector</code>、<code>ARS</code>、<code>CEN</code>、<code>2μ 質體</code>、<code>2-micron plasmid</code>、<code>2μ circle</code>、<code>2 微米質體</code>、<code>自主複製序列</code>、<code>autonomously replicating sequence</code>、<code>酵母複製起點</code>。</li>
-<li>「2μ 環能靠特定分配與套數恢復機制長期維持」「並非所有酵母菌種類或菌株都具有 2μ 環」：Vault 目前未完整交代其分子維持系統與菌株分布；若要用於正式出題，可再核對酵母菌遺傳學專書。</li>
+<li>「2μ 環能靠特定分配與套數恢復機制長期維持」「並非所有酵母菌種類或菌株都具有 2μ 環」：本次查閱的資料目前未完整交代其分子維持系統與菌株分布；若要用於正式出題，可再核對酵母菌遺傳學專書。</li>
 <li>本卡已於 2026-12-20 併入原「酵母菌質體_2μ環與染色體外DNA」一則的內容。</li>
 </ul></div>
   </section>

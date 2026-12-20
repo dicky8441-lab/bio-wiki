@@ -862,6 +862,8 @@
     font-size: 14px;
     color: var(--text-muted);
   }
+  pre.ro-pre { max-width: 100%; white-space: pre-wrap; overflow-wrap: anywhere; overflow-x: auto; }
+  pre.ro-pre code { white-space: inherit; overflow-wrap: inherit; }
 </style>
 <link rel="stylesheet" href="figure-language.css">
 <link rel="stylesheet" href="site-common.css?v=fea672ed">
@@ -951,7 +953,7 @@
 <li><strong>課本定義</strong>：真核生物 mRNA 轉錄後修飾時，於 3′ 端經多聚腺苷酸聚合酶加上的 100~250 個腺嘌呤核苷酸（Adenines）序列。</li>
 <li><strong>白話解釋</strong>：真核成熟 mRNA 專屬的「身分識別身分證/尾巴」。</li>
 <li><strong>poly-dT 引子（oligo-dT Primer）</strong>：</li>
-<li><strong>課本定義</strong>：由一段連續胸腺嘧啶（dT）寡核苷酸組成的短 DNA 引子（如 $\text{dT}_{12-18}$），與 Poly-A 尾巴互補退火。</li>
+<li><strong>課本定義</strong>：由一段連續胸腺嘧啶（dT）寡核苷酸組成的短 DNA 引子（如 dT<sub>12-18</sub>），與 Poly-A 尾巴互補退火。</li>
 <li><strong>白話解釋</strong>：專門用來黏住 Poly-A 尾巴的「抓手引子」。</li>
 </ul>
   </section>
@@ -975,12 +977,12 @@
 </tr>
 <tr>
 <td data-label="原因機制" style="text-align: left;"><strong>2. 聚合酶延伸需求</strong></td>
-<td data-label="分子生物學原理解析" style="text-align: left;">逆轉錄酶無法從頭（<em>de novo</em>）合成 DNA，需由引子提供自由 $3'\text{-OH}$ 基團。</td>
-<td data-label="實驗效益" style="text-align: left;">提供逆轉錄酶進行 $5'\to 3'$ 延伸反應的物理端點。</td>
+<td data-label="分子生物學原理解析" style="text-align: left;">逆轉錄酶無法從頭（<em>de novo</em>）合成 DNA，需由引子提供自由 3′-OH 基團。</td>
+<td data-label="實驗效益" style="text-align: left;">提供逆轉錄酶進行 5′→ 3′ 延伸反應的物理端點。</td>
 </tr>
 <tr>
 <td data-label="原因機制" style="text-align: left;"><strong>3. 雜訊過濾機制</strong></td>
-<td data-label="分子生物學原理解析" style="text-align: left;">總 RNA 中 rRNA 與 tRNA 占 $&gt;95\%$ 且無 Poly-A 尾；mRNA 僅占 $1\%\sim 5\%$。</td>
+<td data-label="分子生物學原理解析" style="text-align: left;">總 RNA 中 rRNA 與 tRNA 占 &gt;95% 且無 Poly-A 尾；mRNA 僅占 1%～ 5%。</td>
 <td data-label="實驗效益" style="text-align: left;">自動排除 rRNA / tRNA 干擾，專一合成真核基因 cDNA。</td>
 </tr>
 </tbody>
@@ -1085,7 +1087,7 @@ poly-dT 引子 (3' ← 5'):                               3'-TTTTTTTTTTTTTTTTTT-
       </div>
     </div>
     <div class="callout"><div class="callout-title">🧭 證據邊界</div><ul>
-<li>「Oligo(dT) vs. Random Hexamers 逆轉錄效率比較」——全 vault 內未出現獨立分析表格。本卡將教學考題延伸至實驗室實務引子選擇（Oligo-dT vs. Random Hexamer vs. GSP）。</li>
+<li>「Oligo(dT) vs. Random Hexamers 逆轉錄效率比較」——本次查閱的資料中未出現獨立分析表格。本卡將教學考題延伸至實驗室實務引子選擇（Oligo-dT vs. Random Hexamer vs. GSP）。</li>
 </ul></div>
   </section>
 

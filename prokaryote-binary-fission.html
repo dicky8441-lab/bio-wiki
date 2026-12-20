@@ -862,6 +862,8 @@
     font-size: 14px;
     color: var(--text-muted);
   }
+  pre.ro-pre { max-width: 100%; white-space: pre-wrap; overflow-wrap: anywhere; overflow-x: auto; }
+  pre.ro-pre code { white-space: inherit; overflow-wrap: inherit; }
 </style>
 <link rel="stylesheet" href="figure-language.css">
 <link rel="stylesheet" href="site-common.css?v=fea672ed">
@@ -948,7 +950,7 @@
 <li><strong>課本定義</strong>：真核細胞將細胞核中已複製的遺傳物質精確均等分配至兩個子核的過程，依序歷經前期、前中期、中期、後期與末期，伴隨核膜崩解重建與紡錘體牽引染色體分離。</li>
 <li><strong>白話解釋</strong>：真核細胞的「精密核分裂大典」。專門用來生長與組織修復，把每一條已複製的染色分體毫釐不差地扯開分給兩個新細胞核。</li>
 <li><strong>減數分裂 (Meiosis)</strong>：</li>
-<li><strong>課本定義</strong>：真核生物進行有性生殖形成配子（或孢子）的特化細胞分裂方式，連續進行兩次分裂但 DNA 僅複製一次，使產生的子細胞染色體數目減半（2n $\rightarrow$ n），並透過同源染色體聯會互換與獨立分配增加遺傳變異。</li>
+<li><strong>課本定義</strong>：真核生物進行有性生殖形成配子（或孢子）的特化細胞分裂方式，連續進行兩次分裂但 DNA 僅複製一次，使產生的子細胞染色體數目減半（2n → n），並透過同源染色體聯會互換與獨立分配增加遺傳變異。</li>
 <li><strong>白話解釋</strong>：真核生物專為「製造精卵/孢子」設計的減半重組大招，原核生物完全沒有這套機制。</li>
 <li><strong>著絲點 (Kinetochore) 與 中節 (Centromere)</strong>（⚠️ <strong>臺灣審定術語規範</strong>）：</li>
 <li><strong>課本定義</strong>：<strong>中節（centromere）</strong>為真核染色體上由特定 DNA 序列界定之狹縮區域；<strong>著絲點（kinetochore）</strong>為前期在中節上組裝而成之多層蛋白質複合板，專門提供著絲點微管（紡錘絲）附著並感測拉力。</li>
@@ -1050,7 +1052,7 @@
 <li><strong>轉導（Transduction）</strong>：
    - 噬菌體在感染細菌並進行包裝時，誤將宿主細菌的 DNA 片段包入病毒衣殼中，並在感染下一個受體菌時將 DNA 注入，造成基因轉移。</li>
 <li><strong>接合（Conjugation）</strong>：
-   - 供體菌（如 $\text{F}^+$ 或 Hfr）利用<strong>性線毛（sex pilus）</strong>與受體菌（$\text{F}^-$）建立接合橋，以滾環複製（rolling circle replication）單向傳遞質體（如 F 質體、抗藥 R 質體）或部分染色體 DNA。</li>
+   - 供體菌（如 F<sup>+</sup> 或 Hfr）利用<strong>性線毛（sex pilus）</strong>與受體菌（F<sup>-</sup>）建立接合橋，以滾環複製（rolling circle replication）單向傳遞質體（如 F 質體、抗藥 R 質體）或部分染色體 DNA。</li>
 </ol>
   </section>
 
@@ -1058,7 +1060,7 @@
     <h2><span class="sec-num">05</span> 教學提示與教甄高頻陷阱</h2>
 <ul>
 <li><strong>教學切入點（破除雙重命名混淆）</strong>：</li>
-<li>⚠️ <strong>單細胞真核生物的「二分裂」$\neq$ 原核生物的「二分裂」</strong>：<ul>
+<li>⚠️ <strong>單細胞真核生物的「二分裂」≠ 原核生物的「二分裂」</strong>：<ul>
 <li>草履蟲、變形蟲、裸藻等單細胞真核生物進行無性生殖時，課本亦常稱之為「二分裂（binary fission）」，但其<strong>內部必定先經歷真核細胞的有絲分裂（包含微管紡錘絲牽引）</strong>，才完成細胞質分裂。</li>
 <li>細菌與古菌的二分裂<strong>完全不具備任何有絲分裂過程</strong>。</li>
 </ul>
@@ -1068,7 +1070,7 @@
 <li><strong>kinetochore 官方審定名詞為「著絲點」</strong>（臺灣高中生物課本與大考唯一標準譯名；早期非正式譯名「動原體」、中國用語「動粒」切勿使用於高中教學與教甄答題）。</li>
 <li><strong>centromere 官方審定名詞為「中節」</strong>（中國用語「著絲粒」切勿使用）。</li>
 <li><strong>細胞骨架同源演化考點</strong>：</li>
-<li>細菌的 <strong>FtsZ</strong> 是真核生物<strong>微管蛋白（$\alpha/\beta$-tubulin）</strong>的同源蛋白；細菌的 <strong>MreB</strong> 是真核生物<strong>肌動蛋白（actin）</strong>的同源蛋白。這證實了真核細胞骨架起源於原核祖先的細胞分裂與形態維持機器。</li>
+<li>細菌的 <strong>FtsZ</strong> 是真核生物<strong>微管蛋白（α/β-tubulin）</strong>的同源蛋白；細菌的 <strong>MreB</strong> 是真核生物<strong>肌動蛋白（actin）</strong>的同源蛋白。這證實了真核細胞骨架起源於原核祖先的細胞分裂與形態維持機器。</li>
 </ul>
   </section>
 
@@ -1095,7 +1097,7 @@
       </div>
       <div class="figure-body">
         <div class="figure-title">圖 2｜Campbell 13e Ch12</div>
-        <div class="figure-caption">細菌透過二分裂進行細胞分裂。此處所示的大腸桿菌（*E. coli*）只有一條環狀染色體。</div>
+        <div class="figure-caption">細菌透過二分裂進行細胞分裂。此處所示的大腸桿菌（<em>E. coli</em>）只有一條環狀染色體。</div>
         <div class="figure-caption-en">Bacterial cell division by binary fission. The bacterium E. coli, shown here, has a single, circular chromosome.</div>
       </div>
     </div>
@@ -1160,7 +1162,7 @@
     <div class="source-card">
       <div class="source-header"><span class="source-book">Prescott 12e Ch07</span></div>
       <div class="quote-block">
-        <div class="quote-en">Cytokinesis describes the formation of two daughter cells following cell division, and septation is the process of forming a cross wall between those cells. Although the processes are interrelated, they can be divided into separate steps: (1) selection of the site where the septum will form; (2) assembly of the Z-ring, which is a polymer of the cytoskeletal protein FtsZ; (3) assembly of the machinery for synthesis of peptidoglycan and other cell wall constituents; and (4) constriction of the cell and septum formation. The localization in time and space of FtsZ synthesis and its assembly into the Z-ring is the foundation of precise septation. This mechanism occurs in all cells that divide by binary fission, and has been most extensively studied in rod-shaped *E. coli*. Bacterial cytoskeleton (section 3.7) Synthesis of peptidoglycan occurs in the cytoplasm, at the plasma membrane, and in the periplasmic space (section 12.4)</div>
+        <div class="quote-en">Cytokinesis describes the formation of two daughter cells following cell division, and septation is the process of forming a cross wall between those cells. Although the processes are interrelated, they can be divided into separate steps: (1) selection of the site where the septum will form; (2) assembly of the Z-ring, which is a polymer of the cytoskeletal protein FtsZ; (3) assembly of the machinery for synthesis of peptidoglycan and other cell wall constituents; and (4) constriction of the cell and septum formation. The localization in time and space of FtsZ synthesis and its assembly into the Z-ring is the foundation of precise septation. This mechanism occurs in all cells that divide by binary fission, and has been most extensively studied in rod-shaped <em>E. coli</em>. Bacterial cytoskeleton (section 3.7) Synthesis of peptidoglycan occurs in the cytoplasm, at the plasma membrane, and in the periplasmic space (section 12.4)</div>
         <div class="quote-tw">細胞質分裂是細胞分裂後形成兩個子細胞的過程；隔膜形成則是在兩個細胞之間建造橫壁。這些過程可分成四個步驟：（1）選擇隔膜形成位置；（2）組裝由細胞骨架蛋白 FtsZ 聚合而成的 Z 環；（3）組裝合成肽聚糖及其他細胞壁成分的機器；（4）細胞收縮並形成隔膜。FtsZ 在正確時間與位置合成並組裝成 Z 環，是精確形成隔膜的基礎。所有以二分裂繁殖的細胞都有這種機制，其中以桿狀大腸桿菌的研究最深入。（➜ 細菌細胞骨架，第 3.7 節；肽聚糖合成發生在細胞質、細胞膜與周質空間，第 12.4 節）</div>
       </div>
     </div>

@@ -862,6 +862,8 @@
     font-size: 14px;
     color: var(--text-muted);
   }
+  pre.ro-pre { max-width: 100%; white-space: pre-wrap; overflow-wrap: anywhere; overflow-x: auto; }
+  pre.ro-pre code { white-space: inherit; overflow-wrap: inherit; }
 </style>
 <link rel="stylesheet" href="figure-language.css">
 <link rel="stylesheet" href="site-common.css?v=fea672ed">
@@ -990,8 +992,8 @@
 </tr>
 <tr>
 <td data-label="比較維度" style="text-align: left;"><strong>膜電位變化</strong></td>
-<td data-label="Channelrhodopsin-2 (ChR2)" style="text-align: left;">膜內正電增加 $\to$ <strong>去極化（Depolarization）</strong></td>
-<td data-label="Halorhodopsin (NpHR)" style="text-align: left;">膜內負電增加 $\to$ <strong>超極化（Hyperpolarization）</strong></td>
+<td data-label="Channelrhodopsin-2 (ChR2)" style="text-align: left;">膜內正電增加 → <strong>去極化（Depolarization）</strong></td>
+<td data-label="Halorhodopsin (NpHR)" style="text-align: left;">膜內負電增加 → <strong>超極化（Hyperpolarization）</strong></td>
 </tr>
 <tr>
 <td data-label="比較維度" style="text-align: left;"><strong>神經元生理效應</strong></td>
@@ -1044,13 +1046,13 @@
     <h2><span class="sec-num">03</span> 底層生化與電生理動力學機制</h2>
 <h3>1. 衣藻 0.5 ms 感光 vs 人眼 10 ms 級聯反應</h3>
 <ul>
-<li><strong>人眼視網膜</strong>：屬於代謝型（metabotropic）GPCR 系統。光子活化視紫紅質 $\to$ G 蛋白（Transducin） $\to$ 磷酸二酯酶（PDE）水解 cGMP $\to$ 關閉 cGMP 閘控陽離子通道。跨越許多步酵素反應，耗時 $&gt; 10\text{ ms}$。</li>
+<li><strong>人眼視網膜</strong>：屬於代謝型（metabotropic）GPCR 系統。光子活化視紫紅質 → G 蛋白（Transducin） → 磷酸二酯酶（PDE）水解 cGMP → 關閉 cGMP 閘控陽離子通道。跨越許多步酵素反應，耗時 &gt; 10 ms。</li>
 <li><strong>衣藻眼點</strong>：為了在水中迅速調整鞭毛游向陽光，演化出<strong>單體離子型受體（monolithic ionotropic protein）</strong>。生色團（視黃醛）吸收光子直接引發蛋白質構形改變，0.5 毫秒內機械性打開中央孔道，省略所有細胞內二次信號傳導。</li>
 </ul>
 <h3>2. Boyden 2005 脈衝光策略與避免「去極化阻滯」</h3>
 <ul>
 <li><strong>持續光照的困境（去敏感化與去極化阻滯）</strong>：</li>
-<li>連續藍光照射下，ChR2 會從高導通開放態（$O_1$）進入去敏感態（$D_{inact}$），巨觀電流衰減至穩態。</li>
+<li>連續藍光照射下，ChR2 會從高導通開放態（O<sub>1</sub>）進入去敏感態（D<sub>inact</sub>），巨觀電流衰減至穩態。</li>
 <li>更嚴重的生理後果是：神經元膜電位長期被拉高在去極化狀態，使細胞膜內源性<strong>電位敏感型 Na⁺ 通道的失活閘門（h-gate）持續關閉</strong>，細胞陷入絕對不反應期，放電完全停止（此即 <strong>Depolarization Block</strong>）。</li>
 <li><strong>短脈衝光（Pulsed-light）的破局</strong>：</li>
 <li>給予 5–15 ms 短暫光脈衝並穿插黑暗間隔，在通道關閉常數（τ_off ≈ 10–12 ms）內及時關閉通道，使膜電位能迅速由內源性 K⁺ 滲漏/延遲整流通道再極化，解除 Na⁺ 通道失活。</li>
@@ -1138,18 +1140,6 @@
         <div class="figure-caption-en">Figure 12–46 Light-gated ion channels can control the activity of specific neurons in a living animal. (A) In this experiment, the gene encoding channelrhodopsin was introduced into a subset of neurons in the mouse hypothalamus. (B) When the neurons are exposed to blue light using a tiny fiber-optic cable implanted into the animal’s brain, channelrhodopsin opens, depolarizing and stimulating the channel-containing neurons. (C) When the light is switched on, the mouse immediately becomes aggressive, attacking the rubber glove in its cage; when the light is switched off, its behavior immediately returns to normal. (C, from D. Lin et al., Nature 470:221–226, 2011.)</div>
       </div>
     </div>
-    <div class="figure-card">
-      <div class="bw-languages" role="group" aria-label="圖片語言"><button type="button" data-lang="zh" aria-pressed="true">繁中標註版</button><button type="button" data-lang="en" aria-pressed="false">英文原圖</button></div>
-      <div class="figure-img-wrap">
-        <img data-bw-en="images/Lodish9e_Ch01_Fig1-25.jpg" src="images/Lodish9e_Ch01_Fig1-25_zhTW.jpg" alt="Lodish 9e Ch01 原書圖 2">
-        <span class="zoom-hint">點擊圖片放大查看細節</span>
-      </div>
-      <div class="figure-body">
-        <div class="figure-title">圖 2｜Lodish 9e Ch01</div>
-        <div class="figure-caption">圖 1-25　瘧原蟲屬（Plasmodium）——引起瘧疾的寄生蟲——是擁有了不起生命週期的單細胞原生動物。已知有許多瘧原蟲種，它們能感染各式各樣的動物，在昆蟲與脊椎動物宿主之間循環。在人類引起瘧疾的四個種，在其人類與蚊子宿主體內經歷數次戲劇性的轉變。(a) 生命週期圖。和許多酵母菌一樣，瘧原蟲一生大部分時間以單倍體生物的形式度過，大多數基因只有單一份拷貝。步驟 1：當一隻受感染的瘧蚊（Anopheles）叮咬一個人時，單倍體孢子體（sporozoite）進入人類宿主。步驟 2：它們遷移到肝臟，在那裡發育成裂殖子（merozoite），裂殖子被釋放到血液中。裂殖子與孢子體有很大的不同，因此這個轉變是一種變態（metamorphosis，希臘文，意為「轉變」或「多種形狀」）。步驟 3：循環中的裂殖子侵入紅血球（RBC）並在其中繁殖。某些瘧原蟲種所產生的蛋白質會移到受感染紅血球的表面，使這些細胞黏附到血管壁上。這可防止受感染的紅血球循環到脾臟——在脾臟，免疫系統的細胞會摧毀這些紅血球以及它們所藏匿的瘧原蟲。步驟 4：在紅血球中生長、繁殖一段各瘧原蟲種特有的時間後，裂殖子突然從大量受感染細胞中同步爆發而出。正是這個事件帶來了瘧疾廣為人知的症狀——發燒與發冷顫抖。部分被釋放的裂殖子會感染更多紅血球，形成一個繁殖與感染的循環。步驟 5：最終，某些裂殖子發育成雄性與雌性配子母細胞（gametocyte），這是另一次變態。這些細胞不再複製，等著在叮咬吸血時被轉移到一隻瘧蚊體內。步驟 6：在蚊子的胃中，配子母細胞被轉變成小配子母細胞（精子）或大配子母細胞（卵），這是又一次變態，以細長能動之精子的發育為標誌。步驟 7：精卵融合產生二倍體合子，合子植入胃壁內襯，長成卵囊（oocyst）。在卵囊內，寄生蟲進行減數分裂，回到單倍體染色體含量，接著進行數輪有絲分裂，這基本上就是生產孢子體的工廠。步驟 8：一個卵囊破裂釋放出數千個孢子體，它們遷移到唾液腺，為感染另一個人類宿主鋪好舞台。(b) 間日瘧原蟲（Plasmodium vivax）裂殖子的胞器。其中某些胞器只見於瘧原蟲及相關的真核寄生性微生物。(c) 一個間日瘧原蟲裂殖子侵入人類紅血球的切片。參見 A. Cowman 與 B. Crabb，2006，Cell 124:755–766。</div>
-        <div class="figure-caption-en">FIGURE 1-25 Plasmodium species, the parasites that cause malaria, are single-celled protozoans with a remarkable life cycle. Many Plasmodium species are known, and they can infect a variety of animals, cycling between insect and vertebrate hosts. The four species that cause malaria in humans undergo several dramatic transformations within their human and mosquito hosts. (a) Diagram of the life cycle. Like many yeasts, Plasmodium spends most of its life cycle as a haploid organism, with a single copy of most genes. Step 1: Haploid sporozoites enter a human host when an infected Anopheles mosquito bites a person. Step 2: They migrate to the liver, where they develop into merozoites, which are released into the blood. Merozoites differ substantially from sporozoites, so this transformation is a metamorphosis (Greek, &quot;to transform&quot; or &quot;many shapes&quot;). Step 3: Circulating merozoites invade red blood cells (RBCs) and reproduce within them. Proteins produced by some Plasmodium species move to the surface of infected RBCs, causing the cells to adhere to the walls of blood vessels. This prevents infected RBCs from circulating to the spleen, where cells of the immune system would destroy the RBCs and the Plasmodium organisms they harbor. Step 4: After growing and reproducing in RBCs for a period of time characteristic of each Plasmodium species, the merozoites suddenly burst forth in synchrony from large numbers of infected cells. It is this event that brings on the fevers and shaking chills that are the well-known symptoms of malaria. Some of the released merozoites infect additional RBCs, creating a cycle of reproduction and infection. Step 5: Eventually, some merozoites develop into male and female gametocytes, another metamorphosis. These cells do not replicate further, waiting to be transferred to an Anopheles mosquito during a bloodmeal. Step 6: In the mosquito&#x27;s stomach, the gametocytes are transformed into microgametocytes (sperm) or macrogametocytes (eggs), yet another metamorphosis marked by development of slender motile sperm. Step 7: Fusion of sperm and eggs generates the diploid zygotes, which implant into the lining of the stomach and grow into oocysts. Within the oocysts, parasites undergo meiosis, returning to a haploid chromosome content, followed by several rounds of mitosis that essentially are factories for producing sporozoites. Step 8: Rupture of an oocyst releases thousands of sporozoites, which migrate to the salivary glands, setting the stage for infection of another human host. (b) Organelles of the Plasmodium vivax merozoite. Some of these organelles are found only in Plasmodium and related eukaryotic parasitic microorganisms. (c) Section of a Plasmodium vivax merozoite invading a human red blood cell. See A. Cowman and B. Crabb, 2006, Cell 124:755–766.</div>
-      </div>
-    </div>
   </section>
 
   <section id="sec-sources">
@@ -1205,11 +1195,11 @@
     <div class="source-card">
       <div class="source-header"><span class="source-book">訊息的傳遞與膜電位 備課筆記</span></div>
       <div class="quote-block">
-        <div class="quote-tw">2. [[動作電位]]是閾值觸發的全有或全無事件：Na⁺ 通道快速開啟→去極化→K⁺ 延遲開啟→再極化→過極化，歷程約數毫秒</div>
+        <div class="quote-tw">2. 動作電位是閾值觸發的全有或全無事件：Na⁺ 通道快速開啟→去極化→K⁺ 延遲開啟→再極化→過極化，歷程約數毫秒</div>
       </div>
     </div>
     <div class="callout"><div class="callout-title">🧭 證據邊界</div><ul>
-<li><strong>「ChETA（超快光敏通道變體）」</strong>——全 vault 未出現（grep <code>ChETA</code> 無）。此變體透過基因工程突變縮短了通道去活化常數（τ_off），使哺乳動物神經元能追隨高達 200 Hz 的超高頻放電而不發生去極化阻滯。</li>
+<li><strong>「ChETA（超快光敏通道變體）」</strong>——本次查閱的資料未出現。此變體透過基因工程突變縮短了通道去活化常數（τ_off），使哺乳動物神經元能追隨高達 200 Hz 的超高頻放電而不發生去極化阻滯。</li>
 <li><strong>「Cre-LoxP 雙反向開放閱讀框（FLEX / DIO 系統）」</strong>——本卡將神經生物學病毒載體設計規範引進教甄高階分子題，作為區分一般考生與頂尖考生的加分點。未來若要用於正式講義或出題，請再核對一本神經科學正典（如 <em>Kandel: Principles of Neural Science 6e</em>）。</li>
 </ul></div>
   </section>
