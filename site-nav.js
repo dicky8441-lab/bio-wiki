@@ -79,7 +79,7 @@
         },
         {
           href: 'wheat-polygenic.html',
-          title: '三對基因控制粒色，F₂ 會有幾種顏色？',
+          title: '三對基因控制小麥粒色，F₂ 會有幾種顏色？',
           tag: '2-1.2',
           keywords: '小麥穀粒顏色 多基因遺傳 polygenic inheritance 累加模型 additive model 數量性狀 二項式分佈 Nilsson-Ehle Campbell Pierce ｜課本 必修 2-1.2 2-1.2 孟德爾遺傳法則的延伸'
         },
@@ -235,7 +235,7 @@
         },
         {
           href: 'krebs-cycle-atp-or-gtp.html',
-          title: '克氏循環第 5 步產生 ATP 還是 GTP？',
+          title: '克氏循環產生的到底是 ATP 還是 GTP？',
           tag: '2-2',
           keywords: '克氏循環 檸檬酸循環 Krebs cycle citric acid cycle TCA cycle ATP GTP 琥珀醯輔酶A succinyl-CoA synthetase 同功酶 isozyme 骨骼肌 心肌 肝臟 植物 細菌 核苷二磷酸激酶 NDK 受質層次磷酸化 Stryer Lehninger Campbell Freeman Alberts Taiz Vander 高中課本 114竹科實中 ｜課本 選修I 2-2 2-2 細胞呼吸'
         }
@@ -249,7 +249,7 @@
       items: [
         {
           href: 'mitotic-crossing-over.html',
-          title: '有絲分裂互換後，哪個基因座會變成同型合子？',
+          title: '有絲分裂也會互換嗎？為什麼會變成同型合子？',
           tag: '3-1.3',
           keywords: '有絲分裂互換 有絲分裂重組 mitotic crossing-over mitotic recombination 體細胞互換 中節 centromere 雙生斑 雙斑 twin spot Curt Stern 異型合子性喪失 異型接合性喪失 LOH 視網膜母細胞瘤 RB RB1 Rad51 SDSA DSBR 113全國聯招 綜合題 教甄 Goldberg Brooker Weinberg Lodish Cox ｜課本 選修I 3-1.3 3-1.3 連鎖與互換'
         },
@@ -449,7 +449,7 @@
         },
         {
           href: 'plasmid-restriction-map.html',
-          title: '質體限制圖怎麼從片段大小排出切位？',
+          title: '只看電泳片段大小，怎麼反推出質體上的限制酶切位？',
           tag: '4-5.1',
           keywords: '｜課本 選修I 4-5.1 4-5.1 重組 DNA'
         },
@@ -595,13 +595,13 @@
         },
         {
           href: 'darwin-coleoptile-vs-plumule.html',
-          title: '達爾文父子向光性實驗材料：芽鞘（Coleoptile）還是胚芽（Plumule）？',
+          title: '達爾文向光性實驗用的是「芽鞘」還是「胚芽」？',
           tag: '4-3',
           keywords: '｜課本 選修II 4-3 4-3 植物激素'
         },
         {
           href: 'pfr-threshold-why-pfr-not-pr.html',
-          title: '開花判準為什麼看 Pfr／Ptotal，不看 Pr？',
+          title: '植物判斷開不開花，為什麼看 Pfr 比例，不看 Pr？',
           tag: '4-4.2',
           keywords: '光敏素 phytochrome Pfr Pr Ptotal Ptot 臨界值 threshold 光平衡值 photoequilibrium 光穩態 photostationary 南一 圖3-47 遠紅光 遠紅外光 PIF VLFR 極低光量反應 0.01% Taiz Hopkins Campbell 115花蓮女中 114全國聯招 ｜課本 選修II 4-4.2 4-4.2 植物體對光的反應'
         },
