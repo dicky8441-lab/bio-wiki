@@ -146,6 +146,12 @@
       shortName: '必修 Ch3',
       items: [
         {
+          href: 'red-queen-hypothesis-examples.html',
+          title: '紅皇后假說有哪些實例？',
+          tag: '3-1',
+          keywords: '紅皇后假說 Red Queen hypothesis Leigh Van Valen 范瓦倫 紐西蘭泥蝸牛 Potamopyrgus antipodarum Lively 秀麗隱桿線蟲 C. elegans Morran 水蚤 Daphnia Pasteuria Decaestecker 綠膿桿菌 Pseudomonas 噬菌體 LKD16 LMA2 Betts 黏液瘤病毒 myxoma 歐洲穴兔 軍備競賽 arms race 表現型配合 杜鵑 粗皮蠑螈 束帶蛇 TTX 日本山茶 山茶象鼻蟲 菊石 海百合 存活曲線 有性生殖 兩倍代價 頻率依存型天擇 ｜課本 必修 3-1 3-1 生物的演化'
+        },
+        {
           href: 'evolution-history-and-theory-status.html',
           title: '演化論奠基於居維葉的災變說嗎？',
           tag: '3-1',
