@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>真菌、黏菌和海綿，以前被放在哪一界？｜Bio-Wiki</title>
+<script>
+  (function() {
+    try {
+      var saved = localStorage.getItem('biowiki-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root {
+    --bg-primary: #181614;
+    --bg-pillbar: #24201c;
+    --bg-card: #211e1a;
+    --bg-quote: #26221e;
+    --bg-tag: #2d2823;
+    --text-primary: #f6f1ea;
+    --text-body: #ddd5ca;
+    --text-secondary: #bfb5a8;
+    --text-muted: #9a8e80;
+    --primary: #5bc0eb;
+    --primary-light: rgba(91, 192, 235, 0.12);
+    --primary-border: rgba(91, 192, 235, 0.32);
+    --accent: #f4c44e;
+    --accent-light: rgba(244, 196, 78, 0.12);
+    --warn: #f87171;
+    --warn-bg: rgba(248, 113, 113, 0.10);
+    --border-color: rgba(246, 241, 234, 0.09);
+    --border-strong: rgba(246, 241, 234, 0.16);
+    --taupe-fab: rgba(104, 91, 78, 0.94);
+    --radius: 16px;
+    --radius-sm: 12px;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  html[data-theme="light"] {
+    --bg-primary: #fbf8f4;
+    --bg-pillbar: #f0ece3;
+    --bg-card: #ffffff;
+    --bg-quote: #f6f2ea;
+    --bg-tag: #eee8dd;
+    --text-primary: #2f2820;
+    --text-body: #4a3f35;
+    --text-secondary: #5e5043;
+    --text-muted: #756656;
+    --primary: #1b9dce;
+    --primary-light: rgba(27, 157, 206, 0.12);
+    --primary-border: rgba(27, 157, 206, 0.35);
+    --accent: #b86b11;
+    --accent-light: rgba(244, 196, 78, 0.22);
+    --warn: #dc2626;
+    --warn-bg: rgba(220, 38, 38, 0.08);
+    --border-color: rgba(74, 63, 53, 0.12);
+    --border-strong: rgba(74, 63, 53, 0.22);
+    --taupe-fab: rgba(105, 90, 74, 0.94);
+    --shadow: 0 4px 18px rgba(47, 40, 32, 0.08);
+    color-scheme: light;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+  }
+
+  body {
+    font-family: "Noto Sans TC", "PingFang TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-body);
+    font-size: 18px;
+    line-height: 1.78;
+    padding: 0 0 96px 0;
+    -webkit-font-smoothing: antialiased;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .ro-header-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 12px 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(180deg, var(--bg-primary) 70%, rgba(24, 22, 20, 0));
+  }
+
+  html[data-theme="light"] .ro-header-wrap {
+    background: linear-gradient(180deg, #fbf8f4 70%, rgba(251, 248, 244, 0));
+  }
+
+  .ro-pillbar {
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+
+  .ro-brand-group {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+
+  .ro-menu-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #5bc0eb;
+    color: #181614;
+    border: none;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  html[data-theme="light"] .ro-menu-circle {
+    background: #67c3eb;
+    color: #1f1a15;
+  }
+
+  .ro-menu-circle span {
+    display: block;
+    width: 16px;
+    height: 2.2px;
+    background: #181614;
+    border-radius: 2px;
+  }
+
+  .ro-brand-link {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    min-width: 0;
+  }
+
+  .ro-brand-zh {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-brand-en {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+
+  .ro-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .ro-theme-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .ro-cta-pill {
+    appearance: none;
+    background: #f4c44e;
+    color: #1c1814;
+    border: none;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  html[data-theme="light"] .ro-cta-pill {
+    background: #f6c84c;
+    color: #2f2820;
+  }
+
+  main.container {
+    max-width: 700px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 22px 0;
+  }
+
+  .hero {
+    text-align: left;
+    margin-bottom: 32px;
+    padding: 4px 0 20px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .meta-line {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .meta-pill, .meta-pill-muted {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--bg-tag);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+  }
+
+  .meta-pill {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: var(--primary-border);
+  }
+
+  h1 {
+    font-size: clamp(26px, 6.2vw, 34px);
+    line-height: 1.38;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.015em;
+    margin: 6px 0 14px;
+    text-align: left;
+  }
+
+  .subtitle {
+    font-size: 17px;
+    line-height: 1.68;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  section {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin-bottom: 42px;
+    scroll-margin-top: 84px;
+  }
+
+  h2 {
+    font-size: clamp(22px, 5.2vw, 27px);
+    line-height: 1.45;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 44px 0 18px;
+    padding: 0 0 10px 0;
+    border-bottom: 1px solid var(--border-color);
+    display: block;
+  }
+
+  h2 .sec-num {
+    color: var(--accent);
+    margin-right: 6px;
+    font-weight: 800;
+  }
+
+  h3 {
+    font-size: 20px;
+    line-height: 1.5;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 28px 0 12px;
+  }
+
+  p {
+    font-size: 18px;
+    line-height: 1.78;
+    color: var(--text-body);
+    margin-bottom: 18px;
+  }
+
+  ul, ol {
+    margin: 0 0 22px 24px;
+    color: var(--text-body);
+  }
+
+  li {
+    font-size: 18px;
+    line-height: 1.75;
+    margin-bottom: 10px;
+  }
+
+  strong {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.9em;
+    background: var(--bg-tag);
+    color: var(--accent);
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+
+  main a:not(.ro-cta-pill):not(.ro-brand-link) {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  .tldr-card, .source-card, .callout, .callout-warn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin: 20px 0;
+  }
+
+  .tldr-card {
+    border-left: 4px solid var(--accent);
+  }
+
+  .callout {
+    border-left: 4px solid var(--primary);
+  }
+
+  .callout-warn {
+    border-left: 4px solid var(--warn);
+    background: var(--warn-bg);
+  }
+
+  .tldr-label, .callout-title, .source-book {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .callout-warn .callout-title {
+    color: var(--warn);
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .timeline-step {
+    padding-left: 4px;
+    border-bottom: 1px dashed var(--border-color);
+    padding-bottom: 12px;
+  }
+
+  .timeline-step:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .timeline-step-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .timeline-step-title span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #181614;
+    font-size: 14px;
+    font-weight: 800;
+    margin-right: 8px;
+  }
+
+  .figure-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 24px 0;
+  }
+
+  .figure-img-wrap {
+    padding: 14px;
+    background: #f8fafc;
+    cursor: zoom-in;
+  }
+
+  .fig-lang-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--bg-pillbar);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .fig-lang-tabs {
+    display: inline-flex;
+    gap: 6px;
+  }
+
+  .fig-lang-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+
+  .fig-lang-btn.active {
+    background: var(--primary);
+    color: #181614;
+    border-color: var(--primary);
+  }
+
+  html[data-theme="light"] .fig-lang-btn.active {
+    color: #ffffff;
+  }
+
+  .fig-lang-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .figure-img-wrap img.fig-hidden {
+    display: none;
+  }
+
+  main img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    background: #ffffff;
+    padding: 8px;
+    margin: 0 auto;
+    cursor: zoom-in;
+  }
+
+  .zoom-hint {
+    display: block;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    padding: 6px 4px 0;
+  }
+
+  .figure-body {
+    padding: 14px 16px 16px;
+  }
+
+  .figure-title {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .figure-caption {
+    font-size: 15.5px;
+    line-height: 1.68;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+
+  .figure-caption-en {
+    font-size: 13.5px;
+    line-height: 1.58;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 10px;
+  }
+
+  .figure-guide {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--bg-quote);
+    border-left: 3px solid var(--accent);
+    font-size: 15px;
+    line-height: 1.68;
+    color: var(--text-body);
+  }
+
+  .figure-guide strong {
+    color: var(--accent);
+  }
+
+  .source-header {
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .source-loc {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  .quote-block {
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed var(--border-color);
+  }
+
+  .quote-block:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .quote-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .quote-en {
+    background: var(--bg-quote);
+    border-left: 3px solid var(--primary);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 15px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin: 10px 0 12px;
+    word-break: break-word;
+  }
+
+  body.hide-en .quote-en {
+    display: none;
+  }
+
+  .quote-tw {
+    font-size: 17.5px;
+    line-height: 1.78;
+    color: var(--text-body);
+  }
+
+  .quote-tw strong {
+    color: var(--accent);
+    background: rgba(244, 196, 78, 0.10);
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+
+  html[data-theme="light"] .quote-tw strong {
+    color: #8c4d06;
+    background: rgba(246, 200, 76, 0.28);
+  }
+
+  .toggle-en-btn {
+    appearance: none;
+    background: var(--bg-tag);
+    color: var(--accent);
+    border: 1px solid rgba(244, 196, 78, 0.35);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0 26px;
+    font-size: 16px;
+  }
+
+  th, td {
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+    vertical-align: top;
+    color: var(--text-body);
+  }
+
+  th {
+    background: var(--bg-pillbar);
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  @media (max-width: 680px) {
+    table.ro-resp-table,
+    table.ro-resp-table thead,
+    table.ro-resp-table tbody,
+    table.ro-resp-table th,
+    table.ro-resp-table td,
+    table.ro-resp-table tr {
+      display: block;
+      width: 100%;
+    }
+
+    table.ro-resp-table thead {
+      display: none;
+    }
+
+    table.ro-resp-table tr {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    table.ro-resp-table td {
+      border: none;
+      border-bottom: 1px dashed var(--border-color);
+      padding: 8px 0;
+      text-align: left !important;
+    }
+
+    table.ro-resp-table td:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    table.ro-resp-table td:first-child {
+      padding-top: 0;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    table.ro-resp-table td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+  }
+
+  .ro-bottom-toc {
+    position: fixed;
+    left: 16px;
+    bottom: 20px;
+    z-index: 95;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 9px 15px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    max-width: calc(100vw - 88px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-up-btn {
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    z-index: 95;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    text-decoration: none !important;
+  }
+
+  .ro-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 200;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .ro-drawer-backdrop.open {
+    display: flex;
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-backdrop {
+      align-items: center;
+      padding: 24px;
+    }
+  }
+
+  .ro-drawer-panel {
+    width: 100%;
+    max-width: 500px;
+    max-height: 78vh;
+    overflow-y: auto;
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-strong);
+    border-radius: 20px 20px 0 0;
+    padding: 18px 18px 28px;
+    box-shadow: var(--shadow);
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-panel {
+      border-radius: 18px;
+    }
+  }
+
+  .ro-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .ro-drawer-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .ro-drawer-close {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+
+  .ro-drawer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ro-drawer-list a {
+    display: block;
+    text-decoration: none !important;
+    color: var(--text-body) !important;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .ro-drawer-list a.active {
+    color: #181614 !important;
+    background: var(--accent);
+    border-color: var(--accent);
+    font-weight: 800;
+  }
+
+  .ro-lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 300;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    cursor: zoom-out;
+  }
+
+  .ro-lightbox.open {
+    display: flex;
+  }
+
+  .ro-lightbox img {
+    max-width: 100%;
+    max-height: 92vh;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 8px;
+  }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+</style>
+<link rel="stylesheet" href="site-common.css?v=fea672ed">
+</head>
+<body>
+
+<div class="ro-header-wrap">
+  <div class="ro-pillbar">
+    <div class="ro-brand-group">
+      <button class="ro-menu-circle" type="button" aria-label="開啟專題選單" onclick="roOpenDrawer('roSiteDrawer')">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="ro-brand-link" href="index.html">
+        <span class="ro-brand-zh">400X 的日常切片</span>
+        <span class="ro-brand-en">BIO-WIKI EVIDENCE</span>
+      </a>
+    </div>
+    <div class="ro-top-actions">
+      <button class="ro-theme-btn" id="roThemeBtn" type="button" onclick="roToggleTheme()">☀️ 亮色</button>
+      <button class="ro-cta-pill" type="button" onclick="roOpenDrawer('roSiteDrawer')">專題目錄</button>
+    </div>
+  </div>
+</div>
+
+<!-- Site-Wide Topics Drawer (dynamically populated by site-nav.js) -->
+<div class="ro-drawer-backdrop" id="roSiteDrawer" onclick="if(event.target===this)roCloseDrawer('roSiteDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📚 Bio-Wiki 全站專題</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roSiteDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list">
+      <a href="index.html">🏠 首頁：課本章節總覽</a>
+      <a href="plant-gene-transfer-methods.html" class="active">基改植物如何將目標基因送入植物細胞？</a>
+    </div>
+  </div>
+</div>
+
+<!-- In-Page TOC Drawer -->
+<div class="ro-drawer-backdrop" id="roTocDrawer" onclick="if(event.target===this)roCloseDrawer('roTocDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📑 本篇段落導覽</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roTocDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list" id="roTocList" onclick="roCloseDrawer('roTocDrawer')"></div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="ro-lightbox" id="roLightbox" onclick="this.classList.remove('open')">
+  <img id="roLightboxImg" alt="">
+</div>
+
+<main class="container" id="top">
+
+  <header class="hero">
+    <div class="meta-line">
+      <span class="meta-pill">演化與生物多樣性</span>
+      <span class="meta-pill-muted">龍騰 必修 3-2</span>
+      <span class="meta-pill-muted">8 部來源 · 4 張原圖</span>
+    </div>
+    <!-- hero-title:start（build_chapter_index.py 依筆記 frontmatter 產生，請勿手改） -->
+    <p class="hero-eyebrow">真菌分類地位的演進</p>
+    <h1>真菌、黏菌和海綿，以前被放在哪一界？</h1>
+    <p class="subtitle"><strong>從二界到五界，這三群生物隨證據與判準改變而不斷搬家。</strong>真菌在五界說之前曾被歸為植物或原生生物；黏菌曾跨植物、動物與真菌；海綿則從誤認植物與原生生物群體走向動物界基群。</p>
+    <!-- hero-title:end -->
+  </header>
+
+  <section id="sec-tldr">
+    <div class="tldr-card">
+      <div class="tldr-label">⚡ 一句話核心結論</div>
+      <p><strong>分類的「界」會不斷增加或搬動，是因為觀察工具與分類判準從「肉眼能否移動」走向「顯微鏡細胞構造」、「有無細胞核」、「營養方式與細胞壁成分」，最後進入「分子序列與演化親緣」：真菌在五界說之前，於海克爾三界說與柯普蘭四界說架構中多歸入原生生物界（Protista／Protoctista），但實際學界傳統仍長期將其留在植物界，直到懷塔克才獨立成真菌界；黏菌則在植物、動物、真菌之間搖擺後改歸原生生物界（現代屬 Amoebozoa）；海綿則從早期誤認為植物、部分學者視為原生生物群體，最終確立為缺乏真正組織的多細胞動物（側生動物 Parazoa）。</strong></p>
+    </div>
+  </section>
+
+  <section id="sec-1">
+    <h2><span class="sec-num">01</span> 專有名詞白話解析</h2>
+<ul>
+<li><strong>原生生物界（Protista／Protoctista）</strong>：</li>
+<li><strong>課本定義</strong>：1866 年由海克爾（Ernst Haeckel）提出作為第三界，用以容納無法輕易歸入植物或動物的微小與簡單生物；1938／1956 年柯普蘭（Herbert F. Copeland）將原核生物移出後，沿用 Protoctista 容納有核的低等真核生物。現代分子系統學已證明它不是單系群，故改用非正式統稱「原生生物」與多個真核超類群。</li>
+<li><strong>學生易懂說明</strong>：早期只要「不太像典型植物，也不太像典型動物」的生物，常先暫時放進原生生物界，範圍在不同年代差很大，所以不能拿今天課本的定義回推 19 世紀的分類。</li>
+<li><strong>原核生物界（Mychota／Monera／Prokaryotae）</strong>：</li>
+<li><strong>課本定義</strong>：包含不具核膜包圍細胞核與膜狀胞器的原核生物（細菌與古菌）；由柯普蘭於四界說（1938／1956）首度獨立出來，後在懷塔克五界說沿用為 Monera／Prokaryotae，三域系統後被拆分為細菌域與古菌域。</li>
+<li><strong>學生易懂說明</strong>：四界說真正新增的那一界是「原核生物界」，用來區分「有沒有細胞核」，而不是真菌界。</li>
+<li><strong>吸收型異營（Absorptive heterotrophy）與幾丁質（Chitin）</strong>：</li>
+<li><strong>課本定義</strong>：真菌無法自行以二氧化碳合成有機物，而是分泌消化酵素至體外分解環境有機物，再將小分子養分吸收進入細胞；細胞壁主要成分為多醣「幾丁質」，不同於植物的「纖維素」。</li>
+<li><strong>學生易懂說明</strong>：植物自己做飯（光合作用）、動物把食物吞進去再消化（攝食型異營）、真菌則是先把食物在外面分解成小分子再吸進去（吸收型異營），加上細胞壁材料不同，因此不能算植物。</li>
+<li><strong>側生動物（Parazoa）與真後生動物（Eumetazoa）</strong>：</li>
+<li><strong>課本定義</strong>：動物界傳統上依有無真正組織分為兩群：海綿（多孔動物門 Porifera）缺乏真正組織與神經肌肉構造，稱為側生動物（<em>para</em>，「在旁」）；其餘具真正組織的動物稱為真後生動物。</li>
+<li><strong>學生易懂說明</strong>：海綿確實是多細胞異營動物，但牠的細胞沒有組織成肌肉或神經等完整功能層，是動物演化樹上構造最簡單的分支之一。</li>
+<li><strong>變形蟲類（Amoebozoa）與後鞭毛生物（Opisthokonta）</strong>：</li>
+<li><strong>課本定義</strong>：現代真核生物超類群 Amorphea 底下的兩大演化支。變形蟲類以葉狀或管狀偽足運動，包含變形蟲與黏菌；後鞭毛生物則包含動物、領鞭毛蟲與真菌，具鞭毛細胞通常以單一後鞭毛推進，粒線體嵴呈板狀。</li>
+<li><strong>學生易懂說明</strong>：從 DNA 序列看，真菌其實跟動物比較親，跟植物比較遠；而黏菌是另一條會爬行的變形蟲親戚，只是為了散播孢子才長得像菇或黴菌。</li>
+</ul>
+  </section>
+
+  <section id="sec-2">
+    <h2><span class="sec-num">02</span> 真菌、黏菌、海綿在分類系統演進中的歸屬總表</h2>
+<div class="callout"><p>下表整合本機教材證據與外部科學史資料；凡屬外部學術史補充、本機 Vault 查無處，均以 <code>〔外部〕</code> 標明。</p></div>
+<table class="resp-table">
+<thead>
+<tr>
+<th style="text-align: left;">分類系統（代表學者與年代）</th>
+<th style="text-align: left;">核心分界判準</th>
+<th style="text-align: left;">真菌（Fungi）</th>
+<th style="text-align: left;">黏菌（Slime molds）</th>
+<th style="text-align: left;">海綿（Sponges / Porifera）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="分類系統（代表學者與年代）" style="text-align: left;"><strong>二界說</strong><br>（亞里斯多德～林奈 1735）</td>
+<td data-label="核心分界判準" style="text-align: left;">肉眼形態、<strong>能否移動</strong>、有無細胞壁</td>
+<td data-label="真菌（Fungi）" style="text-align: left;"><strong>植物界（Plantae）</strong><br>理由：固著不動、具細胞壁與液胞、多棲息於土壤</td>
+<td data-label="黏菌（Slime molds）" style="text-align: left;"><strong>植物界（真菌類）</strong>〔外部〕<br>理由：具可見的子實體與孢子，被視為低等植物／菌類</td>
+<td data-label="海綿（Sponges / Porifera）" style="text-align: left;"><strong>植物界</strong>（早期）→ 1765 年後漸轉<strong>動物界</strong>〔外部〕<br>理由：早期因固著不動誤認為植物（林奈曾用「植蟲類 Zoophyta」處理）</td>
+</tr>
+<tr>
+<td data-label="分類系統（代表學者與年代）" style="text-align: left;"><strong>三界說</strong><br>（海克爾 Haeckel, 1866）</td>
+<td data-label="核心分界判準" style="text-align: left;">光學顯微鏡；分出微小與簡單生物為<strong>原生生物界（Protista）</strong></td>
+<td data-label="真菌（Fungi）" style="text-align: left;"><strong>植物界（1866 原書 <em>Inophyta</em> 門）</strong>，部分教材寫<strong>原生生物界</strong><br>理由：海克爾 1866 原書將真菌與地衣置於植物界 <em>Inophyta</em>（絲狀／纖維植物門）；但後世如 Tortora 13e 與翰林 113 課本常概括為納入 Protista</td>
+<td data-label="黏菌（Slime molds）" style="text-align: left;"><strong>原生生物界（Protista）</strong>〔外部〕<br>理由：海克爾 1866 年將變形菌類（<em>Myxomycetes</em>）置於原生生物界；但真菌學傳統仍長期研究它</td>
+<td data-label="海綿（Sponges / Porifera）" style="text-align: left;"><strong>原生生物界（1866 初期）</strong>→ <strong>動物界（1872 後）</strong>〔外部〕<br>理由：初期海克爾放 Protista；隨後研究鈣質海綿構造與發育後改歸動物界</td>
+</tr>
+<tr>
+<td data-label="分類系統（代表學者與年代）" style="text-align: left;"><strong>四界說</strong><br>（柯普蘭 Copeland, 1938／1956）</td>
+<td data-label="核心分界判準" style="text-align: left;">區分<strong>無核（原核）與有核（真核）</strong>，獨立出<strong>原核生物界（Mychota / Monera）</strong></td>
+<td data-label="真菌（Fungi）" style="text-align: left;"><strong>原生生物界（Protoctista）</strong>〔外部〕<br>理由：柯普蘭將植物界限縮為含葉綠素 <em>a</em>、<em>b</em> 與纖維素壁的多細胞綠色植物，故將真菌歸入 Protoctista（但多數植物學界仍慣放植物界）</td>
+<td data-label="黏菌（Slime molds）" style="text-align: left;"><strong>原生生物界（Protoctista）</strong>〔外部〕<br>理由：具變形蟲運動與孢子期，不符真植物或真動物定義</td>
+<td data-label="海綿（Sponges / Porifera）" style="text-align: left;"><strong>動物界（Animalia）</strong>〔外部〕<br>理由：符合多細胞異營與胚胎發育標準，穩留動物界</td>
+</tr>
+<tr>
+<td data-label="分類系統（代表學者與年代）" style="text-align: left;"><strong>五界說</strong><br>（懷塔克 Whittaker, 1969）</td>
+<td data-label="核心分界判準" style="text-align: left;">細胞構造（原／真核）、單／多細胞、<strong>營養方式</strong>（光合／吸收／攝食）</td>
+<td data-label="真菌（Fungi）" style="text-align: left;"><strong>真菌界（Fungi／菌物界）</strong><br>理由：<strong>吸收型異營</strong>、細胞壁含<strong>幾丁質</strong>（非纖維素）、無葉綠素</td>
+<td data-label="黏菌（Slime molds）" style="text-align: left;"><strong>最初暫置真菌界（1969 亞界 Gymnomycota）</strong>〔外部〕→ 後期教科書改歸<strong>原生生物界（原生菌類）</strong><br>理由：初依孢子構造暫放真菌界，後因具變形體移動與攝食習性、細胞壁含纖維素而非幾丁質，移回原生生物界</td>
+<td data-label="海綿（Sponges / Porifera）" style="text-align: left;"><strong>動物界（Animalia）</strong><br>理由：多細胞、無細胞壁、異營濾食；因缺乏真正組織與神經肌肉，常列於<strong>側生動物（Parazoa）</strong>亞界</td>
+</tr>
+<tr>
+<td data-label="分類系統（代表學者與年代）" style="text-align: left;"><strong>現代觀點</strong><br>（三域系統與真核超類群）</td>
+<td data-label="核心分界判準" style="text-align: left;"><strong>rRNA 與基因體序列</strong>、單系群原則（原生生物界已瓦解）</td>
+<td data-label="真菌（Fungi）" style="text-align: left;"><strong>真核域 → Amorphea → 後鞭毛生物（Opisthokonta）</strong><br>關鍵修正：與<strong>動物</strong>親緣比與植物更近</td>
+<td data-label="黏菌（Slime molds）" style="text-align: left;"><strong>真核域 → Amorphea → 變形蟲類（Amoebozoa）→ Evosea</strong><br>關鍵修正：原質體與細胞性黏菌皆非真菌，與真菌類似屬<strong>趨同演化</strong></td>
+<td data-label="海綿（Sponges / Porifera）" style="text-align: left;"><strong>真核域 → Amorphea → 後鞭毛生物（Opisthokonta）→ 動物界（Metazoa）</strong><br>關鍵修正：領細胞似領鞭毛蟲；近年亦討論<strong>櫛水母</strong>是否比海綿更早分歧（多分支爭議）</td>
+</tr>
+</tbody>
+</table>
+  </section>
+
+  <section id="sec-3">
+    <h2><span class="sec-num">03</span> 三個最容易搞混的觀念</h2>
+<ol>
+<li><strong>「四界說」多出來的是原核生物界，不是真菌界</strong>：
+   常見迷思是記成「二界（動植物）→ 三界（加原生）→ 四界（加真菌）→ 五界（加原核）」。事實上恰恰相反：<strong>柯普蘭四界說先分出「原核生物界」</strong>（區分有無細胞核），<strong>懷塔克五界說才分出「真菌界」</strong>（區分營養方式與細胞壁成分）。</li>
+<li><strong>真菌在三界說中同時出現「原生生物界」與「植物界」兩種說法</strong>：
+   海克爾 1866 年確實把真菌納入原生生物界（如 Tortora 13e 與翰林 113 必修課本所載），但 Solomon 11e 與 Tortora 13e 都明確指出，之後約一百年間，多數生物學家忽略了原生生物界，仍跟隨 Carl von Nägeli 把細菌與真菌留在植物界（這也是三民 113 手冊與龍騰 113 課本直接說「懷塔克把真菌從植物界獨立出來」的原因）。</li>
+<li><strong>海綿曾被視為「原生生物群體」，而非「原生動物門」</strong>：
+   因為海綿細胞解離後還能重新聚集，過去部分學者曾認為牠只是單細胞原生生物聚合而成的群體；但研究證實海綿具有彼此依存的多種特化細胞與胞外基質（ECM），因此屬於真正的多細胞動物（後生動物 Metazoa）。</li>
+</ol>
+<div class="callout callout-warn"><p>⚠️ 常見誤解：黏菌雖然叫「黏菌」且會長出孢子囊，但它是<strong>原生生物界（現代歸 Amoebozoa）</strong>；海綿雖然固著不動、部分還因共生藻類而呈綠色，但它是不含光合色素的濾食性異營多細胞<strong>動物</strong>。</p></div>
+  </section>
+
+  <section id="sec-4">
+    <h2><span class="sec-num">04</span> 高中 7 版教材查核比較</h2>
+<table class="resp-table">
+<thead>
+<tr>
+<th style="text-align: left;">版本</th>
+<th style="text-align: left;">分類系統演進</th>
+<th style="text-align: left;">真菌分類地位演變</th>
+<th style="text-align: left;">黏菌 / 海綿分類地位演變</th>
+<th style="text-align: left;">查找狀態與版本註記</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="版本" style="text-align: left;"><strong>三民</strong></td>
+<td data-label="分類系統演進" style="text-align: left;">二、三（海格）、五（懷塔克）、六、三域；<strong>缺四界說</strong>（手冊提 1938 夏頓）</td>
+<td data-label="真菌分類地位演變" style="text-align: left;">113 手冊 p.328–329 明述曾因不移動歸植物，懷塔克將其獨立</td>
+<td data-label="黏菌 / 海綿分類地位演變" style="text-align: left;">黏菌僅見 16S rRNA 樹圖標籤與細胞分化補充；海綿僅選生Ⅲ提無神經組織</td>
+<td data-label="查找狀態與版本註記" style="text-align: left;">找到相關內容。<strong>勘誤留意</strong>：113 課本正文 p.114 記海格「1886 年」，同版手冊 p.328 記「1866 年」</td>
+</tr>
+<tr>
+<td data-label="版本" style="text-align: left;"><strong>全華</strong></td>
+<td data-label="分類系統演進" style="text-align: left;"><strong>完整</strong>：二、三（海格）、<strong>四（柯普蘭 1956）</strong>、五（懷塔克 1969）、六、三域</td>
+<td data-label="真菌分類地位演變" style="text-align: left;">採「菌物界」並要求區別原生菌類；未述曾歸植物界歷史</td>
+<td data-label="黏菌 / 海綿分類地位演變" style="text-align: left;">黏菌未提及；海綿僅提胞內消化與棲地</td>
+<td data-label="查找狀態與版本註記" style="text-align: left;">找到相關內容（2023 版生物全課本 p.132–134 與備課用書；舊版無四界說）</td>
+</tr>
+<tr>
+<td data-label="版本" style="text-align: left;"><strong>南一</strong></td>
+<td data-label="分類系統演進" style="text-align: left;">二、三（表列海格 1866）、五、六、三域；<strong>缺四界說</strong></td>
+<td data-label="真菌分類地位演變" style="text-align: left;">有列真菌界，未述從植物界獨立之演變</td>
+<td data-label="黏菌 / 海綿分類地位演變" style="text-align: left;">黏菌僅見手冊影片標題；海綿未提及</td>
+<td data-label="查找狀態與版本註記" style="text-align: left;">114/115 版找到部分內容；108 舊版 PDF 字型加密無法直接抽字</td>
+</tr>
+<tr>
+<td data-label="版本" style="text-align: left;"><strong>康熹</strong></td>
+<td data-label="分類系統演進" style="text-align: left;">僅應用生物略提三域系統名目</td>
+<td data-label="真菌分類地位演變" style="text-align: left;">僅提屬菌物界／真核生物</td>
+<td data-label="黏菌 / 海綿分類地位演變" style="text-align: left;">黏菌未提及；海綿僅舉呼吸／排泄例</td>
+<td data-label="查找狀態與版本註記" style="text-align: left;"><strong>缺少必修／基礎生物檔案</strong>；已查 103 應用生物與選修生物</td>
+</tr>
+<tr>
+<td data-label="版本" style="text-align: left;"><strong>泰宇</strong></td>
+<td data-label="分類系統演進" style="text-align: left;">二、三（未具名海格）、五、六、三域；<strong>缺四界說</strong></td>
+<td data-label="真菌分類地位演變" style="text-align: left;">採「菌物界」比較特徵，未述曾歸植物界</td>
+<td data-label="黏菌 / 海綿分類地位演變" style="text-align: left;">115 必生與選生Ⅳ授課指引歸原生生物界「原生菌類」（現況描述）；海綿僅一般舉例</td>
+<td data-label="查找狀態與版本註記" style="text-align: left;">找到相關內容（115/113/108 必生與 99 基生(下)）</td>
+</tr>
+<tr>
+<td data-label="版本" style="text-align: left;"><strong>翰林</strong></td>
+<td data-label="分類系統演進" style="text-align: left;"><strong>最完整</strong>：113 課本有二、三（海格 1866）、五、六、三域；<strong>113 手冊補「四界說（科普蘭 1938）」</strong>；99 基生(下) 亦含二→三→四→五→六→三域</td>
+<td data-label="真菌分類地位演變" style="text-align: left;"><strong>113 課本</strong>明述海格將真菌歸原生生物界、懷塔克獨立；<strong>99 基生(下)</strong> 明述菌物界曾歸於植物界</td>
+<td data-label="黏菌 / 海綿分類地位演變" style="text-align: left;">99 基生(下) 手冊將黏菌歸原生生物界「很像菌物的黏菌與水黴菌」，並註動物界「除海綿動物外，都有神經與肌肉組織」</td>
+<td data-label="查找狀態與版本註記" style="text-align: left;">找到相關內容（113 必生課本/手冊與 99 基生(下)）</td>
+</tr>
+<tr>
+<td data-label="版本" style="text-align: left;"><strong>龍騰</strong></td>
+<td data-label="分類系統演進" style="text-align: left;">二、三、四、五、六、三域（深度探索 3-2；未具名海格與柯普蘭）</td>
+<td data-label="真菌分類地位演變" style="text-align: left;">113／108 課本明述懷塔克將真菌「從植物界中獨立出來」</td>
+<td data-label="黏菌 / 海綿分類地位演變" style="text-align: left;">均未提及</td>
+<td data-label="查找狀態與版本註記" style="text-align: left;">找到相關內容（113/108 必生 Ch3）</td>
+</tr>
+</tbody>
+</table>
+  </section>
+
+  <section id="sec-figures">
+    <h2><span class="sec-num">05</span> 經典教科書原圖解析</h2>
+    <p>以下原書圖取自本頁引用段落所在章節，預設顯示繁中標註版，可切換英文原圖；點擊圖片可全螢幕放大。</p>
+    <div class="figure-card">
+      <div class="bw-languages" role="group" aria-label="圖片語言"><button type="button" data-lang="zh" aria-pressed="true">繁中標註版</button><button type="button" data-lang="en" aria-pressed="false">英文原圖</button></div>
+      <div class="figure-img-wrap">
+        <img data-bw-en="images/Tortora13e_Fig10-1_three-domain-system.png" src="images/Tortora13e_Fig10-1_three-domain-system_zhTW.jpg" alt="Tortora 13e Foundation Figure 10.1 三域系統演化樹">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 1｜Tortora 13e Ch10 基礎圖解 10.1：三域系統（Three-Domain System）</div>
+        <div class="figure-caption">從三域分子親緣樹可見：細菌域與古菌域皆為原核生物；真核域內，真菌（Fungi）與動物（Animals）分在同一支，反而與植物（Plants）相距較遠，而黏菌（Slime molds）與變形蟲（Amebae）則位在相鄰支系。</div>
+        <div class="figure-caption-en">Foundation Figure 10.1 Three-Domain System. Key Concepts: All organisms evolved from cells that formed over 3.5 billion years ago. The DNA passed on from ancestors is described as conserved. The Domain Eukarya includes the Kingdoms Fungi, Plantae, and Animalia, as well as protists. The Domains Bacteria and Archaea are prokaryotes.</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="bw-languages" role="group" aria-label="圖片語言"><button type="button" data-lang="zh" aria-pressed="true">繁中標註版</button><button type="button" data-lang="en" aria-pressed="false">英文原圖</button></div>
+      <div class="figure-img-wrap">
+        <img data-bw-en="images/Prescott12e_Fig23-8_acellular-slime-molds.png" src="images/Prescott12e_Fig23-8_acellular-slime-molds_zhTW.jpg" alt="Prescott 12e Figure 23.8 無細胞黏菌生活史">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 2｜Prescott 12e Ch23 圖 23.8：無細胞黏菌（原生質體黏菌）</div>
+        <div class="figure-caption">（a）原生質體黏菌的生活史包含有性生殖：二倍體多核原質體具變形蟲狀匍匐運動與吞噬攝食習性，環境變化時形成孢子囊與單倍體孢子（易與真菌混淆的由來）；（b）<em>Physarum</em> 屬多核原質體；（c）<em>Physarum polycephalum</em> 孢子囊；（d）<em>Stemonitis</em> 屬孢子囊。</div>
+        <div class="figure-caption-en">Figure 23.8 Acellular Slime Molds. (a) The life cycle of a plasmodial slime mold includes sexual reproduction; when conditions are favorable for growth, the adult diploid forms sporangia. Following meiosis, the haploid spores germinate, releasing haploid amoeboid or flagellated cells that fuse. (b) Plasmodium of the slime mold Physarum sp. (c) Sporangia of Physarum polycephalum, and (d) Stemonitis sp.</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="bw-languages" role="group" aria-label="圖片語言"><button type="button" data-lang="zh" aria-pressed="true">繁中標註版</button><button type="button" data-lang="en" aria-pressed="false">英文原圖</button></div>
+      <div class="figure-img-wrap">
+        <img data-bw-en="images/Freeman8e_Fig30-3_choanoflagellates-vs-sponges.png" src="images/Freeman8e_Fig30-3_choanoflagellates-vs-sponges_zhTW.jpg" alt="Freeman 8e Figure 30.3 領鞭毛蟲與海綿攝食細胞比較">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 3｜Freeman 8e Ch30 圖 30.3：領鞭毛蟲與海綿攝食細胞比較</div>
+        <div class="figure-caption">領鞭毛蟲（a，固著性原生生物，部分為群體型）與海綿（b，多細胞固著性動物）皆透過鞭毛擺動產生水流進行濾食，海綿的領細胞與領鞭毛蟲在構造及功能上高度相似——這既說明為何海綿曾被部分學者視為原生生物群體，也支持動物與領鞭毛蟲共享共同祖先。</div>
+        <div class="figure-caption-en">Figure 30.3 Choanoflagellates and Sponge Feeding Cells Are Similar in Structure and Function. Choanoflagellates (a) and sponges (b) are both suspension feeders. In both cases, specialized cells generate a current using flagella, then trap particles from the water flow.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-sources">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+      <h2 style="margin:0;"><span class="sec-num">06</span> 經典教科書原始文獻考證（中英對照）</h2>
+      <button id="toggleEnBtn" class="ro-theme-btn" type="button" onclick="toggleEnglish()">精簡：隱藏英文原文</button>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Solomon 11e Ch23</span></div>
+      <div class="quote-block">
+        <div class="quote-en">From the time of Aristotle (more than 2300 years ago) to the mid-19th century, biologists divided organisms into two kingdoms: Plantae and Animalia. After the development of microscopes, it became increasingly obvious that many organisms could not be easily assigned to either the plant or the animal kingdom. For example, the unicellular organism Euglena was classified at various times in the plant kingdom and in the animal kingdom, but did not really fit in either kingdom. Euglena carries on photosynthesis in the light, but in the dark, it uses its flagellum to move about in search of food (see Fig. 26-5). In 1866, a German biologist, Ernst Haeckel, proposed that a third kingdom, Protista, be established to accommodate bacteria and other microorganisms. However, biologists largely ignored this kingdom for about a hundred years.</div>
+        <div class="quote-tw">從亞里斯多德時代（距今 2,300 多年）到 19 世紀中葉，生物學家將生物分為植物界（Plantae）與動物界（Animalia）兩界。顯微鏡發展之後，許多生物無法輕易歸入植物界或動物界的事實日益明顯。例如，單細胞生物眼蟲（<em>Euglena</em>）曾在不同時期被歸入植物界或動物界，但其實都不真正適合。眼蟲在有光時行光合作用，在黑暗中則利用鞭毛四處移動、尋找食物（見圖 26-5）。1866 年，德國生物學家恩斯特．海克爾（Ernst Haeckel）提議建立第三個界——原生生物界（Protista），以容納細菌與其他微生物。然而，生物學家在之後約一百年間大致忽略了這個界。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Solomon 11e Ch23</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Whittaker suggested that the fungi (which include the mushrooms, molds, and yeasts) be removed from the plant kingdom and classified in their own kingdom, Fungi. After all, fungi are not photosynthetic. They obtain their nutrition by absorbing nutrients produced by other organisms. Fungi also differ from plants in the composition of their cell walls, their body structures, and their modes of reproduction. Kingdom Prokaryotae was established to accommodate the bacteria, which are fundamentally different from all other organisms in that they do not have distinct nuclei and other membranous organelles and do not undergo mitotic division (see Fig. 4-8).</div>
+        <div class="quote-tw">惠特克建議將真菌（包括蕈類、黴菌與酵母菌）移出植物界，歸入獨立的真菌界（Fungi）。畢竟，真菌不行光合作用，而是藉由吸收其他生物所產生的養分取得營養。真菌的細胞壁組成、身體構造與生殖方式也不同於植物。原核生物界（Prokaryotae）則用來容納細菌；細菌沒有明確的細胞核及其他膜狀胞器，也不進行有絲分裂，因此與其他所有生物有根本差異（見圖 4-8）。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Solomon 11e Ch29</span></div>
+      <div class="quote-block">
+        <div class="quote-en">For centuries biologists classified fungi in the plant kingdom. Like plants, fungi have cell walls and vacuoles and are sessile; that is, they cannot move around from place to place. Also, like plants, many types of fungi inhabit the soil. However, systematists began to question this classification, and in 1969, R.H. Whittaker proposed that fungi be assigned to a separate kingdom, Fungi.</div>
+        <div class="quote-tw">數百年來，生物學家一直把真菌歸入植物界。真菌和植物一樣，具有細胞壁與液胞，而且固著生活；也就是說，它們無法由一處移動到另一處。此外，許多種類的真菌也和植物一樣棲息於土壤中。然而，系統分類學家開始質疑這種分類方式；1969 年，R. H. Whittaker 提議應將真菌歸入一個獨立的真菌界。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Tortora 13e Ch10</span></div>
+      <div class="quote-block">
+        <div class="quote-en">The way we have classified organisms has changed greatly over the centuries. From the time of Aristotle, living organisms were categorized in just two ways, as either plants or animals. In 1735 Carolus Linnaeus introduced a formal system of classification with two kingdoms—Plantae and Animalia. As the biological sciences developed, a natural classification system—one that groups organisms based on ancestral relationships and allows us to see the order in life—was sought. In the 1800s, Carl von Nägeli proposed that bacteria and fungi be placed in the plant kingdom while Ernst Haeckel proposed the Kingdom Protista, to include bacteria, protozoa, algae, and fungi. For 100 years, biologists continued to follow von Nägeli’s placement of bacteria and fungi in the plant kingdom—ironic, given that DNA sequencing shows that fungi are closer to animals than plants. Fungi were placed in their own kingdom in 1959.</div>
+        <div class="quote-tw">幾個世紀以來，人類分類生物的方式已經大幅改變。從 Aristotle 的時代開始，生物只被分成植物與動物兩類。1735 年，Carolus Linnaeus 提出一套正式分類系統，其中包含植物界（Plantae）與動物界（Animalia）兩界。隨著生物科學發展，人們開始尋求自然分類系統，也就是根據祖先關係將生物分組、使我們得以看見生命秩序的系統。1800 年代，Carl von Nägeli 主張將細菌與真菌放入植物界；Ernst Haeckel 則提出原生生物界（Protista），涵蓋細菌、原生動物、藻類與真菌。此後 100 年間，生物學家仍沿用 von Nägeli 的做法，把細菌與真菌放在植物界；諷刺的是，DNA 定序顯示真菌與動物的關係比與植物更接近。直到 1959 年，真菌才被置於獨立的一界。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">RavenPlants 8e Ch14</span></div>
+      <div class="quote-block">
+        <div class="quote-en">The Fungi are heterotrophic organisms that were once considered to be primitive or degenerate plants lacking chlorophyll. It is now clear, however, that the only characteristics Fungi share with plants—other than those common to all eukaryotes—are their sessile nature and multicellular growth form. (A few fungi, including yeasts, are unicellular.) Molecular evidence strongly suggests that fungi are more closely related to animals than to plants. As we will see, the Fungi are a form of life so distinctive from all others that they have been assigned their own kingdom—the kingdom Fungi.</div>
+        <div class="quote-tw">真菌是異營生物，過去曾被視為缺乏葉綠素的原始或退化植物。然而，如今已清楚知道，除了所有真核生物共有的特徵之外，真菌與植物唯一共有的特徵，是固著不動的生活方式與多細胞生長型態。（少數真菌是單細胞生物，包括酵母菌。）分子證據強烈顯示，真菌與動物的親緣關係比與植物更近。如下文所述，真菌與所有其他生命形式都有明顯差異，因此被歸入自己的界，也就是真菌界。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Campbell 13e Ch28</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Slime molds, or mycetozoans (from the Latin, meaning &quot;fungus animals&quot;), once were thought to be fungi because, like fungi, they produce fruiting bodies that aid in spore dispersal. However, DNA sequence analyses indicate that the resemblance between slime molds and fungi is a case of evolutionary convergence. Slime molds have diverged into two main branches, plasmodial slime molds and cellular slime molds. We&#x27;ll compare their characteristics and life cycles.</div>
+        <div class="quote-tw">黏菌，或稱菌蟲（mycetozoans，源自拉丁文，意為「真菌動物」），曾被認為是真菌，因為它們像真菌一樣會產生有助於孢子散播的子實體（fruiting bodies）。然而，DNA 序列分析指出，黏菌與真菌之間的相似是趨同演化（convergence）的案例。黏菌已分化成兩大分支：原生質塊黏菌（plasmodial slime molds）和細胞性黏菌（cellular slime molds）。我們將比較它們的特徵與生活史。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Prescott 12e Ch23</span></div>
+      <div class="quote-block">
+        <div class="quote-en">First described in the 1880s, members of Eumycetozoa or slime molds have been classified as plants, animals, and fungi. As we examine their morphology and behavior, the source of this confusion should become apparent. Phylogenomic analysis as well as physiological, behavioral, biochemical, and developmental data point to a monophyletic group of protozoa.</div>
+        <div class="quote-tw">真黏菌類（Eumycetozoa）成員又稱黏菌，自 1880 年代首次描述以來，曾先後被歸為植物、動物與真菌。檢視它們的形態與行為後，就能理解這些混淆從何而來。親緣基因體分析，加上生理、行為、生化與發育資料，都顯示它們是一群單系的原生動物。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Brock 15e Ch18</span></div>
+      <div class="quote-block">
+        <div class="quote-en">The Amoebozoa are a large group of terrestrial and aquatic protists that use lobe-shaped pseudopodia for movement and feeding, in contrast to the threadlike pseudopodia of rhizaria. The major groups of Amoebozoa are the gymnamoebas, the entamoebas, and the plasmodial and cellular slime molds. Phylogenetically, the Amoebozoa diverged from a lineage that eventually led to the fungi and animals (Figure 18.3).</div>
+        <div class="quote-tw">變形蟲類是一大群生活於陸地與水域的原生生物，以葉狀偽足運動及攝食。根足類則有細絲狀偽足。變形蟲類的主要成員包括裸變形蟲、內阿米巴，以及原質體黏菌與細胞性黏菌。從親緣關係看，變形蟲類在通往真菌與動物的支系上分出（圖 18.3）。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Campbell 13e Ch33</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Animals in the phylum Porifera are known informally as sponges. Among the simplest of animals, sponges are sedentary and were mistaken for plants by the ancient Greeks. Most species are marine, and they range in size from a few millimeters to a few meters. Sponges are filter feeders: They filter out food particles suspended in the surrounding water as they draw it through their body, which in some species resembles a sac perforated with pores. Water is drawn through the pores into a central cavity, the spongocoel, and then flows out of the sponge through a larger opening called the osculum (Figure 33.3). More complex sponges have folded body walls, and many contain branched water canals and several oscula.</div>
+        <div class="quote-tw">海綿動物門（Porifera）的成員俗稱海綿。海綿是最簡單的動物之一，營固著生活，古希臘人曾把牠們誤認為植物。大多數海綿是海生的，體型從幾公釐到幾公尺不等。海綿是濾食者：牠們在把周圍的水抽過身體時，濾出懸浮其中的食物顆粒；某些物種的身體就像一個布滿小孔的囊袋。水被抽過小孔進入一個中央腔——海綿腔（spongocoel），再經由一個較大的開口——出水孔（osculum）流出海綿體外（圖 33.3）。較複雜的海綿有折疊的體壁，許多還具有分支的水管與多個出水孔。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Freeman 8e Ch30</span></div>
+      <div class="quote-block">
+        <div class="quote-en">As you can see in Figure 30.3a, choanoflagellates sometimes form colonies—groups of individuals that are attached to each other. Some biologists once considered sponges to be colonies of single-celled protists due to the ability of sponge cells to reaggregate after being dissociated. But sponges contain many specialized cell types that are dependent on each other, some of which occur in organized layers surrounded by extracellular matrix (ECM).</div>
+        <div class="quote-tw">如圖 30.3a 所示，領鞭毛蟲有時會形成群體，也就是彼此相連的一群個體。由於海綿細胞在解離後能重新聚集，過去有些生物學家曾認為海綿是單細胞原生生物的群體。然而，海綿含有許多彼此依存的特化細胞類型，其中有些排列成由胞外基質（ECM）包圍的組織層。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Solomon 11e Ch31</span></div>
+      <div class="quote-block">
+        <div class="quote-tw">回顧第 30 章，根據可得證據，動物與領鞭毛蟲（一群單細胞與群體性原生生物）共享一個共同的領鞭毛蟲祖先。許多生物學家把海綿指派給一個基部群——側生動物（Parazoa；para，「在旁」；zoa，「動物」）。這個分類建立在海綿的不對稱與簡單體制上。海綿的細胞鬆散結合、不形成真正組織。其他動物有真正組織，被分類為真後生動物（Eumetazoa；eu，「真」；meta，「後」；zoa，「動物」）。因此，這些生物學家把動物界分成兩個主要動物群：側生動物與真後生動物。儘管有些爭議，大多數系統分類學家認為海綿是最古老的動物群。根據分子資料，生物學家假設海綿是一個多系群。有些證據顯示至少一群海綿（鈣質海綿）在從有較複雜體制的動物演化時變得簡化了。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Campbell 13e Ch32</span></div>
+      <div class="quote-block">
+        <div class="quote-en">**There is uncertainty about which phylum is the sister clade to all others.** Sponges (phylum Porifera) have historically been thought to be the group that diverged first from all other animals. This is largely due to their morphological simplicity, including lack of true tissues, and the morphological similarity between their choanocytes (collar cells) and choanoflagellates (see Figure 32.3). However, research over the last two decades has challenged this idea, and there is growing evidence suggesting that in fact, ctenophores might be the sister clade to all other Metazoa. Because of this uncertainty, we represent here the divergence between sponges, ctenophores, and all other animals as a polytomy.</div>
+        <div class="quote-tw">哪一個門是其他所有動物的姊妹支，仍不確定。 海綿（海綿動物門 Porifera）在歷史上一直被認為是最早從所有其他動物分歧出去的類群。這主要是因為牠們形態簡單——包括缺乏真正的組織——以及牠們的領細胞（choanocyte）與領鞭毛蟲在形態上相似（見圖 32.3）。然而，過去二十年的研究挑戰了這個觀點，越來越多證據顯示，其實櫛水母（ctenophore）可能才是其他所有後生動物的姊妹支。由於這種不確定性，我們在此把海綿、櫛水母與所有其他動物之間的分歧，畫成一個多分支（polytomy）。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">演化與生物多樣性 跨版本整合</span></div>
+      <div class="quote-block">
+        <div class="quote-tw">〔全華明述〕柯普蘭（Herbert Faulkner Copeland）在 1956 年提出這種四界系統，區分不具細胞核的原核生物與具細胞核的原生生物。這個階段可補足只列二界、三界、五界的簡化分類史，使讀者知道原核類群何以獨立。</div>
+      </div>
+    </div>
+    <div class="callout"><div class="callout-title">🧭 證據邊界</div><p>以下史實已核對外部學術資料，但於目前 Vault <code>_原文書翻譯/</code> 全庫與高中跨版本整合檔中<strong>查無</strong>（grep <code>Copeland</code>/<code>柯普蘭</code>、<code>John Ellis</code>、<code>Zoophyta</code>、<code>Gymnomycota</code>、<code>Generelle Morphologie</code>）：</p>
+<ul>
+<li><strong>柯普蘭四界說（1938 論文／1956 專書）中真菌與黏菌的歸屬</strong>：Herbert F. Copeland 在 <em>The Quarterly Review of Biology</em> (1938) 與 <em>The Classification of Lower Organisms</em> (1956) 將 Plantae 限縮為含葉綠素 <em>a</em>、<em>b</em> 與纖維素壁的綠色植物，並將真菌、紅褐藻與黏菌皆納入 <strong>Protoctista</strong>；原核生物則獨立成 <strong>Mychota（後稱 Monera）</strong>。注意全華 2023 記 1956 年、翰林 113 手冊記 1938 年，分別對應專書出版與首篇論文年份。</li>
+<li><strong>海克爾 1866 年《生物體普通形態學》（<em>Generelle Morphologie der Organismen</em>）對真菌、黏菌與海綿的處理</strong>：海克爾在 1866 年第 2 卷生命樹中，將真菌與地衣歸於<strong>植物界</strong>底下的 <strong>Inophyta</strong>（絲狀／纖維植物門），同時將變形菌類（<em>Myxomycetes</em>）、單核／無核生物（<em>Moneres</em>，詞源希臘文 <em>monērēs</em> 意為「單一、簡單」而非「單核」）與海綿（<em>Spongiae</em>，初期）納入 <strong>Protista</strong>；其後於 1872 年《鈣質海綿》（<em>Die Kalkschwämme</em>）研究後將海綿移入動物界。（留意：部分現代教科書如 Tortora 13e 與高中翰林 113 課本則將海克爾的 Protista 概括為包含真菌。）</li>
+<li><strong>柯普蘭四界說（1938 論文／1956 專書）對真菌各群、卵菌與黏菌的細分</strong>：Copeland（1956）在 <strong>Protoctista</strong> 下依構造將原被視為真菌的類群拆開——壺菌置於新設的 <strong>Opisthokonta（後鞭毛門）</strong>、接合菌／子囊菌／擔子菌置於 <strong>Inophyta</strong>、卵菌置於褐藻所在的 <strong>Phaeophyta</strong>，黏菌則置於 <strong>Protoplasta</strong>。</li>
+<li><strong>John Ellis（1765）與林奈《自然系統》植蟲類（Zoophyta）</strong>：英國博物學家 John Ellis 於 1765 年向皇家學會報告顯微觀察結果，證明海綿屬動物而非植物，推動林奈與學界調整對「植蟲類」的認識。</li>
+<li><strong>懷塔克 1969 年《Science》原始論文對黏菌的暫置</strong>：R. H. Whittaker（1969, <em>Science</em> 163:150–160）最初將黏菌以亞界 <strong>Gymnomycota（Myxomycota）</strong> 暫置於真菌界底下，後來才在後續修正中被移回原生生物界。</li>
+</ul>
+<h3>C. 相關筆記連結</h3>
+<ul>
+<li>真核生物生命樹與超類群整合（黏菌歸屬 Amoebozoa → Evosea、Amorphea 與 Diaphoretickes 超類群更新）</li>
+<li>114</li>
+<li><a href="evolution-definition-and-luca-evidence.html">演化定義與共祖證據</a></li>
+</ul></div>
+  </section>
+
+  <section id="sec-teaching">
+    <h2><span class="sec-num">07</span> 教學提示與出題角度</h2>
+<ul>
+<li><strong>課堂精準說法</strong>：分類系統從二界走向五界與三域，反映的不是生物改變，而是證據加深——二界看「會不會動」、三界納入「顯微鏡下的微小生物」、四界看「有沒有細胞核」、五界看「營養方式與細胞壁成分」、三域則看「分子序列與演化親緣」。</li>
+<li><strong>陷阱題</strong>：若題幹問「真菌在五界說之前屬於哪一界」，要看脈絡——談<strong>三界／四界理論架構</strong>時常答<strong>原生生物界（Protista／Protoctista）</strong>；談<strong>懷塔克之前多數植物學與教科書傳統</strong>時則答<strong>植物界（Plantae）</strong>。</li>
+<li><strong>易混淆比較</strong>：</li>
+<li>具有幾丁質細胞壁、吸收型異營 → 真菌界。</li>
+<li>會產生子實體與孢子，但營養期為無壁變形體且可爬行吞食 → 黏菌（原生生物界／Amoebozoa）。</li>
+<li>固著不動、外觀似植物（偶因共生藻呈綠色），但多細胞、無細胞壁且濾食異營 → 海綿（動物界）。</li>
+</ul>
+  </section>
+
+<!-- chapter-nav:start（build_chapter_index.py 產生，請勿手改） -->
+<nav class="bw-chapter-nav" aria-label="課本章節導覽">
+  <div class="bw-cn-head"><span class="bw-cn-title">📖 課本章節導覽</span><a class="bw-cn-pos" href="index.html#b0-ch3">龍騰 必修 3-2｜3-2 演化證據與生物分類</a></div>
+  <div class="bw-cn-pn"><a class="prev" href="evolution-definition-and-luca-evidence.html"><small>← 上一篇 · 必修 3-2</small>所有生物真的有共同祖先嗎？</a><a class="next" href="hydrogen-bonds-weak-interactions-analogies.html"><small>下一篇 · 選修I 1-1 →</small>可以用「兩塊磁鐵」比喻氫鍵嗎？</a></div>
+  <div class="bw-cn-rel-title">相關章節的文章</div>
+  <div class="bw-cn-rel"><a href="carnivorous-plant-traps-homology.html"><small>延伸自 選修II 2-2</small>捕蠅草和豬籠草的捕器，是同源還是同功？</a></div>
+</nav>
+<!-- chapter-nav:end -->
+</main>
+
+<button class="ro-bottom-toc" type="button" onclick="roOpenDrawer('roTocDrawer')">📑 本篇段落導覽</button>
+<a class="ro-up-btn" href="#top" aria-label="回到頂部" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑</a>
+
+<script>
+  function roToggleTheme() {
+    var root = document.documentElement;
+    var current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    var next = current === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('biowiki-theme', next); } catch (e) {}
+    roUpdateThemeBtn();
+  }
+  function roUpdateThemeBtn() {
+    var btn = document.getElementById('roThemeBtn');
+    if (!btn) return;
+    var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    btn.innerHTML = isLight ? '🌙 深色' : '☀️ 亮色';
+    btn.setAttribute('aria-label', isLight ? '切換為深色閱讀模式' : '切換為亮色閱讀模式');
+  }
+  roUpdateThemeBtn();
+
+  function roOpenDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.add('open');
+  }
+  function roCloseDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.remove('open');
+  }
+  function openLightbox(src, alt) {
+    var lb = document.getElementById('roLightbox');
+    var img = document.getElementById('roLightboxImg');
+    if (lb && img) {
+      img.src = src;
+      img.alt = alt || '';
+      lb.classList.add('open');
+    }
+  }
+  function toggleEnglish() {
+    document.body.classList.toggle('hide-en');
+    var btn = document.getElementById('toggleEnBtn');
+    if (btn) {
+      btn.textContent = document.body.classList.contains('hide-en')
+        ? '完整：顯示英文原文'
+        : '精簡：隱藏英文原文';
+    }
+  }
+  function switchFigLang(btn, lang) {
+    var card = btn.closest('.figure-card');
+    if (!card) return;
+    card.querySelectorAll('.fig-lang-btn').forEach(function(b) {
+      b.classList.remove('active');
+    });
+    btn.classList.add('active');
+    var zhImg = card.querySelector('.fig-zh');
+    var enImg = card.querySelector('.fig-en');
+    if (zhImg && enImg) {
+      zhImg.classList.toggle('fig-hidden', lang !== 'zh');
+      enImg.classList.toggle('fig-hidden', lang !== 'en');
+    }
+  }
+  (function initReadingOutpostShell() {
+    var tocList = document.getElementById('roTocList');
+    var headings = document.querySelectorAll('h2');
+    if (tocList && headings.length) {
+      headings.forEach(function(h, idx) {
+        if (!h.id) h.id = 'ro-sec-' + (idx + 1);
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent.trim();
+        tocList.appendChild(a);
+      });
+    }
+    document.querySelectorAll('table').forEach(function(table) {
+      var headers = Array.from(table.querySelectorAll('thead th, tr:first-child th')).map(function(th) {
+        return th.innerText.trim().replace(/[\r\n\t ]+/g, ' ');
+      });
+      if (!headers.length) return;
+      table.classList.add('ro-resp-table');
+      table.querySelectorAll('tr').forEach(function(tr) {
+        if (tr.querySelector('th')) return;
+        Array.from(tr.children).forEach(function(td, idx) {
+          if (td.tagName === 'TD' && !td.getAttribute('data-label') && headers[idx]) {
+            td.setAttribute('data-label', headers[idx]);
+          }
+        });
+      });
+    });
+    document.querySelectorAll('main img').forEach(function(img) {
+      img.addEventListener('click', function() {
+        openLightbox(img.src, img.alt);
+      });
+    });
+  })();
+</script>
+<script src="site-nav.js?v=7c88fb4e"></script>
+<script src="figure-language.js"></script>
+</body>
+</html>
