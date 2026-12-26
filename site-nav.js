@@ -158,6 +158,12 @@
           keywords: '演化論 科學史 布豐 Buffon 居維葉 居維業 Cuvier 災變說 catastrophism 赫頓 Hutton 萊爾 Lyell 地質學原理 均變說 uniformitarianism 拉馬克 Lamarck 馬爾薩斯 Malthus 達爾文 Darwin 科學理論 scientific theory 事實 理論 fact theory 可否證性 falsifiability 重力理論 核心原理 研究前線 Campbell Freeman Sadava Starr Futuyma Bergstrom 高中必修 ｜課本 必修 3-1 3-1 生物的演化'
         },
         {
+          href: 'darwin-delayed-publication.html',
+          title: '達爾文回英國後，為什麼等了二十多年才公開演化論？',
+          tag: '3-1',
+          keywords: '達爾文 Darwin 小獵犬號 HMS Beagle 物種起源 On the Origin of Species 延遲發表 20年 23年 1836 1842 1844 1856 1858 1859 華萊士 Wallace 萊爾 Lyell 胡克 Hooker 赫胥黎 Huxley 藤壺 barnacles 鴿子 宗教爭議 異端 heresy 證據累積 四卷本 摘要 馬修 Matthew 遺跡 Vestiges 愛瑪 Emma 慢性病 Campbell Futuyma Bergstrom Brooker Griffiths Hickman Sadava Raven Solomon 泰宇 全華 翰林 高中必修 ｜課本 必修 3-1 3-1 生物的演化'
+        },
+        {
           href: 'evolution-definition-and-luca-evidence.html',
           title: '所有生物真的有共同祖先嗎？',
           tag: '3-2',

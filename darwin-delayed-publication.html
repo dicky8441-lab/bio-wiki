@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>達爾文回英國後，為什麼等了二十多年才公開演化論？｜Bio-Wiki</title>
+<script>
+  (function() {
+    try {
+      var saved = localStorage.getItem('biowiki-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root {
+    --bg-primary: #181614;
+    --bg-pillbar: #24201c;
+    --bg-card: #211e1a;
+    --bg-quote: #26221e;
+    --bg-tag: #2d2823;
+    --text-primary: #f6f1ea;
+    --text-body: #ddd5ca;
+    --text-secondary: #bfb5a8;
+    --text-muted: #9a8e80;
+    --primary: #5bc0eb;
+    --primary-light: rgba(91, 192, 235, 0.12);
+    --primary-border: rgba(91, 192, 235, 0.32);
+    --accent: #f4c44e;
+    --accent-light: rgba(244, 196, 78, 0.12);
+    --warn: #f87171;
+    --warn-bg: rgba(248, 113, 113, 0.10);
+    --border-color: rgba(246, 241, 234, 0.09);
+    --border-strong: rgba(246, 241, 234, 0.16);
+    --taupe-fab: rgba(104, 91, 78, 0.94);
+    --radius: 16px;
+    --radius-sm: 12px;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  html[data-theme="light"] {
+    --bg-primary: #fbf8f4;
+    --bg-pillbar: #f0ece3;
+    --bg-card: #ffffff;
+    --bg-quote: #f6f2ea;
+    --bg-tag: #eee8dd;
+    --text-primary: #2f2820;
+    --text-body: #4a3f35;
+    --text-secondary: #5e5043;
+    --text-muted: #756656;
+    --primary: #1b9dce;
+    --primary-light: rgba(27, 157, 206, 0.12);
+    --primary-border: rgba(27, 157, 206, 0.35);
+    --accent: #b86b11;
+    --accent-light: rgba(244, 196, 78, 0.22);
+    --warn: #dc2626;
+    --warn-bg: rgba(220, 38, 38, 0.08);
+    --border-color: rgba(74, 63, 53, 0.12);
+    --border-strong: rgba(74, 63, 53, 0.22);
+    --taupe-fab: rgba(105, 90, 74, 0.94);
+    --shadow: 0 4px 18px rgba(47, 40, 32, 0.08);
+    color-scheme: light;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+  }
+
+  body {
+    font-family: "Noto Sans TC", "PingFang TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-body);
+    font-size: 18px;
+    line-height: 1.78;
+    padding: 0 0 96px 0;
+    -webkit-font-smoothing: antialiased;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .ro-header-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 12px 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(180deg, var(--bg-primary) 70%, rgba(24, 22, 20, 0));
+  }
+
+  html[data-theme="light"] .ro-header-wrap {
+    background: linear-gradient(180deg, #fbf8f4 70%, rgba(251, 248, 244, 0));
+  }
+
+  .ro-pillbar {
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+
+  .ro-brand-group {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+
+  .ro-menu-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #5bc0eb;
+    color: #181614;
+    border: none;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  html[data-theme="light"] .ro-menu-circle {
+    background: #67c3eb;
+    color: #1f1a15;
+  }
+
+  .ro-menu-circle span {
+    display: block;
+    width: 16px;
+    height: 2.2px;
+    background: #181614;
+    border-radius: 2px;
+  }
+
+  .ro-brand-link {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    min-width: 0;
+  }
+
+  .ro-brand-zh {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-brand-en {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+
+  .ro-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .ro-theme-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .ro-cta-pill {
+    appearance: none;
+    background: #f4c44e;
+    color: #1c1814;
+    border: none;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  html[data-theme="light"] .ro-cta-pill {
+    background: #f6c84c;
+    color: #2f2820;
+  }
+
+  main.container {
+    max-width: 700px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 22px 0;
+  }
+
+  .hero {
+    text-align: left;
+    margin-bottom: 32px;
+    padding: 4px 0 20px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .meta-line {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .meta-pill, .meta-pill-muted {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--bg-tag);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+  }
+
+  .meta-pill {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: var(--primary-border);
+  }
+
+  h1 {
+    font-size: clamp(26px, 6.2vw, 34px);
+    line-height: 1.38;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.015em;
+    margin: 6px 0 14px;
+    text-align: left;
+  }
+
+  .subtitle {
+    font-size: 17px;
+    line-height: 1.68;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  section {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin-bottom: 42px;
+    scroll-margin-top: 84px;
+  }
+
+  h2 {
+    font-size: clamp(22px, 5.2vw, 27px);
+    line-height: 1.45;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 44px 0 18px;
+    padding: 0 0 10px 0;
+    border-bottom: 1px solid var(--border-color);
+    display: block;
+  }
+
+  h2 .sec-num {
+    color: var(--accent);
+    margin-right: 6px;
+    font-weight: 800;
+  }
+
+  h3 {
+    font-size: 20px;
+    line-height: 1.5;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 28px 0 12px;
+  }
+
+  p {
+    font-size: 18px;
+    line-height: 1.78;
+    color: var(--text-body);
+    margin-bottom: 18px;
+  }
+
+  ul, ol {
+    margin: 0 0 22px 24px;
+    color: var(--text-body);
+  }
+
+  li {
+    font-size: 18px;
+    line-height: 1.75;
+    margin-bottom: 10px;
+  }
+
+  strong {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.9em;
+    background: var(--bg-tag);
+    color: var(--accent);
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+
+  main a:not(.ro-cta-pill):not(.ro-brand-link) {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  .tldr-card, .source-card, .callout, .callout-warn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin: 20px 0;
+  }
+
+  .tldr-card {
+    border-left: 4px solid var(--accent);
+  }
+
+  .callout {
+    border-left: 4px solid var(--primary);
+  }
+
+  .callout-warn {
+    border-left: 4px solid var(--warn);
+    background: var(--warn-bg);
+  }
+
+  .tldr-label, .callout-title, .source-book {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .callout-warn .callout-title {
+    color: var(--warn);
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .timeline-step {
+    padding-left: 4px;
+    border-bottom: 1px dashed var(--border-color);
+    padding-bottom: 12px;
+  }
+
+  .timeline-step:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .timeline-step-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .timeline-step-title span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #181614;
+    font-size: 14px;
+    font-weight: 800;
+    margin-right: 8px;
+  }
+
+  .figure-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 24px 0;
+  }
+
+  .figure-img-wrap {
+    padding: 14px;
+    background: #f8fafc;
+    cursor: zoom-in;
+  }
+
+  .fig-lang-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--bg-pillbar);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .fig-lang-tabs {
+    display: inline-flex;
+    gap: 6px;
+  }
+
+  .fig-lang-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+
+  .fig-lang-btn.active {
+    background: var(--primary);
+    color: #181614;
+    border-color: var(--primary);
+  }
+
+  html[data-theme="light"] .fig-lang-btn.active {
+    color: #ffffff;
+  }
+
+  .fig-lang-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .figure-img-wrap img.fig-hidden {
+    display: none;
+  }
+
+  main img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    background: #ffffff;
+    padding: 8px;
+    margin: 0 auto;
+    cursor: zoom-in;
+  }
+
+  .zoom-hint {
+    display: block;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    padding: 6px 4px 0;
+  }
+
+  .figure-body {
+    padding: 14px 16px 16px;
+  }
+
+  .figure-title {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .figure-caption {
+    font-size: 15.5px;
+    line-height: 1.68;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+
+  .figure-caption-en {
+    font-size: 13.5px;
+    line-height: 1.58;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 10px;
+  }
+
+  .figure-guide {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--bg-quote);
+    border-left: 3px solid var(--accent);
+    font-size: 15px;
+    line-height: 1.68;
+    color: var(--text-body);
+  }
+
+  .figure-guide strong {
+    color: var(--accent);
+  }
+
+  .source-header {
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .source-loc {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  .quote-block {
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed var(--border-color);
+  }
+
+  .quote-block:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .quote-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .quote-en {
+    background: var(--bg-quote);
+    border-left: 3px solid var(--primary);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 15px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin: 10px 0 12px;
+    word-break: break-word;
+  }
+
+  body.hide-en .quote-en {
+    display: none;
+  }
+
+  .quote-tw {
+    font-size: 17.5px;
+    line-height: 1.78;
+    color: var(--text-body);
+  }
+
+  .quote-tw strong {
+    color: var(--accent);
+    background: rgba(244, 196, 78, 0.10);
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+
+  html[data-theme="light"] .quote-tw strong {
+    color: #8c4d06;
+    background: rgba(246, 200, 76, 0.28);
+  }
+
+  .toggle-en-btn {
+    appearance: none;
+    background: var(--bg-tag);
+    color: var(--accent);
+    border: 1px solid rgba(244, 196, 78, 0.35);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0 26px;
+    font-size: 16px;
+  }
+
+  th, td {
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+    vertical-align: top;
+    color: var(--text-body);
+  }
+
+  th {
+    background: var(--bg-pillbar);
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  @media (max-width: 680px) {
+    table.ro-resp-table,
+    table.ro-resp-table thead,
+    table.ro-resp-table tbody,
+    table.ro-resp-table th,
+    table.ro-resp-table td,
+    table.ro-resp-table tr {
+      display: block;
+      width: 100%;
+    }
+
+    table.ro-resp-table thead {
+      display: none;
+    }
+
+    table.ro-resp-table tr {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    table.ro-resp-table td {
+      border: none;
+      border-bottom: 1px dashed var(--border-color);
+      padding: 8px 0;
+      text-align: left !important;
+    }
+
+    table.ro-resp-table td:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    table.ro-resp-table td:first-child {
+      padding-top: 0;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    table.ro-resp-table td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+  }
+
+  .ro-bottom-toc {
+    position: fixed;
+    left: 16px;
+    bottom: 20px;
+    z-index: 95;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 9px 15px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    max-width: calc(100vw - 88px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-up-btn {
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    z-index: 95;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    text-decoration: none !important;
+  }
+
+  .ro-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 200;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .ro-drawer-backdrop.open {
+    display: flex;
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-backdrop {
+      align-items: center;
+      padding: 24px;
+    }
+  }
+
+  .ro-drawer-panel {
+    width: 100%;
+    max-width: 500px;
+    max-height: 78vh;
+    overflow-y: auto;
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-strong);
+    border-radius: 20px 20px 0 0;
+    padding: 18px 18px 28px;
+    box-shadow: var(--shadow);
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-panel {
+      border-radius: 18px;
+    }
+  }
+
+  .ro-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .ro-drawer-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .ro-drawer-close {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+
+  .ro-drawer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ro-drawer-list a {
+    display: block;
+    text-decoration: none !important;
+    color: var(--text-body) !important;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .ro-drawer-list a.active {
+    color: #181614 !important;
+    background: var(--accent);
+    border-color: var(--accent);
+    font-weight: 800;
+  }
+
+  .ro-lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 300;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    cursor: zoom-out;
+  }
+
+  .ro-lightbox.open {
+    display: flex;
+  }
+
+  .ro-lightbox img {
+    max-width: 100%;
+    max-height: 92vh;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 8px;
+  }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+</style>
+<link rel="stylesheet" href="figure-language.css">
+<link rel="stylesheet" href="site-common.css?v=fea672ed">
+</head>
+<body>
+
+<div class="ro-header-wrap">
+  <div class="ro-pillbar">
+    <div class="ro-brand-group">
+      <button class="ro-menu-circle" type="button" aria-label="開啟專題選單" onclick="roOpenDrawer('roSiteDrawer')">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="ro-brand-link" href="index.html">
+        <span class="ro-brand-zh">400X 的日常切片</span>
+        <span class="ro-brand-en">BIO-WIKI EVIDENCE</span>
+      </a>
+    </div>
+    <div class="ro-top-actions">
+      <button class="ro-theme-btn" id="roThemeBtn" type="button" onclick="roToggleTheme()">☀️ 亮色</button>
+      <button class="ro-cta-pill" type="button" onclick="roOpenDrawer('roSiteDrawer')">專題目錄</button>
+    </div>
+  </div>
+</div>
+
+<!-- Site-Wide Topics Drawer (dynamically populated by site-nav.js) -->
+<div class="ro-drawer-backdrop" id="roSiteDrawer" onclick="if(event.target===this)roCloseDrawer('roSiteDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📚 Bio-Wiki 全站專題</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roSiteDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list">
+      <a href="index.html">🏠 首頁：課本章節總覽</a>
+      <a href="plant-gene-transfer-methods.html" class="active">基改植物如何將目標基因送入植物細胞？</a>
+    </div>
+  </div>
+</div>
+
+<!-- In-Page TOC Drawer -->
+<div class="ro-drawer-backdrop" id="roTocDrawer" onclick="if(event.target===this)roCloseDrawer('roTocDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📑 本篇段落導覽</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roTocDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list" id="roTocList" onclick="roCloseDrawer('roTocDrawer')"></div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="ro-lightbox" id="roLightbox" onclick="this.classList.remove('open')">
+  <img id="roLightboxImg" alt="">
+</div>
+
+<main class="container" id="top">
+
+  <header class="hero">
+    <div class="meta-line">
+      <span class="meta-pill">演化與生物多樣性</span>
+      <span class="meta-pill-muted">龍騰 必修 3-1</span>
+      <span class="meta-pill-muted">11 部來源 · 4 張原圖</span>
+    </div>
+    <!-- hero-title:start（build_chapter_index.py 依筆記 frontmatter 產生，請勿手改） -->
+    <p class="hero-eyebrow">達爾文延遲發表演化論</p>
+    <h1>達爾文回英國後，為什麼等了二十多年才公開演化論？</h1>
+    <p class="subtitle"><strong>不是單一原因，而是宗教社會爭議、追求壓倒性證據、投入藤壺等長期研究與宏大寫作計畫交織的結果。</strong>直到 1858 年收到華萊士來信，在萊爾與胡克勸說下才聯合發表，隔年出版《物種起源》。</p>
+    <!-- hero-title:end -->
+  </header>
+
+  <section id="sec-tldr">
+    <div class="tldr-card">
+      <div class="tldr-label">⚡ 一句話核心結論</div>
+      <p><strong>達爾文返英後延遲約二十多年才公開演化論，並非單一恐懼或拖延所致，而是「預料引發宗教與社會軒然大波」、「刻意花二十年累積跨領域壓倒性證據」、「投入藤壺等長期基礎研究與規劃四卷本巨著」三股因素交織的結果；最終在 1858 年收到華萊士獨立提出相同理論的手稿後，經摯友萊爾與胡克勸說才打破沉默，並於 1859 年出版《物種起源》。</strong></p>
+    </div>
+  </section>
+
+  <section id="sec-1">
+    <h2><span class="sec-num">01</span> 專有名詞白話解析</h2>
+<ul>
+<li><strong>累世修飾（Descent with Modification）</strong>：</li>
+<li><strong>課本定義</strong>：達爾文在《物種起源》第一版中用來概括演化的核心用語（該版正文幾乎未使用 evolution 一詞），指所有現存與滅絕物種皆源自共同祖先（傳衍，descent），並在後代分布到不同環境的漫長世代中，逐步累積適應性差異（修飾，modification）。</li>
+<li><strong>學生易懂說明</strong>：簡單來說就是「大家原本來自共同祖先，但後代在不同環境中一代一代慢慢改版，最後變得很不一樣」。這是達爾文用來取代當時主流「物種由上帝各自創造、永不改變」觀點的核心概念。</li>
+<li><strong>天擇（Natural Selection）</strong>：</li>
+<li><strong>課本定義</strong>：族群中不同個體帶有可遺傳的性狀變異，當環境資源有限、存在生存競爭時，帶有較有利於特定環境之性狀的個體有較高機會存活並繁殖，使該有利性狀在族群中的比例隨世代增加的過程。</li>
+<li><strong>學生易懂說明</strong>：自然環境不是主動「挑選」誰，而是因為資源有限、不可能所有後代都活下來，剛好長得比較適合這個環境的個體，活下來生小孩的機會較高，久而久之整個族群的特徵就會跟著改變。</li>
+<li><strong>人擇（Artificial Selection）</strong>：</li>
+<li><strong>課本定義</strong>：人類育種者針對馴化動植物的自然變異，有意識地挑選具有特定理想特徵的個體進行繁衍，經過數代累積而培育出外形與行為差異極大的品種（例如家鴿、犬種與甘藍類蔬菜）。</li>
+<li><strong>學生易懂說明</strong>：達爾文在《物種起源》第一章先從當時英國大眾最熟悉的家鴿育種講起，因為這是讀者親眼看得到的「篩選就能讓後代大變樣」的證據，方便類推到自然界的天擇。</li>
+<li><strong>倫敦林奈學會聯合發表（Linnean Society Joint Presentation, 1858）</strong>：</li>
+<li><strong>課本定義</strong>：1858 年 7 月 1 日，在萊爾（Charles Lyell）與胡克（Joseph Hooker）安排下，於倫敦林奈學會同場宣讀華萊士 1858 年手稿與達爾文 1844 年未發表論文摘錄（及致 Asa Gray 的信件），正式確立兩人獨立提出天擇理論的科學史地位。</li>
+<li><strong>學生易懂說明</strong>：這場發表會是達爾文與華萊士的「共同首映」，雖然兩位當事人當天都沒有出席、現場反應也意外平淡，但它正式解開了達爾文長達二十年的封印，促成隔年《物種起源》問世。</li>
+</ul>
+  </section>
+
+  <section id="sec-2">
+    <h2><span class="sec-num">02</span> 關鍵時間軸：從 1836 年返英到 1859 年出版《物種起源》</h2>
+<p>許多學生誤以為達爾文一下小獵犬號就寫出《物種起源》（翰林版高中教師手冊亦特別將此列為常見迷思）。事實上，從返英到出書相隔整整 <strong>23 年</strong>，從構想出天擇機制算起也歷經 <strong>20 年</strong>：</p>
+<table class="resp-table">
+<thead>
+<tr>
+<th style="text-align: left;">年份</th>
+<th style="text-align: left;">關鍵事件</th>
+<th style="text-align: left;">歷史意義與狀態</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="年份" style="text-align: left;"><strong>1831–1836</strong></td>
+<td data-label="關鍵事件" style="text-align: left;">搭乘皇家海軍小獵犬號（HMS Beagle）環球航行</td>
+<td data-label="歷史意義與狀態" style="text-align: left;">觀察南美洲地質與化石、加拉巴哥群島嘲鶇、象龜與地雀；返程尾聲開始懷疑「物種固定不變」。</td>
+</tr>
+<tr>
+<td data-label="年份" style="text-align: left;"><strong>1837</strong></td>
+<td data-label="關鍵事件" style="text-align: left;">在秘密筆記本畫下著名的「我認為（I think…）」分支樹</td>
+<td data-label="歷史意義與狀態" style="text-align: left;">初步確立共同祖先與分支演化的圖像，並開始大量記錄物種變異的筆記。</td>
+</tr>
+<tr>
+<td data-label="年份" style="text-align: left;"><strong>1838</strong></td>
+<td data-label="關鍵事件" style="text-align: left;">閱讀馬爾薩斯《人口論》，頓悟「天擇」機制</td>
+<td data-label="歷史意義與狀態" style="text-align: left;">航行結束僅兩年、年紀不到 30 歲，就已想出驅動適應演化的核心機制。</td>
+</tr>
+<tr>
+<td data-label="年份" style="text-align: left;"><strong>1842／1844</strong></td>
+<td data-label="關鍵事件" style="text-align: left;">先後完成私人短稿（1842）與長篇論文（1844）</td>
+<td data-label="歷史意義與狀態" style="text-align: left;">論證已相當詳盡，但達爾文僅給少數摯友看過，隨即將手稿收進抽屜未公開。</td>
+</tr>
+<tr>
+<td data-label="年份" style="text-align: left;"><strong>1840s–1850s 中期</strong></td>
+<td data-label="關鍵事件" style="text-align: left;">跨領域累積證據、大量通信，並花數年專攻藤壺</td>
+<td data-label="歷史意義與狀態" style="text-align: left;">蒐集動物學、植物學、胚胎學、化石與家鴿育種資料；同時完成多項其他研究。</td>
+</tr>
+<tr>
+<td data-label="年份" style="text-align: left;"><strong>1856</strong></td>
+<td data-label="關鍵事件" style="text-align: left;">受好友萊爾（Charles Lyell）敦促，開始撰寫巨著《天擇》</td>
+<td data-label="歷史意義與狀態" style="text-align: left;">原本計畫寫成四大卷、「盡我所能地完美」的超長著作，因此進度緩慢。</td>
+</tr>
+<tr>
+<td data-label="年份" style="text-align: left;"><strong>1858 年 6–7 月</strong></td>
+<td data-label="關鍵事件" style="text-align: left;">收到華萊士（Alfred Russel Wallace）手稿；7 月 1 日於林奈學會聯合發表</td>
+<td data-label="歷史意義與狀態" style="text-align: left;">萊爾「會被別人搶先」的預言成真；在萊爾與胡克勸說下共同發表論文。</td>
+</tr>
+<tr>
+<td data-label="年份" style="text-align: left;"><strong>1859 年 11 月</strong></td>
+<td data-label="關鍵事件" style="text-align: left;">出版《物種起源》（原定四卷本的 490 頁「摘要」）</td>
+<td data-label="歷史意義與狀態" style="text-align: left;">首刷 1,250 冊當日售罄，達爾文年屆 50 歲，迅速震撼科學界與社會大眾。</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-warn"><p>⚠️ <strong>常見誤解</strong>：以為達爾文「在加拉巴哥群島一看見地雀就頓悟演化論，一回國就出版《物種起源》」。事實上，他在島上甚至一度把地雀誤認成不同科的鳥類，是回英國經鳥類學家 John Gould 鑑定，再加上 1838 年讀馬爾薩斯《人口論》及二十年的證據累積，才完整建立理論。</p></div>
+  </section>
+
+  <section id="sec-3">
+    <h2><span class="sec-num">03</span> 為什麼不立刻公開？四大核心原因解析</h2>
+<p>普通生物學、演化生物學正典與臺灣高中教材共同指出，達爾文的延遲並非單一因素，且史學界對各項原因的權重並無唯一標準答案（Raven 13e 明確提醒：<em>No one knows for sure</em>）。綜合各部教材，可歸納為四個主要層面：</p>
+<table class="resp-table">
+<thead>
+<tr>
+<th style="text-align: left;">延遲層面</th>
+<th style="text-align: left;">核心內容</th>
+<th style="text-align: left;">主要教科書與教材出處</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="延遲層面" style="text-align: left;"><strong>1. 宗教與社會爭議衝擊</strong></td>
+<td data-label="核心內容" style="text-align: left;">當時英國主流認為物種由上帝分別創造且永恆不變；主張物種會改變在劍橋學界被視為「異端（heresy）」，達爾文預料公開必引起軒然大波。加上他早年亦為虔誠教徒、不喜公開論戰，態度極為審慎。</td>
+<td data-label="主要教科書與教材出處" style="text-align: left;">Campbell 13e、Futuyma 5e、Bergstrom、Griffiths 12e、高中泰宇／全華教材、于宏燦教授演講</td>
+</tr>
+<tr>
+<td data-label="延遲層面" style="text-align: left;"><strong>2. 刻意累積壓倒性跨領域證據</strong></td>
+<td data-label="核心內容" style="text-align: left;">達爾文深知若證據單薄，革命性理論極易被駁倒或忽略（如更早提出類似想法卻幾乎無人聞問的 Patrick Matthew）。因此他花二十年從植物學、動物學、胚胎學、化石與家鴿人擇系統蒐集事實，並與各國學者通信核對。</td>
+<td data-label="主要教科書與教材出處" style="text-align: left;">Campbell 13e、Futuyma 5e、Bergstrom、Griffiths 12e、Sadava 12e、Solomon 11e</td>
+</tr>
+<tr>
+<td data-label="延遲層面" style="text-align: left;"><strong>3. 投入其他研究與宏大寫作規模</strong></td>
+<td data-label="核心內容" style="text-align: left;">他把 1842／1844 手稿收進抽屜後並未停工，而是轉去做其他基礎研究（最著名的是花了數年研究藤壺分類與解剖）；1856 年動筆時更打算寫成「四大卷、盡可能完美」的《天擇》巨著，導致出版時程一再拉長。</td>
+<td data-label="主要教科書與教材出處" style="text-align: left;">Brooker Genetics 8e、Raven 13e、Futuyma 5e、Hickman 19e</td>
+</tr>
+<tr>
+<td data-label="延遲層面" style="text-align: left;"><strong>4. 缺乏迫切的外部出版壓力（直到 1858）</strong></td>
+<td data-label="核心內容" style="text-align: left;">達爾文財務優渥，不需靠搶發論文謀生；直到摯友萊爾反覆提醒，並在 1858 年收到華萊士幾乎獨立推出相同天擇機制的手稿，優先權競爭與朋友勸說才迫使他立刻整理摘要出版。</td>
+<td data-label="主要教科書與教材出處" style="text-align: left;">Campbell 13e、Bergstrom、Hickman 19e、Sadava 12e、Futuyma 5e</td>
+</tr>
+</tbody>
+</table>
+  </section>
+
+  <section id="sec-4">
+    <h2><span class="sec-num">04</span> 為何 1858 年成了轉折點？「摘要」如何變成《物種起源》</h2>
+<ol>
+<li><strong>萊爾的預言成真</strong>：1850 年代中期，達爾文已將核心想法告訴地質學家萊爾（Charles Lyell）等少數摯友。儘管萊爾當時尚未完全被演化論說服，仍不斷催促達爾文盡快出版，以免被別人搶先得出相同結論。</li>
+<li><strong>達爾文的掙扎與退讓傾向</strong>：1858 年 6 月收到華萊士從馬來群島寄來的手稿時，達爾文震驚地致信萊爾表示「我的一切原創性都將灰飛煙滅」，他最初甚至傾向擱置自己的手稿、把優先權讓給華萊士（Hickman 19e）。</li>
+<li><strong>萊爾與胡克的協調，以及華萊士的慷慨</strong>：在萊爾與植物學家胡克（Joseph Hooker）居中協調下，兩人於 1858 年 7 月 1 日在倫敦林奈學會聯合發表論文。華萊士事後也大方肯定達爾文長達二十年的深度研究與龐大舉證，尊稱天擇理論為「達爾文先生的理論」。</li>
+<li><strong>從四卷本急轉為 490 頁「摘要」</strong>：達爾文於是放棄原本浩大的四卷本計畫，在接下來一年多急切趕工寫出精簡版「摘要」，也就是 1859 年 11 月 24 日出版的《物種起源》。也因為他先前累積了二十年無懈可擊的證據，這本書在短短十年內便說服了大多數科學家接受演化（相關科學史背景與「事實 vs. 理論」定位可延伸參考 <a href="evolution-history-and-theory-status.html">演化論奠基科學史與理論定位</a>）。</li>
+</ol>
+  </section>
+
+  <section id="sec-figures">
+    <h2><span class="sec-num">05</span> 經典教科書原圖解析</h2>
+    <p>以下原書圖取自本頁引用段落所在章節，點擊圖片可全螢幕放大；含英文標註之圖表支援一鍵切換繁中標註版與英文原圖。</p>
+    <div class="figure-card">
+      <div class="bw-languages" role="group" aria-label="圖片語言"><button type="button" data-lang="zh" aria-pressed="true">繁中標註版</button><button type="button" data-lang="en" aria-pressed="false">英文原圖</button></div>
+      <div class="figure-img-wrap">
+        <img data-bw-en="images/BergstromEvolution_Ch02_Fig2-12.png" src="images/BergstromEvolution_Ch02_Fig2-12_zhTW.jpg" alt="Bergstrom Evolution Ch02 圖 2.12 小獵犬號的航程與年輕達爾文肖像">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 1｜Bergstrom Evolution Ch02（圖 2.12）</div>
+        <div class="figure-caption">圖 2.12　小獵犬號的航程。（A）皇家海軍小獵犬號從英格蘭啟程的航程地圖。（B）小獵犬號是一艘配備 10 門砲的皇家海軍雙桅帆船。（C）年輕的 Charles Darwin 在搭乘小獵犬號旅行歸來不久後的肖像。</div>
+        <div class="figure-caption-en">FIGURE 2.12 The voyage of the Beagle. (A) Map of the voyage of HMS Beagle, which began in England. (B) HMS Beagle was a 10-gun brig of the Royal Navy. (C) Portrait of a young Charles Darwin, shortly after returning from his journey aboard the Beagle.</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Campbell13e_p479_img5_78c231fe2f49e05e1c9d75a4cc548a24.jpg" alt="Campbell 13e Ch22 圖 22.7 達爾文 1837 年筆記本中的演化樹素描">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 2｜Campbell 13e Ch22（圖 22.7）</div>
+        <div class="figure-caption">「我認為……」在這幅 1837 年的筆記本素描中，達爾文在返英隔年便已構想出演化的分支模式。以字母 A–D 標示的末端枝梢代表特定的現存生物類群；所有其他分支則代表已滅絕的類群。這份珍貴手稿顯示他早在出版《物種起源》前二十多年，便已形成共同祖先與分支演化的核心圖像。</div>
+        <div class="figure-caption-en">Figure 22.7 "I think ...." In this 1837 sketch, Darwin envisioned the branching pattern of evolution. Branches that end in twigs labeled A–D represent particular groups of living organisms; all other branches represent extinct groups.</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Hickman19e_Ch06_Fig6-7.jpg" alt="Hickman 19e Ch06 圖 6.7 達爾文位於英格蘭肯特郡道恩宅的書房">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 3｜Hickman 19e Ch06（圖 6.7）</div>
+        <div class="figure-caption">達爾文位於英格蘭肯特郡道恩宅（Down House）的書房，今日仍大致保存著他撰寫《物種起源》時的樣貌。返英後的二十多年間，達爾文就在這裡研究藤壺、進行植物與家鴿育種實驗、與全球學者通信並反覆累積證據。</div>
+        <div class="figure-caption-en">Figure 6.7 Darwin&#x27;s study at Down House in Kent, England, is preserved today much as it was when Darwin wrote On the Origin of Species.</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="bw-languages" role="group" aria-label="圖片語言"><button type="button" data-lang="zh" aria-pressed="true">繁中標註版</button><button type="button" data-lang="en" aria-pressed="false">英文原圖</button></div>
+      <div class="figure-img-wrap">
+        <img data-bw-en="images/BergstromEvolution_Ch02_Fig2-14.png" src="images/BergstromEvolution_Ch02_Fig2-14_zhTW.jpg" alt="Bergstrom Evolution Ch02 圖 2.14 華萊士肖像">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 4｜Bergstrom Evolution Ch02（圖 2.14）</div>
+        <div class="figure-caption">圖 2.14　Alfred Russel Wallace（1823–1913）。Wallace 在馬來群島獨立發展出一套與 Darwin 十分相似的天擇演化理論；他於 1858 年 6 月寄給 Darwin 的手稿，成為促使 Darwin 打破二十年沉默的關鍵轉折點。</div>
+        <div class="figure-caption-en">FIGURE 2.14 Alfred Russel Wallace (1823–1913). Wallace independently developed a theory of evolution by natural selection very similar to that of Darwin.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-sources">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+      <h2 style="margin:0;"><span class="sec-num">06</span> 經典教科書原始文獻考證（中英對照）</h2>
+      <button id="toggleEnBtn" class="ro-theme-btn" type="button" onclick="toggleEnglish()">精簡：隱藏英文原文</button>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Campbell 13e Ch22</span></div>
+      <div class="quote-block">
+        <div class="quote-en">By the early 1840s, Darwin had worked out the major features of his hypothesis. He set these ideas on paper in 1844, when he wrote a long essay on descent with modification and its underlying mechanism, natural selection. Yet he was still reluctant to publish his ideas, in part because he anticipated the uproar they would cause. During this time, Darwin continued to compile evidence in support of his hypothesis. By the mid-1850s, he had described his ideas to Lyell and a few others. Lyell, who was not yet convinced of evolution, nevertheless urged Darwin to publish on the subject before someone else came to the same conclusions and published first.</div>
+        <div class="quote-tw">1840 年代初期，達爾文已大致勾勒出其假說的主要特徵。1844 年，他將這些想法寫成一篇關於累世修飾及其潛在機制（天擇）的長篇論文。然而他仍不願發表，部分原因是他預料到這些想法將引發的軒然大波。在此期間，達爾文持續積累支持假說的證據，並在 19 世紀 50 年代中期向萊爾及少數人描述了自己的想法。萊爾雖尚未被演化論說服，仍敦促達爾文在別人搶先發表相同結論之前儘快出版。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Campbell 13e Ch22</span></div>
+      <div class="quote-block">
+        <div class="quote-en">In June 1858, Lyell&#x27;s prediction came true. Darwin received a manuscript from Alfred Russel Wallace (1823–1913), a British naturalist working in the South Pacific islands of the Malay Archipelago (see Figure 22.2). Wallace had developed a hypothesis of natural selection nearly identical to Darwin&#x27;s. He asked Darwin to evaluate his paper and forward it to Lyell if it merited publication. Darwin complied, writing to Lyell: &quot;Your words have come true with a vengeance …. I never saw a more striking coincidence … so all my originality, whatever it may amount to, will be smashed.&quot; On July 1, 1858, Lyell and a colleague presented Wallace&#x27;s paper, along with extracts from Darwin&#x27;s unpublished 1844 essay, to the Linnean Society of London. Darwin quickly finished his book, titled On the Origin of Species by Means of Natural Selection (commonly referred to as The Origin of Species), and published it the next year. Although Wallace had submitted his ideas for publication first, he admired Darwin and thought that Darwin had developed and tested the idea of natural selection so extensively that he should be known as its main architect.</div>
+        <div class="quote-tw">1858 年 6 月，萊爾的預言應驗了。達爾文收到了英國博物學家阿爾弗雷德·拉塞爾·華萊士（Alfred Russel Wallace, 1823–1913）的手稿——華萊士當時在南太平洋的馬來群島工作，獨立發展出了幾乎與達爾文相同的天擇假說（見圖 22.2 時間軸）。華萊士請求達爾文評閱他的論文，並在認為值得發表時轉交給萊爾。達爾文照做，並致信萊爾：「您的話果然應驗了……我從未見過如此驚人的巧合……我的一切原創性，無論值多少，都將灰飛煙滅。」1858 年 7 月 1 日，萊爾和一位同事在倫敦林奈學會（Linnean Society of London）上宣讀了華萊士的論文及達爾文 1844 年未發表論文的摘錄。達爾文隨即完成了他的著作——《憑藉天擇的物種起源》（On the Origin of Species by Means of Natural Selection，通稱《物種起源》），並於次年出版。儘管華萊士搶先提交了出版申請，他欽佩達爾文，認為達爾文對天擇概念的發展和驗證如此深入，理應被視為天擇理論的主要建構者。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Futuyma Evolution 5e Ch01</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Mindful of how controversial the subject would be, Darwin then spent 20 years developing his theory, amassing evidence, and pursuing other research before publishing his ideas. In 1844 he wrote a private essay outlining his theory, and in 1856 he finally began a book he intended to call Natural Selection. He never completed it, for in June 1858 he received a manuscript from a young naturalist, Alfred Russel Wallace (1823–1913). Wallace, who was collecting specimens in the Malay Archipelago, had independently conceived of natural selection. Darwin’s scientific colleagues presented extracts from his 1844 essay, along with Wallace’s manuscript, at a meeting of the major scientific society in London. Darwin immediately set about writing an “abstract” of the book he had intended. The 490-page result, titled On the Origin of Species by Means of Natural Selection, or The Preservation of Favoured Races in the Struggle for Life, was published on November 24, 1859; it instantly made Darwin, by now 50 years old, both a celebrity and a figure of controversy.</div>
+        <div class="quote-tw">Darwin 知道這個主題會引發爭議，因此又花了 20 年發展理論、累積證據並從事其他研究，之後才發表他的想法。1844 年，他寫了一篇概述理論的私人文章；到了 1856 年，終於開始撰寫一本原本打算命名為《天擇》（<em>Natural Selection</em>）的書。但他未能完成它，因為 1858 年 6 月，他收到年輕博物學家 Alfred Russel Wallace（1823–1913）寄來的一份手稿。Wallace 當時正在 Malay Archipelago 採集標本，也已獨立構想出天擇。Darwin 的科學界同僚在 London 一個主要科學學會的會議上，同時發表他 1844 年文章的摘錄與 Wallace 的手稿。Darwin 隨即開始撰寫原定著作的「摘要」。最後完成的作品長達 490 頁，書名為《藉由天擇的物種起源，或生存鬥爭中有利族群的保存》（<em>On the Origin of Species by Means of Natural Selection, or The Preservation of Favoured Races in the Struggle for Life</em>），於 1859 年 11 月 24 日出版；當時 50 歲的 Darwin 立刻成為名人，也成為爭議人物。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Bergstrom Evolution Ch02</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Twenty-three years separated Darwin’s return from his time on HMS Beagle and the publication of On the Origin of Species. Darwin postponed releasing his work, in part because he knew that his ideas were revolutionary, and he wanted to have the strongest possible case before unveiling them to both the scientific world and the general public. But in the end, competition pressured Darwin into publishing. In 1858, as part of an ongoing correspondence with Alfred Russel Wallace (1823–1913), Darwin received a manuscript in which Wallace proposed a theory very similar to his own (Figure 2.14).</div>
+        <div class="quote-tw">從 Darwin 搭乘皇家海軍小獵犬號歸來，到《物種起源》出版，其間相隔了 23 年。Darwin 延後發表他的研究，部分原因是他知道自己的觀念具有革命性，因而希望在向科學界與一般大眾公開之前，先準備最有力的論證。不過，最後是競爭促使 Darwin 出版。1858 年，在他與 Alfred Russel Wallace（1823–1913）持續通信的過程中，Darwin 收到 Wallace 的一篇手稿，內容提出與他自己的理論非常相似的理論（圖 2.14）。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Bergstrom Evolution Ch02</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Matthew’s name is not readily associated with the theory of evolution by natural selection—despite the fact that on page 22 of the preface to the sixth edition of The Origin of Species, Darwin noted that Matthew presented “precisely the same view on the origin of species as that propounded by . . . myself . . . in the present volume.” There are many reasons for Matthew’s relative obscurity. His ideas were published in a book that no one interested in biological diversity would have been likely to read, and even there his ideas were hidden in his notes and appendix section rather than presented as a unified theory. Moreover, Darwin discussed both natural selection and common descent, while Matthew mentioned only the former. Perhaps most important, Matthew presented scant evidence in support of his ideas. Darwin, in contrast, spent 20 years gathering evidence for evolution by natural selection before publishing On the Origin of Species. All of that said, Matthew’s work merits more attention than it has garnered.</div>
+        <div class="quote-tw">Matthew 的名字不容易令人聯想到天擇演化理論，儘管 Darwin 在《物種起源》第六版序言第 22 頁指出，Matthew 提出「關於物種起源的觀點，與……我自己……在本書中提出的觀點完全相同」。Matthew 相對不受人注意有許多原因。他的觀念發表在一本對生物多樣性感興趣的人不太可能閱讀的書中，即使在書裡，也藏在註記與附錄，而非作為統一的理論呈現。此外，Darwin 同時討論天擇與共同祖源，而 Matthew 只提到前者。也許最重要的是，Matthew 提出來支持其觀念的證據十分有限；相較之下，Darwin 在出版《物種起源》前，花了 20 年蒐集天擇演化的證據。儘管如此，Matthew 的工作值得得到比目前更多的關注。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Brooker Genetics 8e Ch29</span></div>
+      <div class="quote-block">
+        <div class="quote-en">With these three perspectives in mind, Darwin had largely formulated the theory of evolution by natural selection by the mid-1840s. However, instead of publishing this work right away, Darwin spent several years studying barnacles. Charles Lyell strongly encouraged Darwin to publish this work. In 1856, Darwin began to write a long book to explain the theory of evolution. In 1858, however, Alfred Russel Wallace, a naturalist working in the East Indies, sent Darwin an unpublished manuscript to read prior to its publication. In it, Wallace proposed the same ideas concerning evolution. Darwin therefore quickly excerpted some writings on this subject, and two papers, describing each person’s work, were published in the Proceedings of the Linnaean Society of London. These papers were not widely recognized.</div>
+        <div class="quote-tw">綜合這三種觀點，Darwin 到 1840 年代中期已大致形成天擇演化理論。然而，他沒有立即發表這項工作，反而花了數年研究藤壺。Charles Lyell 強力鼓勵 Darwin 發表研究。1856 年，Darwin 開始撰寫一本長篇著作來說明演化理論。然而到了 1858 年，在東印度群島工作的博物學家 Alfred Russel Wallace 寄給 Darwin 一份尚未發表的手稿，請他在出版前閱讀；Wallace 在文中提出相同的演化觀念。Darwin 因此迅速節錄自己在此主題上的部分文字，隨後有兩篇分別說明兩人研究的論文刊登於《倫敦林奈學會會報》（Proceedings of the Linnaean Society of London），但這些論文並未受到廣泛注意。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Griffiths 12e Ch20</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Darwin’s insight was that species might change. This was not what he had learned at Cambridge University. This was heresy. Although Darwin decided to keep such dangerous thoughts to himself, he was gripped by the idea. After arriving home in England, he filled a series of notebooks with thoughts about species changing. Within a year he had convinced himself that species arise naturally from preexisting species, as naturally as children are born from parents and parents from grandparents. He then pondered how species change and adapt to their particular circumstances. In 1838, just two years after the conclusion of his voyage and before he had yet turned 30, he conceived his answer—natural selection. In this competitive process, individuals bearing some relative advantage over others live longer and produce more offspring, which in turn inherit the advantage.</div>
+        <div class="quote-tw">Darwin 想到的是物種有可能改變。他在劍橋大學學到的並非如此，這在當時是離經叛道的想法。Darwin 決定暫時不講，但也一直思索。回到英國後，他把對物種變化的想法寫滿一疊筆記。不到一年，他就深信新物種自然地源於既有物種，正如子女來自親代，親代又來自祖父母。接下來，他思索物種如何改變，以及如何適應各自環境。1838 年，航程結束才兩年、年紀還不到 30 歲，他想到了答案：天擇。在這個競爭過程中，有相對優勢的個體能活得更久，產下更多也繼承這種優勢的子代。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Griffiths 12e Ch20</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Darwin knew that to convince others of these two ideas—the descent of species from ancestors and natural selection—he would need more evidence. He spent the next two decades marshaling all of the facts he could from botany, zoology, embryology, and the fossil record.</div>
+        <div class="quote-tw">Darwin 知道，若要說服別人物種由祖先而來、天擇能促成物種改變，他還需要更多證據。他花了接下來二十年，盡可能蒐集植物學、動物學、胚胎學與化石紀錄的事實。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Hickman 19e Ch06</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Darwin allowed the idea to develop in his own mind, writing private, trial essays in 1842 and 1844. Finally in 1856, he began to assemble his voluminous data into a work on the origin of species. He expected to write four volumes, a very big book, &quot;as perfect as I can make it.&quot; However, his plans took an unexpected turn.</div>
+        <div class="quote-tw">達爾文讓這個想法在自己的腦中醞釀，於 1842 年與 1844 年寫下私人的試筆短文。最後在 1856 年，他開始把大量的資料彙整成一部關於物種起源的著作。他預計要寫四大卷，一部非常龐大的書，「盡我所能地完美」。然而，他的計畫出現了意想不到的轉折。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Hickman 19e Ch06</span></div>
+      <div class="quote-block">
+        <div class="quote-en">In 1858, he received a manuscript from Alfred Russel Wallace (1823–1913), an English naturalist in Malaya with whom he corresponded. Darwin was stunned to find that in a few pages, Wallace summarized the main points of the natural selection theory on which Darwin had been working for two decades. Rather than withholding his own work in favor of Wallace&#x27;s as he was inclined to do, Darwin was persuaded by two close friends, the geologist Lyell and the botanist Hooker, to publish his views in a brief statement that would appear together with Wallace&#x27;s paper in the Journal of the Linnean Society. Portions of both papers were read to an unresponsive audience on July 1, 1858.</div>
+        <div class="quote-tw">1858 年，他收到了一份來自 Alfred Russel Wallace（華萊士，1823–1913）的手稿——華萊士是一位當時在馬來亞、與他保持通信的英國博物學家。達爾文震驚地發現，華萊士在寥寥數頁之中，就總結了他自己已鑽研二十年的天擇理論的要點。達爾文原本傾向於擱置自己的成果、成全華萊士，但在兩位摯友——地質學家萊爾與植物學家 Hooker——的勸說下，達爾文同意把自己的觀點寫成一份簡短的聲明，與華萊士的論文一同刊登於《林奈學會學報》（<em>Journal of the Linnean Society</em>）。1858 年 7 月 1 日，兩篇論文的部分內容被宣讀給一群反應冷淡的聽眾。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Sadava 12e Ch19</span></div>
+      <div class="quote-block">
+        <div class="quote-en">In 1844, Darwin wrote a long essay describing the role of natural selection as a process of evolution. But he was reluctant to publish it, preferring to assemble more evidence first. Darwin’s hand was forced in 1858, when he received a letter and manuscript from another traveling English naturalist, Alfred Russel Wallace, who was studying the plants and animals of the Malay Archipelago. Wallace asked Darwin to evaluate his manuscript, which included an explanation of natural selection almost identical to Darwin’s. Darwin was at first dismayed, believing Wallace to have preempted his idea. Parts of Darwin’s 1844 essay, together with Wallace’s manuscript, were presented to the Linnean Society of London on July 1, 1858, thereby crediting both men for the idea of natural selection. Darwin then worked quickly to finish his full-length book, On the Origin of Species, which was published the following year.</div>
+        <div class="quote-tw">1844 年，Darwin 寫了一篇長文，說明天擇作為演化過程的角色；但他不願發表，希望先蒐集更多證據。1858 年，他收到另一位旅行中的英國博物學家 Alfred Russel Wallace 寄來的信與手稿，因而不得不採取行動。Wallace 當時正研究馬來群島的動植物，他請 Darwin 評估手稿，而其中對天擇的解釋幾乎與 Darwin 的想法完全相同。Darwin 起初很沮喪，以為 Wallace 搶先提出了自己的想法。1858 年 7 月 1 日，Darwin 1844 年長文的部分內容與 Wallace 的手稿一同在倫敦林奈學會發表，使兩人共同獲得提出天擇概念的功勞。Darwin 隨後迅速完成長篇著作《物種起源》，並於隔年出版。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Raven 13e Ch01</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Darwin drafted the overall argument for evolution by natural selection in a preliminary manuscript in 1842. After showing the manuscript to a few of his closest scientific friends, however, Darwin put it in a drawer, and for 16 years turned to other research. No one knows for sure why Darwin did not publish his initial manuscript—it is very thorough and outlines his ideas in detail.</div>
+        <div class="quote-tw">達爾文在 1842 年的一份初步手稿中，草擬了天擇演化的整體論證。然而，在把手稿給幾位最親近的科學摯友看過後，達爾文把它收進抽屜，轉去做其他研究長達 16 年。沒有人確切知道達爾文為何沒有發表他最初的手稿——它非常詳盡，把他的想法清楚地勾勒了出來。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Solomon 11e Ch18</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Darwin had at last developed a workable scientific explanation of evolution, that of natural selection, in which better adapted organisms are more likely to survive and become the parents of the next generation. As a result of natural selection, the population changes over time; the frequency of favorable traits increases in successive generations, whereas less-favorable traits become scarce or disappear. Darwin spent the next 20 years formulating his arguments for natural selection, accumulating an immense body of evidence to support this explanatory mechanism, and corresponding with other scientists.</div>
+        <div class="quote-tw">Darwin 終於發展出一套可行的演化科學解釋，也就是天擇（natural selection）：適應較佳的生物更可能存活，並成為下一代的親代。由於天擇的作用，族群會隨時間改變；有利性狀的頻率在歷代中增加，而較不利的性狀則變得稀少或消失。Darwin 花了接下來 20 年構築他對天擇的論證，累積龐大的證據體系來支持這個解釋機制，並與其他科學家通信。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">于宏燦教授演講</span></div>
+      <div class="quote-block">
+        <div class="quote-tw">不過，這個樣的說法，我剛剛講過了，跟當時的社會的宗教的，那個看法是不一樣的，是不一樣的，他雖然沒有當教士，他也是一個虔誠的教徒，所以在那個之下，自然而然對這件事情，是不是要公開的講，要講到多強烈的狀態，就會有了猶豫和其他的考量，終於他回來以後，我剛剛講過他寫一些記錄，說他去哪裡，他也同時已經發表了很多的，很多的這些學術文章，其他的觀點，包括剛剛那位老師說的藤壺，這個都是他有在做的研究，最後在1859年的時候，他寫這本書，就是剛剛周老師所說的那本書，接下來就跟我答應你們說，我可以回應到周老師的書，你想1859年，英國版，1860年，美國版，再來1860年，德文版，所以他的書真的是非常暢銷，他第一天出版的時候，當天就賣完了，接下來就開始在美國有出版，德文出版，都有不同的這些版本的出現，再來，1862年法文版，1864年俄文版，1872年丹麥文版，丹麥文，你想這什麼國家，有幾百萬人，他幹嘛要翻譯，表示這國家的程度很高，他們對於知識的渴求，跟這個是很喜歡的。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">翰林教師手冊 E02-06</span></div>
+      <div class="quote-block">
+        <div class="quote-tw">手冊參考答案：否。達爾文1836年回到英國，1859年才出版《物種起源》，中間有延宕。</div>
+      </div>
+    </div>
+    <div class="callout"><div class="callout-title">🧭 證據邊界</div><p>以下為科學史討論中經常補充的背景脈絡，經全 vault 檢索（關鍵字：<code>Emma</code>、<code>愛瑪</code>、<code>艾瑪</code>、<code>妻子</code>、<code>Vestiges</code>、<code>遺跡</code>、<code>Chambers</code>、<code>錢伯斯</code>、<code>8年</code>、<code>慢性病</code>、<code>chronically ill</code>、<code>Annie</code>、<code>van Wyhe</code>）確認<strong>本機知識庫目前查無直接連結</strong>，未來若用於正式講義或教甄申論，建議另核對科學史專著（如 Janet Browne《達爾文傳》、Adrian Desmond &amp; James Moore《達爾文》、John van Wyhe《<em>Mind the Gap</em>》）：</p>
+<ul>
+<li><strong>1844 年匿名暢銷書《自然創造史的遺跡》（<em>Vestiges of the Natural History of Creation</em>）的寒蟬效應</strong>：Robert Chambers 匿名出版該書雖暢銷，卻因論證鬆散遭英國學界與教會猛烈抨擊，據信讓達爾文更加警覺「在證據無懈可擊前切勿貿然公開」（註：vault 中 Bergstrom Ch02 雖有介紹 <em>Vestiges</em>，但未將其抨擊風波連結為達爾文延遲發表的原因）。</li>
+<li><strong>藤壺研究長達 8 年（1846–1854）的精確時程與策略動機</strong>：科學史家常指出，這 8 年研究既幫達爾文建立起紮實的系統分類學權威（堵住「連單一類群都沒分類過就談物種起源」的質疑），也讓他親眼觀察到物種內部的連續變異與物種界線的模糊（vault 中 Brooker Genetics 8e 僅寫「數年」，未記載 8 年與此動機）。</li>
+<li><strong>妻子 Emma Wedgwood 的宗教信仰與 1844 年託付信</strong>：達爾文妻子為虔誠基督徒，擔心演化觀點動搖宗教信仰；達爾文在 1844 年完成長稿後，曾留信囑咐若自己早逝，請妻子出資委託專家整理出版（vault 僅順帶提及 1839 年與表姊結婚，查無此夫妻信仰張力與託付信記載）。</li>
+<li><strong>慢性病與健康因素對寫作進度的拖累</strong>：Futuyma <em>Evolution</em> 5e Ch01 雖在生涯簡介提及達爾文航行後一生大部分時間受慢性病所苦（<em>chronically ill</em>），但並未直接將慢性病歸因於「延遲 20 年發表」。</li>
+<li><strong>當代科學史的「非恐懼論」再詮釋</strong>：部分現代達爾文研究者（如 John van Wyhe）反對將這二十年過度簡化為「害怕迫害而刻意隱瞞秘密」，認為達爾文期間一直高度忙碌於出版航行報告、地質著作與藤壺專書，且曾與多位學者討論演化想法，延遲主要是「龐大研究排程＋極高舉證標準」的自然結果。</li>
+</ul></div>
+  </section>
+
+  <section id="sec-teaching">
+    <h2><span class="sec-num">07</span> 教學提示與出題角度</h2>
+<ul>
+<li><strong>破除教材常見迷思（對應翰林手冊 E02-06）</strong>：學生讀完小獵犬號故事後，常把 1836 年返航與 1859 年出書壓縮成同一年。課堂上可用「<strong>23 年空檔</strong>」作為懸疑提問，帶出科學理論從靈感萌芽到公開說服學界，往往需要漫長的證據建構與社會溝通。</li>
+<li><strong>連結科學本質與當代議題（對應全華備課用書 E02-07）</strong>：可引導學生思考「當科學發現與既有宗教、倫理或社會價值觀衝突時，科學家如何回應？」並延伸對照當代的基因編輯（CRISPR）、複製技術或人工智慧等具爭議性的科學研究。</li>
+<li><strong>避免單一簡化歸因</strong>：高中考題或課本為了精簡，常只寫「因與當時宗教信仰牴觸而遲遲未發表」。教學補充時建議提醒學生：<strong>宗教與社會阻力只是其中一環</strong>，「花二十年累積跨領域壓倒性證據」與「研究藤壺、籌備四卷本巨著」同樣關鍵；甚至 Raven 13e 明確指出史學界對其心理比重並無單一定論。</li>
+<li><strong>教甄申論高分寫法</strong>：若被問及「達爾文與華萊士／馬修（Patrick Matthew）的比較，為何天擇演化主要歸功於達爾文？」，可切中兩點：① 達爾文除了天擇機制，也系統論證了<strong>共同祖先（累世修飾）</strong>；② 達爾文花二十年建立<strong>跨學科的龐大實證體系</strong>，遠非短文或附錄可比。</li>
+</ul>
+  </section>
+
+<!-- chapter-nav:start（build_chapter_index.py 產生，請勿手改） -->
+<nav class="bw-chapter-nav" aria-label="課本章節導覽">
+  <div class="bw-cn-head"><span class="bw-cn-title">📖 課本章節導覽</span><a class="bw-cn-pos" href="index.html#b0-ch3">龍騰 必修 3-1｜3-1 生物的演化</a></div>
+  <div class="bw-cn-pn"><a class="prev" href="evolution-history-and-theory-status.html"><small>← 上一篇 · 必修 3-1</small>演化論奠基於居維葉的災變說嗎？</a><a class="next" href="evolution-definition-and-luca-evidence.html"><small>下一篇 · 必修 3-2 →</small>所有生物真的有共同祖先嗎？</a></div>
+  <div class="bw-cn-rel-title">相關章節的文章</div>
+  <div class="bw-cn-rel"><a href="red-queen-hypothesis-examples.html"><small>同節 必修 3-1</small>紅皇后假說有哪些實例？</a></div>
+</nav>
+<!-- chapter-nav:end -->
+</main>
+
+<button class="ro-bottom-toc" type="button" onclick="roOpenDrawer('roTocDrawer')">📑 本篇段落導覽</button>
+<a class="ro-up-btn" href="#top" aria-label="回到頂部" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑</a>
+
+<script>
+  function roToggleTheme() {
+    var root = document.documentElement;
+    var current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    var next = current === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('biowiki-theme', next); } catch (e) {}
+    roUpdateThemeBtn();
+  }
+  function roUpdateThemeBtn() {
+    var btn = document.getElementById('roThemeBtn');
+    if (!btn) return;
+    var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    btn.innerHTML = isLight ? '🌙 深色' : '☀️ 亮色';
+    btn.setAttribute('aria-label', isLight ? '切換為深色閱讀模式' : '切換為亮色閱讀模式');
+  }
+  roUpdateThemeBtn();
+
+  function roOpenDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.add('open');
+  }
+  function roCloseDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.remove('open');
+  }
+  function openLightbox(src, alt) {
+    var lb = document.getElementById('roLightbox');
+    var img = document.getElementById('roLightboxImg');
+    if (lb && img) {
+      img.src = src;
+      img.alt = alt || '';
+      lb.classList.add('open');
+    }
+  }
+  function toggleEnglish() {
+    document.body.classList.toggle('hide-en');
+    var btn = document.getElementById('toggleEnBtn');
+    if (btn) {
+      btn.textContent = document.body.classList.contains('hide-en')
+        ? '完整：顯示英文原文'
+        : '精簡：隱藏英文原文';
+    }
+  }
+  function switchFigLang(btn, lang) {
+    var card = btn.closest('.figure-card');
+    if (!card) return;
+    card.querySelectorAll('.fig-lang-btn').forEach(function(b) {
+      b.classList.remove('active');
+    });
+    btn.classList.add('active');
+    var zhImg = card.querySelector('.fig-zh');
+    var enImg = card.querySelector('.fig-en');
+    if (zhImg && enImg) {
+      zhImg.classList.toggle('fig-hidden', lang !== 'zh');
+      enImg.classList.toggle('fig-hidden', lang !== 'en');
+    }
+  }
+  (function initReadingOutpostShell() {
+    var tocList = document.getElementById('roTocList');
+    var headings = document.querySelectorAll('h2');
+    if (tocList && headings.length) {
+      headings.forEach(function(h, idx) {
+        if (!h.id) h.id = 'ro-sec-' + (idx + 1);
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent.trim();
+        tocList.appendChild(a);
+      });
+    }
+    document.querySelectorAll('table').forEach(function(table) {
+      var headers = Array.from(table.querySelectorAll('thead th, tr:first-child th')).map(function(th) {
+        return th.innerText.trim().replace(/[\r\n\t ]+/g, ' ');
+      });
+      if (!headers.length) return;
+      table.classList.add('ro-resp-table');
+      table.querySelectorAll('tr').forEach(function(tr) {
+        if (tr.querySelector('th')) return;
+        Array.from(tr.children).forEach(function(td, idx) {
+          if (td.tagName === 'TD' && !td.getAttribute('data-label') && headers[idx]) {
+            td.setAttribute('data-label', headers[idx]);
+          }
+        });
+      });
+    });
+    document.querySelectorAll('main img').forEach(function(img) {
+      img.addEventListener('click', function() {
+        openLightbox(img.src, img.alt);
+      });
+    });
+  })();
+</script>
+<script src="site-nav.js?v=e1462662"></script>
+<script src="figure-language.js"></script>
+</body>
+</html>
