@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>孟德爾和達爾文有何交集？兩人有互相影響對方的論述嗎？｜Bio-Wiki</title>
+<script>
+  (function() {
+    try {
+      var saved = localStorage.getItem('biowiki-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root {
+    --bg-primary: #181614;
+    --bg-pillbar: #24201c;
+    --bg-card: #211e1a;
+    --bg-quote: #26221e;
+    --bg-tag: #2d2823;
+    --text-primary: #f6f1ea;
+    --text-body: #ddd5ca;
+    --text-secondary: #bfb5a8;
+    --text-muted: #9a8e80;
+    --primary: #5bc0eb;
+    --primary-light: rgba(91, 192, 235, 0.12);
+    --primary-border: rgba(91, 192, 235, 0.32);
+    --accent: #f4c44e;
+    --accent-light: rgba(244, 196, 78, 0.12);
+    --warn: #f87171;
+    --warn-bg: rgba(248, 113, 113, 0.10);
+    --border-color: rgba(246, 241, 234, 0.09);
+    --border-strong: rgba(246, 241, 234, 0.16);
+    --taupe-fab: rgba(104, 91, 78, 0.94);
+    --radius: 16px;
+    --radius-sm: 12px;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  html[data-theme="light"] {
+    --bg-primary: #fbf8f4;
+    --bg-pillbar: #f0ece3;
+    --bg-card: #ffffff;
+    --bg-quote: #f6f2ea;
+    --bg-tag: #eee8dd;
+    --text-primary: #2f2820;
+    --text-body: #4a3f35;
+    --text-secondary: #5e5043;
+    --text-muted: #756656;
+    --primary: #1b9dce;
+    --primary-light: rgba(27, 157, 206, 0.12);
+    --primary-border: rgba(27, 157, 206, 0.35);
+    --accent: #b86b11;
+    --accent-light: rgba(244, 196, 78, 0.22);
+    --warn: #dc2626;
+    --warn-bg: rgba(220, 38, 38, 0.08);
+    --border-color: rgba(74, 63, 53, 0.12);
+    --border-strong: rgba(74, 63, 53, 0.22);
+    --taupe-fab: rgba(105, 90, 74, 0.94);
+    --shadow: 0 4px 18px rgba(47, 40, 32, 0.08);
+    color-scheme: light;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+  }
+
+  body {
+    font-family: "Noto Sans TC", "PingFang TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-body);
+    font-size: 18px;
+    line-height: 1.78;
+    padding: 0 0 96px 0;
+    -webkit-font-smoothing: antialiased;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .ro-header-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 12px 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(180deg, var(--bg-primary) 70%, rgba(24, 22, 20, 0));
+  }
+
+  html[data-theme="light"] .ro-header-wrap {
+    background: linear-gradient(180deg, #fbf8f4 70%, rgba(251, 248, 244, 0));
+  }
+
+  .ro-pillbar {
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+
+  .ro-brand-group {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+
+  .ro-menu-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #5bc0eb;
+    color: #181614;
+    border: none;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  html[data-theme="light"] .ro-menu-circle {
+    background: #67c3eb;
+    color: #1f1a15;
+  }
+
+  .ro-menu-circle span {
+    display: block;
+    width: 16px;
+    height: 2.2px;
+    background: #181614;
+    border-radius: 2px;
+  }
+
+  .ro-brand-link {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    min-width: 0;
+  }
+
+  .ro-brand-zh {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-brand-en {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+
+  .ro-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .ro-theme-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .ro-cta-pill {
+    appearance: none;
+    background: #f4c44e;
+    color: #1c1814;
+    border: none;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  html[data-theme="light"] .ro-cta-pill {
+    background: #f6c84c;
+    color: #2f2820;
+  }
+
+  main.container {
+    max-width: 700px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 22px 0;
+  }
+
+  .hero {
+    text-align: left;
+    margin-bottom: 32px;
+    padding: 4px 0 20px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .meta-line {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .meta-pill, .meta-pill-muted {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--bg-tag);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+  }
+
+  .meta-pill {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: var(--primary-border);
+  }
+
+  h1 {
+    font-size: clamp(26px, 6.2vw, 34px);
+    line-height: 1.38;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.015em;
+    margin: 6px 0 14px;
+    text-align: left;
+  }
+
+  .subtitle {
+    font-size: 17px;
+    line-height: 1.68;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  section {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin-bottom: 42px;
+    scroll-margin-top: 84px;
+  }
+
+  h2 {
+    font-size: clamp(22px, 5.2vw, 27px);
+    line-height: 1.45;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 44px 0 18px;
+    padding: 0 0 10px 0;
+    border-bottom: 1px solid var(--border-color);
+    display: block;
+  }
+
+  h2 .sec-num {
+    color: var(--accent);
+    margin-right: 6px;
+    font-weight: 800;
+  }
+
+  h3 {
+    font-size: 20px;
+    line-height: 1.5;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 28px 0 12px;
+  }
+
+  p {
+    font-size: 18px;
+    line-height: 1.78;
+    color: var(--text-body);
+    margin-bottom: 18px;
+  }
+
+  ul, ol {
+    margin: 0 0 22px 24px;
+    color: var(--text-body);
+  }
+
+  li {
+    font-size: 18px;
+    line-height: 1.75;
+    margin-bottom: 10px;
+  }
+
+  strong {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.9em;
+    background: var(--bg-tag);
+    color: var(--accent);
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+
+  main a:not(.ro-cta-pill):not(.ro-brand-link) {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  .tldr-card, .source-card, .callout, .callout-warn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin: 20px 0;
+  }
+
+  .tldr-card {
+    border-left: 4px solid var(--accent);
+  }
+
+  .callout {
+    border-left: 4px solid var(--primary);
+  }
+
+  .callout-warn {
+    border-left: 4px solid var(--warn);
+    background: var(--warn-bg);
+  }
+
+  .tldr-label, .callout-title, .source-book {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .callout-warn .callout-title {
+    color: var(--warn);
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .timeline-step {
+    padding-left: 4px;
+    border-bottom: 1px dashed var(--border-color);
+    padding-bottom: 12px;
+  }
+
+  .timeline-step:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .timeline-step-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .timeline-step-title span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #181614;
+    font-size: 14px;
+    font-weight: 800;
+    margin-right: 8px;
+  }
+
+  .figure-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 24px 0;
+  }
+
+  .figure-img-wrap {
+    padding: 14px;
+    background: #f8fafc;
+    cursor: zoom-in;
+  }
+
+  .fig-lang-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--bg-pillbar);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .fig-lang-tabs {
+    display: inline-flex;
+    gap: 6px;
+  }
+
+  .fig-lang-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+
+  .fig-lang-btn.active {
+    background: var(--primary);
+    color: #181614;
+    border-color: var(--primary);
+  }
+
+  html[data-theme="light"] .fig-lang-btn.active {
+    color: #ffffff;
+  }
+
+  .fig-lang-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .figure-img-wrap img.fig-hidden {
+    display: none;
+  }
+
+  main img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    background: #ffffff;
+    padding: 8px;
+    margin: 0 auto;
+    cursor: zoom-in;
+  }
+
+  .zoom-hint {
+    display: block;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    padding: 6px 4px 0;
+  }
+
+  .figure-body {
+    padding: 14px 16px 16px;
+  }
+
+  .figure-title {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .figure-caption {
+    font-size: 15.5px;
+    line-height: 1.68;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+
+  .figure-caption-en {
+    font-size: 13.5px;
+    line-height: 1.58;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 10px;
+  }
+
+  .figure-guide {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--bg-quote);
+    border-left: 3px solid var(--accent);
+    font-size: 15px;
+    line-height: 1.68;
+    color: var(--text-body);
+  }
+
+  .figure-guide strong {
+    color: var(--accent);
+  }
+
+  .source-header {
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .source-loc {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  .quote-block {
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed var(--border-color);
+  }
+
+  .quote-block:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .quote-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .quote-en {
+    background: var(--bg-quote);
+    border-left: 3px solid var(--primary);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 15px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin: 10px 0 12px;
+    word-break: break-word;
+  }
+
+  body.hide-en .quote-en {
+    display: none;
+  }
+
+  .quote-tw {
+    font-size: 17.5px;
+    line-height: 1.78;
+    color: var(--text-body);
+  }
+
+  .quote-tw strong {
+    color: var(--accent);
+    background: rgba(244, 196, 78, 0.10);
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+
+  html[data-theme="light"] .quote-tw strong {
+    color: #8c4d06;
+    background: rgba(246, 200, 76, 0.28);
+  }
+
+  .toggle-en-btn {
+    appearance: none;
+    background: var(--bg-tag);
+    color: var(--accent);
+    border: 1px solid rgba(244, 196, 78, 0.35);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0 26px;
+    font-size: 16px;
+  }
+
+  th, td {
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+    vertical-align: top;
+    color: var(--text-body);
+  }
+
+  th {
+    background: var(--bg-pillbar);
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  @media (max-width: 680px) {
+    table.ro-resp-table,
+    table.ro-resp-table thead,
+    table.ro-resp-table tbody,
+    table.ro-resp-table th,
+    table.ro-resp-table td,
+    table.ro-resp-table tr {
+      display: block;
+      width: 100%;
+    }
+
+    table.ro-resp-table thead {
+      display: none;
+    }
+
+    table.ro-resp-table tr {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    table.ro-resp-table td {
+      border: none;
+      border-bottom: 1px dashed var(--border-color);
+      padding: 8px 0;
+      text-align: left !important;
+    }
+
+    table.ro-resp-table td:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    table.ro-resp-table td:first-child {
+      padding-top: 0;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    table.ro-resp-table td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+  }
+
+  .ro-bottom-toc {
+    position: fixed;
+    left: 16px;
+    bottom: 20px;
+    z-index: 95;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 9px 15px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    max-width: calc(100vw - 88px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-up-btn {
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    z-index: 95;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    text-decoration: none !important;
+  }
+
+  .ro-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 200;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .ro-drawer-backdrop.open {
+    display: flex;
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-backdrop {
+      align-items: center;
+      padding: 24px;
+    }
+  }
+
+  .ro-drawer-panel {
+    width: 100%;
+    max-width: 500px;
+    max-height: 78vh;
+    overflow-y: auto;
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-strong);
+    border-radius: 20px 20px 0 0;
+    padding: 18px 18px 28px;
+    box-shadow: var(--shadow);
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-panel {
+      border-radius: 18px;
+    }
+  }
+
+  .ro-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .ro-drawer-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .ro-drawer-close {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+
+  .ro-drawer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ro-drawer-list a {
+    display: block;
+    text-decoration: none !important;
+    color: var(--text-body) !important;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .ro-drawer-list a.active {
+    color: #181614 !important;
+    background: var(--accent);
+    border-color: var(--accent);
+    font-weight: 800;
+  }
+
+  .ro-lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 300;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    cursor: zoom-out;
+  }
+
+  .ro-lightbox.open {
+    display: flex;
+  }
+
+  .ro-lightbox img {
+    max-width: 100%;
+    max-height: 92vh;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 8px;
+  }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+</style>
+<link rel="stylesheet" href="figure-language.css">
+<link rel="stylesheet" href="site-common.css?v=fea672ed">
+</head>
+<body>
+
+<div class="ro-header-wrap">
+  <div class="ro-pillbar">
+    <div class="ro-brand-group">
+      <button class="ro-menu-circle" type="button" aria-label="開啟專題選單" onclick="roOpenDrawer('roSiteDrawer')">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="ro-brand-link" href="index.html">
+        <span class="ro-brand-zh">400X 的日常切片</span>
+        <span class="ro-brand-en">BIO-WIKI EVIDENCE</span>
+      </a>
+    </div>
+    <div class="ro-top-actions">
+      <button class="ro-theme-btn" id="roThemeBtn" type="button" onclick="roToggleTheme()">☀️ 亮色</button>
+      <button class="ro-cta-pill" type="button" onclick="roOpenDrawer('roSiteDrawer')">專題目錄</button>
+    </div>
+  </div>
+</div>
+
+<!-- Site-Wide Topics Drawer (dynamically populated by site-nav.js) -->
+<div class="ro-drawer-backdrop" id="roSiteDrawer" onclick="if(event.target===this)roCloseDrawer('roSiteDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📚 Bio-Wiki 全站專題</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roSiteDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list">
+      <a href="index.html">🏠 首頁：課本章節總覽</a>
+      <a href="plant-gene-transfer-methods.html" class="active">基改植物如何將目標基因送入植物細胞？</a>
+    </div>
+  </div>
+</div>
+
+<!-- In-Page TOC Drawer -->
+<div class="ro-drawer-backdrop" id="roTocDrawer" onclick="if(event.target===this)roCloseDrawer('roTocDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📑 本篇段落導覽</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roTocDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list" id="roTocList" onclick="roCloseDrawer('roTocDrawer')"></div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="ro-lightbox" id="roLightbox" onclick="this.classList.remove('open')">
+  <img id="roLightboxImg" alt="">
+</div>
+
+<main class="container" id="top">
+
+  <header class="hero">
+    <div class="meta-line">
+      <span class="meta-pill">演化與生物多樣性</span>
+      <span class="meta-pill-muted">龍騰 必修 3-1</span>
+      <span class="meta-pill-muted">10 部來源 · 4 張原圖</span>
+    </div>
+    <!-- hero-title:start（build_chapter_index.py 依筆記 frontmatter 產生，請勿手改） -->
+    <p class="hero-eyebrow">孟德爾與達爾文的歷史交集</p>
+    <h1>孟德爾和達爾文有何交集？兩人有互相影響對方的論述嗎？</h1>
+    <p class="subtitle"><strong>兩人同時代卻「單向錯身」：孟德爾讀過達爾文的書，但達爾文終生不知道孟德爾已解開遺傳謎題。</strong>兩人並未互相影響核心論述；1900 年孟德爾被重新發現後兩派還先激烈衝突，直到現代綜合論才正式合流。</p>
+    <!-- hero-title:end -->
+  </header>
+
+  <section id="sec-tldr">
+    <div class="tldr-card">
+      <div class="tldr-label">⚡ 一句話核心結論</div>
+      <p><strong>孟德爾與達爾文是完全同時代的科學家，但生前從未見面、未曾雙向通信，也並未互相影響核心論述：孟德爾讀過達爾文的著作，但達爾文終生不知孟德爾 1866 年已發表顆粒式遺傳法則；這使達爾文受困於融合遺傳與錯誤的泛生論，直到 1900 年孟德爾被重新發現、經歷孟德爾學派與生物統計學派的激烈辯論後，兩套思想才在 1930–1940 年代的現代綜合論正式合流。</strong></p>
+    </div>
+  </section>
+
+  <section id="sec-1">
+    <h2><span class="sec-num">01</span> 專有名詞白話解析</h2>
+<ul>
+<li><strong>融合遺傳（Blending Inheritance）</strong>：</li>
+<li><strong>課本定義</strong>：19 世紀普遍盛行的遺傳觀念，假設雙親的遺傳物質如同液體或顏料般在受精時不可逆地混合，使後代表現型趨於雙親的中間值，進而不斷稀釋並消除族群中的遺傳變異（Bergstrom Ch06、Futuyma 4e Ch01、Raven 13e Ch20）。</li>
+<li><strong>學生易懂說明</strong>：就像把紅顏料和白顏料混成粉紅色後，以後再怎麼混都只剩粉紅色，永遠變不回原本的紅色或白色；如果遺傳真的像這樣，族群裡的新優勢性狀幾代之後就會被稀釋光，天擇根本無法運作。</li>
+<li><strong>顆粒式遺傳（Particulate Inheritance）</strong>：</li>
+<li><strong>課本定義</strong>：孟德爾於 1866 年提出的遺傳模型，主張決定性狀的遺傳單位（今稱基因／等位基因）如同彼此獨立、不會融合消失的離散顆粒，能完整地由親代傳遞給子代，並在後續世代重新組合表現（Bergstrom Ch06、Griffiths 12e Ch01）。</li>
+<li><strong>學生易懂說明</strong>：與顏料混色相反，遺傳因子更像兩片疊在一起的有色相機濾片——疊在一起雖然看起來變色，但拆開後原本的顏色完好無缺，因此有利變異不會被稀釋消失，替達爾文天擇論補上了最關鍵的遺傳基礎。</li>
+<li><strong>泛生論（Pangenesis）</strong>：</li>
+<li><strong>課本定義</strong>：達爾文為解釋變異與遺傳所採用的假說（源自古希臘觀念），推測全身各器官會依生活經驗釋出稱為「泛生子／芽球（pangenes / gemmules）」的微小顆粒，經由血液匯集到配子中傳給子代，實質上帶有拉馬克式獲得性狀遺傳色彩（Cox 2e Ch02）。</li>
+<li><strong>學生易懂說明</strong>：因為不知道孟德爾的基因與減數分裂機制，達爾文只好自己猜一套「身體各處派小信差游到生殖細胞」的說法，後來被實驗推翻。</li>
+<li><strong>現代綜合論（Modern Synthesis）</strong>：</li>
+<li><strong>課本定義</strong>：形成於 1930 至 1940 年代的演化生物學統一架構，整合了達爾文天擇演化論、孟德爾顆粒式遺傳學、數學族群遺傳學（Fisher、Haldane、Wright）與系統分類及古生物學，確立適應性演化是由天擇作用於孟德爾式遺傳變異所驅動（Futuyma 4e Ch01、Freeman 8e Ch23、Bergstrom Ch02）。</li>
+<li><strong>學生易懂說明</strong>：簡單說就是「達爾文＋孟德爾＋數學」的正式大合體，把微小的基因頻率變化和宏觀的物種演化連成一條完整的邏輯線。</li>
+</ul>
+  </section>
+
+  <section id="sec-2">
+    <h2><span class="sec-num">02</span> 兩人的交集與影響：同時代卻「單向錯身」</h2>
+<table class="resp-table">
+<thead>
+<tr>
+<th style="text-align: left;">比較面向</th>
+<th style="text-align: left;">達爾文對孟德爾</th>
+<th style="text-align: left;">孟德爾對達爾文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="比較面向" style="text-align: left;"><strong>是否知道對方？</strong></td>
+<td data-label="達爾文對孟德爾" style="text-align: left;"><strong>不知道</strong>。孟德爾 1866 年論文刊登於地方性的《布魯恩自然史學會會刊》，生前幾近沒沒無聞，達爾文與華萊士至死都不知道他的貢獻（Campbell 13e、Freeman 8e、Futuyma 4e、Griffiths 12e）。</td>
+<td data-label="孟德爾對達爾文" style="text-align: left;"><strong>知道（單向閱讀）</strong>。達爾文 1859 年出版《物種起源》後享譽全球，孟德爾曾買來閱讀（于宏燦教授演講；科學史考證其收藏並批註了 1863 年德譯本）。</td>
+</tr>
+<tr>
+<td data-label="比較面向" style="text-align: left;"><strong>是否影響核心論述？</strong></td>
+<td data-label="達爾文對孟德爾" style="text-align: left;"><strong>完全沒有</strong>。達爾文終生未能解決遺傳變異如何保存的難題，甚至被迫採信錯誤的泛生論。</td>
+<td data-label="孟德爾對達爾文" style="text-align: left;"><strong>沒有改寫其遺傳法則</strong>。孟德爾的豌豆實驗早於 <strong>1856 年</strong>（《物種起源》出版前 3 年）就已展開，論文亦未將分離律與天擇說連結。</td>
+</tr>
+<tr>
+<td data-label="比較面向" style="text-align: left;"><strong>最容易流傳的誤解</strong></td>
+<td data-label="達爾文對孟德爾" style="text-align: left;">坊間（甚至部分高中教材原提取檔）常傳「孟德爾曾寄抽印本給達爾文，達爾文放在書房沒裁開來讀（uncut pages）」。現代科學史家實際檢視達爾文藏書已駁斥此傳說（詳見 B 層）。</td>
+<td data-label="孟德爾對達爾文" style="text-align: left;">誤以為孟德爾是為了「幫達爾文找遺傳證據」才去種豌豆。</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-warn"><p>⚠️ <strong>常見誤解</strong>：以為達爾文從沒做過植物雜交實驗。事實上，臺灣三民版高中課本與教師手冊（G02-23）記載，達爾文曾將雙瓣花與三瓣花金魚草雜交，早就觀察到 <strong>F₁ 全為雙瓣花</strong>（只是未建立離散遺傳因子與數學統計模型來解釋），可說與遺傳規律擦身而過。</p></div>
+  </section>
+
+  <section id="sec-3">
+    <h2><span class="sec-num">03</span> 達爾文沒讀到孟德爾，面臨哪三大理論困境？</h2>
+<ol>
+<li><strong>融合遺傳與詹金（Fleeming Jenkin, 1867）的致命反駁</strong>：當時主流相信融合遺傳，工程師詹金在 1867 年尖銳指出：在融合模型下，族群中出現任何一個有利的新變異，都會在交配數代後被大量普通個體稀釋殆盡，天擇根本來不及把它保存下來（Bergstrom Ch06、Futuyma 4e Ch01、Raven 13e Ch20）。（註：Starr 14e 補充，達爾文其實懷疑融合遺傳，但提不出更好的替代理論。）</li>
+<li><strong>退回錯誤的「泛生論（pangenesis）」</strong>：面對批評卻缺乏細胞與基因知識，達爾文只好提出「泛生子／芽球經血液進入配子」的泛生論，反而在晚年向拉馬克式的獲得性狀遺傳靠攏（Cox 2e Ch02）。</li>
+<li><strong>兩塊拼圖各自孤立超過三十年</strong>：正如 Cox 2e 與 Campbell 13e 感嘆的，兩人活在同一時代，各自掌握了「天擇機制」與「顆粒式遺傳」這兩把解釋生命多樣性的鑰匙，卻因學術期刊傳播與通訊隔閡，讓兩塊拼圖隔絕了整整 34 年（1866–1900）。</li>
+</ol>
+  </section>
+
+  <section id="sec-4">
+    <h2><span class="sec-num">04</span> 1900 年重新發現之後：從「兩派對立」到「現代綜合論」</h2>
+<p>許多人以為 1900 年孟德爾定律被重新發現後，就立刻與達爾文天擇論和平合體；實際上的科學史卻更加曲折（Bergstrom Ch02 &amp; Ch07、Pierce 7e Ch24、翰林選修手冊 E02-44）：</p>
+<ol>
+<li><strong>先打了一場二三十年的筆戰（1900–1920s）</strong>：
+   - <strong>孟德爾學派（Mendelians）</strong>：著重豌豆高莖／矮莖這類<strong>離散性狀（discrete traits）</strong>，初期主張演化是靠單一基因大突變造成的「跳躍式演化（saltationism）」，認為天擇只是次要角色。
+   - <strong>生物統計學派（Biometricians，如 Karl Pearson、Francis Galton）</strong>：著重自然界普遍存在的身高、膚色等<strong>連續性狀（continuous traits）</strong>，支持達爾文的緩慢漸進天擇說，反過來懷疑孟德爾定律只是豌豆的特例。
+   - 這場對立甚至使達爾文天擇說在 20 世紀初一度陷入低潮（Futuyma 4e、翰林手冊 E02-44）。</li>
+<li><strong>多基因累加與現代綜合論（1918–1940s）正式合流</strong>：
+   - 透過 Nilsson-Ehle 的小麥粒色多基因實驗（詳見 <a href="wheat-polygenic.html">小麥穀粒顏色與多基因遺傳</a>）以及 Fisher、Haldane、Wright 的族群遺傳學數學證明，科學界終於確認：<strong>多個各自遵循孟德爾顆粒遺傳的基因累加起來，就能產生看似連續的性狀分佈</strong>，既保留了變異不致稀釋，又能讓天擇以緩慢、漸進的方式推動族群演化。</li>
+</ol>
+  </section>
+
+  <section id="sec-figures">
+    <h2><span class="sec-num">05</span> 經典教科書原圖解析</h2>
+    <p>以下原書圖取自本頁引用段落所在章節，點擊圖片可全螢幕放大；所有圖表皆支援一鍵切換繁中標註版與英文原圖。</p>
+    <div class="figure-card">
+      <div class="bw-languages" role="group" aria-label="圖片語言"><button type="button" data-lang="zh" aria-pressed="true">繁中標註版</button><button type="button" data-lang="en" aria-pressed="false">英文原圖</button></div>
+      <div class="figure-img-wrap">
+        <img data-bw-en="images/BergstromEvolution_Ch06_Fig6-2.png" src="images/BergstromEvolution_Ch06_Fig6-2_zhTW.jpg" alt="Bergstrom Evolution Ch06 圖 6.2 融合遺傳與顆粒式遺傳比較">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 1｜Bergstrom Evolution Ch06（圖 6.2）</div>
+        <div class="figure-caption">圖 6.2　融合遺傳與顆粒式遺傳。（A）在融合遺傳下，紅花與白花子代變粉紅後便無法再分回紅與白，變異不可逆消失；（B）在孟德爾顆粒式遺傳下，粉紅花（Rr）互交可重新產生紅花（RR）與白花（rr），變異得以保存供天擇作用。</div>
+        <div class="figure-caption-en">FIGURE 6.2 Blending inheritance versus particulate inheritance. (A) Under blending inheritance, the offspring of a red-flowered and a white-flowered parent would be pink; the offspring of these pink-flowered individuals would also be pink. (B) Under particulate inheritance, pink offspring (Rr), when crossed, can re-create the red (RR) and white (rr) phenotypes.</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="bw-languages" role="group" aria-label="圖片語言"><button type="button" data-lang="zh" aria-pressed="true">繁中標註版</button><button type="button" data-lang="en" aria-pressed="false">英文原圖</button></div>
+      <div class="figure-img-wrap">
+        <img data-bw-en="images/BergstromEvolution_Ch06_Fig6-3.png" src="images/BergstromEvolution_Ch06_Fig6-3_zhTW.jpg" alt="Bergstrom Evolution Ch06 圖 6.3 染料與相機濾片比喻融合與顆粒遺傳">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 2｜Bergstrom Evolution Ch06（圖 6.3）</div>
+        <div class="figure-caption">圖 6.3　以混色比喻融合與顆粒式遺傳。遺傳因子不像（A）藍黃染料混成綠色就再也分不開，而像（B）相機鏡頭的有色濾片，疊合呈綠色但可輕易拆開，保留原本的遺傳變異。</div>
+        <div class="figure-caption-en">FIGURE 6.3 A color-mixing metaphor for blending and particulate inheritance. The hereditary particles behaved not like (A) colored dyes, but rather like (B) colored filters for a camera lens, which can be separated again with ease so variation is not lost.</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="bw-languages" role="group" aria-label="圖片語言"><button type="button" data-lang="zh" aria-pressed="true">繁中標註版</button><button type="button" data-lang="en" aria-pressed="false">英文原圖</button></div>
+      <div class="figure-img-wrap">
+        <img data-bw-en="images/Griffiths12e_Ch01_Fig1-4.png" src="images/Griffiths12e_Ch01_Fig1-4_zhTW.jpg" alt="Griffiths 12e Ch01 圖 1-4 孟德爾 1866 年植物雜交實驗論文原頁">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 3｜Griffiths 12e Ch01（圖 1-4）</div>
+        <div class="figure-caption">圖 1-4　孟德爾 1866 年發表於《布魯恩自然史學會會刊》的《植物雜交實驗》原頁摘錄。紅線處記錄第 3 組花色實驗（929 株中 705 紫紅花對 224 白花，3.15 : 1）。這篇關鍵論文刊登於地方期刊，在達爾文生前始終未受注意。</div>
+        <div class="figure-caption-en">FIGURE 1-4 Excerpts from Mendel’s 1866 publication, Versuche über Pflanzen-Hybriden (Experiments on Plant Hybrids). [Augustinian Abbey in Old Brno, Courtesy of the Masaryk University, Mendel Museum.]</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="bw-languages" role="group" aria-label="圖片語言"><button type="button" data-lang="zh" aria-pressed="true">繁中標註版</button><button type="button" data-lang="en" aria-pressed="false">英文原圖</button></div>
+      <div class="figure-img-wrap">
+        <img data-bw-en="images/BergstromEvolution_Ch07_Fig7-1.png" src="images/BergstromEvolution_Ch07_Fig7-1_zhTW.jpg" alt="Bergstrom Evolution Ch07 圖 7.1 離散性狀與連續性狀比較">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 4｜Bergstrom Evolution Ch07（圖 7.1）</div>
+        <div class="figure-caption">圖 7.1　離散性狀與連續性狀。（A）多肉植物螺旋蘆薈（<em>Aloe polyphylla</em>）的旋轉方向為順時針或逆時針，屬離散性狀；（B）人類膚色為連續性狀。1900 年孟德爾重發現初期，學界曾因這類差異激辯孟德爾遺傳與達爾文漸變天擇是否相容，直到多基因累加與現代綜合論才化解分歧。</div>
+        <div class="figure-caption-en">FIGURE 7.1 Discrete versus continuous traits. (A) The succulent plant Aloe polyphylla spirals either clockwise (left) or counterclockwise (right). The direction of the spiral is a discrete trait. (B) Human skin color is a continuous trait.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-sources">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+      <h2 style="margin:0;"><span class="sec-num">06</span> 經典教科書原始文獻考證（中英對照）</h2>
+      <button id="toggleEnBtn" class="ro-theme-btn" type="button" onclick="toggleEnglish()">精簡：隱藏英文原文</button>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Futuyma Evolution 4e Ch01</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Where, though, do these hereditary variations come from? This was the great gap in Darwin’s theory, and he never filled it. The problem was serious because, according to the prevailing belief in blending inheritance, variation should decrease, not increase. Because offspring are often intermediate between their parents in features such as color or size, it was widely believed that characteristics are inherited like fluids, such as paints of different colors. (This notion persists today when people speak of having Italian or Indian “blood.”) Blending white and black paints produces gray, but mixing two gray paints yields more gray, not black or white. Darwin never knew that Gregor Mendel had solved the problem in a paper that was published in 1866, but not widely noticed until 1900. Mendel’s theory of particulate inheritance proposed that inheritance is based not on blending fluids, but on particles that pass unaltered from generation to generation—so that variation can persist. The concept of “mutation” in such particles (later called genes) was developed only after 1900 and was not clarified until considerably later.</div>
+        <div class="quote-tw">然而，這些遺傳變異從何而來？這是達爾文理論中的重大缺口，他從未填補它。這個問題很嚴重，因為根據當時盛行的融合遺傳（blending inheritance）信仰，變異應該減少，而不是增加。由於後代在顏色或體型等特徵上往往介於父母之間，人們普遍相信特徵的遺傳方式像液體一樣，例如不同顏色的顏料混合（這種觀念在人們談論擁有義大利或印度「血統」時依然延續至今）。將白漆和黑漆混合產生灰色，但混合兩份灰漆只會產生更多的灰色，而不是黑色或白色。達爾文從不知道，Gregor Mendel 在 1866 年發表的一篇論文中已解決了這個問題，但這篇論文直到 1900 年才廣為人知。孟德爾的顆粒式遺傳（particulate inheritance）理論提出，遺傳不是基於融合的液體，而是基於從一代到下一代不改變地傳遞的微粒——因此變異可以持續存在。這些微粒（後來稱為基因）「突變」的概念，只有在 1900 年之後才發展起來，並在相當長的時間後才被澄清。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Campbell 13e Ch13</span></div>
+      <div class="quote-block">
+        <div class="quote-en">In this chapter, we have seen how sexual reproduction greatly increases the genetic variation present in a population. Although Darwin realized that heritable variation is what makes evolution possible, he could not explain why offspring resemble—but are not identical to—their parents. Ironically, Gregor Mendel, a contemporary of Darwin, published a theory of inheritance that helps explain genetic variation, but his discoveries had no impact on biologists until 1900, more than 15 years after Darwin (1809–1882) and Mendel (1822–1884) had died. In the next chapter, you&#x27;ll learn how Mendel discovered the basic rules governing the inheritance of specific traits.</div>
+        <div class="quote-tw">在本章中，我們已看到有性生殖如何大幅增加族群中存在的遺傳變異。儘管達爾文意識到遺傳變異是使演化成為可能的因素，但他無法解釋為什麼後代與父母相似——卻並不相同。諷刺的是，達爾文的同代人格里哥爾·孟德爾（Gregor Mendel）發表了一個有助於解釋遺傳變異的遺傳理論，但他的發現直到 1900 年才對生物學家產生影響，距達爾文（1809–1882）和孟德爾（1822–1884）相繼去世已超過 15 年。在下一章，你將學習孟德爾如何發現特定性狀遺傳的基本規律。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Freeman 8e Ch23</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Although Darwin and Wallace were contemporaries of Gregor Mendel, the Austrian monk who demonstrated particulate inheritance (Chapter 14), they died without knowledge of Mendel’s major contributions. It wasn’t until the first few decades of the 1900s that the “Modern Synthesis” occurred: the application of Mendelian genetics to Darwinian evolution. During that time, evolutionary biologists, mathematicians, and geneticists collaborated to make enormous leaps in quantifying evolution.</div>
+        <div class="quote-tw">雖然 Darwin 與 Wallace 和證明顆粒式遺傳的奧地利修士 Gregor Mendel 是同時代的人（第 14 章），但他們至死都不知道 Mendel 的重大貢獻。一直到 1900 年代的前幾十年，「現代綜合論」（Modern Synthesis）才出現，也就是把孟德爾遺傳學應用於達爾文式演化。在那段期間，演化生物學家、數學家與遺傳學家通力合作，使量化演化的研究有了巨幅進展。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Bergstrom Evolution Ch06</span></div>
+      <div class="quote-block">
+        <div class="quote-en">The theory of particulate inheritance thus resolved a major concern with Darwin’s theory, which was first raised in 1867 by the engineer Fleeming Jenkin (Morris 1994). Jenkin’s objection was this: Given the supposed blending nature of inheritance, how can new mutations ever have significant effects on the characteristics of a population? Under theories of blending inheritance, a favorable new mutation in a large population would, over the course of many generations, be swamped as it blended with the more prevalent character. As a result, natural selection could never take a new allele to fixation, because the new allele would blend away before selection could increase its frequency enough to make a lasting difference. With Mendelian inheritance, this problem disappears. A new mutation retains its particulate nature and is not blended into obscurity. As we saw in Figure 6.1, phenotypic variation can be masked in one generation and yet reappear in the next. Then, if the mutation has positive effects on fitness, its frequency can increase via natural selection.</div>
+        <div class="quote-tw">顆粒式遺傳理論因此解決了對 Darwin 理論的一項重大疑慮；這項疑慮最初由工程師 Fleeming Jenkin 於 1867 年提出（Morris 1994）。Jenkin 的反對意見是：假設遺傳具有融合的性質，新突變怎麼可能對族群特徵產生顯著效應？依照融合遺傳理論，大族群中的一個有利新突變，會在許多世代中隨著與更普遍的特徵融合而被淹沒。結果，天擇永遠無法使新等位基因固定，因為在選擇能將其頻率提高到足以產生持續影響之前，新等位基因就會融合消失。採用孟德爾遺傳時，這個問題便不再存在。新突變保留其顆粒性質，不會融合得無影無蹤。如同圖 6.1 所示，表現型變異可能在一個世代被掩蓋，卻在下一世代重新出現。接著，如果突變對適存度有正面效應，其頻率便能透過天擇增加。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Griffiths 12e Ch01</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Mendel’s particulate theory of inheritance was published in 1866 in the Proceedings of the Natural History Society of Brünn (see Figure 1-4). At that time, his work was read by some other biologists, but its implications and importance went unappreciated for almost 40 years. Unlike Charles Darwin, whose theory of evolution by natural selection made him world-renowned virtually overnight, when Mendel died in 1884, he was more or less unknown in the world of science. As biochemist Erwin Chargaff put it, “There are people who seem to be born in a vanishing cap. Mendel was one of them.”</div>
+        <div class="quote-tw">孟德爾的顆粒遺傳學說於 1866 年刊登在《布倫自然史學會會報》（見圖 1.4）。當時有些生物學家讀過他的研究，但之後將近 40 年，人們都沒看出這項研究的意義與重要性。查爾斯・達爾文（Charles Darwin）因提出以天擇解釋演化的理論，幾乎一夕間享譽世界。孟德爾則到 1884 年去世時，在科學界仍幾乎沒沒無聞。正如生物化學家厄文・查加夫（Erwin Chargaff）所說：「有些人彷彿一出生就戴了頂隱形帽。孟德爾就是其中之一。」</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Cox 2e Ch02</span></div>
+      <div class="quote-block">
+        <div class="quote-en">In contrast, a contemporary of Mendel&#x27;s, Charles Darwin, was exceedingly famous in his lifetime. Darwin&#x27;s theory of evolution started an awakening, one that continues to this day (see Chapter 1). For evolutionary theory to work, there must be diversity among individuals within a species, and variants more suited to the environment are selected and survive to produce offspring. Darwin&#x27;s evolutionary theory, as wonderful as it is, completely lacks an explanation for how this diversity is produced. In fact, Darwin spent considerable time pondering this problem. He espoused the theory of pangenesis, first proposed by the ancient Greeks, in which genetic traits are shaped by life experience and transferred by &quot;pangenes&quot; to gamete cells, via the blood, enabling the traits to be inherited. In principle, the mistaken pangenesis theory is a variation of Jean-Baptiste Lamarck&#x27;s theory of inheritance of acquired characteristics (see the How We Know section at the end of Chapter 1).</div>
+        <div class="quote-tw">相比之下，與孟德爾同時代的查爾斯·達爾文（Charles Darwin）在他一生中非常著名。達爾文的演化論引發了一場覺醒，這場覺醒一直持續到今天（見第 1 章）。為了使演化論起作用，一個物種內的個體之間必須存在多樣性，而更適應環境的變異會被選擇並存活以產生後代。達爾文的演化論儘管如此妙不可言，但完全缺乏對這種多樣性是如何產生的解釋。事實上，達爾文 spent 了相當長的時間思考這個問題。他信奉古希臘人首先提出的漸生論（pangenesis，或稱泛生論），其中遺傳特徵是由生命經驗塑造的，並由「泛生子（pangenes）」經由血液轉移到配子細胞中，從而使特徵得以遺傳。原則上，錯誤的漸生論是讓-巴蒂斯特·拉馬克（Jean-Baptiste Lamarck）獲得性遺傳理論的一種變形（見第 1 章末尾的「證明方法」部分）。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Starr 14e Ch13</span></div>
+      <div class="quote-block">
+        <div class="quote-en">The naturalist Charles Darwin doubted the idea of blending inheritance, but he could not come up with an alternative hypothesis even though inheritance was central to his theory of natural selection. (We return to Darwin and this theory in Chapter 16.) At the time, no one knew that hereditary information is divided into discrete units (genes, Section 9.2), an insight that is critical to understanding how traits are inherited. However, even before Darwin presented his theory, someone had been gathering data that would support it. Gregor Mendel (left), an Austrian monk, had been carefully breeding thousands of pea plants. By keeping detailed records of how traits passed from one generation to the next, Mendel had been collecting evidence of how inheritance works.</div>
+        <div class="quote-tw">博物學家 Charles Darwin 懷疑融合遺傳的想法，卻無法提出替代假說，儘管遺傳是其天擇說的核心；第 16 章會再次介紹 Darwin 與這套理論。當時沒有人知道，遺傳資訊會分成一個個獨立單位，也就是基因（第 9.2 節）；這項洞見對理解性狀如何遺傳至關重要。然而，早在 Darwin 發表理論以前，就已經有人開始蒐集日後可支持該理論的資料。奧地利修士 Gregor Mendel 仔細培育了數千株豌豆。他詳細記錄性狀如何從一個世代傳到下一個世代，藉此蒐集遺傳作用方式的證據。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Bergstrom Evolution Ch02</span></div>
+      <div class="quote-block">
+        <div class="quote-en">At that time, evolutionary biologists fell into one of two camps. On one side were the Mendelians, who viewed evolution as a saltational process. These scientists primarily worked in the lab, were trained more as physical than as biological scientists, and thought that the continuous variation in so many traits seen in nature was not primarily genetic in origin. This was because the Mendelian camp’s original interpretation of Mendel’s work allowed for discrete variation—for example, tall versus short—but not continuous variation in traits. In the other camp were the biometricians, including the English geneticist and statistician Karl Pearson (1857–1936). The biometricians were impressed by the amount of continuous variation—that is, extremely fine gradations of difference—that they saw all around them and thought natural selection was a slow, gradual process.</div>
+        <div class="quote-tw">當時，演化生物學家分成兩個陣營。一方是孟德爾學派，他們認為演化是跳躍式的過程。這些科學家主要在實驗室工作，所受訓練較偏向物理科學而非生物科學，並認為自然界中許多性狀呈現的連續變異主要並非源自遺傳。這是因為孟德爾學派最初對 Mendel 研究的解讀，只容許不連續的變異——例如高與矮——而不容許性狀的連續變異。另一個陣營是生物統計學派，其中包括英國遺傳學家兼統計學家 Karl Pearson（1857–1936）。生物統計學派對周遭處處可見的大量連續變異——也就是差異極為細微的漸層——印象深刻，並認為天擇是一種緩慢、漸進的過程。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Bergstrom Evolution Ch07</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Critics attacked Mendel’s conclusions on multiple grounds. First, Mendel’s examples did not seem to accord with most biological observations: The traits Mendel studied were discrete characters that take on one of a fixed set of possible values, whereas most biological variation appeared to be continuous (Figure 7.1). Second, at the time it was unclear whether a Mendelian system of inheritance could be consistent with Darwin’s theory of evolution by natural selection. We will defer discussion of these two issues—and their ultimate resolution—until the beginning of Chapter 9.</div>
+        <div class="quote-tw">批評者從多方面攻擊 Mendel 的結論。首先，Mendel 的例子似乎與多數生物學觀察不符：Mendel 研究的性狀是離散特徵，只呈現固定的一組可能值；但多數生物變異看起來是連續的（圖 7.1）。其次，當時人們不清楚孟德爾式遺傳系統是否能與 Darwin 的天擇演化理論相容。我們將延後至第 9 章開頭，才討論這兩個問題及其最終解答。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">于宏燦教授演講</span></div>
+      <div class="quote-block">
+        <div class="quote-tw">3. 達爾文知道生物性狀會遺傳（選相似者交配會生下相似後代），但受限於時代並不知道遺傳的細胞與分子機制；[[孟德爾]]雖於 1865 年發表豌豆實驗並讀過《物種源始》，但直到 1900 年才被三位學者重新發現。隨後透過現代基因調控與[[演發生物學]]（投影片引介與達爾文名言相關的發育生物學科普書），才把遺傳機制與形態分化重新銜接起來。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">三民教師手冊 G02-23</span></div>
+      <div class="quote-block">
+        <div class="quote-tw">手冊參考答案：不是。早在孟德爾之前，格特納、達爾文（雙瓣與三瓣金魚草雜交，F1全為雙瓣花）等人已觀察到，只是未提出理論解釋。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">翰林選修手冊 E02-44</span></div>
+      <div class="quote-block">
+        <div class="quote-tw">手冊參考答案：遺傳學尚未問世，天擇最根本依據的變異機制不明，難以服人（可談孟德爾遺傳法則與遺傳不變論）。直到20世紀初多數人相信演化有目的，拉馬克用進廢退說反被接受；孟德爾定律再發現與突變論又使天擇說陷入困境。</div>
+      </div>
+    </div>
+    <div class="callout"><div class="callout-title">🧭 證據邊界</div><p>以下為科學史界對孟德爾與達爾文關係的細部考證，經全 vault 檢索（關鍵字：<code>未裁頁</code>、<code>uncut</code>、<code>Focke</code>、<code>福克</code>、<code>眉批</code>、<code>marginalia</code>、<code>88:37</code>、<code>Nägeli</code> 連結山柳菊實驗）確認<strong>本機知識庫目前查無直接記載</strong>，未來若用於正式講義或教甄申論，建議另核對科學史專著（如 Vítězslav Orel《<em>Gregor Mendel: The First Geneticist</em>》、Daniel J. Fairbanks《<em>Gregor Mendel: His Life and Legacy</em>》）：</p>
+<ul>
+<li><strong>孟德爾收藏並批註德譯本《物種起源》的實況</strong>：孟德爾修道院藏書中確實保存著他購於 1863 年的《物種起源》第 2 版德文譯本（H. G. Bronn 譯）與《馴化動植物的變異》，書頁留有他親筆畫線與德文眉批（marginalia）；不過他的豌豆雜交實驗早在 <strong>1856 年</strong>便已展開，核心分離律與獨立分配律的實驗設計早於《物種起源》出版，並非受達爾文啟發。</li>
+<li><strong>「達爾文書房未裁頁（uncut pages）抽印本」傳說的史學駁斥</strong>：長期流傳「孟德爾寄出 40 份抽印本給名家，達爾文收到卻未切開書頁」的戲劇化故事，經現代科學史家清點達爾文藏書檔案後確認<strong>並無其事</strong>——達爾文並未收到孟德爾的 1866 單行本；他生前確實擁有德國植物學家 W. O. Focke 於 1881 年出版的《植物雜種》（<em>Die Pflanzen-Mischlinge</em>），書中對孟德爾僅有極簡短的幾行提及且未點出分離比例，因此達爾文完全無從得知孟德爾的突破。</li>
+<li><strong>達爾文金魚草雜交的 F₂ 比例細節</strong>：三民版高中課本僅提及達爾文金魚草實驗觀察到 F₁ 全為雙瓣花；科學史紀錄顯示，達爾文讓 F₁ 自交後在 F₂ 其實得到 <strong>88 株正常花對 37 株輻射對稱（peloric）花</strong>（約 2.4 : 1，接近 3 : 1），但他未將其解讀為顆粒式顯隱性比例。</li>
+<li><strong>孟德爾與耐格里（Carl Nägeli）通信及山柳菊實驗挫敗</strong>：孟德爾確實將抽印本寄給當時植物學權威耐格里，耐格里未能理解其數學規律，反建議孟德爾用<strong>山柳菊（<em>Hieracium</em>）</strong>重複實驗；然而山柳菊後來才被證實大多行無融合生殖（apomixis），導致孟德爾完全無法重現豌豆比例而深受挫敗，這也間接讓他的遺傳法則被埋沒了 34 年（vault 雖分別有提及 Nägeli 與山柳菊無融合生殖，但並未將兩者連結至孟德爾受挫史）。</li>
+</ul></div>
+  </section>
+
+  <section id="sec-teaching">
+    <h2><span class="sec-num">07</span> 教學提示與出題角度</h2>
+<ul>
+<li><strong>跨單元串聯（必修 2-1 遺傳 × 必修 3-1 演化 × 選修Ⅳ）</strong>：這篇正好能把學生在 Ch2 學到的「孟德爾分離律／多基因遺傳」與 Ch3 學到的「達爾文天擇論／現代綜合論」接成一條連貫的科學史脈絡，並同時對應手冊題 <strong>G02-23</strong>（達爾文金魚草實驗）、<strong>E02-39</strong>（現代綜合論不是達爾文提出的）與 <strong>E02-44</strong>（孟德爾再發現初期的學派衝突）。</li>
+<li><strong>教科書細微差異提醒</strong>：</li>
+<li>關於達爾文對融合遺傳的態度，Bergstrom Ch02／Ch06 與 Futuyma 4e 稱達爾文和同時代人一樣採融合觀點；Starr 14e Ch13 則細緻指出他「懷疑融合遺傳，卻提不出替代假說」。</li>
+<li>關於「抽印本寄給達爾文」，臺灣翰林版原提取文字曾寫「孟德爾親自把抽印本寄給達爾文」，教學時建議補上一句現代科學史考證：達爾文藏書中並無該抽印本，「未裁頁」屬於後人流傳的誤傳。</li>
+<li><strong>教甄申論高分結構</strong>：若考「達爾文天擇說為何在 19 世紀末至 20 世紀初遭遇危機，現代綜合論如何化解？」，可精準切分三層：① 融合遺傳＋Jenkin 稀釋質疑（達爾文缺顆粒遺傳）→ ② 1900 年孟德爾再發現初期反而引發「離散 vs. 連續」學派對立 → ③ 多基因累加模型＋族群遺傳學（Fisher／Haldane／Wright）促成現代綜合論。</li>
+</ul>
+  </section>
+
+<!-- chapter-nav:start（build_chapter_index.py 產生，請勿手改） -->
+<nav class="bw-chapter-nav" aria-label="課本章節導覽">
+  <div class="bw-cn-head"><span class="bw-cn-title">📖 課本章節導覽</span><a class="bw-cn-pos" href="index.html#b0-ch3">龍騰 必修 3-1｜3-1 生物的演化</a></div>
+  <div class="bw-cn-pn"><a class="prev" href="red-queen-hypothesis-examples.html"><small>← 上一篇 · 必修 3-1</small>紅皇后假說有哪些實例？</a><a class="next" href="evolution-history-and-theory-status.html"><small>下一篇 · 必修 3-1 →</small>演化論奠基於居維葉的災變說嗎？</a></div>
+  <div class="bw-cn-rel-title">相關章節的文章</div>
+  <div class="bw-cn-rel"><a href="wallace-why-sent-to-darwin.html"><small>同節 必修 3-1</small>為什麼華萊士要把自己的天擇論文章寄給達爾文看？</a><a href="darwin-lyell-malthus-reading.html"><small>同節 必修 3-1</small>萊爾怎麼認識達爾文？達爾文怎麼讀到萊爾與馬爾薩斯？</a><a href="darwin-delayed-publication.html"><small>同節 必修 3-1</small>達爾文回英國後，為什麼等了二十多年才公開演化論？</a><a href="darwin-pigeon-breeding-strategy.html"><small>同節 必修 3-1</small>達爾文為什麼要育種家鴿，並在第一章先講鴿子？</a><a href="darwin-biography-family-beagle.html"><small>同節 必修 3-1</small>達爾文本來念醫學系？他怎麼登上小獵犬號與家族有何淵源？</a></div>
+</nav>
+<!-- chapter-nav:end -->
+</main>
+
+<button class="ro-bottom-toc" type="button" onclick="roOpenDrawer('roTocDrawer')">📑 本篇段落導覽</button>
+<a class="ro-up-btn" href="#top" aria-label="回到頂部" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑</a>
+
+<script>
+  function roToggleTheme() {
+    var root = document.documentElement;
+    var current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    var next = current === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('biowiki-theme', next); } catch (e) {}
+    roUpdateThemeBtn();
+  }
+  function roUpdateThemeBtn() {
+    var btn = document.getElementById('roThemeBtn');
+    if (!btn) return;
+    var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    btn.innerHTML = isLight ? '🌙 深色' : '☀️ 亮色';
+    btn.setAttribute('aria-label', isLight ? '切換為深色閱讀模式' : '切換為亮色閱讀模式');
+  }
+  roUpdateThemeBtn();
+
+  function roOpenDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.add('open');
+  }
+  function roCloseDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.remove('open');
+  }
+  function openLightbox(src, alt) {
+    var lb = document.getElementById('roLightbox');
+    var img = document.getElementById('roLightboxImg');
+    if (lb && img) {
+      img.src = src;
+      img.alt = alt || '';
+      lb.classList.add('open');
+    }
+  }
+  function toggleEnglish() {
+    document.body.classList.toggle('hide-en');
+    var btn = document.getElementById('toggleEnBtn');
+    if (btn) {
+      btn.textContent = document.body.classList.contains('hide-en')
+        ? '完整：顯示英文原文'
+        : '精簡：隱藏英文原文';
+    }
+  }
+  function switchFigLang(btn, lang) {
+    var card = btn.closest('.figure-card');
+    if (!card) return;
+    card.querySelectorAll('.fig-lang-btn').forEach(function(b) {
+      b.classList.remove('active');
+    });
+    btn.classList.add('active');
+    var zhImg = card.querySelector('.fig-zh');
+    var enImg = card.querySelector('.fig-en');
+    if (zhImg && enImg) {
+      zhImg.classList.toggle('fig-hidden', lang !== 'zh');
+      enImg.classList.toggle('fig-hidden', lang !== 'en');
+    }
+  }
+  (function initReadingOutpostShell() {
+    var tocList = document.getElementById('roTocList');
+    var headings = document.querySelectorAll('h2');
+    if (tocList && headings.length) {
+      headings.forEach(function(h, idx) {
+        if (!h.id) h.id = 'ro-sec-' + (idx + 1);
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent.trim();
+        tocList.appendChild(a);
+      });
+    }
+    document.querySelectorAll('table').forEach(function(table) {
+      var headers = Array.from(table.querySelectorAll('thead th, tr:first-child th')).map(function(th) {
+        return th.innerText.trim().replace(/[\r\n\t ]+/g, ' ');
+      });
+      if (!headers.length) return;
+      table.classList.add('ro-resp-table');
+      table.querySelectorAll('tr').forEach(function(tr) {
+        if (tr.querySelector('th')) return;
+        Array.from(tr.children).forEach(function(td, idx) {
+          if (td.tagName === 'TD' && !td.getAttribute('data-label') && headers[idx]) {
+            td.setAttribute('data-label', headers[idx]);
+          }
+        });
+      });
+    });
+    document.querySelectorAll('main img').forEach(function(img) {
+      img.addEventListener('click', function() {
+        openLightbox(img.src, img.alt);
+      });
+    });
+  })();
+</script>
+<script src="site-nav.js?v=a16620e3"></script>
+<script src="figure-language.js"></script>
+</body>
+</html>

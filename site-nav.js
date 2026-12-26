@@ -152,6 +152,12 @@
           keywords: '紅皇后假說 Red Queen hypothesis Leigh Van Valen 范瓦倫 紐西蘭泥蝸牛 Potamopyrgus antipodarum Lively 秀麗隱桿線蟲 C. elegans Morran 水蚤 Daphnia Pasteuria Decaestecker 綠膿桿菌 Pseudomonas 噬菌體 LKD16 LMA2 Betts 黏液瘤病毒 myxoma 歐洲穴兔 軍備競賽 arms race 表現型配合 杜鵑 粗皮蠑螈 束帶蛇 TTX 日本山茶 山茶象鼻蟲 菊石 海百合 存活曲線 有性生殖 兩倍代價 頻率依存型天擇 ｜課本 必修 3-1 3-1 生物的演化'
         },
         {
+          href: 'mendel-and-darwin-intersection.html',
+          title: '孟德爾和達爾文有何交集？彼此有互相影響嗎？',
+          tag: '3-1',
+          keywords: '孟德爾 Mendel 達爾文 Darwin 歷史交集 單向閱讀 融合遺傳 blending inheritance 顆粒式遺傳 particulate inheritance 泛生論 pangenesis 芽球 gemmules 詹金 Fleeming Jenkin 金魚草 雙瓣花 未裁頁 uncut pages 福克 Focke 布魯恩自然史學會會刊 1866 1900 孟德爾學派 生物統計學派 biometricians 現代綜合論 Modern Synthesis Campbell Freeman Futuyma Bergstrom Griffiths Cox Starr Raven Pierce 高中必修 ｜課本 必修 3-1 3-1 生物的演化'
+        },
+        {
           href: 'evolution-history-and-theory-status.html',
           title: '演化論奠基於居維葉的災變說嗎？',
           tag: '3-1',
