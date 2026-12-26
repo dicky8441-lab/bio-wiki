@@ -173,13 +173,19 @@
           href: 'darwin-delayed-publication.html',
           title: '達爾文回英國後，為什麼等了二十多年才公開演化論？',
           tag: '3-1',
-          keywords: '達爾文 Darwin 小獵犬號 HMS Beagle 物種起源 On the Origin of Species 延遲發表 20年 23年 1836 1842 1844 1856 1858 1859 華萊士 Wallace 萊爾 Lyell 胡克 Hooker 赫胥黎 Huxley 藤壺 barnacles 鴿子 宗教爭議 異端 heresy 證據累積 四卷本 摘要 馬修 Matthew 遺跡 Vestiges 愛瑪 Emma 慢性病 Campbell Futuyma Bergstrom Brooker Griffiths Hickman Sadava Raven Solomon 泰宇 全華 翰林 高中必修 ｜課本 必修 3-1 3-1 生物的演化'
+          keywords: '達爾文 Darwin 小獵犬號 HMS Beagle 物種起源 On the Origin of Species 延遲發表 20年 23年 1836 1842 1844 1856 1858 1859 華萊士 Wallace 萊爾 Lyell 胡克 Hooker 赫胥黎 Huxley 藤壺 barnacles 鴿子 宗教爭議 異端 heresy 證據累積 四卷本 摘要 馬修 Matthew 遺跡 Vestiges 愛瑪 Emma 安妮 Annie 早夭 慢性病 查加斯病 Chagas 水療 猩紅熱 Charles Waring Campbell Futuyma Bergstrom Brooker Griffiths Hickman Sadava Raven Solomon 泰宇 全華 翰林 高中必修 ｜課本 必修 3-1 3-1 生物的演化'
         },
         {
           href: 'darwin-pigeon-breeding-strategy.html',
           title: '達爾文為什麼要育種家鴿，並在第一章先講鴿子？',
           tag: '3-1',
           keywords: '達爾文 Darwin 家鴿 鴿子 pigeon breeding 岩鴿 原鴿 Columba livia 人擇 artificial selection 天擇 natural selection 物種起源 第一章 馴化下的變異 維多利亞 養鴿愛好者 pigeon fanciers 模式系統 model system 初生物種 incipient species 信鴿 鬍鬚鴿 氣囊鴿 扇尾鴿 于宏燦 Bergstrom Freeman Sadava Raven Hickman Starr 高中必修 ｜課本 必修 3-1 3-1 生物的演化'
+        },
+        {
+          href: 'darwin-biography-family-beagle.html',
+          title: '達爾文本來念醫學系？他怎麼登上小獵犬號與家族有何淵源？',
+          tag: '3-1',
+          keywords: '達爾文 Darwin 生平 愛丁堡醫學院 醫學系 麻醉 手術 劍橋 神學 教士 亨斯洛 Henslow 費茲羅伊 FitzRoy 鼻子形狀 小獵犬號 HMS Beagle 自費 談話伴侶 舅舅 岳父 約書亞 威治伍德 Josiah Wedgwood 瓷器家族 愛瑪 Emma 表姊 表親通婚 近交衰退 祖父 伊拉斯謨斯 Erasmus Darwin Zoonomia 單一生命絲 父親 羅伯特 Robert Darwin 財務優渥 Campbell Sadava Solomon Futuyma Bergstrom Brooker Hickman Raven Griffiths 翰林 高中必修 ｜課本 必修 3-1 3-1 生物的演化'
         },
         {
           href: 'evolution-definition-and-luca-evidence.html',

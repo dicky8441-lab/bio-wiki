@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>達爾文本來念醫學系？他怎麼登上小獵犬號、娶表姊，家族又如何影響他？｜Bio-Wiki</title>
+<script>
+  (function() {
+    try {
+      var saved = localStorage.getItem('biowiki-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root {
+    --bg-primary: #181614;
+    --bg-pillbar: #24201c;
+    --bg-card: #211e1a;
+    --bg-quote: #26221e;
+    --bg-tag: #2d2823;
+    --text-primary: #f6f1ea;
+    --text-body: #ddd5ca;
+    --text-secondary: #bfb5a8;
+    --text-muted: #9a8e80;
+    --primary: #5bc0eb;
+    --primary-light: rgba(91, 192, 235, 0.12);
+    --primary-border: rgba(91, 192, 235, 0.32);
+    --accent: #f4c44e;
+    --accent-light: rgba(244, 196, 78, 0.12);
+    --warn: #f87171;
+    --warn-bg: rgba(248, 113, 113, 0.10);
+    --border-color: rgba(246, 241, 234, 0.09);
+    --border-strong: rgba(246, 241, 234, 0.16);
+    --taupe-fab: rgba(104, 91, 78, 0.94);
+    --radius: 16px;
+    --radius-sm: 12px;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  html[data-theme="light"] {
+    --bg-primary: #fbf8f4;
+    --bg-pillbar: #f0ece3;
+    --bg-card: #ffffff;
+    --bg-quote: #f6f2ea;
+    --bg-tag: #eee8dd;
+    --text-primary: #2f2820;
+    --text-body: #4a3f35;
+    --text-secondary: #5e5043;
+    --text-muted: #756656;
+    --primary: #1b9dce;
+    --primary-light: rgba(27, 157, 206, 0.12);
+    --primary-border: rgba(27, 157, 206, 0.35);
+    --accent: #b86b11;
+    --accent-light: rgba(244, 196, 78, 0.22);
+    --warn: #dc2626;
+    --warn-bg: rgba(220, 38, 38, 0.08);
+    --border-color: rgba(74, 63, 53, 0.12);
+    --border-strong: rgba(74, 63, 53, 0.22);
+    --taupe-fab: rgba(105, 90, 74, 0.94);
+    --shadow: 0 4px 18px rgba(47, 40, 32, 0.08);
+    color-scheme: light;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+  }
+
+  body {
+    font-family: "Noto Sans TC", "PingFang TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-body);
+    font-size: 18px;
+    line-height: 1.78;
+    padding: 0 0 96px 0;
+    -webkit-font-smoothing: antialiased;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .ro-header-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 12px 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(180deg, var(--bg-primary) 70%, rgba(24, 22, 20, 0));
+  }
+
+  html[data-theme="light"] .ro-header-wrap {
+    background: linear-gradient(180deg, #fbf8f4 70%, rgba(251, 248, 244, 0));
+  }
+
+  .ro-pillbar {
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+
+  .ro-brand-group {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+
+  .ro-menu-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #5bc0eb;
+    color: #181614;
+    border: none;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  html[data-theme="light"] .ro-menu-circle {
+    background: #67c3eb;
+    color: #1f1a15;
+  }
+
+  .ro-menu-circle span {
+    display: block;
+    width: 16px;
+    height: 2.2px;
+    background: #181614;
+    border-radius: 2px;
+  }
+
+  .ro-brand-link {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    min-width: 0;
+  }
+
+  .ro-brand-zh {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-brand-en {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+
+  .ro-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .ro-theme-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .ro-cta-pill {
+    appearance: none;
+    background: #f4c44e;
+    color: #1c1814;
+    border: none;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  html[data-theme="light"] .ro-cta-pill {
+    background: #f6c84c;
+    color: #2f2820;
+  }
+
+  main.container {
+    max-width: 700px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 22px 0;
+  }
+
+  .hero {
+    text-align: left;
+    margin-bottom: 32px;
+    padding: 4px 0 20px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .meta-line {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .meta-pill, .meta-pill-muted {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--bg-tag);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+  }
+
+  .meta-pill {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: var(--primary-border);
+  }
+
+  h1 {
+    font-size: clamp(26px, 6.2vw, 34px);
+    line-height: 1.38;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.015em;
+    margin: 6px 0 14px;
+    text-align: left;
+  }
+
+  .subtitle {
+    font-size: 17px;
+    line-height: 1.68;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  section {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin-bottom: 42px;
+    scroll-margin-top: 84px;
+  }
+
+  h2 {
+    font-size: clamp(22px, 5.2vw, 27px);
+    line-height: 1.45;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 44px 0 18px;
+    padding: 0 0 10px 0;
+    border-bottom: 1px solid var(--border-color);
+    display: block;
+  }
+
+  h2 .sec-num {
+    color: var(--accent);
+    margin-right: 6px;
+    font-weight: 800;
+  }
+
+  h3 {
+    font-size: 20px;
+    line-height: 1.5;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 28px 0 12px;
+  }
+
+  p {
+    font-size: 18px;
+    line-height: 1.78;
+    color: var(--text-body);
+    margin-bottom: 18px;
+  }
+
+  ul, ol {
+    margin: 0 0 22px 24px;
+    color: var(--text-body);
+  }
+
+  li {
+    font-size: 18px;
+    line-height: 1.75;
+    margin-bottom: 10px;
+  }
+
+  strong {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.9em;
+    background: var(--bg-tag);
+    color: var(--accent);
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+
+  main a:not(.ro-cta-pill):not(.ro-brand-link) {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  .tldr-card, .source-card, .callout, .callout-warn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin: 20px 0;
+  }
+
+  .tldr-card {
+    border-left: 4px solid var(--accent);
+  }
+
+  .callout {
+    border-left: 4px solid var(--primary);
+  }
+
+  .callout-warn {
+    border-left: 4px solid var(--warn);
+    background: var(--warn-bg);
+  }
+
+  .tldr-label, .callout-title, .source-book {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .callout-warn .callout-title {
+    color: var(--warn);
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .timeline-step {
+    padding-left: 4px;
+    border-bottom: 1px dashed var(--border-color);
+    padding-bottom: 12px;
+  }
+
+  .timeline-step:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .timeline-step-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .timeline-step-title span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #181614;
+    font-size: 14px;
+    font-weight: 800;
+    margin-right: 8px;
+  }
+
+  .figure-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 24px 0;
+  }
+
+  .figure-img-wrap {
+    padding: 14px;
+    background: #f8fafc;
+    cursor: zoom-in;
+  }
+
+  .fig-lang-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--bg-pillbar);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .fig-lang-tabs {
+    display: inline-flex;
+    gap: 6px;
+  }
+
+  .fig-lang-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+
+  .fig-lang-btn.active {
+    background: var(--primary);
+    color: #181614;
+    border-color: var(--primary);
+  }
+
+  html[data-theme="light"] .fig-lang-btn.active {
+    color: #ffffff;
+  }
+
+  .fig-lang-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .figure-img-wrap img.fig-hidden {
+    display: none;
+  }
+
+  main img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    background: #ffffff;
+    padding: 8px;
+    margin: 0 auto;
+    cursor: zoom-in;
+  }
+
+  .zoom-hint {
+    display: block;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    padding: 6px 4px 0;
+  }
+
+  .figure-body {
+    padding: 14px 16px 16px;
+  }
+
+  .figure-title {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .figure-caption {
+    font-size: 15.5px;
+    line-height: 1.68;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+
+  .figure-caption-en {
+    font-size: 13.5px;
+    line-height: 1.58;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 10px;
+  }
+
+  .figure-guide {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--bg-quote);
+    border-left: 3px solid var(--accent);
+    font-size: 15px;
+    line-height: 1.68;
+    color: var(--text-body);
+  }
+
+  .figure-guide strong {
+    color: var(--accent);
+  }
+
+  .source-header {
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .source-loc {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  .quote-block {
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed var(--border-color);
+  }
+
+  .quote-block:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .quote-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .quote-en {
+    background: var(--bg-quote);
+    border-left: 3px solid var(--primary);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 15px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin: 10px 0 12px;
+    word-break: break-word;
+  }
+
+  body.hide-en .quote-en {
+    display: none;
+  }
+
+  .quote-tw {
+    font-size: 17.5px;
+    line-height: 1.78;
+    color: var(--text-body);
+  }
+
+  .quote-tw strong {
+    color: var(--accent);
+    background: rgba(244, 196, 78, 0.10);
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+
+  html[data-theme="light"] .quote-tw strong {
+    color: #8c4d06;
+    background: rgba(246, 200, 76, 0.28);
+  }
+
+  .toggle-en-btn {
+    appearance: none;
+    background: var(--bg-tag);
+    color: var(--accent);
+    border: 1px solid rgba(244, 196, 78, 0.35);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0 26px;
+    font-size: 16px;
+  }
+
+  th, td {
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+    vertical-align: top;
+    color: var(--text-body);
+  }
+
+  th {
+    background: var(--bg-pillbar);
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  @media (max-width: 680px) {
+    table.ro-resp-table,
+    table.ro-resp-table thead,
+    table.ro-resp-table tbody,
+    table.ro-resp-table th,
+    table.ro-resp-table td,
+    table.ro-resp-table tr {
+      display: block;
+      width: 100%;
+    }
+
+    table.ro-resp-table thead {
+      display: none;
+    }
+
+    table.ro-resp-table tr {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    table.ro-resp-table td {
+      border: none;
+      border-bottom: 1px dashed var(--border-color);
+      padding: 8px 0;
+      text-align: left !important;
+    }
+
+    table.ro-resp-table td:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    table.ro-resp-table td:first-child {
+      padding-top: 0;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    table.ro-resp-table td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+  }
+
+  .ro-bottom-toc {
+    position: fixed;
+    left: 16px;
+    bottom: 20px;
+    z-index: 95;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 9px 15px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    max-width: calc(100vw - 88px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-up-btn {
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    z-index: 95;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    text-decoration: none !important;
+  }
+
+  .ro-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 200;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .ro-drawer-backdrop.open {
+    display: flex;
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-backdrop {
+      align-items: center;
+      padding: 24px;
+    }
+  }
+
+  .ro-drawer-panel {
+    width: 100%;
+    max-width: 500px;
+    max-height: 78vh;
+    overflow-y: auto;
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-strong);
+    border-radius: 20px 20px 0 0;
+    padding: 18px 18px 28px;
+    box-shadow: var(--shadow);
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-panel {
+      border-radius: 18px;
+    }
+  }
+
+  .ro-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .ro-drawer-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .ro-drawer-close {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+
+  .ro-drawer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ro-drawer-list a {
+    display: block;
+    text-decoration: none !important;
+    color: var(--text-body) !important;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .ro-drawer-list a.active {
+    color: #181614 !important;
+    background: var(--accent);
+    border-color: var(--accent);
+    font-weight: 800;
+  }
+
+  .ro-lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 300;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    cursor: zoom-out;
+  }
+
+  .ro-lightbox.open {
+    display: flex;
+  }
+
+  .ro-lightbox img {
+    max-width: 100%;
+    max-height: 92vh;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 8px;
+  }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+</style>
+<link rel="stylesheet" href="figure-language.css">
+<link rel="stylesheet" href="site-common.css?v=fea672ed">
+</head>
+<body>
+
+<div class="ro-header-wrap">
+  <div class="ro-pillbar">
+    <div class="ro-brand-group">
+      <button class="ro-menu-circle" type="button" aria-label="開啟專題選單" onclick="roOpenDrawer('roSiteDrawer')">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="ro-brand-link" href="index.html">
+        <span class="ro-brand-zh">400X 的日常切片</span>
+        <span class="ro-brand-en">BIO-WIKI EVIDENCE</span>
+      </a>
+    </div>
+    <div class="ro-top-actions">
+      <button class="ro-theme-btn" id="roThemeBtn" type="button" onclick="roToggleTheme()">☀️ 亮色</button>
+      <button class="ro-cta-pill" type="button" onclick="roOpenDrawer('roSiteDrawer')">專題目錄</button>
+    </div>
+  </div>
+</div>
+
+<!-- Site-Wide Topics Drawer (dynamically populated by site-nav.js) -->
+<div class="ro-drawer-backdrop" id="roSiteDrawer" onclick="if(event.target===this)roCloseDrawer('roSiteDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📚 Bio-Wiki 全站專題</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roSiteDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list">
+      <a href="index.html">🏠 首頁：課本章節總覽</a>
+      <a href="plant-gene-transfer-methods.html" class="active">基改植物如何將目標基因送入植物細胞？</a>
+    </div>
+  </div>
+</div>
+
+<!-- In-Page TOC Drawer -->
+<div class="ro-drawer-backdrop" id="roTocDrawer" onclick="if(event.target===this)roCloseDrawer('roTocDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📑 本篇段落導覽</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roTocDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list" id="roTocList" onclick="roCloseDrawer('roTocDrawer')"></div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="ro-lightbox" id="roLightbox" onclick="this.classList.remove('open')">
+  <img id="roLightboxImg" alt="">
+</div>
+
+<main class="container" id="top">
+
+  <header class="hero">
+    <div class="meta-line">
+      <span class="meta-pill">演化與生物多樣性</span>
+      <span class="meta-pill-muted">龍騰 必修 3-1</span>
+      <span class="meta-pill-muted">11 部來源 · 3 張原圖</span>
+    </div>
+    <!-- hero-title:start（build_chapter_index.py 依筆記 frontmatter 產生，請勿手改） -->
+    <p class="hero-eyebrow">達爾文生平與家族影響</p>
+    <h1>達爾文本來念醫學系？他怎麼登上小獵犬號、娶表姊，家族又如何影響他？</h1>
+    <p class="subtitle"><strong>從愛丁堡醫學院退學、轉讀劍橋神學，靠恩師亨斯洛引薦與舅舅（未來岳父）力勸父親資助才自費登上小獵犬號。</strong>醫師父親的財富、祖父 Erasmus 的演化先聲，以及威治伍德瓷器家族聯姻，共同鋪就了達爾文的研究之路。</p>
+    <!-- hero-title:end -->
+  </header>
+
+  <section id="sec-tldr">
+    <div class="tldr-card">
+      <div class="tldr-label">⚡ 一句話核心結論</div>
+      <p><strong>達爾文最初依醫師父親期望赴愛丁堡大學學醫，卻因受不了無麻醉手術而退學、轉入劍橋攻讀神學；畢業後憑藉劍橋恩師亨斯洛引薦，以及出身威治伍德瓷器家族的舅舅（也是後來岳父）力勸父親資助，才得以自費擔任小獵犬號船長費茲羅伊的紳士談話伴侶兼隨船博物學家。返英後他娶了表姊愛瑪，並在祖父伊拉斯謨斯的早期演化思維遺澤與家族優渥財務支持下，得以餘生無須謀生、專心完成《物種起源》。</strong></p>
+    </div>
+  </section>
+
+  <section id="sec-1">
+    <h2><span class="sec-num">01</span> 專有名詞白話解析</h2>
+<ul>
+<li><strong>愛丁堡醫學院與劍橋神學（Edinburgh Medicine &amp; Cambridge Clergy）</strong>：</li>
+<li><strong>課本定義</strong>：達爾文（1809–1882）生於英格蘭什魯斯伯里（Shrewsbury），原依醫師父親期望赴愛丁堡大學學醫，因反感無麻醉時代的手術與枯燥課程而退學，轉入劍橋大學準備成為英格蘭教會神職人員（Campbell 13e、Sadava 12e、Solomon 11e）。</li>
+<li><strong>學生易懂說明</strong>：19 世紀英國的鄉村牧師／教士工作清閒、有穩定社會地位，當時許多英國博物學家都同時是教士；所以達爾文轉去念神學，其實是父親幫他安排的一條「既體面、又能順便玩自然觀察」的退路。</li>
+<li><strong>小獵犬號紳士伴侶（Captain's Companion &amp; Ship's Naturalist）</strong>：</li>
+<li><strong>課本定義</strong>：1831 年達爾文經劍橋植物學教授亨斯洛（John Henslow）推薦給小獵犬號船長費茲羅伊（Robert FitzRoy），並非領薪水受雇，而是<strong>自費同行</strong>，擔任年齡與社經地位相當的船長談話伴侶兼隨船博物學家（Campbell 13e、Bergstrom Ch02、翰林手冊 E02-05）。</li>
+<li><strong>學生易懂說明</strong>：英國海軍禮制規定船長在船上地位孤高、不能隨便跟下屬軍官聊天，而小獵犬號前一任船長又在南美抑鬱自殺，所以 22 歲的費茲羅伊特別找一位家世背景相仿、能一起吃飯聊天的年輕紳士同行。</li>
+<li><strong>伊拉斯謨斯·達爾文與《<em>Zoonomia</em>》（Erasmus Darwin, 1731–1802）</strong>：</li>
+<li><strong>課本定義</strong>：查爾斯·達爾文的祖父，身兼名醫、自然哲學家、植物學者與詩人；在《<em>Zoonomia</em>》（1794–1796）與詩作《自然的殿堂（<em>The Temple of Nature</em>）》（1803）中主張所有生命源自「單一生命絲（single living filament）」，是比拉馬克還早的演化倡議者（Bergstrom Ch02、Brooker 4e）。</li>
+<li><strong>學生易懂說明</strong>：達爾文的爺爺早就寫書主張所有生物源自共同祖先，甚至猜測人類和靈長類有共同祖先；只是爺爺還以為後天練出來的特徵會遺傳，沒有想出「天擇」這套正確機制。</li>
+</ul>
+  </section>
+
+  <section id="sec-2">
+    <h2><span class="sec-num">02</span> 求學轉折與登上小獵犬號的關鍵推手</h2>
+<table class="resp-table">
+<thead>
+<tr>
+<th style="text-align: left;">人生階段</th>
+<th style="text-align: left;">關鍵經過（本機教科書與演講記載）</th>
+<th style="text-align: left;">關鍵推手與插曲</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="人生階段" style="text-align: left;"><strong>愛丁堡念醫學系（退學）</strong></td>
+<td data-label="關鍵經過（本機教科書與演講記載）" style="text-align: left;">自幼愛採集昆蟲、釣魚與讀自然書；醫師父親看不出博物學出路，將他送往愛丁堡大學學醫。因課程枯燥，且無麻醉時代的外科手術令他恐懼作嘔，最終退學（Campbell 13e、Sadava 12e、Solomon 11e）。</td>
+<td data-label="關鍵推手與插曲" style="text-align: left;">期間經常翹課參加自然學會採集與製作標本（于宏燦教授演講）。</td>
+</tr>
+<tr>
+<td data-label="人生階段" style="text-align: left;"><strong>轉入劍橋念神學</strong></td>
+<td data-label="關鍵經過（本機教科書與演講記載）" style="text-align: left;">父親改安排他進劍橋大學基督學院修習神學、準備當教士。但他對科學的熱情始終高於神學，成為植物學教授<strong>亨斯洛（John Henslow）</strong>的門生（Campbell 13e、Sadava 12e、全華 Ch3）。</td>
+<td data-label="關鍵推手與插曲" style="text-align: left;">雖自謙在劍橋虛度光陰，畢業考仍考進前十名（于宏燦教授演講）。</td>
+</tr>
+<tr>
+<td data-label="人生階段" style="text-align: left;"><strong>獲邀登上小獵犬號（1831）</strong></td>
+<td data-label="關鍵經過（本機教科書與演講記載）" style="text-align: left;">畢業後經亨斯洛推薦給 22 歲的費茲羅伊船長（前任船長在南美自殺），擔任自費同行的船長談話伴侶兼隨船博物學家（Campbell 13e、Bergstrom Ch02、于宏燦演講）。</td>
+<td data-label="關鍵推手與插曲" style="text-align: left;"><strong>① 舅舅（未來岳父）神助攻</strong>：父親原本一口回絕出錢，靠舅舅力勸才同意資助旅費並雇僕人 Syms Covington 協助製備標本。<br><strong>② 鼻子差點被刷掉</strong>：費茲羅伊深信面相學，一度懷疑達爾文的鼻子形狀缺乏毅力，差點拒絕錄取他（Raven <em>Plants</em> 8e 圖 11.1）。</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-warn"><p>⚠️ <strong>常見誤解</strong>：以為達爾文是「以專業自然學者身分受英國政府聘僱上船」。臺灣翰林版教師手冊（E02-05）明確指出：他其實是因<strong>社會地位能與船長作伴</strong>且自費才得以上船，航行中主要負責採集（甚至會品嚐採集到的奇特生物），回國後仰賴鳥類學家 John Gould 等專家協助鑑定分類。</p></div>
+  </section>
+
+  <section id="sec-3">
+    <h2><span class="sec-num">03</span> 家族影響力地圖：祖父、父親、舅舅與表姊愛瑪</h2>
+<ol>
+<li><strong>祖父：伊拉斯謨斯·達爾文（Erasmus Darwin, 1731–1802）——思想上的先聲</strong>
+   - 身兼英國名醫、植物學者與詩人，在《<em>Zoonomia</em>》與《自然的殿堂》中早就主張生命源自「單一生命絲（single living filament）」、推論人類與靈長類共祖，也觀察到馴化育種與生存競爭；只因未將生存競爭連結至演化改變，加上相信後天性狀遺傳，未能建立天擇理論（Bergstrom Ch02、Brooker 4e、Freeman 8e）。
+   - ⚠️ <strong>時間差提醒</strong>：祖父於 <strong>1802 年</strong>過世，比達爾文（1809 年出生）早逝 7 年，兩人<strong>從未見過面</strong>；祖父對孫子的影響來自家族藏書與學術遺澤，而非生前親自教導（南一版高中課本簡寫「幼年受祖父引導閱讀自然科學」易生誤會）。</li>
+<li><strong>父親（醫師，史料全名 Robert Waring Darwin）——嚴格規劃與經濟後盾</strong>
+   - 雖然起初對兒子的博物學興趣不以為然（送學醫、轉神學、反對航海），但最終在舅舅勸說下出資支持小獵犬號航行與隨行僕人；更重要的是，他身為富裕名醫所留下的<strong>優渥財務狀況（comfortable finances）</strong>，使達爾文返英後餘生無須為生計奔波，得以花費二十年專心實驗、通信與寫作（Futuyma 5e Ch01）。</li>
+<li><strong>舅舅兼未來岳父（威治伍德瓷器家族掌門人）——關鍵人生轉捩點</strong>
+   - 達爾文母親出身英國著名的 <strong>Wedgwood（威治伍德）瓷器家族</strong>；在父親堅決反對資助小獵犬號航行時，正是這位深獲達爾文父親敬重的舅舅出面說情，才促成這趟改寫生物學史的五年航程（于宏燦教授演講）。</li>
+<li><strong>表姊兼妻子：愛瑪·威治伍德（Emma Wedgwood, 1808–1896）——婚姻與近親通婚的遺傳學故事</strong>
+   - 1839 年（返英三年後），達爾文娶了大他約 9 個月的<strong>表姊愛瑪·威治伍德</strong>（即上述舅舅的女兒；Hickman 19e 圖 6.5 稱「表姊」，演講口語偶誤稱「表妹」）。
+   - Griffiths 12e Ch18 族群遺傳學在說明<strong>近親繁殖提高有害隱性等位基因純合風險</strong>時，亦點名查爾斯·達爾文與愛因斯坦、巴哈、維多利亞女王同為歷史上著名的表親通婚實例。</li>
+</ol>
+  </section>
+
+  <section id="sec-figures">
+    <h2><span class="sec-num">04</span> 經典教科書原圖解析</h2>
+    <p>以下原書圖取自本頁引用段落所在章節，點擊圖片可全螢幕放大；含英文圖說之插圖支援一鍵切換繁中標註版與英文原圖。</p>
+    <div class="figure-card">
+      <div class="bw-languages" role="group" aria-label="圖片語言"><button type="button" data-lang="zh" aria-pressed="true">繁中標註版</button><button type="button" data-lang="en" aria-pressed="false">英文原圖</button></div>
+      <div class="figure-img-wrap">
+        <img data-bw-en="images/BergstromEvolution_Ch02_Fig2-7.png" src="images/BergstromEvolution_Ch02_Fig2-7_zhTW.jpg" alt="Bergstrom Evolution Ch02 圖 2.7 伊拉斯謨斯達爾文肖像">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 1｜Bergstrom Evolution Ch02（圖 2.7）</div>
+        <div class="figure-caption">圖 2.7　伊拉斯謨斯·達爾文（Erasmus Darwin，1731–1802）。查爾斯·達爾文的祖父在著作《<em>Zoonomia</em>》中率先提出生物會隨時間演化、所有生命源自「單一生命絲」的觀念（兩人因祖父早逝 7 年而從未見過面）。</div>
+        <div class="figure-caption-en">FIGURE 2.7 Erasmus Darwin (1731–1802). Charles Darwin’s grandfather proposed the idea of evolutionary change in his book Zoonomia.</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Hickman19e_Ch06_Fig6-5.jpg" alt="Hickman 19e Ch06 圖 6.5 1840年達爾文肖像與小獵犬海峽水彩畫">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 2｜Hickman 19e Ch06（圖 6.5）</div>
+        <div class="figure-caption">達爾文與小獵犬號（H.M.S. Beagle）。A，達爾文於 1840 年，這是小獵犬號返回英國四年後、也是他與表姊 Emma Wedgwood 結婚一年後的模樣。B，小獵犬號於 1833 年航行於南美洲最南端火地島的小獵犬海峽（Beagle Channel），由隨船畫師 Conrad Martens 所繪。</div>
+        <div class="figure-caption-en">Figure 6.5 Charles Darwin and H.M.S. Beagle. A, Darwin in 1840, four years after the Beagle returned to England, and a year after his marriage to his cousin, Emma Wedgwood. B, The H.M.S. Beagle sails in Beagle Channel, Tierra del Fuego, on the southern tip of South America in 1833. The watercolor was painted by Conrad Martens, one of two official artists on the voyage of the Beagle.</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="bw-languages" role="group" aria-label="圖片語言"><button type="button" data-lang="zh" aria-pressed="true">繁中標註版</button><button type="button" data-lang="en" aria-pressed="false">英文原圖</button></div>
+      <div class="figure-img-wrap">
+        <img data-bw-en="images/RavenPlants8e_Ch11_Fig11-1.png" src="images/RavenPlants8e_Ch11_Fig11-1_zhTW.jpg" alt="Raven Plants 8e Ch11 圖 11-1 達爾文與鼻子形狀軼事">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 3｜Raven Plants 8e Ch11（圖 11-1）</div>
+        <div class="figure-caption">圖 11-1　Charles Darwin。在《小獵犬號航海記》中，達爾文笑談自己獲選為隨船博物學家時，差一點因為鼻子的形狀被深信面相學的費茲羅伊船長拒絕登船。</div>
+        <div class="figure-caption-en">11–1 Charles Darwin. In his book The Voyage of the Beagle, Darwin recalled that he had run a very narrow risk of being rejected on account of the shape of his nose by Captain FitzRoy, who believed he could judge character by facial features.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-sources">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+      <h2 style="margin:0;"><span class="sec-num">05</span> 經典教科書原始文獻考證（中英對照）</h2>
+      <button id="toggleEnBtn" class="ro-theme-btn" type="button" onclick="toggleEnglish()">精簡：隱藏英文原文</button>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Campbell 13e Ch22</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Charles Darwin (1809–1882) was born in Shrewsbury, in western England. Even as a boy, he had a consuming interest in nature. When he was not reading nature books, he was fishing, hunting, riding, and collecting insects. However, Darwin&#x27;s father, a physician, could see no future for his son as a naturalist and sent him to medical school in Edinburgh. But Charles found medicine boring and surgery before the days of anesthesia horrifying. He quit medical school and enrolled at Cambridge University, intending to become a clergyman. (At that time, many scholars of science belonged to the clergy.)</div>
+        <div class="quote-tw">查爾斯·達爾文（Charles Darwin, 1809–1882）生於英格蘭西部的什魯斯伯里（Shrewsbury）。早在童年時，他就對自然有著濃厚的興趣——不是在讀自然書籍，就是在釣魚、打獵、騎馬或採集昆蟲。然而，達爾文的父親是位醫師，看不出兒子身為博物學家的出路，便把他送去愛丁堡念醫學。但查爾斯覺得醫學乏味，麻醉術尚未發明時代的手術更令他感到恐懼，他毅然退學，轉入劍橋大學，打算成為一名神職人員（在那個時代，許多科學學者同時也是教士）。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Campbell 13e Ch22</span></div>
+      <div class="quote-block">
+        <div class="quote-en">At Cambridge, Darwin became the protégé of John Henslow, a botany professor. Soon after Darwin graduated, Henslow recommended him to Captain Robert FitzRoy, who was readying the survey ship HMS Beagle for a voyage around the world. Darwin would pay his own way and serve as a conversation partner to the young captain. FitzRoy, who was himself an adept scientist, accepted Darwin because he was a skilled naturalist and they were of similar age and social class.</div>
+        <div class="quote-tw">在劍橋，達爾文成了植物學教授約翰·亨斯洛（John Henslow）的學生。達爾文畢業後不久，亨斯洛將他推薦給羅伯特·費茲羅伊船長（Captain Robert FitzRoy），後者正在為小獵犬號（HMS Beagle）的環球考察航行做準備。達爾文將自費同行，擔任年輕船長的談話伴侶。費茲羅伊本人也是一位優秀的科學家，他接受了達爾文，因為後者是一位出色的博物學家，而且兩人年齡相仿、社會階層相近。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Sadava 12e Ch19</span></div>
+      <div class="quote-block">
+        <div class="quote-en">In the 1820s, a young Charles Darwin became passionately interested in the subjects of geology (with its new sense of Earth’s great age) and natural history (the scientific study of how different organisms function and carry out their lives in nature). Despite these interests, he planned, at his father’s behest, to become a doctor. But surgery conducted without anesthesia nauseated Darwin, and he gave up medicine to study at Cambridge University for a career as a clergyman in the Church of England. Always more interested in science than in theology, he gravitated toward scientists on the faculty, especially the botanist John Henslow. In 1831, Henslow recommended Darwin for a position on HMS Beagle, a Royal Navy vessel that was preparing for a survey voyage around the world (Figure 19.1).</div>
+        <div class="quote-tw">1820 年代，年輕的 Charles Darwin 對地質學與博物學產生濃厚興趣；前者帶來「地球極為古老」的新觀念，後者則以科學方法研究不同生物如何運作，以及如何在自然中生活。儘管有這些興趣，他仍依父親的期望，打算成為醫師。然而，沒有麻醉的外科手術令 Darwin 作嘔，他於是放棄醫學，進入劍橋大學，準備成為英格蘭教會的牧師。他對科學的興趣始終高於神學，因而逐漸親近學院裡的科學家，尤其是植物學家 John Henslow。1831 年，Henslow 推薦 Darwin 登上英國皇家海軍正在準備環球測量航行的小獵犬號（HMS <em>Beagle</em>）（圖 19.1）。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Solomon 11e Ch18</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Darwin, the son of a prominent physician, was sent at the age of 15 to study medicine at the University of Edinburgh. Finding himself unsuited for medicine, he transferred to Cambridge University to study theology. During that time, he became the protégé of the Reverend John Henslow, who was a professor of botany. Henslow encouraged Darwin’s interest in the natural world. Shortly after receiving his degree, Darwin embarked on the HMS Beagle, which was taking a five-year exploratory cruise around the world to prepare navigation charts for the British navy.</div>
+        <div class="quote-tw">Darwin 是一位知名醫師之子，15 歲時被送到愛丁堡大學學醫。發現自己不適合醫學後，他轉往劍橋大學研讀神學。在那段期間，他成為植物學教授 John Henslow 牧師的門生。Henslow 鼓勵 Darwin 對自然界的興趣。取得學位後不久，Darwin 搭上小獵犬號；這艘船正進行一趟為期五年的環球探勘航行，目的是為英國海軍繪製航海圖。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Raven Plants 8e Ch11</span></div>
+      <div class="quote-block">
+        <div class="quote-en">11–1 Charles Darwin In his book <em>The Voyage of the Beagle</em>, Darwin made the following comments about his selection as ship’s naturalist for the voyage: “Afterwards, on becoming very intimate with FitzRoy [the captain of the Beagle], I heard that I had run a very narrow risk of being rejected on account of the shape of my nose! He . . . was convinced that he could judge of a man’s character by the outline of his features; and he doubted whether anyone with my nose could possess sufficient energy and determination for the voyage. But I think he was afterwards well satisfied that my nose had spoken falsely.”</div>
+        <div class="quote-tw">圖說：Charles Darwin。在《小獵犬號航海記》中，Darwin 對自己獲選為這趟航行的隨船博物學家留下這段評論：「後來，我與 FitzRoy［小獵犬號的船長］變得非常熟稔之後，才聽說自己差一點因為鼻子的形狀而被拒絕！他……深信自己能從一個人的五官輪廓判斷其性格；他懷疑像我這種鼻子的人，是否具備完成這趟航行所需的充分精力與決心。不過，我想他後來十分滿意，因為我的鼻子所傳達的訊息並不正確。」</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Hickman 19e Ch06</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Figure 6.5 Charles Darwin and H.M.S. Beagle. A, Darwin in 1840, four years after the Beagle returned to England, and a year after his marriage to his cousin, Emma Wedgwood. B, The H.M.S. Beagle sails in Beagle Channel, Tierra del Fuego, on the southern tip of South America in 1833. The watercolor was painted by Conrad Martens, one of two official artists on the voyage of the Beagle.</div>
+        <div class="quote-tw">圖說：達爾文與小獵犬號（H.M.S. Beagle）。A，達爾文於 1840 年，這是小獵犬號返回英國四年後、也是他與表姊 Emma Wedgwood 結婚一年後的模樣。B，小獵犬號於 1833 年航行於南美洲最南端火地島的小獵犬海峽（Beagle Channel）。這幅水彩畫由航行中兩位官方畫師之一的 Conrad Martens 所繪。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Griffiths 12e Ch18</span></div>
+      <div class="quote-block">
+        <div class="quote-en">The third type of bias in mating is inbreeding, or mating between relatives. Long before anyone knew about deleterious recessive alleles, some societies recognized that disorders such as muteness, deafness, and blindness were more frequent among the children of marriages between relatives. Accordingly, brother–sister and first-cousin marriages were either outlawed or discouraged. Nevertheless, many famous individuals have married a cousin, including Charles Darwin, Albert Einstein, J. S. Bach, Edgar Allan Poe, Jesse James, and Queen Victoria. As we will see, the offspring of marriages between relatives are at higher risk of having an inherited disorder.</div>
+        <div class="quote-tw">第三種交配偏向是近親繁殖，也就是有親緣關係的個體交配。早在人們明白有害隱性等位基因之前，某些社會就發現，近親婚配子女較常出現不能說話、聽覺或視覺障礙。因此，有些社會立法禁止或不鼓勵親兄弟姊妹及表親通婚。不過許多名人和表親結婚，包括 Charles Darwin、Albert Einstein、J. S. Bach、Edgar Allan Poe、Jesse James 及維多利亞女王。以下將看到，近親婚配的子女罹患遺傳疾病的風險較高。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Bergstrom Evolution Ch02</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Erasmus Darwin argued that all life evolved—although he did not use that word—from what he called a “single living filament” (Darwin 1796). For Erasmus Darwin, this living filament had been modified in endless ways, over millions of years, to produce the life that he saw around him. He also hypothesized that humans had initially walked on four limbs and, even more remarkably, that we had descended from another primate species. This was a radical idea at the time. In addition, Erasmus Darwin understood the struggle for existence—the notion that organisms are in a constant struggle to obtain resources and to use these resources to produce more offspring than those around them. Despite Erasmus Darwin’s insights, he did not develop a full-blown theory of evolution of new species by natural selection for at least two reasons: (1) with a few notable exceptions, he failed to connect the struggle for existence, which he described over and over again, to the evolutionary changes that such a struggle would produce (Krause 1879); and (2) he believed in the widely accepted, but largely incorrect, idea that new traits acquired during the lifetime of an organism could be passed down to progeny. We will return to this “inheritance of acquired characteristics” later in our discussion of its most famous proponent, Jean-Baptiste Lamarck.</div>
+        <div class="quote-tw">Erasmus Darwin 主張，所有生命都從他所謂的「單一生命絲」演化而來——雖然他並未使用「演化」這個詞（Darwin 1796）。在 Erasmus Darwin 看來，這條生命絲在數百萬年間以無窮多種方式被改變，產生了他在周遭所見的生命。他還假設人類最初以四肢行走，更令人驚訝的是，他認為我們是其他靈長類物種的後代。這在當時是一個激進的觀念。此外，Erasmus Darwin 理解生存競爭，也就是生物持續競爭以取得資源，並利用這些資源產生比周圍其他個體更多子代的觀念。儘管 Erasmus Darwin 有這些洞見，他至少因為兩個原因，沒有發展出完整的、由天擇產生新物種的演化理論：（1）除了少數顯著例外，他未能把自己一再描述的生存競爭，與這類競爭所產生的演化變化聯繫起來（Krause 1879）；（2）他相信當時被廣泛接受但大致錯誤的觀念，認為生物一生中獲得的新性狀可以傳給後代。我們稍後討論這種「後天性狀遺傳」最著名的支持者 Jean-Baptiste Lamarck 時，會再回到這個話題。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Brooker 4e Ch19</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Interestingly, Erasmus Darwin, the grandfather of Charles Darwin, was a contemporary of Buffon and Lamarck and an early advocate of evolutionary change. He was a physician, a plant biologist, and a poet (see the poem at the beginning of the chapter). He was aware that modern species were different from related types of fossilized organisms, and he noted how plant and animal breeders used breeding practices to change the traits of domesticated species such as horses (see the chapter-opening photo). He knew that offspring inherited features from their parents and went so far as to say that life on Earth could have descended from a common ancestor.</div>
+        <div class="quote-tw">有趣的是，Charles Darwin 的祖父 Erasmus Darwin 與 Buffon、Lamarck 是同時代的人，也是演化性改變的早期倡議者。他是一位醫師、植物生物學家，也是一位詩人（見本章開頭的詩）。他知道現代物種與相關的化石生物有所不同，並注意到植物與動物育種者如何運用育種手段來改變馬等馴化物種的性狀（見本章開頭的照片）。他知道後代會從親代繼承特徵，甚至進一步主張地球上的生命可能源自一個共同祖先。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Futuyma Evolution 5e Ch01</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Darwin’s comfortable finances enabled him to devote the rest of his life exclusively to his scientific work (although he was chronically ill for most of his life after the voyage). He set about amassing evidence of evolution and trying to conceive of its causes. In 1838, at the age of 29, Darwin read an essay by the economist Thomas Malthus. Malthus argued that the rate of human population growth is greater than the rate of increase in the food supply, so unchecked growth must lead to famine. This essay was the inspiration for Darwin’s great idea, one of the most important ideas in the history of thought: natural selection. Darwin wrote in his autobiography that “being well prepared to appreciate the struggle for existence which everywhere goes on from long-continued observation of the habits of animals and plants, it at once struck me that under these circumstances favourable variations would tend to be preserved and unfavourable ones to be destroyed” [9]. In other words, of the many individuals that are born, not all survive; if certain individuals with superior features survived and reproduced more successfully than individuals with inferior features, and if these differences were inherited, the average character of the species would be altered over the course of generations.</div>
+        <div class="quote-tw">Darwin 優渥的財務狀況，使他能把餘生完全投入科學工作（儘管航程結束後，他一生大部分時間都受慢性病所苦）。他開始累積演化證據，並試圖構想演化的原因。1838 年，29 歲的 Darwin 讀到經濟學家 Thomas Malthus 的一篇文章。Malthus 主張，人類族群成長率高於食物供給增加率，因此若不受抑制，族群成長必定導致飢荒。這篇文章啟發了 Darwin 的偉大想法，也是思想史上最重要的觀念之一：天擇。Darwin 在自傳中寫道：「由於我長期觀察動植物的習性，早已充分理解無處不在的生存鬥爭；我立刻想到，在這些情況下，有利的變異會傾向保存下來，不利的變異則會遭到消滅」[9]。換句話說，在眾多出生的個體中，並非全部都能存活；如果具有優越特徵的某些個體，比具有劣勢特徵者更能成功存活與繁殖，而且這些差異可以遺傳，那麼經過多個世代後，物種的平均特徵就會改變。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">于宏燦教授演講</span></div>
+      <div class="quote-block">
+        <div class="quote-tw">1. 個人與社會條件：祖父為對自然有濃厚興趣的醫師，母親出身英國 Wedgwood 瓷器家族；達爾文先後就讀愛丁堡醫學院與劍橋神學系，畢業後在植物學老師引薦、舅舅（未來岳父）說服父親資助下，自費登上由 22 歲艦長 Robert FitzRoy 指揮的小獵犬號，隨行有僕人 Syms Covington 協助製備標本、兩位畫師記錄影像，回國後再由鳥類學家 John Gould 協助鑑定標本。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">翰林教師手冊 E02-05</span></div>
+      <div class="quote-block">
+        <div class="quote-tw">手冊參考答案：否。他因社會地位能與船長作伴而上船；只採集未分類，甚至吃掉採集的生物，回國後仰賴其他專家鑑定分類。</div>
+      </div>
+    </div>
+    <div class="callout"><div class="callout-title">🧭 證據邊界</div><p>以下為達爾文傳記中廣為人知的家族與個人細節，經全 vault 檢索（關鍵字：<code>Josiah</code>、<code>約書亞</code>、<code>Robert Waring</code>、<code>Susannah</code>、<code>10 children</code>、<code>十名子女</code>、<code>inbreeding depression</code> 連結達爾文子女、<code>Plinian</code>、<code>Robert Grant</code>）確認<strong>本機知識庫目前查無直接記載</strong>，未來若用於正式講義或教甄申論，建議另核對達爾文《自傳》或 Janet Browne《達爾文傳》：</p>
+<ul>
+<li><strong>父親與舅舅的確切姓名及說服過程細節</strong>：達爾文父親全名為<strong>羅伯特·韋林·達爾文（Robert Waring Darwin）</strong>、母親為蘇珊娜·威治伍德（Susannah Wedgwood），說服父親放行的舅舅即<strong>約書亞·威治伍德二世（Josiah Wedgwood II）</strong>；父親當時開出「若有任何有常識的人支持你去，我就同意」的條件，舅舅便逐點寫信反駁父親對航海的所有疑慮並親自登門遊說（vault 僅于宏燦演講提及舅舅說服父親，未載姓名與書信細節）。</li>
+<li><strong>愛丁堡醫學院與劍橋就學具體軼事</strong>：包含達爾文在愛丁堡親眼目睹一名孩童在無麻醉下接受手術而奪門而出、參加普林尼學會（Plinian Society）並受羅伯特·格蘭特（Robert Grant）引導研究海洋無脊椎動物，以及在劍橋瘋狂採集甲蟲甚至曾把第三隻甲蟲含進嘴裡等著名軼事（vault 僅記載無麻醉手術恐懼與自然學會採集）。</li>
+<li><strong>婚後 10 名子女與研究植物近交衰退的切身動機</strong>：達爾文與表姊愛瑪婚後共育有 10 名子女，其中 3 名早夭（包含 1851 年 10 歲病逝的長女 Annie 與 1858 年夭折的小兒子 Charles Waring）。達爾文晚年深為擔憂子女體弱是否源自表親通婚的近親繁殖效應，促使他在道恩宅進行長達十餘年的植物自花授粉與異花授粉對照實驗，並出版專著實證「近交衰退（inbreeding depression）」（vault 中 Griffiths 12e 僅在近親婚配舉例中點名達爾文，未連結其子女數與植物自交實驗）。</li>
+<li><strong>家族財富與道恩宅（Down House）來源</strong>：達爾文返英後得以完全不工作專心研究，經濟來源包括父親的豐厚信託與遺產投資，以及迎娶表姊愛瑪時威治伍德家族提供的嫁妝與每年津貼，1842 年亦由父親出資協助購置肯特郡的道恩宅（vault 中 Futuyma 5e 僅概括稱「優渥的財務狀況」）。</li>
+</ul></div>
+  </section>
+
+  <section id="sec-teaching">
+    <h2><span class="sec-num">06</span> 教學提示與出題角度</h2>
+<ul>
+<li><strong>破除「天才一路順遂」與「專業學者登船」迷思（對應翰林手冊 E02-05）</strong>：把達爾文「醫學院退學 → 轉神學 → 差點因鼻子被船長刷掉 → 靠舅舅說服老爸才自費上船」的真實經歷講給高中生聽，能大幅拉近學生與科學史的距離，也讓學生理解<strong>科學家也是在社會條件、家族資源與人生轉折中一步步成長的普通人</strong>。</li>
+<li><strong>串聯必修 3-1 演化科學史全系列</strong>：本卡（早年求學與登船）→ <a href="darwin-lyell-malthus-reading.html">達爾文如何結識萊爾並讀到萊爾與馬爾薩斯</a>（航行讀書與靈感）→ <a href="darwin-delayed-publication.html">達爾文延遲發表演化論</a>（返英後二十年沉潛）→ <a href="wallace-why-sent-to-darwin.html">華萊士為何寄手稿給達爾文</a>（1858 轉折）→ <a href="darwin-pigeon-breeding-strategy.html">達爾文為何育種家鴿並在物種起源先講鴿子</a>（1859 寫作策略），構成一套完整的五篇高中教學故事線。</li>
+<li><strong>易錯細節提醒</strong>：</li>
+<li>祖父 Erasmus（1731–1802）與孫子 Charles（1809–1882）並未見過面。</li>
+<li>Emma Wedgwood（1808 年生）比達爾文（1809 年生）年長，應稱<strong>表姊</strong>。</li>
+<li>Solomon 11e 將達爾文進入愛丁堡大學記為 15 歲，依實際生卒與 1825 年 10 月入學史實為 16 歲半，教學上講「青少年時期（約 16 歲）」最穩妥。</li>
+</ul>
+  </section>
+
+<!-- chapter-nav:start（build_chapter_index.py 產生，請勿手改） -->
+<nav class="bw-chapter-nav" aria-label="課本章節導覽">
+  <div class="bw-cn-head"><span class="bw-cn-title">📖 課本章節導覽</span><a class="bw-cn-pos" href="index.html#b0-ch3">龍騰 必修 3-1｜3-1 生物的演化</a></div>
+  <div class="bw-cn-pn"><a class="prev" href="darwin-pigeon-breeding-strategy.html"><small>← 上一篇 · 必修 3-1</small>達爾文為什麼要育種家鴿，並在第一章先講鴿子？</a><a class="next" href="evolution-definition-and-luca-evidence.html"><small>下一篇 · 必修 3-2 →</small>所有生物真的有共同祖先嗎？</a></div>
+  <div class="bw-cn-rel-title">相關章節的文章</div>
+  <div class="bw-cn-rel"><a href="red-queen-hypothesis-examples.html"><small>同節 必修 3-1</small>紅皇后假說有哪些實例？</a><a href="evolution-history-and-theory-status.html"><small>同節 必修 3-1</small>演化論奠基於居維葉的災變說嗎？</a><a href="wallace-why-sent-to-darwin.html"><small>同節 必修 3-1</small>為什麼華萊士要把自己的天擇論文章寄給達爾文看？</a><a href="darwin-lyell-malthus-reading.html"><small>同節 必修 3-1</small>萊爾怎麼認識達爾文？達爾文怎麼讀到萊爾與馬爾薩斯？</a><a href="darwin-delayed-publication.html"><small>同節 必修 3-1</small>達爾文回英國後，為什麼等了二十多年才公開演化論？</a></div>
+</nav>
+<!-- chapter-nav:end -->
+</main>
+
+<button class="ro-bottom-toc" type="button" onclick="roOpenDrawer('roTocDrawer')">📑 本篇段落導覽</button>
+<a class="ro-up-btn" href="#top" aria-label="回到頂部" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑</a>
+
+<script>
+  function roToggleTheme() {
+    var root = document.documentElement;
+    var current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    var next = current === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('biowiki-theme', next); } catch (e) {}
+    roUpdateThemeBtn();
+  }
+  function roUpdateThemeBtn() {
+    var btn = document.getElementById('roThemeBtn');
+    if (!btn) return;
+    var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    btn.innerHTML = isLight ? '🌙 深色' : '☀️ 亮色';
+    btn.setAttribute('aria-label', isLight ? '切換為深色閱讀模式' : '切換為亮色閱讀模式');
+  }
+  roUpdateThemeBtn();
+
+  function roOpenDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.add('open');
+  }
+  function roCloseDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.remove('open');
+  }
+  function openLightbox(src, alt) {
+    var lb = document.getElementById('roLightbox');
+    var img = document.getElementById('roLightboxImg');
+    if (lb && img) {
+      img.src = src;
+      img.alt = alt || '';
+      lb.classList.add('open');
+    }
+  }
+  function toggleEnglish() {
+    document.body.classList.toggle('hide-en');
+    var btn = document.getElementById('toggleEnBtn');
+    if (btn) {
+      btn.textContent = document.body.classList.contains('hide-en')
+        ? '完整：顯示英文原文'
+        : '精簡：隱藏英文原文';
+    }
+  }
+  function switchFigLang(btn, lang) {
+    var card = btn.closest('.figure-card');
+    if (!card) return;
+    card.querySelectorAll('.fig-lang-btn').forEach(function(b) {
+      b.classList.remove('active');
+    });
+    btn.classList.add('active');
+    var zhImg = card.querySelector('.fig-zh');
+    var enImg = card.querySelector('.fig-en');
+    if (zhImg && enImg) {
+      zhImg.classList.toggle('fig-hidden', lang !== 'zh');
+      enImg.classList.toggle('fig-hidden', lang !== 'en');
+    }
+  }
+  (function initReadingOutpostShell() {
+    var tocList = document.getElementById('roTocList');
+    var headings = document.querySelectorAll('h2');
+    if (tocList && headings.length) {
+      headings.forEach(function(h, idx) {
+        if (!h.id) h.id = 'ro-sec-' + (idx + 1);
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent.trim();
+        tocList.appendChild(a);
+      });
+    }
+    document.querySelectorAll('table').forEach(function(table) {
+      var headers = Array.from(table.querySelectorAll('thead th, tr:first-child th')).map(function(th) {
+        return th.innerText.trim().replace(/[\r\n\t ]+/g, ' ');
+      });
+      if (!headers.length) return;
+      table.classList.add('ro-resp-table');
+      table.querySelectorAll('tr').forEach(function(tr) {
+        if (tr.querySelector('th')) return;
+        Array.from(tr.children).forEach(function(td, idx) {
+          if (td.tagName === 'TD' && !td.getAttribute('data-label') && headers[idx]) {
+            td.setAttribute('data-label', headers[idx]);
+          }
+        });
+      });
+    });
+    document.querySelectorAll('main img').forEach(function(img) {
+      img.addEventListener('click', function() {
+        openLightbox(img.src, img.alt);
+      });
+    });
+  })();
+</script>
+<script src="site-nav.js?v=345bdf60"></script>
+<script src="figure-language.js"></script>
+</body>
+</html>
