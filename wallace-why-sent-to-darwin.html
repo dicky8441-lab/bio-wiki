@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>為什麼華萊士要把自己的天擇論文章寄給達爾文看？｜Bio-Wiki</title>
+<script>
+  (function() {
+    try {
+      var saved = localStorage.getItem('biowiki-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root {
+    --bg-primary: #181614;
+    --bg-pillbar: #24201c;
+    --bg-card: #211e1a;
+    --bg-quote: #26221e;
+    --bg-tag: #2d2823;
+    --text-primary: #f6f1ea;
+    --text-body: #ddd5ca;
+    --text-secondary: #bfb5a8;
+    --text-muted: #9a8e80;
+    --primary: #5bc0eb;
+    --primary-light: rgba(91, 192, 235, 0.12);
+    --primary-border: rgba(91, 192, 235, 0.32);
+    --accent: #f4c44e;
+    --accent-light: rgba(244, 196, 78, 0.12);
+    --warn: #f87171;
+    --warn-bg: rgba(248, 113, 113, 0.10);
+    --border-color: rgba(246, 241, 234, 0.09);
+    --border-strong: rgba(246, 241, 234, 0.16);
+    --taupe-fab: rgba(104, 91, 78, 0.94);
+    --radius: 16px;
+    --radius-sm: 12px;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  html[data-theme="light"] {
+    --bg-primary: #fbf8f4;
+    --bg-pillbar: #f0ece3;
+    --bg-card: #ffffff;
+    --bg-quote: #f6f2ea;
+    --bg-tag: #eee8dd;
+    --text-primary: #2f2820;
+    --text-body: #4a3f35;
+    --text-secondary: #5e5043;
+    --text-muted: #756656;
+    --primary: #1b9dce;
+    --primary-light: rgba(27, 157, 206, 0.12);
+    --primary-border: rgba(27, 157, 206, 0.35);
+    --accent: #b86b11;
+    --accent-light: rgba(244, 196, 78, 0.22);
+    --warn: #dc2626;
+    --warn-bg: rgba(220, 38, 38, 0.08);
+    --border-color: rgba(74, 63, 53, 0.12);
+    --border-strong: rgba(74, 63, 53, 0.22);
+    --taupe-fab: rgba(105, 90, 74, 0.94);
+    --shadow: 0 4px 18px rgba(47, 40, 32, 0.08);
+    color-scheme: light;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+  }
+
+  body {
+    font-family: "Noto Sans TC", "PingFang TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-body);
+    font-size: 18px;
+    line-height: 1.78;
+    padding: 0 0 96px 0;
+    -webkit-font-smoothing: antialiased;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .ro-header-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 12px 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(180deg, var(--bg-primary) 70%, rgba(24, 22, 20, 0));
+  }
+
+  html[data-theme="light"] .ro-header-wrap {
+    background: linear-gradient(180deg, #fbf8f4 70%, rgba(251, 248, 244, 0));
+  }
+
+  .ro-pillbar {
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+
+  .ro-brand-group {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+
+  .ro-menu-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #5bc0eb;
+    color: #181614;
+    border: none;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  html[data-theme="light"] .ro-menu-circle {
+    background: #67c3eb;
+    color: #1f1a15;
+  }
+
+  .ro-menu-circle span {
+    display: block;
+    width: 16px;
+    height: 2.2px;
+    background: #181614;
+    border-radius: 2px;
+  }
+
+  .ro-brand-link {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    min-width: 0;
+  }
+
+  .ro-brand-zh {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-brand-en {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+
+  .ro-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .ro-theme-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .ro-cta-pill {
+    appearance: none;
+    background: #f4c44e;
+    color: #1c1814;
+    border: none;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  html[data-theme="light"] .ro-cta-pill {
+    background: #f6c84c;
+    color: #2f2820;
+  }
+
+  main.container {
+    max-width: 700px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 22px 0;
+  }
+
+  .hero {
+    text-align: left;
+    margin-bottom: 32px;
+    padding: 4px 0 20px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .meta-line {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .meta-pill, .meta-pill-muted {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--bg-tag);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+  }
+
+  .meta-pill {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: var(--primary-border);
+  }
+
+  h1 {
+    font-size: clamp(26px, 6.2vw, 34px);
+    line-height: 1.38;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.015em;
+    margin: 6px 0 14px;
+    text-align: left;
+  }
+
+  .subtitle {
+    font-size: 17px;
+    line-height: 1.68;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  section {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin-bottom: 42px;
+    scroll-margin-top: 84px;
+  }
+
+  h2 {
+    font-size: clamp(22px, 5.2vw, 27px);
+    line-height: 1.45;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 44px 0 18px;
+    padding: 0 0 10px 0;
+    border-bottom: 1px solid var(--border-color);
+    display: block;
+  }
+
+  h2 .sec-num {
+    color: var(--accent);
+    margin-right: 6px;
+    font-weight: 800;
+  }
+
+  h3 {
+    font-size: 20px;
+    line-height: 1.5;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 28px 0 12px;
+  }
+
+  p {
+    font-size: 18px;
+    line-height: 1.78;
+    color: var(--text-body);
+    margin-bottom: 18px;
+  }
+
+  ul, ol {
+    margin: 0 0 22px 24px;
+    color: var(--text-body);
+  }
+
+  li {
+    font-size: 18px;
+    line-height: 1.75;
+    margin-bottom: 10px;
+  }
+
+  strong {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.9em;
+    background: var(--bg-tag);
+    color: var(--accent);
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+
+  main a:not(.ro-cta-pill):not(.ro-brand-link) {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  .tldr-card, .source-card, .callout, .callout-warn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin: 20px 0;
+  }
+
+  .tldr-card {
+    border-left: 4px solid var(--accent);
+  }
+
+  .callout {
+    border-left: 4px solid var(--primary);
+  }
+
+  .callout-warn {
+    border-left: 4px solid var(--warn);
+    background: var(--warn-bg);
+  }
+
+  .tldr-label, .callout-title, .source-book {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .callout-warn .callout-title {
+    color: var(--warn);
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .timeline-step {
+    padding-left: 4px;
+    border-bottom: 1px dashed var(--border-color);
+    padding-bottom: 12px;
+  }
+
+  .timeline-step:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .timeline-step-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .timeline-step-title span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #181614;
+    font-size: 14px;
+    font-weight: 800;
+    margin-right: 8px;
+  }
+
+  .figure-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 24px 0;
+  }
+
+  .figure-img-wrap {
+    padding: 14px;
+    background: #f8fafc;
+    cursor: zoom-in;
+  }
+
+  .fig-lang-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--bg-pillbar);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .fig-lang-tabs {
+    display: inline-flex;
+    gap: 6px;
+  }
+
+  .fig-lang-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+
+  .fig-lang-btn.active {
+    background: var(--primary);
+    color: #181614;
+    border-color: var(--primary);
+  }
+
+  html[data-theme="light"] .fig-lang-btn.active {
+    color: #ffffff;
+  }
+
+  .fig-lang-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .figure-img-wrap img.fig-hidden {
+    display: none;
+  }
+
+  main img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    background: #ffffff;
+    padding: 8px;
+    margin: 0 auto;
+    cursor: zoom-in;
+  }
+
+  .zoom-hint {
+    display: block;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    padding: 6px 4px 0;
+  }
+
+  .figure-body {
+    padding: 14px 16px 16px;
+  }
+
+  .figure-title {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .figure-caption {
+    font-size: 15.5px;
+    line-height: 1.68;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+
+  .figure-caption-en {
+    font-size: 13.5px;
+    line-height: 1.58;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 10px;
+  }
+
+  .figure-guide {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--bg-quote);
+    border-left: 3px solid var(--accent);
+    font-size: 15px;
+    line-height: 1.68;
+    color: var(--text-body);
+  }
+
+  .figure-guide strong {
+    color: var(--accent);
+  }
+
+  .source-header {
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .source-loc {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  .quote-block {
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed var(--border-color);
+  }
+
+  .quote-block:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .quote-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .quote-en {
+    background: var(--bg-quote);
+    border-left: 3px solid var(--primary);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 15px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin: 10px 0 12px;
+    word-break: break-word;
+  }
+
+  body.hide-en .quote-en {
+    display: none;
+  }
+
+  .quote-tw {
+    font-size: 17.5px;
+    line-height: 1.78;
+    color: var(--text-body);
+  }
+
+  .quote-tw strong {
+    color: var(--accent);
+    background: rgba(244, 196, 78, 0.10);
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+
+  html[data-theme="light"] .quote-tw strong {
+    color: #8c4d06;
+    background: rgba(246, 200, 76, 0.28);
+  }
+
+  .toggle-en-btn {
+    appearance: none;
+    background: var(--bg-tag);
+    color: var(--accent);
+    border: 1px solid rgba(244, 196, 78, 0.35);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0 26px;
+    font-size: 16px;
+  }
+
+  th, td {
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+    vertical-align: top;
+    color: var(--text-body);
+  }
+
+  th {
+    background: var(--bg-pillbar);
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  @media (max-width: 680px) {
+    table.ro-resp-table,
+    table.ro-resp-table thead,
+    table.ro-resp-table tbody,
+    table.ro-resp-table th,
+    table.ro-resp-table td,
+    table.ro-resp-table tr {
+      display: block;
+      width: 100%;
+    }
+
+    table.ro-resp-table thead {
+      display: none;
+    }
+
+    table.ro-resp-table tr {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    table.ro-resp-table td {
+      border: none;
+      border-bottom: 1px dashed var(--border-color);
+      padding: 8px 0;
+      text-align: left !important;
+    }
+
+    table.ro-resp-table td:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    table.ro-resp-table td:first-child {
+      padding-top: 0;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    table.ro-resp-table td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+  }
+
+  .ro-bottom-toc {
+    position: fixed;
+    left: 16px;
+    bottom: 20px;
+    z-index: 95;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 9px 15px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    max-width: calc(100vw - 88px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-up-btn {
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    z-index: 95;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    text-decoration: none !important;
+  }
+
+  .ro-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 200;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .ro-drawer-backdrop.open {
+    display: flex;
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-backdrop {
+      align-items: center;
+      padding: 24px;
+    }
+  }
+
+  .ro-drawer-panel {
+    width: 100%;
+    max-width: 500px;
+    max-height: 78vh;
+    overflow-y: auto;
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-strong);
+    border-radius: 20px 20px 0 0;
+    padding: 18px 18px 28px;
+    box-shadow: var(--shadow);
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-panel {
+      border-radius: 18px;
+    }
+  }
+
+  .ro-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .ro-drawer-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .ro-drawer-close {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+
+  .ro-drawer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ro-drawer-list a {
+    display: block;
+    text-decoration: none !important;
+    color: var(--text-body) !important;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .ro-drawer-list a.active {
+    color: #181614 !important;
+    background: var(--accent);
+    border-color: var(--accent);
+    font-weight: 800;
+  }
+
+  .ro-lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 300;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    cursor: zoom-out;
+  }
+
+  .ro-lightbox.open {
+    display: flex;
+  }
+
+  .ro-lightbox img {
+    max-width: 100%;
+    max-height: 92vh;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 8px;
+  }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+</style>
+<link rel="stylesheet" href="figure-language.css">
+<link rel="stylesheet" href="site-common.css?v=fea672ed">
+</head>
+<body>
+
+<div class="ro-header-wrap">
+  <div class="ro-pillbar">
+    <div class="ro-brand-group">
+      <button class="ro-menu-circle" type="button" aria-label="開啟專題選單" onclick="roOpenDrawer('roSiteDrawer')">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="ro-brand-link" href="index.html">
+        <span class="ro-brand-zh">400X 的日常切片</span>
+        <span class="ro-brand-en">BIO-WIKI EVIDENCE</span>
+      </a>
+    </div>
+    <div class="ro-top-actions">
+      <button class="ro-theme-btn" id="roThemeBtn" type="button" onclick="roToggleTheme()">☀️ 亮色</button>
+      <button class="ro-cta-pill" type="button" onclick="roOpenDrawer('roSiteDrawer')">專題目錄</button>
+    </div>
+  </div>
+</div>
+
+<!-- Site-Wide Topics Drawer (dynamically populated by site-nav.js) -->
+<div class="ro-drawer-backdrop" id="roSiteDrawer" onclick="if(event.target===this)roCloseDrawer('roSiteDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📚 Bio-Wiki 全站專題</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roSiteDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list">
+      <a href="index.html">🏠 首頁：課本章節總覽</a>
+      <a href="plant-gene-transfer-methods.html" class="active">基改植物如何將目標基因送入植物細胞？</a>
+    </div>
+  </div>
+</div>
+
+<!-- In-Page TOC Drawer -->
+<div class="ro-drawer-backdrop" id="roTocDrawer" onclick="if(event.target===this)roCloseDrawer('roTocDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📑 本篇段落導覽</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roTocDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list" id="roTocList" onclick="roCloseDrawer('roTocDrawer')"></div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="ro-lightbox" id="roLightbox" onclick="this.classList.remove('open')">
+  <img id="roLightboxImg" alt="">
+</div>
+
+<main class="container" id="top">
+
+  <header class="hero">
+    <div class="meta-line">
+      <span class="meta-pill">演化與生物多樣性</span>
+      <span class="meta-pill-muted">龍騰 必修 3-1</span>
+      <span class="meta-pill-muted">9 部來源 · 2 張原圖</span>
+    </div>
+    <!-- hero-title:start（build_chapter_index.py 依筆記 frontmatter 產生，請勿手改） -->
+    <p class="hero-eyebrow">華萊士為何寄手稿給達爾文</p>
+    <h1>為什麼華萊士要把自己的天擇論文章寄給達爾文看？</h1>
+    <p class="subtitle"><strong>兩人早就不是陌生人，而是長期通信的學界同道。</strong>身在馬來群島的華萊士敬重當時已享譽國際的達爾文，因而請他在出版前先行評閱，若值得發表再轉交地質學泰斗萊爾。</p>
+    <!-- hero-title:end -->
+  </header>
+
+  <section id="sec-tldr">
+    <div class="tldr-card">
+      <div class="tldr-label">⚡ 一句話核心結論</div>
+      <p><strong>華萊士在 1858 年把手稿寄給達爾文，並非素昧平生、隨機寄給名人，而是因為兩人先前早已多次通信討論物種地理分布問題、達爾文當時已是享譽國際的生物學前輩，加上華萊士身處遙遠的馬來群島，需要達爾文在出版前先行評閱把關，並於值得發表時轉交給地質學泰斗萊爾（Charles Lyell）。</strong></p>
+    </div>
+  </section>
+
+  <section id="sec-1">
+    <h2><span class="sec-num">01</span> 專有名詞白話解析</h2>
+<ul>
+<li><strong>特爾納特（Ternate）</strong>：</li>
+<li><strong>課本定義</strong>：位於今印尼摩鹿加群島（Moluccas，又稱香料群島）的小島；1858 年華萊士在此地採集標本、罹患瘧疾發燒期間獨立構想出天擇機制，寫成論文並趁下一班郵件寄給達爾文（Bergstrom <em>Evolution</em> Ch20）。</li>
+<li><strong>學生易懂說明</strong>：這是華萊士靈光乍現、寫出天擇手稿的地點。由於離英國非常遙遠，華萊士只能透過數月一班的跨洋郵件，把文章寄回倫敦託付給信任的前輩處理。</li>
+<li><strong>《論調控新物種出現的法則》（1855）</strong>：</li>
+<li><strong>課本定義</strong>：華萊士在馬來群島採集期間於 1855 年發表的論文，根據不同島嶼物種的分布與相似性，歸納出「新物種在時間與空間上總是與先前存在的近緣物種相伴出現」，推測新物種源自既有物種（Brooker 4e Ch19、Bergstrom Ch02）。</li>
+<li><strong>學生易懂說明</strong>：早在 1858 年想出「天擇」之前三年，華萊士就已經公開寫文章主張「新物種是從相近的舊物種演變來的」，只是當時還沒想出背後的驅動機制。</li>
+<li><strong>科學同儕評閱與引薦（Evaluation &amp; Forwarding）</strong>：</li>
+<li><strong>課本定義</strong>：19 世紀英國科學社群高度依賴學界前輩與皇家／林奈學會成員的背書引薦；華萊士明確請求達爾文先行評估其手稿，若認為具有發表價值，再代為轉交給地質學家萊爾（Campbell 13e Ch22）。</li>
+<li><strong>學生易懂說明</strong>：當時遠在海外的年輕博物學家要讓顛覆性的論文被倫敦科學界認真看待，最穩妥的做法就是先寄給德高望重、又對同一主題有興趣的前輩審閱與背書。</li>
+</ul>
+  </section>
+
+  <section id="sec-2">
+    <h2><span class="sec-num">02</span> 破除迷思：1858 年的來信是「陌生人的突襲」嗎？</h2>
+<p>許多學生讀完演化史，常誤以為達爾文與華萊士原本互不相識，直到 1858 年才突然收到陌生人來信。臺灣翰林版高中教師手冊（E02-10）明確將此列為<strong>常見迷思</strong>，各部原文教科書也一致釐清兩人的真實關係：</p>
+<table class="resp-table">
+<thead>
+<tr>
+<th style="text-align: left;">常見誤解</th>
+<th style="text-align: left;">教科書與史料實情</th>
+<th style="text-align: left;">主要依據</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="常見誤解" style="text-align: left;">達爾文 1858 年才第一次聽到華萊士這個人</td>
+<td data-label="教科書與史料實情" style="text-align: left;"><strong>錯</strong>。兩人事前早已「持續通信（ongoing correspondence）」多次，交流物種地理分布觀察。</td>
+<td data-label="主要依據" style="text-align: left;">Bergstrom Ch02、Hickman 19e、Starr 14e、Begon 5e、翰林教師手冊 E02-10</td>
+</tr>
+<tr>
+<td data-label="常見誤解" style="text-align: left;">華萊士隨意挑了一位英國名人投稿</td>
+<td data-label="教科書與史料實情" style="text-align: left;"><strong>錯</strong>。華萊士先前已與達爾文及萊爾通信討論物種地理分布，清楚達爾文是該領域的世界級權威前輩。</td>
+<td data-label="主要依據" style="text-align: left;">Solomon 11e、Starr 14e、泰宇版高中必修</td>
+</tr>
+<tr>
+<td data-label="常見誤解" style="text-align: left;">華萊士寄信是為了向達爾文下戰帖或搶功勞</td>
+<td data-label="教科書與史料實情" style="text-align: left;"><strong>錯</strong>。華萊士在信中謙遜請達爾文「出版前評閱、徵詢意見，若值得發表請轉交萊爾」，事後也大方肯定達爾文的主要貢獻。</td>
+<td data-label="主要依據" style="text-align: left;">Campbell 13e、Sadava 12e、Brooker 4e／8e、Bergstrom Ch02</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-warn"><p>⚠️ <strong>常見誤解</strong>：以為華萊士寄信時「早已知道達爾文也想出天擇」。事實上，達爾文長期將 1842／1844 手稿收在抽屜裡（詳見 <a href="darwin-delayed-publication.html">達爾文延遲發表演化論</a>），兩人是<strong>各自獨立（independently）</strong>得出相同結論；正因如此，這封信才會讓達爾文如此震驚。</p></div>
+  </section>
+
+  <section id="sec-3">
+    <h2><span class="sec-num">03</span> 教科書明確指出的四大理由</h2>
+<ol>
+<li><strong>兩人早已建立穩定的書信往來關係</strong>
+   - Starr 14e Ch16 明寫：華萊士「先前曾寫信給達爾文和萊爾，討論物種地理分布的模式」。Bergstrom Ch02、Hickman 19e 與 Begon 5e 也皆稱華萊士是與達爾文持續保持書信往來的通信對象（correspondent）。</li>
+<li><strong>達爾文當時已是世界知名且具權威地位的生物學前輩</strong>
+   - Solomon 11e Ch18 強調，當時的達爾文已是「世界知名的生物學家（world-renowned biologist）」；臺灣高中泰宇版課本與跨版本整合也指出，年輕的華萊士把論文寄給當時已是著名科學家的達爾文，希望獲得前輩的建議與認可。</li>
+<li><strong>明確的實際請求：請達爾文「出版前評閱」並「代為轉交萊爾」</strong>
+   - Campbell 13e Ch22 記載最具體：華萊士請求達爾文<strong>評閱（evaluate）論文，並在認為值得發表時轉交給萊爾（forward it to Lyell）</strong>。Sadava 12e、Starr 14e 與 Brooker 4e／<em>Genetics</em> 8e 也一致記錄他是請達爾文「在出版前先閱讀並提供意見」。</li>
+<li><strong>身處偏遠南洋島嶼，發燒頓悟後急需可靠窗口協助發表</strong>
+   - Bergstrom <em>Evolution</em> Ch20 引用華萊士（1891）自述：他在摩鹿加群島的特爾納特（Ternate）罹患瘧疾、發燒寒戰兩小時內幾乎想通整個理論，當晚草擬、接著兩晚完稿後，立刻「趁下一班郵件寄給達爾文先生（<em>sent it by the next post to Mr. Darwin</em>）」。身在通訊不便的海外採集現場，將手稿託付給英國最值得信賴的前輩，是最務實也最有效率的選擇。</li>
+</ol>
+  </section>
+
+  <section id="sec-figures">
+    <h2><span class="sec-num">04</span> 經典教科書原圖解析</h2>
+    <p>以下原書圖取自本頁引用段落所在章節，點擊圖片可全螢幕放大；含英文標註之圖表支援一鍵切換繁中標註版與英文原圖。</p>
+    <div class="figure-card">
+      <div class="bw-languages" role="group" aria-label="圖片語言"><button type="button" data-lang="zh" aria-pressed="true">繁中標註版</button><button type="button" data-lang="en" aria-pressed="false">英文原圖</button></div>
+      <div class="figure-img-wrap">
+        <img data-bw-en="images/BergstromEvolution_Ch02_Fig2-14.png" src="images/BergstromEvolution_Ch02_Fig2-14_zhTW.jpg" alt="Bergstrom Evolution Ch02 圖 2.14 華萊士肖像">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 1｜Bergstrom Evolution Ch02（圖 2.14）</div>
+        <div class="figure-caption">圖 2.14　Alfred Russel Wallace（1823–1913）。華萊士於 1858 年在摩鹿加群島特爾納特島發燒期間獨立構想出天擇理論，隨即趁下一班郵件寄給長期通信的前輩達爾文評閱。</div>
+        <div class="figure-caption-en">FIGURE 2.14 Alfred Russel Wallace (1823–1913). Wallace independently developed a theory of evolution by natural selection very similar to that of Darwin.</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Hickman19e_Ch06_Fig6-7.jpg" alt="Hickman 19e Ch06 圖 6.7 達爾文位於英格蘭肯特郡道恩宅的書房">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 2｜Hickman 19e Ch06（圖 6.7）</div>
+        <div class="figure-caption">達爾文位於英格蘭肯特郡道恩宅（Down House）的書房。1858 年 6 月，達爾文正是在這裡拆開華萊士自南洋寄來的手稿，驚覺對方總結了自己二十年的天擇理論，隨即致信萊爾並在萊爾與胡克協調下促成林奈學會聯合發表。</div>
+        <div class="figure-caption-en">Figure 6.7 Darwin&#x27;s study at Down House in Kent, England, is preserved today much as it was when Darwin wrote On the Origin of Species.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-sources">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+      <h2 style="margin:0;"><span class="sec-num">05</span> 經典教科書原始文獻考證（中英對照）</h2>
+      <button id="toggleEnBtn" class="ro-theme-btn" type="button" onclick="toggleEnglish()">精簡：隱藏英文原文</button>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Campbell 13e Ch22</span></div>
+      <div class="quote-block">
+        <div class="quote-en">In June 1858, Lyell&#x27;s prediction came true. Darwin received a manuscript from Alfred Russel Wallace (1823–1913), a British naturalist working in the South Pacific islands of the Malay Archipelago (see Figure 22.2). Wallace had developed a hypothesis of natural selection nearly identical to Darwin&#x27;s. He asked Darwin to evaluate his paper and forward it to Lyell if it merited publication. Darwin complied, writing to Lyell: &quot;Your words have come true with a vengeance …. I never saw a more striking coincidence … so all my originality, whatever it may amount to, will be smashed.&quot; On July 1, 1858, Lyell and a colleague presented Wallace&#x27;s paper, along with extracts from Darwin&#x27;s unpublished 1844 essay, to the Linnean Society of London. Darwin quickly finished his book, titled On the Origin of Species by Means of Natural Selection (commonly referred to as The Origin of Species), and published it the next year. Although Wallace had submitted his ideas for publication first, he admired Darwin and thought that Darwin had developed and tested the idea of natural selection so extensively that he should be known as its main architect.</div>
+        <div class="quote-tw">1858 年 6 月，萊爾的預言應驗了。達爾文收到了英國博物學家阿爾弗雷德·拉塞爾·華萊士（Alfred Russel Wallace, 1823–1913）的手稿——華萊士當時在南太平洋的馬來群島工作，獨立發展出了幾乎與達爾文相同的天擇假說（見圖 22.2 時間軸）。華萊士請求達爾文評閱他的論文，並在認為值得發表時轉交給萊爾。達爾文照做，並致信萊爾：「您的話果然應驗了……我從未見過如此驚人的巧合……我的一切原創性，無論值多少，都將灰飛煙滅。」1858 年 7 月 1 日，萊爾和一位同事在倫敦林奈學會（Linnean Society of London）上宣讀了華萊士的論文及達爾文 1844 年未發表論文的摘錄。達爾文隨即完成了他的著作——《憑藉天擇的物種起源》（On the Origin of Species by Means of Natural Selection，通稱《物種起源》），並於次年出版。儘管華萊士搶先提交了出版申請，他欽佩達爾文，認為達爾文對天擇概念的發展和驗證如此深入，理應被視為天擇理論的主要建構者。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Solomon 11e Ch18</span></div>
+      <div class="quote-block">
+        <div class="quote-en">As Darwin was pondering his ideas, Alfred Russel Wallace (1823–1913), a British naturalist who had studied the plants and animals of the Malay Archipelago for eight years, was similarly struck by the diversity of species and the peculiarities of their distribution. He wrote a brief essay on this subject and sent it to Darwin, by then a world-renowned biologist, asking his opinion. Darwin recognized his own ideas and realized that Wallace had independently arrived at the same conclusion: that evolution occurs by natural selection. Darwin’s colleagues persuaded him to present Wallace’s manuscript along with an abstract of his own work, which he had prepared and circulated to a few friends several years earlier. Both papers were presented in July 1858 at a London meeting of the Linnaean Society. Darwin’s monumental book, On the Origin of Species by Natural Selection; or, The Preservation of Favored Races in the Struggle for Life, was published in 1859. In 1870, Wallace’s book, Contributions to the Theory of Natural Selection, was published, eight years after he had returned from the Malay Archipelago.</div>
+        <div class="quote-tw">當 Darwin 正反覆思索自己的觀念時，英國博物學家 Alfred Russel Wallace（1823–1913）已花八年研究馬來群島的動植物；他同樣對物種多樣性與其分布的特殊性深感震撼。他就此主題寫了一篇短文，寄給當時已是世界知名生物學家的 Darwin，徵詢他的意見。Darwin 認出其中與自己的觀念相同，並意識到 Wallace 獨立得出相同結論：演化是經由天擇發生的。Darwin 的同事勸他把 Wallace 的手稿，連同他自己幾年前準備並傳閱給少數朋友的研究摘要一起發表。兩篇論文都在 1858 年 7 月於倫敦林奈學會的一次會議上發表。Darwin 的不朽著作《天擇下的物種起源；或生存競爭中優勢族群的保存》於 1859 年出版。1870 年，在 Wallace 從馬來群島返回八年後，他的著作《天擇說文集》出版。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Starr 14e Ch16</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Darwin wrote out his ideas about natural selection, but let ten years pass without publishing them. In the meantime, Alfred Wallace (Figure 16.9), who had been studying wildlife in the Amazon basin and the Malay Archipelago, wrote an essay and sent it to Darwin for advice. Wallace’s essay outlined evolution by natural selection—the very same theory as Darwin’s. Wallace had written earlier letters to Darwin and Lyell about patterns in the geographic distribution of species, and had come to the same conclusion.</div>
+        <div class="quote-tw">Darwin 寫下自己對天擇的想法，卻過了 10 年仍未發表。與此同時，曾在亞馬遜盆地與馬來群島研究野生生物的 Alfred Wallace（圖 16.9）寫了一篇文章，寄給 Darwin 徵詢意見。Wallace 的文章概述了天擇造成演化，這正是和 Darwin 完全相同的理論。Wallace 先前曾寫信給 Darwin 和 Lyell，討論物種地理分布的模式，並得出相同的結論。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Bergstrom Evolution Ch02</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Twenty-three years separated Darwin’s return from his time on HMS Beagle and the publication of On the Origin of Species. Darwin postponed releasing his work, in part because he knew that his ideas were revolutionary, and he wanted to have the strongest possible case before unveiling them to both the scientific world and the general public. But in the end, competition pressured Darwin into publishing. In 1858, as part of an ongoing correspondence with Alfred Russel Wallace (1823–1913), Darwin received a manuscript in which Wallace proposed a theory very similar to his own (Figure 2.14).</div>
+        <div class="quote-tw">從 Darwin 搭乘皇家海軍小獵犬號歸來，到《物種起源》出版，其間相隔了 23 年。Darwin 延後發表他的研究，部分原因是他知道自己的觀念具有革命性，因而希望在向科學界與一般大眾公開之前，先準備最有力的論證。不過，最後是競爭促使 Darwin 出版。1858 年，在他與 Alfred Russel Wallace（1823–1913）持續通信的過程中，Darwin 收到 Wallace 的一篇手稿，內容提出與他自己的理論非常相似的理論（圖 2.14）。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Bergstrom Evolution Ch20</span></div>
+      <div class="quote-block">
+        <div class="quote-en">At that time I was suffering from a rather severe attack of intermittent [malarial] fever at Ternate in the Moluccas, and one day while lying on my bed during the cold fit, wrapped in blankets, though the thermometer was at 88°F . . . there suddenly flashed upon me the idea of the survival of the fittest—that the individuals removed by [disease, famine, and the like] must be on the whole inferior to those that survived. In the two hours that elapsed before my ague fit was over I had thought out almost the whole of the theory, and the same evening I sketched the draft of my paper, and in the two succeeding evenings wrote it out in full, and sent it by the next post to Mr. Darwin. (Wallace 1891, p. 20)</div>
+        <div class="quote-tw">「當時，我在摩鹿加群島的特爾納特，正遭受一場相當嚴重的間歇性〔瘧疾〕發燒。有一天，發冷時我躺在床上，裹著毯子，儘管溫度計顯示 88°F……適者生存的想法突然閃入腦海——被〔疾病、饑荒等〕淘汰的個體，整體而言必定不如存活者。在寒熱發作結束前的兩小時裡，我幾乎想通了整個理論；當晚便草擬論文，接下來兩個晚上將它完整寫出，再趁下一班郵件寄給 Darwin 先生。」（Wallace 1891，第 20 頁）</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Brooker 4e Ch19</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Similarly, Wallace also was involved with specimen collection activities, but in the Malay archipelago, which now comprises Indonesia, Malaysia, and Singapore. In 1855, he published <em>On the Law Which Has Regulated the Introduction of New Species</em>, which was based on his observations of the variation of characteristics of species on different islands.</div>
+        <div class="quote-tw">同樣地，Wallace 也參與了標本採集活動，但他的地點是馬來群島（Malay archipelago，今涵蓋印尼、馬來西亞與新加坡）。1855 年，他發表了《論調控新物種出現的法則》（<em>On the Law Which Has Regulated the Introduction of New Species</em>），這是基於他對不同島嶼上物種性狀變異的觀察。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Brooker 4e Ch19</span></div>
+      <div class="quote-block">
+        <div class="quote-en">In 1856, Darwin began to write a long book to explain his ideas regarding evolution. In 1858, however, Wallace sent Darwin an unpublished manuscript to read prior to its publication. In it, Wallace proposed the same ideas concerning evolution. In response to this, Darwin decided to publish some of his own writings on this subject, and two papers, one by Darwin and one by Wallace, appeared in the <em>Proceedings of the Linnean Society of London</em>. These papers were not widely recognized. A year later, however, Darwin finished his book <em>On the Origin of Species</em> (1859), which described his ideas in greater detail and included observational support. This book, which received high praise from many scientists but scorn from others, started a great debate concerning evolution. Some of the ideas in this book were incomplete because the genetic basis of traits was not understood at that time. Even so, the work of Darwin and Wallace remains a foundation of our understanding of biology.</div>
+        <div class="quote-tw">1856 年，Darwin 開始撰寫一本長書來闡述他的演化觀點。然而到了 1858 年，Wallace 寄給 Darwin 一份未發表的手稿，請他在出版前先讀。手稿中，Wallace 提出了相同的演化觀念。對此，Darwin 決定發表自己在這個主題上的部分著作，於是一篇由 Darwin、一篇由 Wallace 撰寫的論文，發表在《倫敦林奈學會會刊》（<em>Proceedings of the Linnean Society of London</em>）。這些論文並未受到廣泛注意。一年後，Darwin 完成了《物種起源》（<em>On the Origin of Species</em>，1859），更詳細地描述他的觀點並納入觀察上的佐證。這本書受到許多科學家高度讚揚，卻也遭到另一些人嗤之以鼻，並引發一場關於演化的大辯論。由於當時還不理解性狀的遺傳基礎，書中的一些觀念並不完整。即便如此，Darwin 與 Wallace 的工作仍是我們理解生物學的根基。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Sadava 12e Ch19</span></div>
+      <div class="quote-block">
+        <div class="quote-en">In 1844, Darwin wrote a long essay describing the role of natural selection as a process of evolution. But he was reluctant to publish it, preferring to assemble more evidence first. Darwin’s hand was forced in 1858, when he received a letter and manuscript from another traveling English naturalist, Alfred Russel Wallace, who was studying the plants and animals of the Malay Archipelago. Wallace asked Darwin to evaluate his manuscript, which included an explanation of natural selection almost identical to Darwin’s. Darwin was at first dismayed, believing Wallace to have preempted his idea. Parts of Darwin’s 1844 essay, together with Wallace’s manuscript, were presented to the Linnean Society of London on July 1, 1858, thereby crediting both men for the idea of natural selection. Darwin then worked quickly to finish his full-length book, On the Origin of Species, which was published the following year.</div>
+        <div class="quote-tw">1844 年，Darwin 寫了一篇長文，說明天擇作為演化過程的角色；但他不願發表，希望先蒐集更多證據。1858 年，他收到另一位旅行中的英國博物學家 Alfred Russel Wallace 寄來的信與手稿，因而不得不採取行動。Wallace 當時正研究馬來群島的動植物，他請 Darwin 評估手稿，而其中對天擇的解釋幾乎與 Darwin 的想法完全相同。Darwin 起初很沮喪，以為 Wallace 搶先提出了自己的想法。1858 年 7 月 1 日，Darwin 1844 年長文的部分內容與 Wallace 的手稿一同在倫敦林奈學會發表，使兩人共同獲得提出天擇概念的功勞。Darwin 隨後迅速完成長篇著作《物種起源》，並於隔年出版。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Begon Ecology 5e Ch01</span></div>
+      <div class="quote-block">
+        <div class="quote-en">The theory of evolution by natural selection is an ecological theory. It was first elaborated by Charles Darwin (1859), though its essence was also appreciated by a contemporary and correspondent of Darwin’s, Alfred Russell Wallace (Figure 1.1). It rests on a series of propositions.</div>
+        <div class="quote-tw">天擇演化論是一種生態學理論。Charles Darwin（1859）首先詳細闡述這個理論；與 Darwin 同時代並有書信往來的 Alfred Russell Wallace 也理解了它的核心意涵（圖 1.1）。這個理論建立在以下一系列命題之上。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">翰林教師手冊 E02-10</span></div>
+      <div class="quote-block">
+        <div class="quote-tw">手冊參考答案：否。兩人事實上已通信過多次。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">演化與生物多樣性 跨版本整合</span></div>
+      <div class="quote-block">
+        <div class="quote-tw">〔三民／南一／泰宇／翰林／龍騰詳述〕1858 年，華萊士將論文手稿寄給達爾文，希望獲得前輩的建議；達爾文發現其中觀點與自己構思多年的理論高度相似。兩人的研究於當年在倫敦林奈學會共同發表。〔三民補充〕共同發表的月份為 7 月。〔南一來源記載〕安排共同發表的友人記為萊爾、赫胥黎等，論文以達爾文與華萊士聯名方式宣讀。</div>
+      </div>
+    </div>
+    <div class="callout"><div class="callout-title">🧭 證據邊界</div><p>以下為科學史文獻經常補充的深層背景，經全 vault 檢索（關鍵字：<code>Sarawak</code>、<code>砂拉越</code>、<code>標本買家</code>、<code>steamer</code>、<code>郵輪</code>、<code>working class</code>、<code>工人階級</code>、<code>1857</code> 互動信件）確認<strong>本機知識庫目前查無直接連結</strong>，未來若用於正式講義或教甄申論，建議另核對科學史專著（如 Peter Raby《<em>Alfred Russel Wallace: A Life</em>》、John van Wyhe《<em>Dispelling the Darkness</em>》）：</p>
+<ul>
+<li><strong>1855 年〈砂拉越論文〉與達爾文 1857 年鼓勵回信的關鍵互動</strong>：華萊士 1855 年發表《論調控新物種出現的法則》（俗稱〈砂拉越論文 / Sarawak Law〉）後，英國多數主流學者反應冷淡，唯獨達爾文在 1857 年寫信稱讚其見解，並透露自己也正針對物種問題研究近二十年、籌備專書；這封善意回信讓華萊士深信達爾文是極少數願意認真討論物種起源的同道前輩（註：vault 中 Brooker 4e 與 Bergstrom 雖有記錄 1855 年論文，但未記載 1857 年達爾文回信互動）。</li>
+<li><strong>華萊士事前並不知道達爾文已經想出「天擇」機制</strong>：達爾文在通信中並未透露「天擇」這個核心機制，因此華萊士 1858 年寄信時只知道達爾文在研究物種起源，以為自己想出的是一套全新的解釋機制，完全沒想到會與達爾文私藏二十年的理論幾乎完全重疊。</li>
+<li><strong>出身階級與標本商業網絡的現實考量</strong>：華萊士出身清寒（龍騰版僅提貧困家庭與鐵路測量員背景，未連結寄信動機），靠在熱帶採集標本透過倫敦經紀人（Samuel Stevens）變賣維生，本身缺乏英國上流學術圈的人脈與期刊門路；達爾文不僅是富有的紳士科學家，還曾向經紀人採購華萊士採集的鳥類／家禽標本。因此對華萊士而言，達爾文既是友善的學術交流對象，也是把論文引薦給萊爾與倫敦學界最理想的「推手（gatekeeper）」。</li>
+<li><strong>1858 年郵輪船期與萊爾早先警告的細節</strong>：科學史考證華萊士於 1858 年 2 月構思、3 月自特爾納特搭荷屬東印度郵輪寄出，約 6 月中旬（傳統記 6 月 18 日）抵達達爾文手中；且萊爾早在 1856 年讀完華萊士 1855 年論文後，就曾特別提醒達爾文小心被華萊士搶先（vault 中 Campbell 僅概括寫萊爾提醒「會被別人搶先」，未點名是讀了華萊士 1855 論文）。</li>
+</ul></div>
+  </section>
+
+  <section id="sec-teaching">
+    <h2><span class="sec-num">06</span> 教學提示與出題角度</h2>
+<ul>
+<li><strong>與「達爾文延遲發表」串成完整科學史故事</strong>：先問學生「達爾文為什麼藏了 20 年不講？」（<a href="darwin-delayed-publication.html">達爾文延遲發表演化論</a>），再追問「那為什麼華萊士偏偏把文章寄給達爾文？」就能自然帶出 <strong>19 世紀科學社群的書信網絡、同儕評閱與科學優先權協調</strong>。</li>
+<li><strong>破除教材常見迷思（對應翰林手冊 E02-10）</strong>：提醒學生華萊士不是從天而降的陌生人，他早在 1855 年就已發表物種地理分布與物種起源相關論文，並與達爾文、萊爾保持書信交流；同時也順帶釐清 1858 年 7 月 1 日林奈學會宣讀當天，<strong>達爾文與華萊士兩人都未親自出席</strong>（Starr 14e、Bergstrom Ch02）。</li>
+<li><strong>科學態度與學術倫理討論</strong>：華萊士雖先寄出可供發表的完整短文，事後卻慷慨認同達爾文二十年來累積的龐大證據體系，主動將天擇理論尊稱為「達爾文先生的理論」（Futuyma 5e、Campbell 13e、Bergstrom Ch02），這是課堂討論「科學合作、公平歸功與專業氣度」的絕佳教材。</li>
+</ul>
+  </section>
+
+<!-- chapter-nav:start（build_chapter_index.py 產生，請勿手改） -->
+<nav class="bw-chapter-nav" aria-label="課本章節導覽">
+  <div class="bw-cn-head"><span class="bw-cn-title">📖 課本章節導覽</span><a class="bw-cn-pos" href="index.html#b0-ch3">龍騰 必修 3-1｜3-1 生物的演化</a></div>
+  <div class="bw-cn-pn"><a class="prev" href="evolution-history-and-theory-status.html"><small>← 上一篇 · 必修 3-1</small>演化論奠基於居維葉的災變說嗎？</a><a class="next" href="darwin-lyell-malthus-reading.html"><small>下一篇 · 必修 3-1 →</small>萊爾怎麼認識達爾文？達爾文怎麼讀到萊爾與馬爾薩斯？</a></div>
+  <div class="bw-cn-rel-title">相關章節的文章</div>
+  <div class="bw-cn-rel"><a href="red-queen-hypothesis-examples.html"><small>同節 必修 3-1</small>紅皇后假說有哪些實例？</a><a href="darwin-delayed-publication.html"><small>同節 必修 3-1</small>達爾文回英國後，為什麼等了二十多年才公開演化論？</a><a href="darwin-pigeon-breeding-strategy.html"><small>同節 必修 3-1</small>達爾文為什麼要育種家鴿，並在第一章先講鴿子？</a></div>
+</nav>
+<!-- chapter-nav:end -->
+</main>
+
+<button class="ro-bottom-toc" type="button" onclick="roOpenDrawer('roTocDrawer')">📑 本篇段落導覽</button>
+<a class="ro-up-btn" href="#top" aria-label="回到頂部" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑</a>
+
+<script>
+  function roToggleTheme() {
+    var root = document.documentElement;
+    var current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    var next = current === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('biowiki-theme', next); } catch (e) {}
+    roUpdateThemeBtn();
+  }
+  function roUpdateThemeBtn() {
+    var btn = document.getElementById('roThemeBtn');
+    if (!btn) return;
+    var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    btn.innerHTML = isLight ? '🌙 深色' : '☀️ 亮色';
+    btn.setAttribute('aria-label', isLight ? '切換為深色閱讀模式' : '切換為亮色閱讀模式');
+  }
+  roUpdateThemeBtn();
+
+  function roOpenDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.add('open');
+  }
+  function roCloseDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.remove('open');
+  }
+  function openLightbox(src, alt) {
+    var lb = document.getElementById('roLightbox');
+    var img = document.getElementById('roLightboxImg');
+    if (lb && img) {
+      img.src = src;
+      img.alt = alt || '';
+      lb.classList.add('open');
+    }
+  }
+  function toggleEnglish() {
+    document.body.classList.toggle('hide-en');
+    var btn = document.getElementById('toggleEnBtn');
+    if (btn) {
+      btn.textContent = document.body.classList.contains('hide-en')
+        ? '完整：顯示英文原文'
+        : '精簡：隱藏英文原文';
+    }
+  }
+  function switchFigLang(btn, lang) {
+    var card = btn.closest('.figure-card');
+    if (!card) return;
+    card.querySelectorAll('.fig-lang-btn').forEach(function(b) {
+      b.classList.remove('active');
+    });
+    btn.classList.add('active');
+    var zhImg = card.querySelector('.fig-zh');
+    var enImg = card.querySelector('.fig-en');
+    if (zhImg && enImg) {
+      zhImg.classList.toggle('fig-hidden', lang !== 'zh');
+      enImg.classList.toggle('fig-hidden', lang !== 'en');
+    }
+  }
+  (function initReadingOutpostShell() {
+    var tocList = document.getElementById('roTocList');
+    var headings = document.querySelectorAll('h2');
+    if (tocList && headings.length) {
+      headings.forEach(function(h, idx) {
+        if (!h.id) h.id = 'ro-sec-' + (idx + 1);
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent.trim();
+        tocList.appendChild(a);
+      });
+    }
+    document.querySelectorAll('table').forEach(function(table) {
+      var headers = Array.from(table.querySelectorAll('thead th, tr:first-child th')).map(function(th) {
+        return th.innerText.trim().replace(/[\r\n\t ]+/g, ' ');
+      });
+      if (!headers.length) return;
+      table.classList.add('ro-resp-table');
+      table.querySelectorAll('tr').forEach(function(tr) {
+        if (tr.querySelector('th')) return;
+        Array.from(tr.children).forEach(function(td, idx) {
+          if (td.tagName === 'TD' && !td.getAttribute('data-label') && headers[idx]) {
+            td.setAttribute('data-label', headers[idx]);
+          }
+        });
+      });
+    });
+    document.querySelectorAll('main img').forEach(function(img) {
+      img.addEventListener('click', function() {
+        openLightbox(img.src, img.alt);
+      });
+    });
+  })();
+</script>
+<script src="site-nav.js?v=05374d9b"></script>
+<script src="figure-language.js"></script>
+</body>
+</html>

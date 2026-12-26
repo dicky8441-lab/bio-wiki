@@ -158,10 +158,28 @@
           keywords: '演化論 科學史 布豐 Buffon 居維葉 居維業 Cuvier 災變說 catastrophism 赫頓 Hutton 萊爾 Lyell 地質學原理 均變說 uniformitarianism 拉馬克 Lamarck 馬爾薩斯 Malthus 達爾文 Darwin 科學理論 scientific theory 事實 理論 fact theory 可否證性 falsifiability 重力理論 核心原理 研究前線 Campbell Freeman Sadava Starr Futuyma Bergstrom 高中必修 ｜課本 必修 3-1 3-1 生物的演化'
         },
         {
+          href: 'wallace-why-sent-to-darwin.html',
+          title: '為什麼華萊士要把自己的天擇論文章寄給達爾文看？',
+          tag: '3-1',
+          keywords: '華萊士 Wallace 達爾文 Darwin 1858 特爾納特 Ternate 摩鹿加群島 馬來群島 香料群島 萊爾 Lyell 胡克 Hooker 砂拉越論文 Sarawak Law 1855 通信 correspondence 評閱 evaluate 轉交萊爾 林奈學會 標本採集 貧困家庭 鐵路測量員 Campbell Solomon Starr Bergstrom Hickman Sadava Brooker Begon 翰林 泰宇 龍騰 高中必修 ｜課本 必修 3-1 3-1 生物的演化'
+        },
+        {
+          href: 'darwin-lyell-malthus-reading.html',
+          title: '萊爾怎麼認識達爾文？達爾文怎麼讀到萊爾與馬爾薩斯？',
+          tag: '3-1',
+          keywords: '萊爾 Lyell 地質學原理 Principles of Geology 馬爾薩斯 Malthus 人口論 Principle of Population 達爾文 Darwin 小獵犬號 HMS Beagle 費茲羅伊 FitzRoy 亨斯洛 Henslow 消遣而讀 for amusement 1831 1836 1838 均變說 生存競爭 倫敦地質學會 摯友 Campbell Hickman Freeman Solomon Starr Sadava Futuyma Bergstrom 高中必修 ｜課本 必修 3-1 3-1 生物的演化'
+        },
+        {
           href: 'darwin-delayed-publication.html',
           title: '達爾文回英國後，為什麼等了二十多年才公開演化論？',
           tag: '3-1',
           keywords: '達爾文 Darwin 小獵犬號 HMS Beagle 物種起源 On the Origin of Species 延遲發表 20年 23年 1836 1842 1844 1856 1858 1859 華萊士 Wallace 萊爾 Lyell 胡克 Hooker 赫胥黎 Huxley 藤壺 barnacles 鴿子 宗教爭議 異端 heresy 證據累積 四卷本 摘要 馬修 Matthew 遺跡 Vestiges 愛瑪 Emma 慢性病 Campbell Futuyma Bergstrom Brooker Griffiths Hickman Sadava Raven Solomon 泰宇 全華 翰林 高中必修 ｜課本 必修 3-1 3-1 生物的演化'
+        },
+        {
+          href: 'darwin-pigeon-breeding-strategy.html',
+          title: '達爾文為什麼要育種家鴿，並在第一章先講鴿子？',
+          tag: '3-1',
+          keywords: '達爾文 Darwin 家鴿 鴿子 pigeon breeding 岩鴿 原鴿 Columba livia 人擇 artificial selection 天擇 natural selection 物種起源 第一章 馴化下的變異 維多利亞 養鴿愛好者 pigeon fanciers 模式系統 model system 初生物種 incipient species 信鴿 鬍鬚鴿 氣囊鴿 扇尾鴿 于宏燦 Bergstrom Freeman Sadava Raven Hickman Starr 高中必修 ｜課本 必修 3-1 3-1 生物的演化'
         },
         {
           href: 'evolution-definition-and-luca-evidence.html',

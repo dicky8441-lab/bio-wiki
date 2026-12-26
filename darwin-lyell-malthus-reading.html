@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>萊爾怎麼認識達爾文？達爾文怎麼讀到萊爾與馬爾薩斯的著作？｜Bio-Wiki</title>
+<script>
+  (function() {
+    try {
+      var saved = localStorage.getItem('biowiki-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root {
+    --bg-primary: #181614;
+    --bg-pillbar: #24201c;
+    --bg-card: #211e1a;
+    --bg-quote: #26221e;
+    --bg-tag: #2d2823;
+    --text-primary: #f6f1ea;
+    --text-body: #ddd5ca;
+    --text-secondary: #bfb5a8;
+    --text-muted: #9a8e80;
+    --primary: #5bc0eb;
+    --primary-light: rgba(91, 192, 235, 0.12);
+    --primary-border: rgba(91, 192, 235, 0.32);
+    --accent: #f4c44e;
+    --accent-light: rgba(244, 196, 78, 0.12);
+    --warn: #f87171;
+    --warn-bg: rgba(248, 113, 113, 0.10);
+    --border-color: rgba(246, 241, 234, 0.09);
+    --border-strong: rgba(246, 241, 234, 0.16);
+    --taupe-fab: rgba(104, 91, 78, 0.94);
+    --radius: 16px;
+    --radius-sm: 12px;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  html[data-theme="light"] {
+    --bg-primary: #fbf8f4;
+    --bg-pillbar: #f0ece3;
+    --bg-card: #ffffff;
+    --bg-quote: #f6f2ea;
+    --bg-tag: #eee8dd;
+    --text-primary: #2f2820;
+    --text-body: #4a3f35;
+    --text-secondary: #5e5043;
+    --text-muted: #756656;
+    --primary: #1b9dce;
+    --primary-light: rgba(27, 157, 206, 0.12);
+    --primary-border: rgba(27, 157, 206, 0.35);
+    --accent: #b86b11;
+    --accent-light: rgba(244, 196, 78, 0.22);
+    --warn: #dc2626;
+    --warn-bg: rgba(220, 38, 38, 0.08);
+    --border-color: rgba(74, 63, 53, 0.12);
+    --border-strong: rgba(74, 63, 53, 0.22);
+    --taupe-fab: rgba(105, 90, 74, 0.94);
+    --shadow: 0 4px 18px rgba(47, 40, 32, 0.08);
+    color-scheme: light;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+  }
+
+  body {
+    font-family: "Noto Sans TC", "PingFang TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-body);
+    font-size: 18px;
+    line-height: 1.78;
+    padding: 0 0 96px 0;
+    -webkit-font-smoothing: antialiased;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .ro-header-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 12px 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(180deg, var(--bg-primary) 70%, rgba(24, 22, 20, 0));
+  }
+
+  html[data-theme="light"] .ro-header-wrap {
+    background: linear-gradient(180deg, #fbf8f4 70%, rgba(251, 248, 244, 0));
+  }
+
+  .ro-pillbar {
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+
+  .ro-brand-group {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+
+  .ro-menu-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #5bc0eb;
+    color: #181614;
+    border: none;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  html[data-theme="light"] .ro-menu-circle {
+    background: #67c3eb;
+    color: #1f1a15;
+  }
+
+  .ro-menu-circle span {
+    display: block;
+    width: 16px;
+    height: 2.2px;
+    background: #181614;
+    border-radius: 2px;
+  }
+
+  .ro-brand-link {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    min-width: 0;
+  }
+
+  .ro-brand-zh {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-brand-en {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+
+  .ro-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .ro-theme-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .ro-cta-pill {
+    appearance: none;
+    background: #f4c44e;
+    color: #1c1814;
+    border: none;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  html[data-theme="light"] .ro-cta-pill {
+    background: #f6c84c;
+    color: #2f2820;
+  }
+
+  main.container {
+    max-width: 700px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 22px 0;
+  }
+
+  .hero {
+    text-align: left;
+    margin-bottom: 32px;
+    padding: 4px 0 20px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .meta-line {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .meta-pill, .meta-pill-muted {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--bg-tag);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+  }
+
+  .meta-pill {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: var(--primary-border);
+  }
+
+  h1 {
+    font-size: clamp(26px, 6.2vw, 34px);
+    line-height: 1.38;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.015em;
+    margin: 6px 0 14px;
+    text-align: left;
+  }
+
+  .subtitle {
+    font-size: 17px;
+    line-height: 1.68;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  section {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin-bottom: 42px;
+    scroll-margin-top: 84px;
+  }
+
+  h2 {
+    font-size: clamp(22px, 5.2vw, 27px);
+    line-height: 1.45;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 44px 0 18px;
+    padding: 0 0 10px 0;
+    border-bottom: 1px solid var(--border-color);
+    display: block;
+  }
+
+  h2 .sec-num {
+    color: var(--accent);
+    margin-right: 6px;
+    font-weight: 800;
+  }
+
+  h3 {
+    font-size: 20px;
+    line-height: 1.5;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 28px 0 12px;
+  }
+
+  p {
+    font-size: 18px;
+    line-height: 1.78;
+    color: var(--text-body);
+    margin-bottom: 18px;
+  }
+
+  ul, ol {
+    margin: 0 0 22px 24px;
+    color: var(--text-body);
+  }
+
+  li {
+    font-size: 18px;
+    line-height: 1.75;
+    margin-bottom: 10px;
+  }
+
+  strong {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.9em;
+    background: var(--bg-tag);
+    color: var(--accent);
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+
+  main a:not(.ro-cta-pill):not(.ro-brand-link) {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  .tldr-card, .source-card, .callout, .callout-warn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin: 20px 0;
+  }
+
+  .tldr-card {
+    border-left: 4px solid var(--accent);
+  }
+
+  .callout {
+    border-left: 4px solid var(--primary);
+  }
+
+  .callout-warn {
+    border-left: 4px solid var(--warn);
+    background: var(--warn-bg);
+  }
+
+  .tldr-label, .callout-title, .source-book {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .callout-warn .callout-title {
+    color: var(--warn);
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .timeline-step {
+    padding-left: 4px;
+    border-bottom: 1px dashed var(--border-color);
+    padding-bottom: 12px;
+  }
+
+  .timeline-step:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .timeline-step-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .timeline-step-title span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #181614;
+    font-size: 14px;
+    font-weight: 800;
+    margin-right: 8px;
+  }
+
+  .figure-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 24px 0;
+  }
+
+  .figure-img-wrap {
+    padding: 14px;
+    background: #f8fafc;
+    cursor: zoom-in;
+  }
+
+  .fig-lang-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--bg-pillbar);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .fig-lang-tabs {
+    display: inline-flex;
+    gap: 6px;
+  }
+
+  .fig-lang-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+
+  .fig-lang-btn.active {
+    background: var(--primary);
+    color: #181614;
+    border-color: var(--primary);
+  }
+
+  html[data-theme="light"] .fig-lang-btn.active {
+    color: #ffffff;
+  }
+
+  .fig-lang-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .figure-img-wrap img.fig-hidden {
+    display: none;
+  }
+
+  main img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    background: #ffffff;
+    padding: 8px;
+    margin: 0 auto;
+    cursor: zoom-in;
+  }
+
+  .zoom-hint {
+    display: block;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    padding: 6px 4px 0;
+  }
+
+  .figure-body {
+    padding: 14px 16px 16px;
+  }
+
+  .figure-title {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .figure-caption {
+    font-size: 15.5px;
+    line-height: 1.68;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+
+  .figure-caption-en {
+    font-size: 13.5px;
+    line-height: 1.58;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 10px;
+  }
+
+  .figure-guide {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--bg-quote);
+    border-left: 3px solid var(--accent);
+    font-size: 15px;
+    line-height: 1.68;
+    color: var(--text-body);
+  }
+
+  .figure-guide strong {
+    color: var(--accent);
+  }
+
+  .source-header {
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .source-loc {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  .quote-block {
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed var(--border-color);
+  }
+
+  .quote-block:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .quote-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .quote-en {
+    background: var(--bg-quote);
+    border-left: 3px solid var(--primary);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 15px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin: 10px 0 12px;
+    word-break: break-word;
+  }
+
+  body.hide-en .quote-en {
+    display: none;
+  }
+
+  .quote-tw {
+    font-size: 17.5px;
+    line-height: 1.78;
+    color: var(--text-body);
+  }
+
+  .quote-tw strong {
+    color: var(--accent);
+    background: rgba(244, 196, 78, 0.10);
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+
+  html[data-theme="light"] .quote-tw strong {
+    color: #8c4d06;
+    background: rgba(246, 200, 76, 0.28);
+  }
+
+  .toggle-en-btn {
+    appearance: none;
+    background: var(--bg-tag);
+    color: var(--accent);
+    border: 1px solid rgba(244, 196, 78, 0.35);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0 26px;
+    font-size: 16px;
+  }
+
+  th, td {
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+    vertical-align: top;
+    color: var(--text-body);
+  }
+
+  th {
+    background: var(--bg-pillbar);
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  @media (max-width: 680px) {
+    table.ro-resp-table,
+    table.ro-resp-table thead,
+    table.ro-resp-table tbody,
+    table.ro-resp-table th,
+    table.ro-resp-table td,
+    table.ro-resp-table tr {
+      display: block;
+      width: 100%;
+    }
+
+    table.ro-resp-table thead {
+      display: none;
+    }
+
+    table.ro-resp-table tr {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    table.ro-resp-table td {
+      border: none;
+      border-bottom: 1px dashed var(--border-color);
+      padding: 8px 0;
+      text-align: left !important;
+    }
+
+    table.ro-resp-table td:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    table.ro-resp-table td:first-child {
+      padding-top: 0;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    table.ro-resp-table td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+  }
+
+  .ro-bottom-toc {
+    position: fixed;
+    left: 16px;
+    bottom: 20px;
+    z-index: 95;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 9px 15px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    max-width: calc(100vw - 88px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-up-btn {
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    z-index: 95;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    text-decoration: none !important;
+  }
+
+  .ro-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 200;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .ro-drawer-backdrop.open {
+    display: flex;
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-backdrop {
+      align-items: center;
+      padding: 24px;
+    }
+  }
+
+  .ro-drawer-panel {
+    width: 100%;
+    max-width: 500px;
+    max-height: 78vh;
+    overflow-y: auto;
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-strong);
+    border-radius: 20px 20px 0 0;
+    padding: 18px 18px 28px;
+    box-shadow: var(--shadow);
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-panel {
+      border-radius: 18px;
+    }
+  }
+
+  .ro-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .ro-drawer-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .ro-drawer-close {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+
+  .ro-drawer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ro-drawer-list a {
+    display: block;
+    text-decoration: none !important;
+    color: var(--text-body) !important;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .ro-drawer-list a.active {
+    color: #181614 !important;
+    background: var(--accent);
+    border-color: var(--accent);
+    font-weight: 800;
+  }
+
+  .ro-lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 300;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    cursor: zoom-out;
+  }
+
+  .ro-lightbox.open {
+    display: flex;
+  }
+
+  .ro-lightbox img {
+    max-width: 100%;
+    max-height: 92vh;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 8px;
+  }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+</style>
+<link rel="stylesheet" href="figure-language.css">
+<link rel="stylesheet" href="site-common.css?v=fea672ed">
+</head>
+<body>
+
+<div class="ro-header-wrap">
+  <div class="ro-pillbar">
+    <div class="ro-brand-group">
+      <button class="ro-menu-circle" type="button" aria-label="開啟專題選單" onclick="roOpenDrawer('roSiteDrawer')">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="ro-brand-link" href="index.html">
+        <span class="ro-brand-zh">400X 的日常切片</span>
+        <span class="ro-brand-en">BIO-WIKI EVIDENCE</span>
+      </a>
+    </div>
+    <div class="ro-top-actions">
+      <button class="ro-theme-btn" id="roThemeBtn" type="button" onclick="roToggleTheme()">☀️ 亮色</button>
+      <button class="ro-cta-pill" type="button" onclick="roOpenDrawer('roSiteDrawer')">專題目錄</button>
+    </div>
+  </div>
+</div>
+
+<!-- Site-Wide Topics Drawer (dynamically populated by site-nav.js) -->
+<div class="ro-drawer-backdrop" id="roSiteDrawer" onclick="if(event.target===this)roCloseDrawer('roSiteDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📚 Bio-Wiki 全站專題</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roSiteDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list">
+      <a href="index.html">🏠 首頁：課本章節總覽</a>
+      <a href="plant-gene-transfer-methods.html" class="active">基改植物如何將目標基因送入植物細胞？</a>
+    </div>
+  </div>
+</div>
+
+<!-- In-Page TOC Drawer -->
+<div class="ro-drawer-backdrop" id="roTocDrawer" onclick="if(event.target===this)roCloseDrawer('roTocDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📑 本篇段落導覽</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roTocDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list" id="roTocList" onclick="roCloseDrawer('roTocDrawer')"></div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="ro-lightbox" id="roLightbox" onclick="this.classList.remove('open')">
+  <img id="roLightboxImg" alt="">
+</div>
+
+<main class="container" id="top">
+
+  <header class="hero">
+    <div class="meta-line">
+      <span class="meta-pill">演化與生物多樣性</span>
+      <span class="meta-pill-muted">龍騰 必修 3-1</span>
+      <span class="meta-pill-muted">8 部來源 · 4 張原圖</span>
+    </div>
+    <!-- hero-title:start（build_chapter_index.py 依筆記 frontmatter 產生，請勿手改） -->
+    <p class="hero-eyebrow">達爾文如何結識萊爾並讀到萊爾與馬爾薩斯</p>
+    <h1>萊爾怎麼認識達爾文？達爾文怎麼讀到萊爾與馬爾薩斯的著作？</h1>
+    <p class="subtitle"><strong>達爾文在航行中隨身帶著並克服暈船讀完萊爾《地質學原理》，返英後又於 1838 年「碰巧為了消遣」讀到馬爾薩斯《人口論》。</strong>兩部跨領域著作分別為他補上「漫長時間」與「生存競爭」兩塊關鍵拼圖。</p>
+    <!-- hero-title:end -->
+  </header>
+
+  <section id="sec-tldr">
+    <div class="tldr-card">
+      <div class="tldr-label">⚡ 一句話核心結論</div>
+      <p><strong>達爾文是在小獵犬號（1831–1836）航行途中隨身攜帶並克服暈船讀完萊爾《地質學原理》，藉以建立「地球極為古老、微小改變可長期累積」的地質框架；1836 年返英後成為萊爾的終生摯友，並於 1838 年「碰巧為了消遣而讀」當時在英國引發熱議的馬爾薩斯《人口論》，從中獲得「過度繁殖導致生存競爭」的關鍵觸媒，最終拼湊出天擇演化論。</strong></p>
+    </div>
+  </section>
+
+  <section id="sec-1">
+    <h2><span class="sec-num">01</span> 專有名詞白話解析</h2>
+<ul>
+<li><strong>《地質學原理》（<em>Principles of Geology</em>, 1830–1833）</strong>：</li>
+<li><strong>課本定義</strong>：英國地質學家查爾斯·萊爾（Charles Lyell, 1797–1875）所著的地質學經典，系統闡述「均變說（uniformitarianism）」，主張塑造地球地貌的自然作用在過去與現在相同，且緩慢力量經漫長時間累積即可造成巨變。</li>
+<li><strong>學生易懂說明</strong>：這本書打破了當時「地球只有幾千年歷史」的傳統認知，給了達爾文演化論最需要的一張「時間支票」——地球非常古老，微小變化累積夠久就能造就巨大改變。</li>
+<li><strong>《人口論》（<em>An Essay on the Principle of Population</em>, 1798）</strong>：</li>
+<li><strong>課本定義</strong>：英國經濟學家兼牧師托馬斯·馬爾薩斯（Thomas Robert Malthus, 1766–1834）的著作，主張人類族群具幾何級數（指數）成長潛力，而糧食與資源僅呈算術級數（線性）增加，因此必然面臨饑荒、疾病與戰爭等生存限制。</li>
+<li><strong>學生易懂說明</strong>：這本來是一本討論人類社會與經濟問題的書，但達爾文舉一反三，發現不只是人類，所有動植物都會生出遠超過環境負荷的後代，因此自然界隨時都在進行激烈的生存競爭。</li>
+<li><strong>跨領域整合思維（Interdisciplinary Synthesis）</strong>：</li>
+<li><strong>課本定義</strong>：達爾文演化論並非單靠生物標本觀察就憑空誕生，而是綜合了<strong>地質學</strong>（深時與微變累積）、<strong>實地博物學與生物地理學</strong>（小獵犬號觀察）、<strong>經濟學／人口學</strong>（生存競爭）與<strong>育種實務</strong>（人擇）的跨領域成果。</li>
+<li><strong>學生易懂說明</strong>：達爾文的厲害之處不只是看得細，更是他把「地質學的書」和「經濟學的書」跨界接在一起，解開了生物學最大的謎題。</li>
+</ul>
+  </section>
+
+  <section id="sec-2">
+    <h2><span class="sec-num">02</span> 兩部關鍵著作：達爾文怎麼讀到的？帶來什麼啟發？</h2>
+<table class="resp-table">
+<thead>
+<tr>
+<th style="text-align: left;">著作與作者</th>
+<th style="text-align: left;">達爾文何時、如何讀到？（教科書記載）</th>
+<th style="text-align: left;">達爾文借用的核心觀念</th>
+<th style="text-align: left;">科學史延伸脈絡（本機知識庫查無）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="著作與作者" style="text-align: left;"><strong>萊爾《地質學原理》</strong>（1830 年起出版）</td>
+<td data-label="達爾文何時、如何讀到？（教科書記載）" style="text-align: left;"><strong>小獵犬號航行期間（1831–1836）</strong>：隨身攜帶（Solomon 11e）、閱讀這本新書第一冊（Starr 14e），甚至在反覆暈船的情況下仍堅持讀完（Campbell 13e）；並在智利地震與安地斯山海貝化石中親眼印證。</td>
+<td data-label="達爾文借用的核心觀念" style="text-align: left;"><strong>深時＋微變累積</strong>：既然日常侵蝕與地震在漫長時間中能抬升山脈，微小的生物變異累積夠久，是否也能演化出新物種？</td>
+<td data-label="科學史延伸脈絡（本機知識庫查無）" style="text-align: left;">第一冊是小獵犬號船長<strong>費茲羅伊（Robert FitzRoy）</strong>出航前贈送的禮物（劍橋恩師亨斯洛曾勸他「可以讀但別全信」）；第二、三冊是在南美港口經由郵件陸續收到。</td>
+</tr>
+<tr>
+<td data-label="著作與作者" style="text-align: left;"><strong>馬爾薩斯《人口論》</strong>（1798 年初版）</td>
+<td data-label="達爾文何時、如何讀到？（教科書記載）" style="text-align: left;"><strong>1838 年返英後（29 歲）</strong>：全庫僅 Hickman 19e 明引達爾文自傳原話——他是「<strong>碰巧為了消遣而讀（happened to read for amusement）</strong>」；Freeman 8e 另指出該書當時在英格蘭引發激烈討論。</td>
+<td data-label="達爾文借用的核心觀念" style="text-align: left;"><strong>過度繁殖＋生存競爭</strong>：所有物種皆產下遠多於能存活的後代，在有限資源競爭下，有利變異傾向保存、不利變異遭淘汰 → <strong>天擇</strong>。</td>
+<td data-label="科學史延伸脈絡（本機知識庫查無）" style="text-align: left;">達爾文在 1838 年秋（9–10 月）閱讀的是 1826 年第 6 版，當時他已秘密思索物種轉變近兩年，心智早已準備好承接這塊最後拼圖。</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-warn"><p>⚠️ <strong>常見誤解</strong>：以為達爾文是「帶著明確的演化理論去讀馬爾薩斯找證據」，或是「為了研究演化才刻意去買經濟學專書」。事實上，達爾文在自傳中坦承當時只是「為了消遣」隨手閱讀這本在英國引發熱議的書，正因為他先前長期觀察動植物早已熟悉自然界的生存競爭，才會瞬間觸發天擇靈感（Futuyma 5e、Hickman 19e）。</p></div>
+  </section>
+
+  <section id="sec-3">
+    <h2><span class="sec-num">03</span> 萊爾怎麼認識達爾文？兩人的關係如何演變？</h2>
+<ol>
+<li><strong>教科書明確記載的「摯友與推手」角色</strong>：
+   - 多部原文正典（Hickman 19e、Freeman 8e、Campbell 13e、Brooker <em>Genetics</em> 8e）都直接稱萊爾為達爾文的「<strong>朋友／密友／摯友（close friend）</strong>」。
+   - 到了 1850 年代中期，達爾文只願向萊爾等極少數摯友透露自己私藏多年的演化構想；雖然萊爾當時尚未被演化論說服，卻仍出於對好友學術成就的愛護，不斷催促達爾文盡快發表以免遭人搶先（Campbell 13e）。
+   - 1858 年 6 月華萊士寄來手稿時，達爾文第一時間寫信求助的對象正是萊爾；萊爾也與植物學家胡克（Joseph Hooker）共同勸說達爾文不要退讓，並在 7 月 1 日安排倫敦林奈學會的聯合發表（Hickman 19e、Campbell 13e）。</li>
+<li><strong>兩人最初如何結識？（科學史脈絡，本機教科書譯本未詳述）</strong>：
+   - 航行期間，達爾文將南美洲的地質觀察與標本源源不絕寄回給劍橋植物學恩師<strong>亨斯洛（John Henslow）</strong>（Campbell 13e 有記載亨斯洛推薦達爾文上小獵犬號）。亨斯洛將這些信件整理並在英國科學圈公開宣讀，讓尚未返國的達爾文已在地質學界嶄露頭角。
+   - 1836 年達爾文回到英國後，隨即在<strong>倫敦地質學會（Geological Society of London）</strong>與萊爾結識。萊爾對這位在安地斯山脈與珊瑚礁為自己學說找到鐵證的年輕學者讚賞不已，兩人迅速成為亦師亦友的終生摯友。</li>
+</ol>
+  </section>
+
+  <section id="sec-figures">
+    <h2><span class="sec-num">04</span> 經典教科書原圖解析</h2>
+    <p>以下原書圖取自本頁引用段落所在章節，點擊圖片可全螢幕放大；含英文標註之圖表支援一鍵切換繁中標註版與英文原圖。</p>
+    <div class="figure-card">
+      <div class="figure-img-wrap">
+        <img src="images/Hickman19e_Ch06_Fig6-3.jpg" alt="Hickman 19e Ch06 圖 6.3 英國地質學家萊爾爵士肖像">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 1｜Hickman 19e Ch06（圖 6.3）</div>
+        <div class="figure-caption">萊爾爵士（Sir Charles Lyell，1797–1875），英國地質學家，也是達爾文的終生摯友。他的著作《地質學原理》在達爾文思想成形的關鍵時期對他影響深遠。</div>
+        <div class="figure-caption-en">Figure 6.3 Sir Charles Lyell (1797–1875), English geologist and friend of Darwin. His book Principles of Geology greatly influenced Darwin during Darwin&#x27;s formative period.</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="bw-languages" role="group" aria-label="圖片語言"><button type="button" data-lang="zh" aria-pressed="true">繁中標註版</button><button type="button" data-lang="en" aria-pressed="false">英文原圖</button></div>
+      <div class="figure-img-wrap">
+        <img data-bw-en="images/Bergstrom_Fig2-5_lyell_uniformitarianism.png" src="images/Bergstrom_Fig2-5_lyell_uniformitarianism_zhTW.jpg" alt="Bergstrom Evolution Ch02 圖 2.5 萊爾與均變說">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 2｜Bergstrom Evolution Ch02（圖 2.5）</div>
+        <div class="figure-caption">圖 2.5　Charles Lyell（1797–1875 年）與均變說。（A）Lyell 的均變說為演化思想中「極漫長時間」的觀念鋪路。（B）均變說提出，緩慢的侵蝕過程（左）經過漫長時間，可以形成巨大的峽谷（右）。</div>
+        <div class="figure-caption-en">FIGURE 2.5 Charles Lyell (1797–1875) and uniformitarianism. (A) Lyell’s theory of uniformitarianism helped pave the way for modern evolutionary thinking about the vast expanse of time. (B) Uniformitarianism posits that the slow process of erosion (left), when carried out over long stretches of time, can produce massive canyons (right).</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="bw-languages" role="group" aria-label="圖片語言"><button type="button" data-lang="zh" aria-pressed="true">繁中標註版</button><button type="button" data-lang="en" aria-pressed="false">英文原圖</button></div>
+      <div class="figure-img-wrap">
+        <img data-bw-en="images/BergstromEvolution_Ch02_Fig2-19.png" src="images/BergstromEvolution_Ch02_Fig2-19_zhTW.jpg" alt="Bergstrom Evolution Ch02 圖 2.19 馬爾薩斯與人口成長">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 3｜Bergstrom Evolution Ch02（圖 2.19）</div>
+        <div class="figure-caption">圖 2.19　馬爾薩斯與人口成長。（A）幾何級數成長使族群數量在世代間迅速倍增。（B）人口呈幾何級數成長（藍線）終將超越呈算術級數成長的糧食供給（紅線），引發饑荒等生存競爭；達爾文 1838 年讀到《人口論》後，隨即領悟自然界的天擇機制。</div>
+        <div class="figure-caption-en">FIGURE 2.19 Malthus and population growth. Thomas Malthus argued that humans would outstrip the available resources necessary to sustain themselves, leading to population growth that would be checked by famine, war, and disease.</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="bw-languages" role="group" aria-label="圖片語言"><button type="button" data-lang="zh" aria-pressed="true">繁中標註版</button><button type="button" data-lang="en" aria-pressed="false">英文原圖</button></div>
+      <div class="figure-img-wrap">
+        <img data-bw-en="images/BergstromEvolution_Ch02_Fig2-12.png" src="images/BergstromEvolution_Ch02_Fig2-12_zhTW.jpg" alt="Bergstrom Evolution Ch02 圖 2.12 小獵犬號的航程與年輕達爾文肖像">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 4｜Bergstrom Evolution Ch02（圖 2.12）</div>
+        <div class="figure-caption">圖 2.12　小獵犬號的航程。達爾文在 1831–1836 年航程中克服反覆暈船讀完《地質學原理》，並在南美洲智利地震與安地斯山海貝化石中親眼印證萊爾的均變說。</div>
+        <div class="figure-caption-en">FIGURE 2.12 The voyage of the Beagle. (A) Map of the voyage of HMS Beagle, which began in England. (B) HMS Beagle was a 10-gun brig of the Royal Navy. (C) Portrait of a young Charles Darwin, shortly after returning from his journey aboard the Beagle.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-sources">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+      <h2 style="margin:0;"><span class="sec-num">05</span> 經典教科書原始文獻考證（中英對照）</h2>
+      <button id="toggleEnBtn" class="ro-theme-btn" type="button" onclick="toggleEnglish()">精簡：隱藏英文原文</button>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Hickman 19e Ch06</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Figure 6.3 Sir Charles Lyell (1797–1875), English geologist and friend of Darwin. His book Principles of Geology greatly influenced Darwin during Darwin&#x27;s formative period.</div>
+        <div class="quote-tw">圖說：萊爾爵士（Sir Charles Lyell，1797–1875），英國地質學家，也是達爾文的朋友。他的著作《地質學原理》在達爾文思想成形的關鍵時期對他影響深遠。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Freeman 8e Ch22</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Hutton’s ideas were popularized by Darwin’s close friend, the geologist Charles Lyell. Sedimentary rocks, along with rocks derived from episodic lava flows, form with younger layers deposited on top of older layers. Lyell and others used this information to place fossils in a younger-to-older sequence, based on the fossils’ relative position in layers of sedimentary rock (Figure 22.2).</div>
+        <div class="quote-tw">Hutton 的觀念由 Darwin 的密友、地質學家 Charles Lyell 加以普及。沈積岩與由間歇性熔岩流形成的岩石，都是較年輕的岩層沉積在較古老的岩層之上。Lyell 與其他人利用這項資訊，根據化石在沈積岩層中的相對位置，把化石排成由年輕到古老的序列（圖 22.2）。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Campbell 13e Ch22</span></div>
+      <div class="quote-block">
+        <div class="quote-en">At Cambridge, Darwin became the protégé of John Henslow, a botany professor. Soon after Darwin graduated, Henslow recommended him to Captain Robert FitzRoy, who was readying the survey ship HMS Beagle for a voyage around the world. Darwin would pay his own way and serve as a conversation partner to the young captain. FitzRoy, who was himself an adept scientist, accepted Darwin because he was a skilled naturalist and they were of similar age and social class.</div>
+        <div class="quote-tw">在劍橋，達爾文成了植物學教授約翰·亨斯洛（John Henslow）的學生。達爾文畢業後不久，亨斯洛將他推薦給羅伯特·費茲羅伊船長（Captain Robert FitzRoy），後者正在為小獵犬號（HMS Beagle）的環球考察航行做準備。達爾文將自費同行，擔任年輕船長的談話伴侶。費茲羅伊本人也是一位優秀的科學家，他接受了達爾文，因為後者是一位出色的博物學家，而且兩人年齡相仿、社會階層相近。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Campbell 13e Ch22</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Darwin also spent much time thinking about geology. Despite repeated bouts of seasickness, he read Lyell&#x27;s Principles of Geology during the voyage. He experienced geologic change firsthand when a violent earthquake shook the coast of Chile, and he observed afterward that rocks along the coast had been thrust upward by several meters. Finding fossils of ocean organisms high in the Andes, Darwin inferred that the rocks containing the fossils must have been raised there by many similar earthquakes. These observations reinforced what he had learned from Lyell: Physical evidence did not support the traditional view that Earth was only a few thousand years old.</div>
+        <div class="quote-tw">達爾文也花了大量時間思考地質學。儘管他反覆暈船，他仍在航程中讀完了萊爾的《地質學原理》。他在智利海岸親身經歷了一場強烈地震，並觀察到地震後岩石沿海岸線隆起數公尺。在安地斯山高處發現海洋生物化石後，他推斷這些含化石的岩石一定是被無數次類似地震抬升至此。這些觀察強化了他從萊爾處習得的理念：物理證據不支持地球只有幾千年歷史的傳統觀點。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Solomon 11e Ch18</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Darwin drew on several lines of evidence when considering how species might have originated. Despite the work of Lamarck, the general notion in the mid-1800s was that Earth was too young for organisms to have changed significantly since they had first appeared. During the early 19th century, however, geologists advanced the idea that mountains, valleys, and other physical features of Earth’s surface did not originate in their present forms. Instead, these features developed slowly over long periods by the geologic processes of volcanic activity, uplift, erosion, and glaciation. On his voyage Darwin took with him Principles of Geology, published by English geologist Charles Lyell in 1830, and studied it carefully. Lyell provided an important concept for Darwin: that the slow pace of geologic processes, which still occur today, indicated that Earth was extremely old.</div>
+        <div class="quote-tw">Darwin 在思考物種可能如何起源時，運用了數條證據線索。儘管已有 Lamarck 的研究，1800 年代中期的一般看法仍是：地球太年輕，生物自首次出現以來不可能有顯著改變。然而，19 世紀初期的地質學家提出，地球表面的山脈、谷地與其他地形特徵，並非以今日的形式起源；這些特徵是透過火山活動、抬升、侵蝕與冰河作用等地質過程，在漫長時間中緩慢發展出來的。Darwin 航行時隨身攜帶英國地質學家 Charles Lyell 於 1830 年出版的《地質學原理》，並仔細研讀。Lyell 為 Darwin 提供了一個重要概念：至今仍在發生的地質過程，其緩慢步調顯示地球極為古老。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Starr 14e Ch16</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Along the way, he read the first volume of a new and popular book, Charles Lyell’s Principles of Geology. Lyell (left) was a proponent of what became known as the theory of uniformity, the idea that gradual, repetitive change had shaped Earth. For many years, geologists had been chipping away at the sandstones, limestones, and other types of rocks that form from accumulated sediments at the bottom of lakes, rivers, and oceans. These rocks held evidence that gradual processes of geologic change operating in the present were the same ones that operated in the distant past.</div>
+        <div class="quote-tw">旅途中，他閱讀了當時廣受歡迎的新書第一冊，也就是 Charles Lyell 的《地質學原理》。Lyell（左圖）支持後來稱為 均變說（theory of uniformity） 的看法，認為逐漸、反覆發生的變化塑造了地球。多年來，地質學家持續敲取砂岩、石灰岩，以及其他由湖泊、河流和海洋底部沉積物累積而形成的岩石。這些岩石保留了證據，顯示今日仍在進行的漸進地質變化，也同樣發生於遙遠的過去。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Bergstrom Evolution Ch02</span></div>
+      <div class="quote-block">
+        <div class="quote-en">While Lyell’s work related directly to geology, his concept of change over time would also influence evolutionary biology. Darwin read Lyell’s Principles of Geology while serving as captain’s companion and ship’s naturalist aboard HMS Beagle, and he was profoundly affected by Lyell’s ideas (Recker 1990). Prior to publishing On the Origin of Species, Darwin wrote three books on geology, each of which drew heavily on Lyell’s work on uniformitarian change. And, as we will see later in this chapter, in many ways Darwin’s ideas on the gradual changes associated with evolution by natural selection are a sort of biological interpretation of Lyell’s uniformitarianist ideas on geological processes. The diversity of life on Earth, Darwin proposed, can be explained by mechanisms that are in operation today, acting over very long periods of time.</div>
+        <div class="quote-tw">雖然 Lyell 的研究直接關乎地質學，他對隨時間改變的觀念也會影響演化生物學。Darwin 在英國皇家海軍小獵犬號上擔任船長的旅伴與隨船博物學家時，閱讀了 Lyell 的《地質學原理》，並深受其觀念影響（Recker 1990）。在出版《物種起源》之前，Darwin 寫過三本地質學著作，每一本都大量取材自 Lyell 關於均變的研究。而且，正如本章稍後所述，Darwin 對與天擇演化相關之漸進變化的觀念，在許多方面可說是 Lyell 地質過程均變論觀點的生物學詮釋。Darwin 提出，地球生命的多樣性可以用現今正在運作的機制，經過很長時間的作用來解釋。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Hickman 19e Ch06</span></div>
+      <div class="quote-block">
+        <div class="quote-en">The main product of Darwin&#x27;s voyage, his theory of evolution, would continue to develop for more than 20 years after the Beagle&#x27;s return. In 1838, he &quot;happened to read for amusement&quot; an essay on populations by T. R. Malthus (1766–1834), who stated that animal and plant populations, including human populations, have the reproductive capacity to increase beyond the capacity of environmental resources to support them. Darwin already had been gathering information on artificial selection of animals under domestication. Darwin was especially fascinated by artificial breeds of pigeons. Many pigeon breeds differed so much in appearance and behavior that they would be considered different species if found in nature, yet all had clearly been derived from a single wild species, the rock pigeon (Columba livia). After reading Malthus&#x27;s article, Darwin realized that a process of selection in nature, a &quot;struggle for existence&quot; because of overpopulation, could be a powerful force for evolution of wild species.</div>
+        <div class="quote-tw">達爾文航行的主要成果——他的演化理論——在小獵犬號返航後又持續發展了二十多年。1838 年，他「碰巧為了消遣而讀」到 T. R. Malthus（馬爾薩斯，1766–1834）一篇論人口的文章，馬爾薩斯指出：包括人類族群在內的動植物族群，都具有超越環境資源承載能力的繁殖潛力。達爾文早已在蒐集家養動物人擇的資料，他尤其對人工培育的鴿子品種著迷。許多鴿子品種在外形與行為上差異之大，若在野外發現，會被當作不同的物種，然而牠們顯然全都源自單一的野生種——原鴿（<em>Columba livia</em>）。讀了馬爾薩斯的文章後，達爾文領悟到：自然界中一種因過度繁殖而導致的「生存競爭」的選擇過程，可能是驅動野生物種演化的強大力量。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Futuyma Evolution 5e Ch01</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Darwin’s comfortable finances enabled him to devote the rest of his life exclusively to his scientific work (although he was chronically ill for most of his life after the voyage). He set about amassing evidence of evolution and trying to conceive of its causes. In 1838, at the age of 29, Darwin read an essay by the economist Thomas Malthus. Malthus argued that the rate of human population growth is greater than the rate of increase in the food supply, so unchecked growth must lead to famine. This essay was the inspiration for Darwin’s great idea, one of the most important ideas in the history of thought: natural selection. Darwin wrote in his autobiography that “being well prepared to appreciate the struggle for existence which everywhere goes on from long-continued observation of the habits of animals and plants, it at once struck me that under these circumstances favourable variations would tend to be preserved and unfavourable ones to be destroyed” [9]. In other words, of the many individuals that are born, not all survive; if certain individuals with superior features survived and reproduced more successfully than individuals with inferior features, and if these differences were inherited, the average character of the species would be altered over the course of generations.</div>
+        <div class="quote-tw">Darwin 優渥的財務狀況，使他能把餘生完全投入科學工作（儘管航程結束後，他一生大部分時間都受慢性病所苦）。他開始累積演化證據，並試圖構想演化的原因。1838 年，29 歲的 Darwin 讀到經濟學家 Thomas Malthus 的一篇文章。Malthus 主張，人類族群成長率高於食物供給增加率，因此若不受抑制，族群成長必定導致飢荒。這篇文章啟發了 Darwin 的偉大想法，也是思想史上最重要的觀念之一：天擇。Darwin 在自傳中寫道：「由於我長期觀察動植物的習性，早已充分理解無處不在的生存鬥爭；我立刻想到，在這些情況下，有利的變異會傾向保存下來，不利的變異則會遭到消滅」[9]。換句話說，在眾多出生的個體中，並非全部都能存活；如果具有優越特徵的某些個體，比具有劣勢特徵者更能成功存活與繁殖，而且這些差異可以遺傳，那麼經過多個世代後，物種的平均特徵就會改變。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Freeman 8e Ch22</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Another influence on Darwin was the publication of a book by Thomas Robert Malthus, An Essay on the Principle of Population, which inspired heated discussion in England at the time. Malthus’s studies of human populations in England and elsewhere led him to a startling conclusion: Since many more individuals are born than can survive, a “struggle for existence” occurs as people compete for food and places to live.</div>
+        <div class="quote-tw">另一項影響 Darwin 的因素，是 Thomas Robert Malthus 所著《人口論》（<em>An Essay on the Principle of Population</em>）的出版；這本書當時在英格蘭引發激烈討論。Malthus 對英格蘭與其他地區人類族群的研究，使他得出一項驚人的結論：由於出生的個體遠多於能存活的數量，當人們競爭食物與居住空間時，就會發生一場「生存競爭」。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Campbell 13e Ch22</span></div>
+      <div class="quote-block">
+        <div class="quote-en">By the early 1840s, Darwin had worked out the major features of his hypothesis. He set these ideas on paper in 1844, when he wrote a long essay on descent with modification and its underlying mechanism, natural selection. Yet he was still reluctant to publish his ideas, in part because he anticipated the uproar they would cause. During this time, Darwin continued to compile evidence in support of his hypothesis. By the mid-1850s, he had described his ideas to Lyell and a few others. Lyell, who was not yet convinced of evolution, nevertheless urged Darwin to publish on the subject before someone else came to the same conclusions and published first.</div>
+        <div class="quote-tw">1840 年代初期，達爾文已大致勾勒出其假說的主要特徵。1844 年，他將這些想法寫成一篇關於累世修飾及其潛在機制（天擇）的長篇論文。然而他仍不願發表，部分原因是他預料到這些想法將引發的軒然大波。在此期間，達爾文持續積累支持假說的證據，並在 19 世紀 50 年代中期向萊爾及少數人描述了自己的想法。萊爾雖尚未被演化論說服，仍敦促達爾文在別人搶先發表相同結論之前儘快出版。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">三民／全華教師手冊 E02-38</span></div>
+      <div class="quote-block">
+        <div class="quote-tw">手冊參考答案：影響包括：祖父與拉馬克的演化概念；亨斯洛引領其進入自然科學並促成登上小獵犬號；小獵犬號航行中所見南美化石與加拉巴哥生物；萊爾《地質學原理》；家鴿育種的人擇經驗；馬爾薩斯人口論；非正式演化理論期刊與華萊士的來信及演化觀點。</div>
+      </div>
+    </div>
+    <div class="callout"><div class="callout-title">🧭 證據邊界</div><p>以下為演化科學史經常提及的互動細節，經全 vault 檢索（關鍵字：<code>Geological Society</code>、<code>地質學會</code>、<code>贈送</code>、<code>送給</code>、<code>gift</code>、<code>meet</code>、<code>見面</code>、<code>結識</code>、<code>勿全信</code>）確認<strong>本機知識庫目前查無直接記載</strong>，未來若用於正式講義或教甄申論，建議另核對科學史專著（如 Janet Browne《達爾文傳》、達爾文《自傳》）：</p>
+<ul>
+<li><strong>費茲羅伊船長贈書與亨斯洛的叮嚀</strong>：科學史記載，1831 年啟航前正是小獵犬號船長費茲羅伊（Robert FitzRoy）把萊爾《地質學原理》第一冊送給達爾文作為禮物；而劍橋植物學教授亨斯洛曾叮嚀達爾文「這本書值得讀，但千萬不要照單全收裡面的均變論觀點」。第二冊（1832）與第三冊（1833）則是達爾文航行南美洲期間在港口透過郵件陸續收到的（vault 中僅 Starr 14e 提到讀「第一冊」，完全未提是誰贈送）。</li>
+<li><strong>1836 年返英後透過亨斯洛與倫敦地質學會結識萊爾</strong>：航行期間達爾文寄給亨斯洛的地質信件被公開宣讀，引起倫敦地質學界矚目；1836 年返英後，達爾文在倫敦地質學會與萊爾相見，萊爾對達爾文在智利地震與珊瑚礁形成上的觀察高度讚賞，迅速提拔他進入倫敦科學核心圈，成為終生摯友（vault 中各書皆直接稱萊爾為友人，查無初次見面結識過程）。</li>
+<li><strong>達爾文閱讀馬爾薩斯《人口論》的確切版本與月份</strong>：達爾文於 1838 年 9 月底至 10 月閱讀的是 1826 年發行的第 6 版《人口論》（vault 僅記年份 1838 年與「為了消遣而讀」）。</li>
+</ul></div>
+  </section>
+
+  <section id="sec-teaching">
+    <h2><span class="sec-num">06</span> 教學提示與出題角度</h2>
+<ul>
+<li><strong>對應高中教師手冊 E02-38（「有哪些人、事、物影響達爾文？」）</strong>：本卡與 <a href="evolution-history-and-theory-status.html">演化論奠基科學史與理論定位</a>、<a href="darwin-pigeon-breeding-strategy.html">達爾文為何育種家鴿並在物種起源先講鴿子</a>、<a href="wallace-why-sent-to-darwin.html">華萊士為何寄手稿給達爾文</a> 四篇串聯，就能把亨斯洛、小獵犬號、萊爾、家鴿育種、馬爾薩斯與華萊士這條完整演化思想史脈絡講得生動又有考據。</li>
+<li><strong>課堂說故事亮點（跨界閱讀與科學靈感）</strong>：</li>
+<li>萊爾的書是「<strong>在暈船中讀完的地質學暢銷書</strong>」，而且（依科學史補充）還是篤信神創論的費茲羅伊船長送給他的，極具歷史反諷趣味。</li>
+<li>馬爾薩斯的書則是「<strong>29 歲為了消遣隨手讀的經濟學書</strong>」——可以提醒學生：科學上的靈光乍現從來不是憑空掉下來，而是像達爾文說的，因為他早已長期觀察動植物（做好準備的頭腦），才能在跨領域閱讀時瞬間連成一線。</li>
+<li><strong>版本差異提醒</strong>：Campbell 13e、Solomon 11e、Starr 14e、Hickman 19e 與臺灣高中跨版本教材皆明寫達爾文「航行期間」讀《地質學原理》；唯有 Sadava 12e 簡略寫成「1836 年返英後受萊爾影響」，教學上以「航行途中即閱讀、返英後持續深化交流」最準確。</li>
+</ul>
+  </section>
+
+<!-- chapter-nav:start（build_chapter_index.py 產生，請勿手改） -->
+<nav class="bw-chapter-nav" aria-label="課本章節導覽">
+  <div class="bw-cn-head"><span class="bw-cn-title">📖 課本章節導覽</span><a class="bw-cn-pos" href="index.html#b0-ch3">龍騰 必修 3-1｜3-1 生物的演化</a></div>
+  <div class="bw-cn-pn"><a class="prev" href="wallace-why-sent-to-darwin.html"><small>← 上一篇 · 必修 3-1</small>為什麼華萊士要把自己的天擇論文章寄給達爾文看？</a><a class="next" href="darwin-delayed-publication.html"><small>下一篇 · 必修 3-1 →</small>達爾文回英國後，為什麼等了二十多年才公開演化論？</a></div>
+  <div class="bw-cn-rel-title">相關章節的文章</div>
+  <div class="bw-cn-rel"><a href="red-queen-hypothesis-examples.html"><small>同節 必修 3-1</small>紅皇后假說有哪些實例？</a><a href="evolution-history-and-theory-status.html"><small>同節 必修 3-1</small>演化論奠基於居維葉的災變說嗎？</a><a href="darwin-pigeon-breeding-strategy.html"><small>同節 必修 3-1</small>達爾文為什麼要育種家鴿，並在第一章先講鴿子？</a></div>
+</nav>
+<!-- chapter-nav:end -->
+</main>
+
+<button class="ro-bottom-toc" type="button" onclick="roOpenDrawer('roTocDrawer')">📑 本篇段落導覽</button>
+<a class="ro-up-btn" href="#top" aria-label="回到頂部" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑</a>
+
+<script>
+  function roToggleTheme() {
+    var root = document.documentElement;
+    var current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    var next = current === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('biowiki-theme', next); } catch (e) {}
+    roUpdateThemeBtn();
+  }
+  function roUpdateThemeBtn() {
+    var btn = document.getElementById('roThemeBtn');
+    if (!btn) return;
+    var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    btn.innerHTML = isLight ? '🌙 深色' : '☀️ 亮色';
+    btn.setAttribute('aria-label', isLight ? '切換為深色閱讀模式' : '切換為亮色閱讀模式');
+  }
+  roUpdateThemeBtn();
+
+  function roOpenDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.add('open');
+  }
+  function roCloseDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.remove('open');
+  }
+  function openLightbox(src, alt) {
+    var lb = document.getElementById('roLightbox');
+    var img = document.getElementById('roLightboxImg');
+    if (lb && img) {
+      img.src = src;
+      img.alt = alt || '';
+      lb.classList.add('open');
+    }
+  }
+  function toggleEnglish() {
+    document.body.classList.toggle('hide-en');
+    var btn = document.getElementById('toggleEnBtn');
+    if (btn) {
+      btn.textContent = document.body.classList.contains('hide-en')
+        ? '完整：顯示英文原文'
+        : '精簡：隱藏英文原文';
+    }
+  }
+  function switchFigLang(btn, lang) {
+    var card = btn.closest('.figure-card');
+    if (!card) return;
+    card.querySelectorAll('.fig-lang-btn').forEach(function(b) {
+      b.classList.remove('active');
+    });
+    btn.classList.add('active');
+    var zhImg = card.querySelector('.fig-zh');
+    var enImg = card.querySelector('.fig-en');
+    if (zhImg && enImg) {
+      zhImg.classList.toggle('fig-hidden', lang !== 'zh');
+      enImg.classList.toggle('fig-hidden', lang !== 'en');
+    }
+  }
+  (function initReadingOutpostShell() {
+    var tocList = document.getElementById('roTocList');
+    var headings = document.querySelectorAll('h2');
+    if (tocList && headings.length) {
+      headings.forEach(function(h, idx) {
+        if (!h.id) h.id = 'ro-sec-' + (idx + 1);
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent.trim();
+        tocList.appendChild(a);
+      });
+    }
+    document.querySelectorAll('table').forEach(function(table) {
+      var headers = Array.from(table.querySelectorAll('thead th, tr:first-child th')).map(function(th) {
+        return th.innerText.trim().replace(/[\r\n\t ]+/g, ' ');
+      });
+      if (!headers.length) return;
+      table.classList.add('ro-resp-table');
+      table.querySelectorAll('tr').forEach(function(tr) {
+        if (tr.querySelector('th')) return;
+        Array.from(tr.children).forEach(function(td, idx) {
+          if (td.tagName === 'TD' && !td.getAttribute('data-label') && headers[idx]) {
+            td.setAttribute('data-label', headers[idx]);
+          }
+        });
+      });
+    });
+    document.querySelectorAll('main img').forEach(function(img) {
+      img.addEventListener('click', function() {
+        openLightbox(img.src, img.alt);
+      });
+    });
+  })();
+</script>
+<script src="site-nav.js?v=05374d9b"></script>
+<script src="figure-language.js"></script>
+</body>
+</html>
