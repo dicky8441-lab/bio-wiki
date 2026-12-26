@@ -200,6 +200,18 @@
           keywords: '演化定義 微演化 microevolution 巨演化 macroevolution 種化 speciation 個體不演化 族群演化 馴化 acclimatization 適應 adaptation 加拉巴哥中地雀 皂莓蟲 MRSA 婆羅門參 Big Bird 蘋果蛆蠅 共同祖先 LUCA 通用遺傳密碼 L-型胺基酸 Pax6 eyeless 過渡化石 Tiktaalik 內在一致性 水平基因轉移 HGT 纏結的生命網 tangled web of life 生命起源 abiogenesis Campbell Freeman Futuyma ｜課本 必修 3-2 3-2 演化證據與生物分類'
         },
         {
+          href: 'human-ape-tail-loss-tbxt.html',
+          title: '人類與人猿為什麼沒有尾巴？',
+          tag: '3-2',
+          keywords: '人類 尾巴 尾骨 coccyx 肛後尾 postanal tail 痕跡構造 vestigial 二次丟失 secondary loss 人猿 Hominoidea TBXT Brachyury 轉位元 Alu 替代剪接 細胞凋亡 同塑性 homoplasy 簡約原則 青蛙 親緣關係樹 Campbell Freeman Raven Futuyma Gilbert ｜課本 必修 3-2 3-2 演化證據與生物分類'
+        },
+        {
+          href: 'amniote-scales-synapomorphy-homology.html',
+          title: '「鱗片」真的是羊膜類的共衍徵嗎？',
+          tag: '3-2',
+          keywords: '羊膜類 amniotes 爬蟲類 Reptilia 共衍徵 synapomorphy 鱗片 scales 角質鱗 表皮鱗 真皮鱗 魚鱗 β-角蛋白 表皮基板 epidermal placodes 毛髮 羽毛 深層同源 龍騰 圖3-18B 親緣關係樹 Campbell Hickman Sadava Freeman Gilbert ｜課本 必修 3-2 3-2 演化證據與生物分類'
+        },
+        {
           href: 'fungi-slime-mold-sponge-kingdom-history.html',
           title: '真菌、黏菌與海綿的分類演進',
           tag: '3-2',

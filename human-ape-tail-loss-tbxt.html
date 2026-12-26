@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>人類與人猿為什麼沒有尾巴？｜Bio-Wiki</title>
+<script>
+  (function() {
+    try {
+      var saved = localStorage.getItem('biowiki-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root {
+    --bg-primary: #181614;
+    --bg-pillbar: #24201c;
+    --bg-card: #211e1a;
+    --bg-quote: #26221e;
+    --bg-tag: #2d2823;
+    --text-primary: #f6f1ea;
+    --text-body: #ddd5ca;
+    --text-secondary: #bfb5a8;
+    --text-muted: #9a8e80;
+    --primary: #5bc0eb;
+    --primary-light: rgba(91, 192, 235, 0.12);
+    --primary-border: rgba(91, 192, 235, 0.32);
+    --accent: #f4c44e;
+    --accent-light: rgba(244, 196, 78, 0.12);
+    --warn: #f87171;
+    --warn-bg: rgba(248, 113, 113, 0.10);
+    --border-color: rgba(246, 241, 234, 0.09);
+    --border-strong: rgba(246, 241, 234, 0.16);
+    --taupe-fab: rgba(104, 91, 78, 0.94);
+    --radius: 16px;
+    --radius-sm: 12px;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  html[data-theme="light"] {
+    --bg-primary: #fbf8f4;
+    --bg-pillbar: #f0ece3;
+    --bg-card: #ffffff;
+    --bg-quote: #f6f2ea;
+    --bg-tag: #eee8dd;
+    --text-primary: #2f2820;
+    --text-body: #4a3f35;
+    --text-secondary: #5e5043;
+    --text-muted: #756656;
+    --primary: #1b9dce;
+    --primary-light: rgba(27, 157, 206, 0.12);
+    --primary-border: rgba(27, 157, 206, 0.35);
+    --accent: #b86b11;
+    --accent-light: rgba(244, 196, 78, 0.22);
+    --warn: #dc2626;
+    --warn-bg: rgba(220, 38, 38, 0.08);
+    --border-color: rgba(74, 63, 53, 0.12);
+    --border-strong: rgba(74, 63, 53, 0.22);
+    --taupe-fab: rgba(105, 90, 74, 0.94);
+    --shadow: 0 4px 18px rgba(47, 40, 32, 0.08);
+    color-scheme: light;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+  }
+
+  body {
+    font-family: "Noto Sans TC", "PingFang TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-body);
+    font-size: 18px;
+    line-height: 1.78;
+    padding: 0 0 96px 0;
+    -webkit-font-smoothing: antialiased;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .ro-header-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 12px 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(180deg, var(--bg-primary) 70%, rgba(24, 22, 20, 0));
+  }
+
+  html[data-theme="light"] .ro-header-wrap {
+    background: linear-gradient(180deg, #fbf8f4 70%, rgba(251, 248, 244, 0));
+  }
+
+  .ro-pillbar {
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+
+  .ro-brand-group {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+
+  .ro-menu-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #5bc0eb;
+    color: #181614;
+    border: none;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  html[data-theme="light"] .ro-menu-circle {
+    background: #67c3eb;
+    color: #1f1a15;
+  }
+
+  .ro-menu-circle span {
+    display: block;
+    width: 16px;
+    height: 2.2px;
+    background: #181614;
+    border-radius: 2px;
+  }
+
+  .ro-brand-link {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    min-width: 0;
+  }
+
+  .ro-brand-zh {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-brand-en {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+
+  .ro-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .ro-theme-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .ro-cta-pill {
+    appearance: none;
+    background: #f4c44e;
+    color: #1c1814;
+    border: none;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  html[data-theme="light"] .ro-cta-pill {
+    background: #f6c84c;
+    color: #2f2820;
+  }
+
+  main.container {
+    max-width: 700px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 22px 0;
+  }
+
+  .hero {
+    text-align: left;
+    margin-bottom: 32px;
+    padding: 4px 0 20px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .meta-line {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .meta-pill, .meta-pill-muted {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--bg-tag);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+  }
+
+  .meta-pill {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: var(--primary-border);
+  }
+
+  h1 {
+    font-size: clamp(26px, 6.2vw, 34px);
+    line-height: 1.38;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.015em;
+    margin: 6px 0 14px;
+    text-align: left;
+  }
+
+  .subtitle {
+    font-size: 17px;
+    line-height: 1.68;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  section {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin-bottom: 42px;
+    scroll-margin-top: 84px;
+  }
+
+  h2 {
+    font-size: clamp(22px, 5.2vw, 27px);
+    line-height: 1.45;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 44px 0 18px;
+    padding: 0 0 10px 0;
+    border-bottom: 1px solid var(--border-color);
+    display: block;
+  }
+
+  h2 .sec-num {
+    color: var(--accent);
+    margin-right: 6px;
+    font-weight: 800;
+  }
+
+  h3 {
+    font-size: 20px;
+    line-height: 1.5;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 28px 0 12px;
+  }
+
+  p {
+    font-size: 18px;
+    line-height: 1.78;
+    color: var(--text-body);
+    margin-bottom: 18px;
+  }
+
+  ul, ol {
+    margin: 0 0 22px 24px;
+    color: var(--text-body);
+  }
+
+  li {
+    font-size: 18px;
+    line-height: 1.75;
+    margin-bottom: 10px;
+  }
+
+  strong {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.9em;
+    background: var(--bg-tag);
+    color: var(--accent);
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+
+  main a:not(.ro-cta-pill):not(.ro-brand-link) {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  .tldr-card, .source-card, .callout, .callout-warn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin: 20px 0;
+  }
+
+  .tldr-card {
+    border-left: 4px solid var(--accent);
+  }
+
+  .callout {
+    border-left: 4px solid var(--primary);
+  }
+
+  .callout-warn {
+    border-left: 4px solid var(--warn);
+    background: var(--warn-bg);
+  }
+
+  .tldr-label, .callout-title, .source-book {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .callout-warn .callout-title {
+    color: var(--warn);
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .timeline-step {
+    padding-left: 4px;
+    border-bottom: 1px dashed var(--border-color);
+    padding-bottom: 12px;
+  }
+
+  .timeline-step:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .timeline-step-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .timeline-step-title span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #181614;
+    font-size: 14px;
+    font-weight: 800;
+    margin-right: 8px;
+  }
+
+  .figure-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 24px 0;
+  }
+
+  .figure-img-wrap {
+    padding: 14px;
+    background: #f8fafc;
+    cursor: zoom-in;
+  }
+
+  .fig-lang-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--bg-pillbar);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .fig-lang-tabs {
+    display: inline-flex;
+    gap: 6px;
+  }
+
+  .fig-lang-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+
+  .fig-lang-btn.active {
+    background: var(--primary);
+    color: #181614;
+    border-color: var(--primary);
+  }
+
+  html[data-theme="light"] .fig-lang-btn.active {
+    color: #ffffff;
+  }
+
+  .fig-lang-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .figure-img-wrap img.fig-hidden {
+    display: none;
+  }
+
+  main img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    background: #ffffff;
+    padding: 8px;
+    margin: 0 auto;
+    cursor: zoom-in;
+  }
+
+  .zoom-hint {
+    display: block;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    padding: 6px 4px 0;
+  }
+
+  .figure-body {
+    padding: 14px 16px 16px;
+  }
+
+  .figure-title {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .figure-caption {
+    font-size: 15.5px;
+    line-height: 1.68;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+
+  .figure-caption-en {
+    font-size: 13.5px;
+    line-height: 1.58;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 10px;
+  }
+
+  .figure-guide {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--bg-quote);
+    border-left: 3px solid var(--accent);
+    font-size: 15px;
+    line-height: 1.68;
+    color: var(--text-body);
+  }
+
+  .figure-guide strong {
+    color: var(--accent);
+  }
+
+  .source-header {
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .source-loc {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  .quote-block {
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed var(--border-color);
+  }
+
+  .quote-block:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .quote-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .quote-en {
+    background: var(--bg-quote);
+    border-left: 3px solid var(--primary);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 15px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin: 10px 0 12px;
+    word-break: break-word;
+  }
+
+  body.hide-en .quote-en {
+    display: none;
+  }
+
+  .quote-tw {
+    font-size: 17.5px;
+    line-height: 1.78;
+    color: var(--text-body);
+  }
+
+  .quote-tw strong {
+    color: var(--accent);
+    background: rgba(244, 196, 78, 0.10);
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+
+  html[data-theme="light"] .quote-tw strong {
+    color: #8c4d06;
+    background: rgba(246, 200, 76, 0.28);
+  }
+
+  .toggle-en-btn {
+    appearance: none;
+    background: var(--bg-tag);
+    color: var(--accent);
+    border: 1px solid rgba(244, 196, 78, 0.35);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0 26px;
+    font-size: 16px;
+  }
+
+  th, td {
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+    vertical-align: top;
+    color: var(--text-body);
+  }
+
+  th {
+    background: var(--bg-pillbar);
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  @media (max-width: 680px) {
+    table.ro-resp-table,
+    table.ro-resp-table thead,
+    table.ro-resp-table tbody,
+    table.ro-resp-table th,
+    table.ro-resp-table td,
+    table.ro-resp-table tr {
+      display: block;
+      width: 100%;
+    }
+
+    table.ro-resp-table thead {
+      display: none;
+    }
+
+    table.ro-resp-table tr {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    table.ro-resp-table td {
+      border: none;
+      border-bottom: 1px dashed var(--border-color);
+      padding: 8px 0;
+      text-align: left !important;
+    }
+
+    table.ro-resp-table td:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    table.ro-resp-table td:first-child {
+      padding-top: 0;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    table.ro-resp-table td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+  }
+
+  .ro-bottom-toc {
+    position: fixed;
+    left: 16px;
+    bottom: 20px;
+    z-index: 95;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 9px 15px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    max-width: calc(100vw - 88px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-up-btn {
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    z-index: 95;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    text-decoration: none !important;
+  }
+
+  .ro-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 200;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .ro-drawer-backdrop.open {
+    display: flex;
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-backdrop {
+      align-items: center;
+      padding: 24px;
+    }
+  }
+
+  .ro-drawer-panel {
+    width: 100%;
+    max-width: 500px;
+    max-height: 78vh;
+    overflow-y: auto;
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-strong);
+    border-radius: 20px 20px 0 0;
+    padding: 18px 18px 28px;
+    box-shadow: var(--shadow);
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-panel {
+      border-radius: 18px;
+    }
+  }
+
+  .ro-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .ro-drawer-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .ro-drawer-close {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+
+  .ro-drawer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ro-drawer-list a {
+    display: block;
+    text-decoration: none !important;
+    color: var(--text-body) !important;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .ro-drawer-list a.active {
+    color: #181614 !important;
+    background: var(--accent);
+    border-color: var(--accent);
+    font-weight: 800;
+  }
+
+  .ro-lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 300;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    cursor: zoom-out;
+  }
+
+  .ro-lightbox.open {
+    display: flex;
+  }
+
+  .ro-lightbox img {
+    max-width: 100%;
+    max-height: 92vh;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 8px;
+  }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+</style>
+<link rel="stylesheet" href="figure-language.css">
+<link rel="stylesheet" href="site-common.css?v=fea672ed">
+</head>
+<body>
+
+<div class="ro-header-wrap">
+  <div class="ro-pillbar">
+    <div class="ro-brand-group">
+      <button class="ro-menu-circle" type="button" aria-label="開啟專題選單" onclick="roOpenDrawer('roSiteDrawer')">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="ro-brand-link" href="index.html">
+        <span class="ro-brand-zh">400X 的日常切片</span>
+        <span class="ro-brand-en">BIO-WIKI EVIDENCE</span>
+      </a>
+    </div>
+    <div class="ro-top-actions">
+      <button class="ro-theme-btn" id="roThemeBtn" type="button" onclick="roToggleTheme()">☀️ 亮色</button>
+      <button class="ro-cta-pill" type="button" onclick="roOpenDrawer('roSiteDrawer')">專題目錄</button>
+    </div>
+  </div>
+</div>
+
+<!-- Site-Wide Topics Drawer (dynamically populated by site-nav.js) -->
+<div class="ro-drawer-backdrop" id="roSiteDrawer" onclick="if(event.target===this)roCloseDrawer('roSiteDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📚 Bio-Wiki 全站專題</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roSiteDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list">
+      <a href="index.html">🏠 首頁：課本章節總覽</a>
+      <a href="plant-gene-transfer-methods.html" class="active">基改植物如何將目標基因送入植物細胞？</a>
+    </div>
+  </div>
+</div>
+
+<!-- In-Page TOC Drawer -->
+<div class="ro-drawer-backdrop" id="roTocDrawer" onclick="if(event.target===this)roCloseDrawer('roTocDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📑 本篇段落導覽</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roTocDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list" id="roTocList" onclick="roCloseDrawer('roTocDrawer')"></div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="ro-lightbox" id="roLightbox" onclick="this.classList.remove('open')">
+  <img id="roLightboxImg" alt="">
+</div>
+
+<main class="container" id="top">
+
+  <header class="hero">
+    <div class="meta-line">
+      <span class="meta-pill">演化與生物多樣性</span>
+      <span class="meta-pill-muted">龍騰 必修 3-2</span>
+      <span class="meta-pill-muted">5 部來源 · 2 張原圖</span>
+    </div>
+    <!-- hero-title:start（build_chapter_index.py 依筆記 frontmatter 產生，請勿手改） -->
+    <p class="hero-eyebrow">人類與人猿為何沒有尾巴</p>
+    <h1>人類與人猿為什麼沒有尾巴？</h1>
+    <p class="subtitle"><strong>這不是人類獨有，也不是用進廢退：約 2,500 萬年前人猿共同祖先因 <em>TBXT</em> 基因內含子插入轉位元，引發替代剪接而發生「二次丟失」。</strong>人類胚胎早期仍具肛後尾，退化後僅留尾骨作為痕跡構造；成蛙無尾則是獨立演化的同塑性。</p>
+    <!-- hero-title:end -->
+  </header>
+
+  <section id="sec-tldr">
+    <div class="tldr-card">
+      <div class="tldr-label">⚡ 一句話核心結論</div>
+      <p><strong>擁有肛後尾是脊索動物的祖徵，而「失去外露的尾巴」並非人類獨有，而是約 2,500 萬年前在人猿總科（Hominoidea）共同祖先身上發生的「二次丟失」——因 <em>TBXT</em>（<em>T / Brachyury</em>）基因內含子插入轉位元引發 mRNA 替代剪接與外顯子跳躍，使胚胎尾側組織經細胞凋亡退化吸收，成體僅保留 3–4 塊融合尾椎構成的尾骨（痕跡構造）；此外，成蛙與人猿皆無尾屬於各自獨立失去的「同塑性」，不可作為兩者親緣接近的依據。</strong></p>
+    </div>
+  </section>
+
+  <section id="sec-1">
+    <h2><span class="sec-num">01</span> 專有名詞白話解析</h2>
+<ul>
+<li><strong>肛後尾（Postanal tail）</strong>：</li>
+<li><strong>課本定義</strong>：延伸至肛門後方、內含骨骼元件與肌肉的尾部構造，為脊索動物四大共同特徵之一；許多陸生或無尾物種僅在胚胎時期明顯存在。</li>
+<li><strong>學生易懂說明</strong>：所有脊索動物（包含人類）在胚胎發育階段都有肛門後方的尾巴，差別只在於後來是繼續發育成功能性尾巴，還是在胚胎期大幅退化。</li>
+<li><strong>二次丟失（Secondary loss）與痕跡構造（Vestigial structure）</strong>：</li>
+<li><strong>課本定義</strong>：某一演化支原本從祖先繼承了某項特徵，但在後續分支中因遺傳變異與演化改變而失去成體功能或外部表現；殘留下來、功能大幅退化卻保留祖先演化痕跡的構造稱為痕跡構造。</li>
+<li><strong>學生易懂說明</strong>：人類不是「從來沒有尾巴的演化設計」，而是先有、後來在人猿祖先階段失去；脊柱末端的尾骨就是這段演化歷史的實物證據。</li>
+<li><strong>同塑性（Homoplasy）與簡約原則（Parsimony）</strong>：</li>
+<li><strong>課本定義</strong>：同塑性指不同物種共有相似的衍生特徵狀態，但並非遺傳自具有該狀態的最近共同祖先（源自趨同演化或獨立的演化逆轉）；簡約原則主張在多棵候選親緣樹中，需要最少演化改變次數的假說最受偏好。</li>
+<li><strong>學生易懂說明</strong>：成體青蛙和人類都沒有尾巴，但兩者各自獨立失去；若硬把無尾當成共祖依據，就必須多假設青蛙丟失了羊膜與毛髮，反而讓演化步驟變得更複雜。</li>
+</ul>
+  </section>
+
+  <section id="sec-2">
+    <h2><span class="sec-num">02</span> 三層次解析：人類為什麼沒有尾巴？</h2>
+<p>回答「人類為什麼沒有尾巴」時，必須明確區分<strong>演化歷史（遠因）</strong>與<strong>發育及遺傳機制（近因）</strong>，避免學生用「因為不用就慢慢退化」的拉馬克式想法解釋：</p>
+<table class="resp-table">
+<thead>
+<tr>
+<th style="text-align: left;">分析層次</th>
+<th style="text-align: left;">核心機制與教科書事實</th>
+<th style="text-align: left;">支序與教學意義</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="分析層次" style="text-align: left;"><strong>演化親緣層次<br>（何時失去？）</strong></td>
+<td data-label="核心機制與教科書事實" style="text-align: left;">具肛後尾是脊索動物的祖徵；但<strong>失去外露尾巴</strong>發生於約 <strong>2,500 萬年前人猿總科（Hominoidea）的共同祖先</strong>，涵蓋長臂猿、紅毛猩猩、大猩猩、黑猩猩與人類。</td>
+<td data-label="支序與教學意義" style="text-align: left;">「無尾」並非人類獨有，而是區分<strong>人猿（apes）</strong>與<strong>猴類（monkeys）</strong>的關鍵共衍徵（Campbell 13e Ch34）。</td>
+</tr>
+<tr>
+<td data-label="分析層次" style="text-align: left;"><strong>胚胎發育層次<br>（怎麼消失？）</strong></td>
+<td data-label="核心機制與教科書事實" style="text-align: left;">所有脊椎動物胚胎皆具肛後尾；人類胚胎早期同樣長出明顯尾巴，隨後尾側組織經<strong>細胞凋亡（apoptosis）</strong>並由巨噬細胞吞噬清除，僅留 3–4 塊融合小尾椎形成<strong>尾骨（coccyx）</strong>。</td>
+<td data-label="支序與教學意義" style="text-align: left;">尾骨無法再協助維持平衡或抓握樹枝，是典型的<strong>痕跡構造</strong>，直接證明無尾屬於<strong>二次丟失</strong>（Freeman 8e Ch22、Ch32；Gilbert 13e Ch13）。</td>
+</tr>
+<tr>
+<td data-label="分析層次" style="text-align: left;"><strong>分子遺傳層次<br>（哪個基因變了？）</strong></td>
+<td data-label="核心機制與教科書事實" style="text-align: left;">約 2,500 萬年前，一個<strong>轉位元</strong>插入調控尾部發育的 <strong><em>TBXT</em>（又稱 <em>T</em> 或 <em>Brachyury</em>）基因</strong>內含子中，產生新的 RNA 剪接加工影響，使一個關鍵外顯子被剪接移除，中斷尾部發育路徑。</td>
+<td data-label="支序與教學意義" style="text-align: left;">證實單一關鍵發育基因的突變就能驅動巨演化層級的形態劇變，且將該剪接變異導入小鼠後已重現短尾或無尾（Futuyma 5e Ch19；Gilbert 13e Ch13）。</td>
+</tr>
+<tr>
+<td data-label="分析層次" style="text-align: left;"><strong>演化適應與權衡<br>（為何固定下來？）</strong></td>
+<td data-label="核心機制與教科書事實" style="text-align: left;">失去尾巴可能配合骨盆底肌群重塑與直立軀幹姿勢（早期人猿樹冠懸吊攀爬及後續雙足行走），使攜帶突變的個體具選汰優勢而在譜系中固定（Gilbert 13e Ch13）。</td>
+<td data-label="支序與教學意義" style="text-align: left;">外部論文（Xia et al., 2024 <em>Nature</em>）亦發現小鼠高比例表現該外顯子跳躍異構物時會伴隨神經管缺陷，顯示無尾演化可能帶有發育代價。</td>
+</tr>
+</tbody>
+</table>
+  </section>
+
+  <section id="sec-3">
+    <h2><span class="sec-num">03</span> 支序樹判讀陷阱：成蛙無尾 vs. 人猿無尾（同塑性）</h2>
+<p>在親緣關係樹上，「缺少某項構造（特徵喪失）」一樣可以作為衍生狀態來分析，但特別容易出現<strong>同塑性</strong>誤判（Raven 13e Ch23 圖 23.3）：</p>
+<table class="resp-table">
+<thead>
+<tr>
+<th style="text-align: left;">比較方案</th>
+<th style="text-align: left;">假設的親緣排列</th>
+<th style="text-align: left;">所需演化事件</th>
+<th style="text-align: left;">簡約原則判定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="比較方案" style="text-align: left;"><strong>方案 a（正確）</strong></td>
+<td data-label="假設的親緣排列" style="text-align: left;">蛙與蠑螈親緣近；大猩猩與人類親緣近</td>
+<td data-label="所需演化事件" style="text-align: left;">1. 羊膜出現（1 次）<br>2. 毛髮出現（1 次）<br>3. 尾巴喪失在蛙與人猿各發生 1 次（2 次）<br><strong>共 4 次改變</strong></td>
+<td data-label="簡約原則判定" style="text-align: left;"><strong>較簡約（受偏好）</strong>；蛙與人猿的無尾判定為<strong>同塑性</strong></td>
+</tr>
+<tr>
+<td data-label="比較方案" style="text-align: left;"><strong>方案 b（錯誤）</strong></td>
+<td data-label="假設的親緣排列" style="text-align: left;">單憑「無尾」把蛙與大猩猩、人類歸成同一支系</td>
+<td data-label="所需演化事件" style="text-align: left;">1. 羊膜出現（1 次）<br>2. 毛髮出現（1 次）<br>3. 尾巴喪失（1 次）<br>4. 蛙額外失去羊膜與毛髮（2 次）<br><strong>共 5 次改變</strong></td>
+<td data-label="簡約原則判定" style="text-align: left;">需多假設無根據的二次喪失（或毛髮獨立演化兩次），不採納</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-warn"><p>⚠️ <strong>常見誤解</strong>：看到某一演化支的共衍徵標示「有肛後尾」，就誤以為成體看不到尾巴就不屬於脊索動物；或者反過來，看到青蛙與人類成體都沒尾巴，就誤以為「無尾」必為兩者的共同祖先特徵。</p></div>
+  </section>
+
+  <section id="sec-4">
+    <h2><span class="sec-num">04</span> 如何最佳化「人類為什麼沒有尾巴？」這個問題？</h2>
+<p>原本的問句「人類為什麼沒有尾巴？」太簡短，在課堂上容易引發三個教學盲點：</p>
+<ol>
+<li><strong>主語過窄</strong>：只問「人類」，會讓學生誤以為無尾是人類從黑猩猩分歧後才發生的事件，忽略了整個人猿總科。</li>
+<li><strong>「為什麼」未區分近因與遠因</strong>：不拆開「發育／遺傳怎麼發生」與「演化歷史／適應意義」，學生最常寫出「因為下地走路後用不到尾巴，久了就退化並遺傳下來」的用進廢退迷思。</li>
+<li><strong>缺少事實反差當鉤子</strong>：未點出「胚胎其實有肛後尾、成人也有尾骨」，錯失帶出<strong>二次丟失</strong>與<strong>痕跡構造</strong>的最佳切入點。</li>
+</ol>
+<h3>建議改寫版本（依教學情境選用）</h3>
+<ul>
+<li><strong>概念精準版（適合講義小標／問答卡）</strong><div class="callout"><p>「人類與人猿為何沒有外露的尾巴？從胚胎肛後尾、尾骨到 <em>TBXT</em> 基因突變，這項『二次丟失』在演化與發育上如何發生？」</p></div>
+</li>
+<li><strong>高一必修 3-2 課堂探究版（破除用進廢退迷思）</strong><div class="callout"><p>「人類屬於脊索動物，胚胎早期明顯有肛後尾、成人也保有尾骨，為什麼出生後卻沒有外露尾巴？這項改變是人類獨有的嗎？請分別從『胚胎發育與基因調控（近因）』和『演化親緣與天擇適應（遠因）』兩個層次說明。」</p></div>
+</li>
+<li><strong>支序樹判讀進階題（串連同塑性）</strong><div class="callout"><p>「成體青蛙與人類都沒有外露的尾巴，為什麼親緣關係樹仍把青蛙歸在兩生類、把人類歸在哺乳類，而不以『無尾』將兩者歸為近親？請以簡約原則說明。」</p></div>
+</li>
+</ul>
+  </section>
+
+  <section id="sec-figures">
+    <h2><span class="sec-num">05</span> 經典教科書原圖解析</h2>
+    <p>以下原書圖取自本頁引用段落所在章節，支援「繁中標註版／英文原圖」一鍵切換，點擊圖片可全螢幕放大。</p>
+    <div class="figure-card">
+      <div class="bw-languages" role="group" aria-label="圖片語言"><button type="button" data-lang="zh" aria-pressed="true">繁中標註版</button><button type="button" data-lang="en" aria-pressed="false">英文原圖</button></div>
+      <div class="figure-img-wrap">
+        <img data-bw-en="images/Freeman8e_Ch22_Fig22-5.png" src="images/Freeman8e_Ch22_Fig22-5_zhTW.jpg" alt="Freeman 8e Ch22 圖 22.5 蜘蛛猴尾巴與人類尾骨對照">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 1｜Freeman 8e Ch22（圖 22.5　痕跡性狀是其他物種性狀的縮小版本）</div>
+        <div class="figure-caption">尾骨是人類一項功能減弱的性狀。它已不再有助於平衡與移動。（左：蜘蛛猴的尾巴；右：人類尾骨，屬於痕跡性的尾。）</div>
+        <div class="figure-caption-en">Figure 22.5 Vestigial Traits Are Reduced Versions of Traits in Other Species. The tailbone is a human trait that has reduced function. It is no longer useful for balance and locomotion.</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="bw-languages" role="group" aria-label="圖片語言"><button type="button" data-lang="zh" aria-pressed="true">繁中標註版</button><button type="button" data-lang="en" aria-pressed="false">英文原圖</button></div>
+      <div class="figure-img-wrap">
+        <img data-bw-en="images/Raven13e_Ch23_Fig23-3.png" src="images/Raven13e_Ch23_Fig23-3_zhTW.jpg" alt="Raven 13e Ch23 圖 23.3 簡約原則與同塑性（蛙與人猿無尾）">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 2｜Raven 13e Ch23（圖 23.3　簡約與同塑性）</div>
+        <div class="figure-caption">圖 23.3　簡約與同塑性。a. 把蛙放在與蠑螈親緣關係密切的位置，需要尾喪失演化兩次，這是同塑性的例子。b. 如果蛙與大猩猩及人類的親緣關係密切，那麼尾喪失只需演化一次。然而，這種排列還需要額外兩項演化改變：蛙必須喪失羊膜與毛；另一種解釋是，毛在虎以及人類與大猩猩的支系中各自獨立演化，這種解釋同樣需要兩項演化改變，也就是毛演化兩次，正如圖中所示的解釋需要毛只演化一次、之後又在蛙中喪失。根據簡約原則，需要最少演化改變次數的支序圖較受偏好；在本例中，a 的支序圖需要 4 次改變，b 則需要 5 次，因此 a 被視為較受偏好的演化關係假說。</div>
+        <div class="figure-caption-en">Figure 23.3 Parsimony and homoplasy. a. The placement of frogs as closely related to salamanders requires that tail loss evolved twice, an example of homoplasy. b. If frogs are closely related to gorillas and humans, then tail loss had to evolve only once. However, this arrangement would require two additional evolutionary changes: frogs would have to have lost the amniotic membrane and hair (alternatively, hair could have evolved independently in tigers and the clade of humans and gorillas; this interpretation would require two evolutionary changes, hair evolving twice, just like the interpretation shown in the figure, in which hair evolved only once, but then was lost in frogs). Based on the principle of parsimony, the cladogram that requires the fewest number of evolutionary changes is favored; in this case the cladogram in (a) requires four changes, whereas that in (b) requires five, so (a) is considered the preferred hypothesis of evolutionary relationships.</div>
+      </div>
+    </div>
+  </section>
+  <section id="sec-sources">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+      <h2 style="margin:0;"><span class="sec-num">06</span> 經典教科書原始文獻考證（中英對照）</h2>
+      <button id="toggleEnBtn" class="ro-theme-btn" type="button" onclick="toggleEnglish()">精簡：隱藏英文原文</button>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Campbell 13e Ch34</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Chordates have a tail that extends posterior to the anus, although in many species it is greatly reduced during embryonic development. In contrast, most nonchordates have a digestive tract that extends nearly the whole length of the body. The chordate tail contains skeletal elements and muscles, and it helps propel many aquatic species in the water.</div>
+        <div class="quote-tw">脊索動物有一條延伸到肛門之後的尾，雖然許多物種在胚胎發育期間這條尾就已大幅退化。相對地，多數非脊索動物的消化道幾乎延伸到身體全長。脊索動物的尾含有骨骼元件與肌肉，協助許多水生物種在水中推進。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Campbell 13e Ch34</span></div>
+      <div class="quote-block">
+        <div class="quote-en">The other group of anthropoids consists of primates informally called apes (Figure 34.46). The ape group includes four genera of gibbons, along with the so-called &quot;great apes,&quot; the genera *Pongo* (orangutans), *Gorilla* (gorillas), *Pan* (chimpanzees and bonobos), and *Homo* (humans). The apes diverged from Old World monkeys about 25 – 30 million years ago. Today, nonhuman apes are found exclusively in tropical regions of the Eastern Hemisphere. With the exception of gibbons, living apes are larger than either New or Old World monkeys. All living apes have relatively long arms, short legs, and no tail. Although all nonhuman apes spend time in trees, only gibbons and orangutans are primarily arboreal. Social organization varies among the apes; gorillas and chimpanzees are highly social. Finally, compared to other primates, apes have a larger brain in proportion to their body size, and their behavior is more flexible. These two characteristics are especially prominent in our next group, the hominins.</div>
+        <div class="quote-tw">另一群類人猿由非正式稱為「猿（apes）」的靈長類組成（圖 34.46）。猿這一群包括四屬長臂猿，以及所謂的「大猿（great apes）」——猩猩屬 *Pongo*（紅毛猩猩）、大猩猩屬 *Gorilla*（大猩猩）、黑猩猩屬 *Pan*（黑猩猩與巴諾布猿），以及人屬 *Homo*（人類）。猿約在 2,500 萬到 3,000 萬年前從舊世界猴分歧。今天，非人類的猿只見於東半球的熱帶地區。除長臂猿外，現存的猿都比新世界猴或舊世界猴大。所有現存的猿都有相對長的臂、短的腿，而且沒有尾。雖然所有非人類的猿都會花時間在樹上，但只有長臂猿與紅毛猩猩主要是樹棲的。猿的社會組織各不相同；大猩猩與黑猩猩高度社會化。最後，與其他靈長類相比，猿相對於身體大小有較大的腦，行為也更有彈性。這兩項特徵在我們的下一群——人族（hominins）——身上特別突出。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Freeman 8e Ch22</span></div>
+      <div class="quote-block">
+        <div class="quote-en">• Monkeys and many other primates have long tails; but our tiny tailbone, or coccyx, illustrated in Figure 22.5, is too small to help us maintain balance or grab tree limbs for support.</div>
+        <div class="quote-tw">猴子與許多其他靈長類有長尾巴；但我們微小的尾骨，或稱 coccyx（圖 22.5），太小而無法幫助我們維持平衡，或抓住樹枝作為支撐。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Freeman 8e Ch32</span></div>
+      <div class="quote-block">
+        <div class="quote-en">The muscular post-anal tail is also a vestigial trait in some species. A tail occurs in all vertebrate embryos, but is lost during the course of development in many tailless species, including humans.</div>
+        <div class="quote-tw">肌肉性肛後尾在某些物種中也是痕跡性狀。所有脊椎動物胚胎都有尾，但包括人類在內的許多無尾物種會在發育過程中失去尾部。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Raven 13e Ch23</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Homoplasy refers to a shared derived character state that has not been inherited from a common ancestor exhibiting that character state. Homoplasy can result from convergent evolution or from evolutionary reversal. For example, adult frogs do not have a tail. Thus, absence of a tail is a synapomorphy that unites not only gorillas and humans, but also frogs. However, frogs are not closely related to gorillas and humans; they have neither an amniotic membrane nor hair, both of which are synapomorphies for clades that contain gorillas and humans.</div>
+        <div class="quote-tw">同塑性是指一項共衍特徵狀態，並非遺傳自具有該特徵狀態的共同祖先。同塑性可能源自趨同演化或演化反轉。例如，成蛙沒有尾。因此，無尾是一項共衍特徵，不只把大猩猩與人類歸在一起，也會把蛙歸入其中。然而，蛙與大猩猩及人類的親緣關係並不密切；蛙既沒有羊膜，也沒有毛，而這兩者都是包含大猩猩與人類之支系的共衍特徵。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Futuyma Evolution 5e Ch19</span></div>
+      <div class="quote-block">
+        <div class="quote-en">There are, however, rare examples of large evolutionary changes that have resulted by a single mutation. One of the most obvious differences between apes (the superfamily Hominoidea, which includes ourselves) and all other primates is that apes lack an external tail. The loss of the tail in our ancestor some 25 Ma was caused by the insertion of a transposon into a gene called TBXT. The transposon causes one of the gene’s exons to be spliced out of the RNA transcript, disrupting a key pathway in the development of the tail. An experiment confirmed that the transposon was responsible: mice with the transposon inserted into their TBXT gene have short or malformed tails [104].</div>
+        <div class="quote-tw">不過，確實有少數大型演化改變由單一突變造成。猿類（Hominoidea 總科，包括人類）與其他所有靈長類最明顯的差異之一，就是猿類沒有外露的尾巴。約 2,500 萬年前，我們祖先的尾巴因一個轉位元插入 *TBXT* 基因而消失。這個轉位元使該基因的一個外顯子從 RNA 轉錄本中被剪接移除，破壞尾巴發育的一條關鍵路徑。實驗證實轉位元是造成尾巴消失的原因：把該轉位元插入小鼠 *TBXT* 基因後，小鼠會形成短尾或畸形尾［104］。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Gilbert 13e Ch13</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Most mammals have tails, but one contemporary group—the apes, including humans—are conspicuous by not having them. Humans originally have a tailed embryo, but the caudal tissue appear to undergo apoptosis and digestion by macrophages (similar to tail resorption during amphibian metamorphosis; Fallon and Simandl 1978; Tojima et al. 2018). Apes probably lack a tail because of a mutation in the T (Brachyury) gene9 (Xia et al. 2021). The human mutation occurs in an intron and creates an RNA processing site that removes an exon from the mRNA transcript. This exon deletion leaves only the 3–4 small vertebral bones that form the coccyx. In rare instances, a child is born with a tail, but this caudal structure is composed mainly of fat and connective tissues, and it lacks any notochord, spinal cord, or vertebrae (Dubrow et al. 1988). Such tail-like structures can be readily (and usually are) removed by surgery. It is generally thought that the loss of the tail enhanced bipedal locomotion, giving the apes in which this mutation originally occurred a selective advantage; thus, the mutant T gene became fixed in the ape lineage.</div>
+        <div class="quote-tw">大多數哺乳類都有尾部，但有一個現存類群——包括人類在內的猿類——明顯沒有尾部。人類起初會形成有尾部的胚胎，但尾側組織似乎會發生細胞凋亡，並被巨噬細胞消化（類似兩生類變態時尾部被吸收；Fallon and Simandl 1978；Tojima et al. 2018）。猿類可能因 T（Brachyury）基因⁹的突變而沒有尾部（Xia et al. 2021）。人類的突變位於一個內含子中，會產生 RNA加工位點，從 mRNA 轉錄本移除一個外顯子。這個外顯子缺失只留下形成尾骨的 3–4 塊小椎骨。在罕見情況下，兒童會出生時帶有尾部，但這種尾側構造主要由脂肪與結締組織構成，沒有脊索、脊髓或椎骨（Dubrow et al. 1988）。這類似尾部的構造很容易（通常也會）透過手術切除。一般認為，尾部消失增進了雙足步行方式，使最初發生這項突變的猿類獲得選汰優勢；因此，突變的 T 基因在猿類譜系中固定下來。</div>
+      </div>
+    </div>
+    <div class="callout"><div class="callout-title">🧭 證據邊界</div><ul>
+<li><strong><em>TBXT</em> 基因中 <em>Alu</em>Y / <em>Alu</em>Sx1 反向配對與神經管缺陷權衡（Xia et al., 2024, <em>Nature</em>）</strong>：本機知識庫（Futuyma 5e Ch19、Gilbert 13e Ch13）已收錄 <em>TBXT</em> 內含子轉位元插入導致外顯子跳躍與無尾之核心機制（grep <code>TBXT</code>、<code>Brachyury</code> 皆可查得），但全庫未點名該插入序列屬於 <strong>Alu 元件</strong>（<em>Alu</em>Y 與鄰近反向 <em>Alu</em>Sx1 配對形成髮夾結構導致外顯子 6 剪接移除），亦未記載小鼠模型中過度表現外顯子跳躍異構物伴隨神經管缺陷（neural tube defects）之演化權衡（grep <code>Alu</code> 與 <code>TBXT</code> 並無交集）。</li>
+<li><strong>高中教材邊界</strong>：本機高中必修生物跨版本整合資料顯示，各版課本僅止於「人類胚胎早期具尾、成體留有尾骨作為痕跡構造」，並未引入 <em>TBXT</em> 基因機制與人猿總科二次丟失的分子證據。</li>
+</ul></div>
+  </section>
+
+  <section id="sec-teaching">
+    <h2><span class="sec-num">07</span> 教學提示與出題角度</h2>
+<ul>
+<li><strong>同系列對照閱讀</strong>：本卡聚焦共衍徵的<strong>二次丟失</strong>與<strong>同塑性</strong>；若想進一步釐清共衍徵的<strong>同源特化</strong>與<strong>非同源構造</strong>，可接續閱讀 <a href="amniote-scales-synapomorphy-homology.html">羊膜類與鱗片共衍徵辨析</a>，並搭配 <a href="evolution-definition-and-luca-evidence.html">演化定義與共祖證據</a> 建立完整的生命樹判讀架構。</li>
+<li><strong>高頻陷阱題</strong>：
+  1. 「人類沒有尾巴，是因為祖先開始雙足行走後，尾巴長期不用而逐漸縮短並遺傳給後代」→ <strong>錯</strong>，這是拉馬克用進廢退說；無尾始於約 2,500 萬年前人猿共同祖先 <em>TBXT</em> 基因的隨機突變，再經天擇固定。
+  2. 「因為人類沒有外露尾巴，所以人類胚胎發育過程中不會出現脊索動物的肛後尾」→ <strong>錯</strong>，所有脊椎動物胚胎在發育早期皆具有肛後尾，人類的尾部是發育過程中經細胞凋亡退化吸收，留下尾骨。
+  3. 「無尾是人類（人屬）有別於黑猩猩與大猩猩的獨特衍生特徵」→ <strong>錯</strong>，所有現存人猿（長臂猿、紅毛猩猩、大猩猩、黑猩猩與人類）皆無尾，這是人猿總科的共衍徵。</li>
+</ul>
+  </section>
+
+<!-- chapter-nav:start（build_chapter_index.py 產生，請勿手改） -->
+<nav class="bw-chapter-nav" aria-label="課本章節導覽">
+  <div class="bw-cn-head"><span class="bw-cn-title">📖 課本章節導覽</span><a class="bw-cn-pos" href="index.html#b0-ch3">龍騰 必修 3-2｜3-2 演化證據與生物分類</a></div>
+  <div class="bw-cn-pn"><a class="prev" href="evolution-definition-and-luca-evidence.html"><small>← 上一篇 · 必修 3-2</small>所有生物真的有共同祖先嗎？</a><a class="next" href="amniote-scales-synapomorphy-homology.html"><small>下一篇 · 必修 3-2 →</small>「鱗片」真的是羊膜類的共衍徵嗎？</a></div>
+  <div class="bw-cn-rel-title">相關章節的文章</div>
+  <div class="bw-cn-rel"><a href="carnivorous-plant-traps-homology.html"><small>延伸自 選修II 2-2</small>捕蠅草和豬籠草的捕器，是同源還是同功？</a><a href="abo-dominance-vs-frequency.html"><small>相關：選修IV 1-2</small>O 型是隱性，為什麼反而最多人？</a><a href="fungi-slime-mold-sponge-kingdom-history.html"><small>同節 必修 3-2</small>真菌、黏菌與海綿的分類演進</a></div>
+</nav>
+<!-- chapter-nav:end -->
+</main>
+
+<button class="ro-bottom-toc" type="button" onclick="roOpenDrawer('roTocDrawer')">📑 本篇段落導覽</button>
+<a class="ro-up-btn" href="#top" aria-label="回到頂部" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑</a>
+
+<script>
+  function roToggleTheme() {
+    var root = document.documentElement;
+    var current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    var next = current === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('biowiki-theme', next); } catch (e) {}
+    roUpdateThemeBtn();
+  }
+  function roUpdateThemeBtn() {
+    var btn = document.getElementById('roThemeBtn');
+    if (!btn) return;
+    var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    btn.innerHTML = isLight ? '🌙 深色' : '☀️ 亮色';
+    btn.setAttribute('aria-label', isLight ? '切換為深色閱讀模式' : '切換為亮色閱讀模式');
+  }
+  roUpdateThemeBtn();
+
+  function roOpenDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.add('open');
+  }
+  function roCloseDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.remove('open');
+  }
+  function openLightbox(src, alt) {
+    var lb = document.getElementById('roLightbox');
+    var img = document.getElementById('roLightboxImg');
+    if (lb && img) {
+      img.src = src;
+      img.alt = alt || '';
+      lb.classList.add('open');
+    }
+  }
+  function toggleEnglish() {
+    document.body.classList.toggle('hide-en');
+    var btn = document.getElementById('toggleEnBtn');
+    if (btn) {
+      btn.textContent = document.body.classList.contains('hide-en')
+        ? '完整：顯示英文原文'
+        : '精簡：隱藏英文原文';
+    }
+  }
+  function switchFigLang(btn, lang) {
+    var card = btn.closest('.figure-card');
+    if (!card) return;
+    card.querySelectorAll('.fig-lang-btn').forEach(function(b) {
+      b.classList.remove('active');
+    });
+    btn.classList.add('active');
+    var zhImg = card.querySelector('.fig-zh');
+    var enImg = card.querySelector('.fig-en');
+    if (zhImg && enImg) {
+      zhImg.classList.toggle('fig-hidden', lang !== 'zh');
+      enImg.classList.toggle('fig-hidden', lang !== 'en');
+    }
+  }
+  (function initReadingOutpostShell() {
+    var tocList = document.getElementById('roTocList');
+    var headings = document.querySelectorAll('h2');
+    if (tocList && headings.length) {
+      headings.forEach(function(h, idx) {
+        if (!h.id) h.id = 'ro-sec-' + (idx + 1);
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent.trim();
+        tocList.appendChild(a);
+      });
+    }
+    document.querySelectorAll('table').forEach(function(table) {
+      var headers = Array.from(table.querySelectorAll('thead th, tr:first-child th')).map(function(th) {
+        return th.innerText.trim().replace(/[\r\n\t ]+/g, ' ');
+      });
+      if (!headers.length) return;
+      table.classList.add('ro-resp-table');
+      table.querySelectorAll('tr').forEach(function(tr) {
+        if (tr.querySelector('th')) return;
+        Array.from(tr.children).forEach(function(td, idx) {
+          if (td.tagName === 'TD' && !td.getAttribute('data-label') && headers[idx]) {
+            td.setAttribute('data-label', headers[idx]);
+          }
+        });
+      });
+    });
+    document.querySelectorAll('main img').forEach(function(img) {
+      img.addEventListener('click', function() {
+        openLightbox(img.src, img.alt);
+      });
+    });
+  })();
+</script>
+<script src="site-nav.js?v=bc7abd45"></script>
+<script src="figure-language.js"></script>
+</body>
+</html>
