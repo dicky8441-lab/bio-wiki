@@ -710,6 +710,12 @@
           keywords: '｜課本 選修III 2-1 2-1 循環系統'
         },
         {
+          href: 'severe-bradycardia-cardiac-conduction.html',
+          title: '心跳一分鐘只跳 30 幾下，可能是什麼病？',
+          tag: '2-1',
+          keywords: '｜課本 選修III 2-1 2-1 循環系統'
+        },
+        {
           href: 'exercise-fueling-blood-flow-osmolarity.html',
           title: '熱天比賽，為什麼補糖要少量多次？',
           tag: '2-2',
@@ -782,6 +788,12 @@
         {
           href: 'td-ti-antigens.html',
           title: '幼兒的多醣疫苗為什麼要接一段蛋白質？',
+          tag: '4-3',
+          keywords: '｜課本 選修III 4-3 4-3 免疫'
+        },
+        {
+          href: 'exercise-during-cold-and-fever.html',
+          title: '感冒時運動會怎麼樣？有發燒和沒發燒差在哪？',
           tag: '4-3',
           keywords: '｜課本 選修III 4-3 4-3 免疫'
         },

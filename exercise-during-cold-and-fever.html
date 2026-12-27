@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>感冒時運動會怎麼樣？有發燒和沒發燒差在哪？｜Bio-Wiki</title>
+<script>
+  (function() {
+    try {
+      var saved = localStorage.getItem('biowiki-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root {
+    --bg-primary: #181614;
+    --bg-pillbar: #24201c;
+    --bg-card: #211e1a;
+    --bg-quote: #26221e;
+    --bg-tag: #2d2823;
+    --text-primary: #f6f1ea;
+    --text-body: #ddd5ca;
+    --text-secondary: #bfb5a8;
+    --text-muted: #9a8e80;
+    --primary: #5bc0eb;
+    --primary-light: rgba(91, 192, 235, 0.12);
+    --primary-border: rgba(91, 192, 235, 0.32);
+    --accent: #f4c44e;
+    --accent-light: rgba(244, 196, 78, 0.12);
+    --warn: #f87171;
+    --warn-bg: rgba(248, 113, 113, 0.10);
+    --border-color: rgba(246, 241, 234, 0.09);
+    --border-strong: rgba(246, 241, 234, 0.16);
+    --taupe-fab: rgba(104, 91, 78, 0.94);
+    --radius: 16px;
+    --radius-sm: 12px;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  html[data-theme="light"] {
+    --bg-primary: #fbf8f4;
+    --bg-pillbar: #f0ece3;
+    --bg-card: #ffffff;
+    --bg-quote: #f6f2ea;
+    --bg-tag: #eee8dd;
+    --text-primary: #2f2820;
+    --text-body: #4a3f35;
+    --text-secondary: #5e5043;
+    --text-muted: #756656;
+    --primary: #1b9dce;
+    --primary-light: rgba(27, 157, 206, 0.12);
+    --primary-border: rgba(27, 157, 206, 0.35);
+    --accent: #b86b11;
+    --accent-light: rgba(244, 196, 78, 0.22);
+    --warn: #dc2626;
+    --warn-bg: rgba(220, 38, 38, 0.08);
+    --border-color: rgba(74, 63, 53, 0.12);
+    --border-strong: rgba(74, 63, 53, 0.22);
+    --taupe-fab: rgba(105, 90, 74, 0.94);
+    --shadow: 0 4px 18px rgba(47, 40, 32, 0.08);
+    color-scheme: light;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+  }
+
+  body {
+    font-family: "Noto Sans TC", "PingFang TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-body);
+    font-size: 18px;
+    line-height: 1.78;
+    padding: 0 0 96px 0;
+    -webkit-font-smoothing: antialiased;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .ro-header-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 12px 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(180deg, var(--bg-primary) 70%, rgba(24, 22, 20, 0));
+  }
+
+  html[data-theme="light"] .ro-header-wrap {
+    background: linear-gradient(180deg, #fbf8f4 70%, rgba(251, 248, 244, 0));
+  }
+
+  .ro-pillbar {
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+
+  .ro-brand-group {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+
+  .ro-menu-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #5bc0eb;
+    color: #181614;
+    border: none;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  html[data-theme="light"] .ro-menu-circle {
+    background: #67c3eb;
+    color: #1f1a15;
+  }
+
+  .ro-menu-circle span {
+    display: block;
+    width: 16px;
+    height: 2.2px;
+    background: #181614;
+    border-radius: 2px;
+  }
+
+  .ro-brand-link {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    min-width: 0;
+  }
+
+  .ro-brand-zh {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-brand-en {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+
+  .ro-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .ro-theme-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .ro-cta-pill {
+    appearance: none;
+    background: #f4c44e;
+    color: #1c1814;
+    border: none;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  html[data-theme="light"] .ro-cta-pill {
+    background: #f6c84c;
+    color: #2f2820;
+  }
+
+  main.container {
+    max-width: 700px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 22px 0;
+  }
+
+  .hero {
+    text-align: left;
+    margin-bottom: 32px;
+    padding: 4px 0 20px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .meta-line {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .meta-pill, .meta-pill-muted {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--bg-tag);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+  }
+
+  .meta-pill {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: var(--primary-border);
+  }
+
+  h1 {
+    font-size: clamp(26px, 6.2vw, 34px);
+    line-height: 1.38;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.015em;
+    margin: 6px 0 14px;
+    text-align: left;
+  }
+
+  .subtitle {
+    font-size: 17px;
+    line-height: 1.68;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  section {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin-bottom: 42px;
+    scroll-margin-top: 84px;
+  }
+
+  h2 {
+    font-size: clamp(22px, 5.2vw, 27px);
+    line-height: 1.45;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 44px 0 18px;
+    padding: 0 0 10px 0;
+    border-bottom: 1px solid var(--border-color);
+    display: block;
+  }
+
+  h2 .sec-num {
+    color: var(--accent);
+    margin-right: 6px;
+    font-weight: 800;
+  }
+
+  h3 {
+    font-size: 20px;
+    line-height: 1.5;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 28px 0 12px;
+  }
+
+  p {
+    font-size: 18px;
+    line-height: 1.78;
+    color: var(--text-body);
+    margin-bottom: 18px;
+  }
+
+  ul, ol {
+    margin: 0 0 22px 24px;
+    color: var(--text-body);
+  }
+
+  li {
+    font-size: 18px;
+    line-height: 1.75;
+    margin-bottom: 10px;
+  }
+
+  strong {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.9em;
+    background: var(--bg-tag);
+    color: var(--accent);
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+
+  main a:not(.ro-cta-pill):not(.ro-brand-link) {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  .tldr-card, .source-card, .callout, .callout-warn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin: 20px 0;
+  }
+
+  .tldr-card {
+    border-left: 4px solid var(--accent);
+  }
+
+  .callout {
+    border-left: 4px solid var(--primary);
+  }
+
+  .callout-warn {
+    border-left: 4px solid var(--warn);
+    background: var(--warn-bg);
+  }
+
+  .tldr-label, .callout-title, .source-book {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .callout-warn .callout-title {
+    color: var(--warn);
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .timeline-step {
+    padding-left: 4px;
+    border-bottom: 1px dashed var(--border-color);
+    padding-bottom: 12px;
+  }
+
+  .timeline-step:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .timeline-step-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .timeline-step-title span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #181614;
+    font-size: 14px;
+    font-weight: 800;
+    margin-right: 8px;
+  }
+
+  .figure-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 24px 0;
+  }
+
+  .figure-img-wrap {
+    padding: 14px;
+    background: #f8fafc;
+    cursor: zoom-in;
+  }
+
+  .fig-lang-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--bg-pillbar);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .fig-lang-tabs {
+    display: inline-flex;
+    gap: 6px;
+  }
+
+  .fig-lang-btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+
+  .fig-lang-btn.active {
+    background: var(--primary);
+    color: #181614;
+    border-color: var(--primary);
+  }
+
+  html[data-theme="light"] .fig-lang-btn.active {
+    color: #ffffff;
+  }
+
+  .fig-lang-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .figure-img-wrap img.fig-hidden {
+    display: none;
+  }
+
+  main img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    background: #ffffff;
+    padding: 8px;
+    margin: 0 auto;
+    cursor: zoom-in;
+  }
+
+  .zoom-hint {
+    display: block;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    padding: 6px 4px 0;
+  }
+
+  .figure-body {
+    padding: 14px 16px 16px;
+  }
+
+  .figure-title {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .figure-caption {
+    font-size: 15.5px;
+    line-height: 1.68;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+
+  .figure-caption-en {
+    font-size: 13.5px;
+    line-height: 1.58;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 10px;
+  }
+
+  .figure-guide {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--bg-quote);
+    border-left: 3px solid var(--accent);
+    font-size: 15px;
+    line-height: 1.68;
+    color: var(--text-body);
+  }
+
+  .figure-guide strong {
+    color: var(--accent);
+  }
+
+  .source-header {
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .source-loc {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  .quote-block {
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed var(--border-color);
+  }
+
+  .quote-block:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .quote-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .quote-en {
+    background: var(--bg-quote);
+    border-left: 3px solid var(--primary);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 15px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin: 10px 0 12px;
+    word-break: break-word;
+  }
+
+  body.hide-en .quote-en {
+    display: none;
+  }
+
+  .quote-tw {
+    font-size: 17.5px;
+    line-height: 1.78;
+    color: var(--text-body);
+  }
+
+  .quote-tw strong {
+    color: var(--accent);
+    background: rgba(244, 196, 78, 0.10);
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+
+  html[data-theme="light"] .quote-tw strong {
+    color: #8c4d06;
+    background: rgba(246, 200, 76, 0.28);
+  }
+
+  .toggle-en-btn {
+    appearance: none;
+    background: var(--bg-tag);
+    color: var(--accent);
+    border: 1px solid rgba(244, 196, 78, 0.35);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0 26px;
+    font-size: 16px;
+  }
+
+  th, td {
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+    vertical-align: top;
+    color: var(--text-body);
+  }
+
+  th {
+    background: var(--bg-pillbar);
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  @media (max-width: 680px) {
+    table.ro-resp-table,
+    table.ro-resp-table thead,
+    table.ro-resp-table tbody,
+    table.ro-resp-table th,
+    table.ro-resp-table td,
+    table.ro-resp-table tr {
+      display: block;
+      width: 100%;
+    }
+
+    table.ro-resp-table thead {
+      display: none;
+    }
+
+    table.ro-resp-table tr {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    table.ro-resp-table td {
+      border: none;
+      border-bottom: 1px dashed var(--border-color);
+      padding: 8px 0;
+      text-align: left !important;
+    }
+
+    table.ro-resp-table td:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    table.ro-resp-table td:first-child {
+      padding-top: 0;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    table.ro-resp-table td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+  }
+
+  .ro-bottom-toc {
+    position: fixed;
+    left: 16px;
+    bottom: 20px;
+    z-index: 95;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 9px 15px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    max-width: calc(100vw - 88px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ro-up-btn {
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    z-index: 95;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--taupe-fab);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    text-decoration: none !important;
+  }
+
+  .ro-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 200;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .ro-drawer-backdrop.open {
+    display: flex;
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-backdrop {
+      align-items: center;
+      padding: 24px;
+    }
+  }
+
+  .ro-drawer-panel {
+    width: 100%;
+    max-width: 500px;
+    max-height: 78vh;
+    overflow-y: auto;
+    background: var(--bg-pillbar);
+    border: 1px solid var(--border-strong);
+    border-radius: 20px 20px 0 0;
+    padding: 18px 18px 28px;
+    box-shadow: var(--shadow);
+  }
+
+  @media (min-width: 640px) {
+    .ro-drawer-panel {
+      border-radius: 18px;
+    }
+  }
+
+  .ro-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .ro-drawer-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .ro-drawer-close {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+
+  .ro-drawer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ro-drawer-list a {
+    display: block;
+    text-decoration: none !important;
+    color: var(--text-body) !important;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .ro-drawer-list a.active {
+    color: #181614 !important;
+    background: var(--accent);
+    border-color: var(--accent);
+    font-weight: 800;
+  }
+
+  .ro-lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 300;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    cursor: zoom-out;
+  }
+
+  .ro-lightbox.open {
+    display: flex;
+  }
+
+  .ro-lightbox img {
+    max-width: 100%;
+    max-height: 92vh;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 8px;
+  }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+</style>
+<link rel="stylesheet" href="figure-language.css">
+<link rel="stylesheet" href="site-common.css?v=fea672ed">
+</head>
+<body>
+
+<div class="ro-header-wrap">
+  <div class="ro-pillbar">
+    <div class="ro-brand-group">
+      <button class="ro-menu-circle" type="button" aria-label="開啟專題選單" onclick="roOpenDrawer('roSiteDrawer')">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="ro-brand-link" href="index.html">
+        <span class="ro-brand-zh">400X 的日常切片</span>
+        <span class="ro-brand-en">BIO-WIKI EVIDENCE</span>
+      </a>
+    </div>
+    <div class="ro-top-actions">
+      <button class="ro-theme-btn" id="roThemeBtn" type="button" onclick="roToggleTheme()">☀️ 亮色</button>
+      <button class="ro-cta-pill" type="button" onclick="roOpenDrawer('roSiteDrawer')">專題目錄</button>
+    </div>
+  </div>
+</div>
+
+<!-- Site-Wide Topics Drawer (dynamically populated by site-nav.js) -->
+<div class="ro-drawer-backdrop" id="roSiteDrawer" onclick="if(event.target===this)roCloseDrawer('roSiteDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📚 Bio-Wiki 全站專題</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roSiteDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list">
+      <a href="index.html">🏠 首頁：課本章節總覽</a>
+      <a href="plant-gene-transfer-methods.html" class="active">基改植物如何將目標基因送入植物細胞？</a>
+    </div>
+  </div>
+</div>
+
+<!-- In-Page TOC Drawer -->
+<div class="ro-drawer-backdrop" id="roTocDrawer" onclick="if(event.target===this)roCloseDrawer('roTocDrawer')">
+  <div class="ro-drawer-panel">
+    <div class="ro-drawer-head">
+      <div class="ro-drawer-title">📑 本篇段落導覽</div>
+      <button class="ro-drawer-close" type="button" onclick="roCloseDrawer('roTocDrawer')">✕</button>
+    </div>
+    <div class="ro-drawer-list" id="roTocList" onclick="roCloseDrawer('roTocDrawer')"></div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="ro-lightbox" id="roLightbox" onclick="this.classList.remove('open')">
+  <img id="roLightboxImg" alt="">
+</div>
+
+<main class="container" id="top">
+
+  <header class="hero">
+    <div class="meta-line">
+      <span class="meta-pill">動物的構造與功能</span>
+      <span class="meta-pill-muted">龍騰 選修III 4-3</span>
+      <span class="meta-pill-muted">5 部來源 · 4 張原圖</span>
+    </div>
+    <!-- hero-title:start（build_chapter_index.py 依筆記 frontmatter 產生，請勿手改） -->
+    <p class="hero-eyebrow">感冒與發燒時運動</p>
+    <h1>感冒時運動會怎麼樣？有發燒和沒發燒差在哪？</h1>
+    <p class="subtitle"><strong>關鍵分水嶺在下視丘的體溫設定點有沒有被致熱原調高。</strong>沒發燒的輕微感冒可進行中低強度運動；一旦發燒，運動會同時引爆散熱衝突、心血管超載與心肌風險。</p>
+    <!-- hero-title:end -->
+  </header>
+
+  <section id="sec-tldr">
+    <div class="tldr-card">
+      <div class="tldr-label">⚡ 一句話核心結論</div>
+      <p><strong>感冒能不能運動，生理上的關鍵分界在於「下視丘體溫設定點有沒有被調高」與「發炎是否已擴散至全身」。沒發燒且症狀僅限上呼吸道時，中低強度運動可藉交感神經暫時收縮鼻黏膜血管、緩解鼻塞，通常不會惡化病情，但仍應避免精疲力竭的劇烈運動以免皮質醇上升抑制免疫；一旦發燒，下視丘設定點被致熱原與 PGE₂ 調高，此時運動會同時引爆體溫調節衝突、代謝與心率雙重超載、皮膚與骨骼肌爭奪血流致低血壓，以及全身發炎期加重心肌負荷等風險，必須停止運動並休息。</strong></p>
+    </div>
+  </section>
+
+  <section id="sec-1">
+    <h2><span class="sec-num">01</span> 專有名詞白話解析</h2>
+<ul>
+<li><strong>致熱原（Pyrogen）</strong>：</li>
+<li><strong>課本定義</strong>：能促使下視丘體溫調節中樞把體溫設定點（set point）調高而引發發燒的物質，分為病原體相關的外生性致熱原（如細菌脂多醣），以及由巨噬細胞等白血球釋放的內生性致熱原（endogenous pyrogen，主要為 IL-1、IL-6、TNF-α）。</li>
+<li><strong>學生易懂說明</strong>：免疫細胞發現病原體後放出的「調高體溫通知單」，會促使下視丘局部合成前列腺素 E₂（PGE₂），把身體原本設定在約 37 °C 的恆溫標準往上調。</li>
+<li><strong>發燒（Fever）與過熱／高體溫（Hyperthermia）</strong>：</li>
+<li><strong>課本定義</strong>：發燒是下視丘體溫設定點本身被調高所引起的體溫上升；過熱（hyperthermia）則是體溫設定點沒有改變，但因產熱大於散熱（例如劇烈運動或環境高溫）導致核心體溫超出設定點。</li>
+<li><strong>學生易懂說明</strong>：發燒是「恆溫器的目標溫度被調高」，所以升溫時人反而會覺得冷、發抖；運動過熱則是「目標溫度沒變，但引擎發熱太快來不及散熱」，兩者疊加在一起時散熱系統最容易失控。</li>
+<li><strong>心輸出量（Cardiac Output, CO）與平均動脈壓（MAP）</strong>：</li>
+<li><strong>課本定義</strong>：CO = HR（心率）× SV（每搏輸出量）；MAP = CO × TPR（總周邊阻力）。</li>
+<li><strong>學生易懂說明</strong>：運動時骨骼肌與散熱皮膚的血管同時擴張會拉低總周邊阻力，若同時又因發燒流汗而脫水、血漿容積下降，每搏輸出量減少，心臟就必須狂跳來維持血壓與腦部供血。</li>
+<li><strong>皮質醇（Cortisol，糖皮質素）</strong>：</li>
+<li><strong>課本定義</strong>：腎上腺皮質分泌的類固醇激素，在身體承受生理或心理壓力時大量釋放，具促進糖質新生、抑制發炎介質生成與抑制淋巴球（尤其是 T 細胞）增生的作用。</li>
+<li><strong>學生易懂說明</strong>：身體的「長期壓力調節激素」，短時間能協助調動能量，但若在生病時又做力竭式劇烈運動使皮質醇持續偏高，反而會壓抑免疫防線、拖慢康復。</li>
+</ul>
+  </section>
+
+  <section id="sec-2">
+    <h2><span class="sec-num">02</span> 先看總對照：沒發燒 vs. 有發燒的生理分界</h2>
+<table class="resp-table">
+<thead>
+<tr>
+<th style="text-align: left;">比較項目</th>
+<th style="text-align: left;">沒發燒（輕微上呼吸道症狀）</th>
+<th style="text-align: left;">有發燒（核心體溫升高／全身症狀）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="比較項目" style="text-align: left;"><strong>發炎範圍</strong></td>
+<td data-label="沒發燒（輕微上呼吸道症狀）" style="text-align: left;">大致侷限於鼻腔、咽喉黏膜局部</td>
+<td data-label="有發燒（核心體溫升高／全身症狀）" style="text-align: left;">全身性發炎反應，細胞激素進入循環並作用於中樞</td>
+</tr>
+<tr>
+<td data-label="比較項目" style="text-align: left;"><strong>下視丘體溫設定點</strong></td>
+<td data-label="沒發燒（輕微上呼吸道症狀）" style="text-align: left;">維持正常（約 37 °C）</td>
+<td data-label="有發燒（核心體溫升高／全身症狀）" style="text-align: left;">被 IL-1、IL-6、TNF-α 與 PGE₂ 主動調高</td>
+</tr>
+<tr>
+<td data-label="比較項目" style="text-align: left;"><strong>安靜代謝率與心率</strong></td>
+<td data-label="沒發燒（輕微上呼吸道症狀）" style="text-align: left;">接近平常基線</td>
+<td data-label="有發燒（核心體溫升高／全身症狀）" style="text-align: left;">每升 1 °C，代謝率約增 10–12%、心率顯著上升</td>
+</tr>
+<tr>
+<td data-label="比較項目" style="text-align: left;"><strong>中低強度運動</strong></td>
+<td data-label="沒發燒（輕微上呼吸道症狀）" style="text-align: left;">通常可耐受，交感活性上升甚至能暫時緩解鼻塞</td>
+<td data-label="有發燒（核心體溫升高／全身症狀）" style="text-align: left;"><strong>不建議</strong>；產熱與升溫反射疊加，加重脫水與疲勞</td>
+</tr>
+<tr>
+<td data-label="比較項目" style="text-align: left;"><strong>高強度／力竭運動</strong></td>
+<td data-label="沒發燒（輕微上呼吸道症狀）" style="text-align: left;"><strong>不建議</strong>；皮質醇上升與免疫抑制恐延長病程</td>
+<td data-label="有發燒（核心體溫升高／全身症狀）" style="text-align: left;"><strong>嚴格禁止</strong>；熱傷害、低血壓昏厥與心肌受損風險大增</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-warn"><p>⚠️ 常見誤解：很多人以為「發燒時去跑步流一身大汗就能把燒逼出來」。從生理學來看這正好顛倒因果——<strong>退燒是因為致熱原減少、下視丘設定點降回正常，身體才主動啟動血管舒張與出汗來散熱（潮紅期）</strong>；在設定點還偏高時強行運動產熱，並不會讓設定點下降，反而只會把核心體溫推向危險高點並加速脫水。</p></div>
+  </section>
+
+  <section id="sec-3">
+    <h2><span class="sec-num">03</span> 沒發燒時運動：身體會發生什麼事？</h2>
+<p>當感冒只表現為流鼻水、鼻塞、輕微打噴嚏或喉嚨微癢，沒有發燒、畏寒、全身肌肉痠痛或胸悶時，體溫設定點與心血管基礎負荷仍接近正常：</p>
+<h3>1. 中低強度有氧運動：交感神經帶來短暫通暢，多半安全</h3>
+<ul>
+<li><strong>鼻黏膜血管收縮，鼻塞暫時緩解</strong>：鼻塞主要是鼻黏膜微血管充血與組織水腫造成。運動時交感神經活性提升，兒茶酚胺作用於鼻黏膜血管平滑肌的 α₁-腎上腺素性受器（與感冒藥減充血劑的作用受器相同），使鼻黏膜血管收縮、腫脹減輕，因此運動當下呼吸常感覺變順暢；但運動停止、副交感神經回升後，鼻塞多半會再度出現。</li>
+<li><strong>免疫細胞巡邏與耐受度</strong>：適度運動能增加心輸出量並維持良好的免疫監視機能（Campbell 指出適度運動可改善免疫功能、降低上呼吸道感染易感性），只要縮短時間、降低強度並補充足夠水分，輕微上呼吸道症狀通常不會因此惡化。</li>
+<li><strong>呼吸道局部乾燥刺激</strong>：若因鼻塞改用口呼吸，未經鼻腔加溫與濕潤的乾冷空氣直接進入下呼吸道，會刺激氣管與支氣管黏膜，容易誘發咳嗽或喉嚨不適。</li>
+</ul>
+<h3>2. 高強度或力竭運動：即使沒發燒也容易適得其反</h3>
+<ul>
+<li><strong>壓力荷爾蒙壓抑免疫</strong>：運動到精疲力竭屬於強烈生理壓力，會活化下視丘—腦垂腺—腎上腺軸（HPA 軸）並大量分泌皮質醇。皮質醇會抑制淋巴球（特別是 T 細胞）增生與抗體輸出，同時降低發炎介質反應；教科書直接指出，精疲力竭式運動與睡眠不足都會導致更頻繁的感染與更嚴重的症狀。</li>
+<li><strong>能量與修復資源競爭</strong>：劇烈運動消耗大量肌肝醣並造成微細肌纖維損傷，組織修復所需的能量與胺基酸會與免疫系統清除病毒的代謝需求互相競爭，拖延痊癒時間。</li>
+</ul>
+  </section>
+
+  <section id="sec-4">
+    <h2><span class="sec-num">04</span> 有發燒時運動：為什麼會引爆四重生理危機？</h2>
+<p>發燒時，巨噬細胞等白血球釋放內生性致熱原（IL-1、IL-6、TNF-α），經由血液或神經路徑促使下視丘局部合成 PGE₂，<strong>將體溫設定點調高</strong>。在此狀態下運動，等於把「發燒（設定點上移）」與「運動過熱（肌肉大量產熱）」兩種升溫機制硬疊在一起：</p>
+<h3>1. 體溫調節衝突與熱中暑正回饋</h3>
+<ul>
+<li><strong>肌肉本身是高發熱引擎</strong>：骨骼肌把營養物化學能轉為機械功的最高效率僅約 20–25%，其餘 75–80% 全數轉為體熱；耐力運動的耗氧量與產熱可暴增至安靜時的 20 倍左右。</li>
+<li><strong>升溫期（畏寒期）會把熱鎖在體內</strong>：當設定點剛被調高時，血液溫度低於新設定點，下視丘判定身體「太冷」，會下令<strong>皮膚血管收縮（減少散熱）</strong>並誘發<strong>顫抖（增加產熱）</strong>。此時運動不僅讓產熱雪上加霜，也與中樞的保熱指令直接衝突。</li>
+<li><strong>突破臨界點變成熱中暑正回饋</strong>：發燒本身已使體溫每升 1 °C、體內化學反應速率增加約 10–12%；若運動讓核心體溫持續攀升至 41–42 °C 附近，高溫會直接加速所有細胞化學反應、釋放更多熱量，形成危及腦細胞的<strong>熱中暑（heatstroke）有害正回饋</strong>。</li>
+</ul>
+<h3>2. 心血管雙重超載：心率基線飆高＋血流分配兩難</h3>
+<ul>
+<li><strong>竇房結被高溫直接加速</strong>：體溫升高會直接提高竇房結（SA node）的代謝與自發興奮速率（Guyton 指出體溫每升高 1 °C，心率約可增加 18 次/分，或每升 1 °F 約增 10 次/分），因此發燒者就算躺著不動，心率已明顯偏高。</li>
+<li><strong>骨骼肌與皮膚同時搶血，加上脫水降前負荷</strong>：運動時骨骼肌血流量大幅上升（可占心輸出量 70% 以上），高體溫又迫使皮膚血管大範圍擴張以利散熱（運動時維持深部體溫甚至優先於維持血壓）；兩大血管床同時舒張使<strong>總周邊阻力（TPR）大幅下降</strong>。此時若又因發燒與大量排汗造成血漿容積減少、<strong>每搏輸出量（SV）下降</strong>，依據 MAP = CO × TPR 與 CO = HR × SV，心臟被迫以極高心率代償，仍可能發生腦部灌流不足、頭暈、低血壓虛脫（熱衰竭）甚至昏厥。</li>
+<li><strong>長期高溫削弱心肌</strong>：雖然短暫中度升溫可暫時增強心肌收縮，但持續高體溫會耗竭心肌的代謝系統，反而使心臟收縮無力。</li>
+</ul>
+<h3>3. 全身發炎期與病毒性心肌炎風險（臨床重要警訊）</h3>
+<ul>
+<li>引起類感冒或發燒症狀的病毒（例如腸病毒／克沙奇病毒、腺病毒、流感病毒、SARS-CoV-2）在全身性感染期可能侵犯心肌引發<strong>病毒性心肌炎（viral myocarditis）</strong>。</li>
+<li>心肌發炎水腫時若強行劇烈運動，高交感兒茶酚胺刺激與劇增的心肌耗氧需求，會加重心肌細胞損傷與電氣不穩定，提高誘發惡性心室性心律不整或急性心衰竭的風險（此點屬臨床運動醫學補充，詳見 B 層邊界標示）。</li>
+</ul>
+<h3>4. 骨骼肌分解與疲勞加劇</h3>
+<ul>
+<li>發燒伴隨全身肌肉痠痛無力，部分與發炎細胞激素促進周邊組織動員胺基酸、供應肝臟與免疫防禦有關；此時勉強訓練不僅無法獲得正常運動適應，還會加深疲勞與延後恢復。</li>
+</ul>
+  </section>
+
+  <section id="sec-figures">
+    <h2><span class="sec-num">05</span> 經典教科書原圖解析</h2>
+    <p>以下原書圖取自本頁引用段落所在章節，預設顯示繁中標註版，可切換英文原圖並點擊圖片全螢幕放大。</p>
+    <div class="figure-card">
+      <div class="bw-languages" role="group" aria-label="圖片語言"><button type="button" data-lang="zh" aria-pressed="true">繁中標註版</button><button type="button" data-lang="en" aria-pressed="false">英文原圖</button></div>
+      <div class="figure-img-wrap">
+        <img data-bw-en="images/GuytonHall15e_Ch74_Fig74-11.png" src="images/GuytonHall15e_Ch74_Fig74-11_zhTW.jpg" alt="Guyton &amp; Hall 15e Ch74 原書圖 1">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 1｜Guyton &amp; Hall 15e Ch74</div>
+        <div class="figure-caption">圖 74.11　改變下視丘體溫控制器設定點的效應。設定點突然升高後出現寒顫（1. 血管收縮、2. 豎毛、3. 腎上腺素分泌、4. 顫抖）；設定點降至正常後則進入危象（退燒期），以血管舒張與出汗散熱。</div>
+        <div class="figure-caption-en">Figure 74.11 Effects of changing the set point of the hypothalamic temperature controller.</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="bw-languages" role="group" aria-label="圖片語言"><button type="button" data-lang="zh" aria-pressed="true">繁中標註版</button><button type="button" data-lang="en" aria-pressed="false">英文原圖</button></div>
+      <div class="figure-img-wrap">
+        <img data-bw-en="images/Vander16e_Ch16_Fig16-20.png" src="images/Vander16e_Ch16_Fig16-20_zhTW.jpg" alt="Vander 16e Ch16 原書圖 2">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 2｜Vander 16e Ch16</div>
+        <div class="figure-caption">圖 16.20　感染引起發燒的路徑（IL-1β＝介白素 1β；IL-6＝介白素 6）。作用器反應（骨骼肌顫抖產熱、皮膚小動脈血管收縮減少散熱）會在感染期間提高體溫。</div>
+        <div class="figure-caption-en">Figure 16.20 Pathway by which infection causes fever (IL-1β = Interleukin 1β; IL-6 = Interleukin 6). The effector responses serve to increase body temperature during an infection.</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="bw-languages" role="group" aria-label="圖片語言"><button type="button" data-lang="zh" aria-pressed="true">繁中標註版</button><button type="button" data-lang="en" aria-pressed="false">英文原圖</button></div>
+      <div class="figure-img-wrap">
+        <img data-bw-en="images/Vander16e_Ch16_Fig16-21.png" src="images/Vander16e_Ch16_Fig16-21_zhTW.jpg" alt="Vander 16e Ch16 原書圖 3">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 3｜Vander 16e Ch16</div>
+        <div class="figure-caption">圖 16.21　運動期間的熱變化。運動初期產熱驟增高於散熱使核心溫度上升；散熱量以反射方式增加，當散熱再度等於產熱時，核心溫度便趨於穩定。</div>
+        <div class="figure-caption-en">Figure 16.21 Thermal changes during exercise. Heat loss is reflexively increased. When heat loss once again equals heat production, core temperature stabilizes.</div>
+      </div>
+    </div>
+    <div class="figure-card">
+      <div class="bw-languages" role="group" aria-label="圖片語言"><button type="button" data-lang="zh" aria-pressed="true">繁中標註版</button><button type="button" data-lang="en" aria-pressed="false">英文原圖</button></div>
+      <div class="figure-img-wrap">
+        <img data-bw-en="images/Vander16e_Ch12_Fig12-64.png" src="images/Vander16e_Ch12_Fig12-64_zhTW.jpg" alt="Vander 16e Ch12 原書圖 4">
+        <span class="zoom-hint">點擊圖片放大查看細節</span>
+      </div>
+      <div class="figure-body">
+        <div class="figure-title">圖 4｜Vander 16e Ch12</div>
+        <div class="figure-caption">圖 12.64　休息與劇烈運動時體循環心輸出量的分配。劇烈運動時骨骼肌血流量大幅增至 12,500 mL/min（73%），散熱所需的皮膚血流量也增至 1,900 mL/min（11%）。</div>
+        <div class="figure-caption-en">Figure 12.64 Distribution of the systemic cardiac output at rest and during strenuous exercise. The values at rest were previously presented in Figure 12.6. Source: Adapted from Chapman, C. B., and Mitchell, J. H. “The Physiology of Exercise.” Scientific American 212, no. 5 (1965): 88–99.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-sources">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+      <h2 style="margin:0;"><span class="sec-num">06</span> 經典教科書原始文獻考證（中英對照）</h2>
+      <button id="toggleEnBtn" class="ro-theme-btn" type="button" onclick="toggleEnglish()">精簡：隱藏英文原文</button>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Guyton &amp; Hall 15e Ch74</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Several experiments have suggested that IL-1 causes fever by first inducing formation of one of the prostaglandins, mainly prostaglandin E₂, or a similar substance, which acts in the hypothalamus to elicit the fever reaction. When prostaglandin formation is blocked by drugs, the fever is either completely abrogated or at least reduced. In fact, this may be the explanation for why aspirin reduces fever because aspirin impedes formation of prostaglandins from arachidonic acid. Drugs such as aspirin that reduce fever are called antipyretics.</div>
+        <div class="quote-tw">若干實驗顯示，IL-1 會先誘導形成一種前列腺素，主要是前列腺素 E₂，或形成類似物質，再由該物質作用於下視丘以引發發燒反應。藥物阻斷前列腺素形成時，發燒會完全消除或至少減輕。事實上，這或許能解釋阿斯匹靈為何會退燒，因為阿斯匹靈會阻礙花生四烯酸形成前列腺素。阿斯匹靈這類能退燒的藥物稱為退燒藥。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Guyton &amp; Hall 15e Ch74</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Fig. 74.11 demonstrates the effect of suddenly increasing the temperature set point to a level of 103°F. Because the blood temperature is now less than the set point of the hypothalamic temperature controller, the usual responses that cause elevation of body temperature occur. During this period, the person experiences chills and feels extremely cold, even though their body temperature may already be above normal. Also, the skin becomes cold because of vasoconstriction and the person shivers. Chills can continue until the body temperature reaches the hypothalamic set point of 103°F. Then the person no longer experiences chills but instead feels neither cold nor hot. As long as the factor that is causing the higher set point of the hypothalamic temperature controller is present, the body temperature is regulated more or less in the normal manner, but at the high temperature set point level.</div>
+        <div class="quote-tw">圖 74.11 顯示溫度設定點突然升高至 103°F 的效應。此時血液溫度低於下視丘體溫控制器的設定點，因此平常會提高體溫的反應開始發生。在這段期間，即使體溫可能已高於正常值，人仍會出現寒顫並感到非常寒冷。此外，血管收縮會使皮膚變冷，人也會顫抖。寒顫可持續到體溫達到下視丘設定點 103°F 為止；此後，人不再寒顫，也不覺得冷或熱。只要使下視丘體溫控制器設定點升高的因素持續存在，體溫就會以大致正常的方式受到調節，只是維持在較高的設定點。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Vander 16e Ch16</span></div>
+      <div class="quote-block">
+        <div class="quote-en">What is the basis for the thermostat resetting? Chemical messengers collectively termed endogenous pyrogen (EP) are released from macrophages (as well as other cell types) in the presence of infection or other fever-producing stimuli. The next steps vary depending on the precise stimulus for the release of EP. As illustrated in Figure 16.20, in some cases, EP probably circulates in the blood to act upon the thermoreceptors in the hypothalamus (and perhaps other brain areas), altering their input to the integrating centers. In other cases, EP may be produced by macrophage-like cells in the liver and stimulate neural receptors there that give rise to afferent neural input to the hypothalamic thermoreceptors. In both cases, the immediate cause of the resetting is a local synthesis and release of prostaglandins within the hypothalamus. Aspirin reduces fever by inhibiting this prostaglandin synthesis.</div>
+        <div class="quote-tw">恆溫器為何會重新設定？感染或其他會引起發燒的刺激出現時，巨噬細胞及其他種類的細胞會釋出一群統稱為內生性致熱原（endogenous pyrogen, EP）的化學信使。接下來的步驟依促使 EP 釋出的特定刺激而異。如圖 16.20 所示，在某些情況下，EP 可能在血液中循環，作用於下視丘（也可能包括其他腦區）的溫覺受器，改變這些受器傳給整合中樞的輸入。在另一些情況下，EP 可能由肝臟中的類巨噬細胞產生，並刺激當地的神經受器，形成傳向下視丘溫覺受器的傳入神經訊號。不論採取哪一條路徑，直接造成設定點重新調整的原因，都是下視丘內局部合成並釋出前列腺素。阿斯匹靈會抑制這種前列腺素合成，因而降低發燒。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Vander 16e Ch16</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Fever, then, is an increased body temperature caused by an elevation of the thermal set point. When body temperature is increased for any other reason beyond a narrow normal range but without a change in the temperature set point, it is termed hyperthermia. The most common cause of hyperthermia in a typical person is exercise; the increase in body temperature above set point is due to the internal heat generated by the exercising muscles.</div>
+        <div class="quote-tw">總結來說，發燒是體溫設定點升高所造成的體溫上升。若體溫因其他原因超出狹窄的正常範圍，但溫度設定點並未改變，則稱為過熱（hyperthermia，高體溫）。一般人最常見的過熱原因是運動：運動肌肉產生的內部熱量，使體溫升至設定點以上。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Vander 16e Ch16</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Heat exhaustion is a state of collapse, often taking the form of fainting, due to hypotension brought on by depletion of plasma volume secondary to sweating and extreme dilation of skin blood vessels. Recall from Chapter 12 that mean arterial blood pressure, cardiac output, and total peripheral resistance are related according to the equation MAP = CO × TPR. Thus, decreases in both cardiac output (due to the decreased plasma volume) and peripheral resistance (due to the vasodilation) contribute to the hypotension. Heat exhaustion occurs as a direct consequence of the activity of heat-loss mechanisms. Because these mechanisms have been so active, the body temperature is only modestly elevated. In a sense, heat exhaustion is a safety valve that, by forcing a cessation of work in a hot environment when heat-loss mechanisms are overtaxed, prevents the larger increase in body temperature that would cause the far more serious condition of heatstroke.</div>
+        <div class="quote-tw">熱衰竭（heat exhaustion）是一種虛脫狀態，常以昏厥表現；原因是大量出汗與皮膚血管極度舒張使血漿容積減少，進而引起低血壓。第 12 章提過，平均動脈壓、心輸出量與總周邊阻力之間的關係為 MAP = CO × TPR。因此，心輸出量因血漿容積減少而下降，加上周邊阻力因血管舒張而降低，兩者共同導致低血壓。熱衰竭是散熱機制運作所造成的直接結果；正因這些機制十分活躍，體溫通常只會中度升高。從某個角度看，熱衰竭猶如安全閥：當炎熱環境使散熱機制負荷過重時，它迫使個體停止工作，避免體溫進一步升高而發展成嚴重得多的熱中暑。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Guyton &amp; Hall 15e Ch85</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Almost all the energy released by the body’s metabolism of nutrients is eventually converted into body heat. This applies even to the energy that causes muscle contraction for the following reasons: First, the maximal efficiency for conversion of nutrient energy into muscle work, even under the best of conditions, is only 20% to 25%; the remainder of the nutrient energy is converted into heat during the course of the intracellular chemical reactions. Second, almost all the energy that goes into creating muscle work still becomes body heat because all but a small portion of this energy is used for (1) overcoming viscous resistance to the movement of the muscles and joints, (2) overcoming the friction of the blood flowing through the blood vessels, and (3) other, similar effects, all of which convert the muscle contractile energy into heat.</div>
+        <div class="quote-tw">身體代謝營養物所釋放的能量，最後幾乎全都轉變為身體熱量；就連造成肌肉收縮的能量也是如此，原因如下。第一，即使在最佳狀況下，把營養物能量轉換成肌肉做功的最大效率也只有 20%–25%；其餘營養物能量會在細胞內化學反應過程中轉變為熱。第二，用來產生肌肉做功的能量，幾乎最後仍會變成身體熱量，因為除了少部分外，這些能量都用於：（1）克服肌肉與關節運動的黏滯阻力；（2）克服血液流經血管的摩擦；（3）其他類似作用；這些作用都會把肌肉收縮能轉換成熱。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Guyton &amp; Hall 15e Ch73</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Fever, regardless of its cause, increases the chemical reactions of the body by an average of about 10% to 12% for every degree Celsius rise in temperature. This is discussed in more detail in Chapter 74.</div>
+        <div class="quote-tw">無論發燒原因為何，體溫每升高 1°C，體內化學反應平均會增加約 10%～12%。第 74 章將更詳細討論此現象。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Guyton &amp; Hall 15e Ch13</span></div>
+      <div class="quote-block">
+        <div class="quote-en">The heart rate usually increases about 10 beats/min for each degree Fahrenheit increase in body temperature (with an increase of 18 beats/min for each degree Celsius), up to a body temperature of about 105 °F (40.5°C). Beyond this, the heart rate may decrease because of progressive debility of the heart muscle as a result of the fever. Fever causes tachycardia because an increased temperature increases the rate of metabolism of the sinus node, which in turn directly increases its excitability and rate of rhythm.</div>
+        <div class="quote-tw">心跳速率通常會隨體溫每升高 1 華氏度而增加約 10 次/分鐘（每升高 1 攝氏度則增加 18 次/分鐘），直到體溫約達 105°F（40.5°C）為止。超過此溫度後，心跳速率可能因發燒導致心肌逐漸衰弱而下降。發燒會造成心搏過速，是因為體溫升高會增加竇房結的代謝速率，進而直接提高其興奮性與節律速率。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Fox 16e Ch14</span></div>
+      <div class="quote-block">
+        <div class="quote-en">In usual ambient temperatures, the cutaneous vascular resistance is high and the blood flow is low when a person is not exercising. In the pre-exercise state of fight or flight, sympathetic nerve activity reduces cutaneous blood flow still further. During exercise, however, the need to maintain a deep-body temperature takes precedence over the need to maintain an adequate systemic blood pressure. As the body temperature rises during exercise, vasodilation in cutaneous vessels occurs together with vasodilation in the exercising muscles. This can cause an even greater lowering of total peripheral resistance during exercise. However, the mean arterial pressure is still high during exercise because of the increased cardiac output.</div>
+        <div class="quote-tw">一般環境溫度下，未運動者皮膚血管阻力高、血流低；運動前戰或逃狀態的交感活動使其更低。運動時，維持深部體溫優先於維持足夠體循環血壓。體溫上升時，皮膚與運動肌肉同時擴張，可進一步降低總周邊阻力；但心輸出量增加使平均動脈壓仍高。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Vander 16e Ch12</span></div>
+      <div class="quote-block">
+        <div class="quote-en">During exercise, cardiac output may increase from a resting value of about 5 L/min to a maximal value of about 35 L/min in trained athletes. Figure 12.64 illustrates the distribution of cardiac output during strenuous exercise. As expected, most of the increase in cardiac output goes to the exercising muscles. However, there are also increases in flow to the heart, to provide for the increased metabolism and workload as cardiac output increases, and to the skin, if it becomes necessary to dissipate heat generated by metabolism. The increases in flow through these three vascular beds are the result of arteriolar vasodilation in them. In both skeletal and cardiac muscle, local metabolic factors mediate the vasodilation, whereas the vasodilation in skin is achieved mainly by a decrease in the firing of the sympathetic neurons to the skin. At the same time that arteriolar vasodilation is occurring in these three beds, arteriolar vasoconstriction is occurring in the kidneys and gastrointestinal organs. This vasoconstriction is caused by increased activity of sympathetic neurons and manifests as decreased blood flow in Figure 12.64.</div>
+        <div class="quote-tw">運動時，心輸出量可由休息時約 5 L/min，增加到受過訓練運動員的最大值約 35 L/min。圖 12.64 顯示劇烈運動時心輸出量的分配。可預期的是，大部分增加的心輸出量流向運動中的肌肉；心臟血流也增加，以供應心輸出量上升時增加的代謝與工作負荷；若需要散去代謝產生的熱，皮膚血流也會增加。這三個血管床的血流增加都源自小動脈舒張：骨骼肌與心肌由局部代謝因子介導，皮膚則主要由皮膚交感神經元放電減少達成。與此同時，腎臟與胃腸器官的小動脈因交感神經活動增加而收縮，圖 12.64 顯示其血流下降。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Fox 16e Ch09</span></div>
+      <div class="quote-block">
+        <div class="quote-en">The alpha agonist drugs phenylephrine and pseudoephedrine are used in cold medicines to stimulate the α1-adrenergic receptors in the nasal mucosa, promoting vasoconstriction that relieves nasal congestion but can also raise blood pressure. Clonidine is an α2-adrenergic receptor agonist that acts in the CNS to reduce the activity of the sympathoadrenal system, thereby promoting vasodilation and lowering the blood pressure.</div>
+        <div class="quote-tw">α 促效劑 phenylephrine 與 pseudoephedrine 用於感冒藥，可刺激鼻黏膜中的 α1 腎上腺素性受器，促進血管收縮以緩解鼻塞，但也可能升高血壓。Clonidine 是 α2 腎上腺素性受器促效劑，會在中樞神經系統內降低交感—腎上腺系統的活動，進而促進血管擴張並降低血壓。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Campbell 13e Ch43</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Many forms of exertion and stress influence immune system function. For example, moderate exercise improves immune system function and significantly reduces susceptibility to the common cold and other infections of the upper respiratory tract. In contrast, exercise to the point of exhaustion leads to more frequent infections and more severe symptoms. Psychological stress likewise disrupts immune system regulation, altering the interplay of the hormonal, nervous, and immune systems (see Figure 45.20). Research has also shown that rest is important for immunity: Adults who averaged fewer than 7 hours of sleep got sick three times as often when exposed to a cold virus as those who averaged at least 8 hours.</div>
+        <div class="quote-tw">許多形式的用力與壓力都影響免疫系統功能。例如適度運動改善免疫系統功能，顯著降低對普通感冒與其他上呼吸道感染的易感性。相對地，運動到精疲力竭則導致更頻繁的感染與更嚴重的症狀。心理壓力同樣打亂免疫系統的調節，改變荷爾蒙、神經與免疫系統間的交互作用（見圖 45.20）。研究也顯示休息對免疫很重要：平均睡不到 7 小時的成人在接觸感冒病毒時，生病的頻率是平均至少睡 8 小時者的三倍。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">Guyton &amp; Hall 15e Ch78</span></div>
+      <div class="quote-block">
+        <div class="quote-en">Likewise, administration of large doses of cortisol causes significant atrophy of lymphoid tissue throughout the body, which in turn decreases output of T cells and antibodies from the lymphoid tissue. As a result, the level of immunity for almost all foreign invaders of the body is decreased. This decrease occasionally can lead to fulminating infection and death from diseases that would otherwise not be lethal, such as fulminating tuberculosis in a person whose disease had previously been arrested. However, this ability of cortisol and other glucocorticoids to suppress immunity makes them useful drugs in preventing immunological rejection of transplanted hearts, kidneys, and other tissues.</div>
+        <div class="quote-tw">同樣地，給予大劑量皮質醇會造成全身淋巴組織明顯萎縮，進而減少淋巴組織輸出的 T 細胞與抗體。因此，身體對幾乎所有外來入侵者的免疫力都會降低。這種降低偶爾會導致暴發性感染，甚至死於原本不會致命的疾病，例如某人的暴發性結核病原先已經受到控制，卻可能因而致死。然而，皮質醇與其他糖皮質素抑制免疫的能力，使它們成為預防移植心臟、腎臟及其他組織發生免疫排斥的有用藥物。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-header"><span class="source-book">高中免疫系統 跨版本整合</span></div>
+      <div class="quote-block">
+        <div class="quote-tw">〔共同核心〕 組織受傷或感染時，受傷組織與肥大細胞、巨噬細胞會分泌組織胺、前列腺素等發炎介質，引起血管擴張（血流量增加→紅、熱）與微血管通透性增加（血漿滲出→腫；壓迫並敏化痛覺受器、降低其閾值使之更敏感→痛），故發炎具紅、腫、熱、痛症狀；發炎介質並藉趨化作用吸引更多吞噬細胞、補體與血漿進入感染處。膿是死亡的免疫細胞、病原體與受損組織的堆積。〔翰林・龍騰詳述〕 發燒是全身性發炎的表現：病原體與白血球釋出的物質作用於下視丘的體溫調節中樞，使體溫設定點上移，故發燒前會發抖、覺得冷以促進產熱；體溫上升可提高免疫細胞代謝與反應速度、降低病原體增殖力，但過高（&gt;40.5℃）會威脅體內蛋白質。〔全華獨有〕 嗜中性球除吞噬外，還能形成胞外網狀物（neutrophil extracellular traps, NETs）——當受刺激累積活性氧自由基後，細胞核與顆粒膜瓦解、染色質 DNA 與抗菌物質吐出細胞外，如漁網般捕捉並殺死周圍微生物。</div>
+      </div>
+    </div>
+    <div class="callout"><div class="callout-title">🧭 證據邊界</div><ul>
+<li><strong>「病毒性心肌炎（viral myocarditis）與發燒運動誘發心室性心律不整／猝死」</strong>：全 vault 檢索 <code>viral.*myocard</code>、<code>病毒.*心肌炎</code>、<code>Coxsackie</code>、<code>克沙奇</code> 皆查無把普通感冒／腸病毒心肌炎與運動風險直接連結之段落（vault 內僅於 Guyton Ch13、Ch20、Ch22、Ch24 提及心肌炎可引起房室阻滯或低心輸出量）；此點屬臨床運動醫學與心臟學指引（如 ACSM／ESC 運動心臟學共識）之安全補充。</li>
+<li><strong>「脖子以上／以下法則（Neck Check）」與「免疫開放窗口期（Open Window）假說」</strong>：vault 查無該臨床口訣與假說專名，但 Campbell Ch43 與 Vander Ch18 已有「適度運動有益免疫 vs. 力竭運動增加感染風險」之實驗敘述。</li>
+<li><strong>「運動當下交感神經直接緩解鼻塞」</strong>：本機 Fox Ch09 白紙黑字記載鼻黏膜 α₁-腎上腺素性受器收縮血管緩解鼻塞（以減充血劑為例），本文依同一交感腎上腺素受器機制延伸說明運動時的生理現象。</li>
+<li><strong>「體溫上升 1 °C 心率增幅」</strong>：臨床經驗法則（Liebermeister's rule）常估算約 8–10 次/分，而 Guyton Ch13 則載每升高 1 °F 約增 10 次/分（每升高 1 °C 約 18 次/分）；兩者皆指向體溫升高直接加速竇房結節律，實際增幅因病原與個體交感張力而異。</li>
+</ul></div>
+  </section>
+
+  <section id="sec-teaching">
+    <h2><span class="sec-num">07</span> 教學提示與出題角度</h2>
+<ul>
+<li><strong>切入點（概念分岔）</strong>：請學生先分辨「<strong>發燒（設定點上移）</strong>」與「<strong>運動過熱（設定點不變、產熱過多）</strong>」的差別，就能自然推導出為什麼「發燒初期會發冷發抖」，以及為什麼「發燒時靠跑步流汗退燒」在生理邏輯上行不通。</li>
+<li><strong>跨章節整合題</strong>：本題非常適合用來串連選修生物 III 的四個單元——<strong>免疫系統</strong>（致熱原、發炎、發燒）× <strong>神經系統</strong>（下視丘體溫調節、交感神經與鼻黏膜血管）× <strong>循環系統</strong>（CO = HR × SV、骨骼肌與皮膚血流分配、出汗脫水低血壓）× <strong>內分泌系統</strong>（皮質醇抑制免疫）。</li>
+<li><strong>連結既有概念卡</strong>：血流分配與脫水對心輸出量的影響，可搭配 <a href="exercise-fueling-blood-flow-osmolarity.html">運動補給策略</a> 一起複習。</li>
+</ul>
+  </section>
+
+<!-- chapter-nav:start（build_chapter_index.py 產生，請勿手改） -->
+<nav class="bw-chapter-nav" aria-label="課本章節導覽">
+  <div class="bw-cn-head"><span class="bw-cn-title">📖 課本章節導覽</span><a class="bw-cn-pos" href="index.html#b3-ch4">龍騰 選修III 4-3｜4-3 免疫</a></div>
+  <div class="bw-cn-pn"><a class="prev" href="td-ti-antigens.html"><small>← 上一篇 · 選修III 4-3</small>幼兒的多醣疫苗為什麼要接一段蛋白質？</a><a class="next" href="viral-rapid-tests.html"><small>下一篇 · 選修III 4-3 →</small>快篩滴幾滴、15 分鐘，憑什麼出現兩條線？</a></div>
+  <div class="bw-cn-rel-title">相關章節的文章</div>
+  <div class="bw-cn-rel"><a href="atrioventricular-valve-leaflets.html"><small>相關：選修III 2-1</small>房室瓣為什麼左邊兩片、右邊三片？</a><a href="severe-bradycardia-cardiac-conduction.html"><small>相關：選修III 2-1</small>心跳一分鐘只跳 30 幾下，可能是什麼病？</a><a href="nasal-mucosa-cilia.html"><small>延伸自 選修III 3-1</small>鼻腔的纖毛會擺動嗎？往哪個方向掃？</a><a href="sensory-receptors-hearing.html"><small>相關：選修III 4-1</small>聲音的振動，是在耳朵哪裡變成神經訊號？</a><a href="membrane-potential-signaling.html"><small>相關：選修III 4-1</small>刺激越強，動作電位會越大嗎？</a><a href="optogenetics-channelrhodopsin.html"><small>相關：選修III 4-1</small>光遺傳學怎麼用光控制神經元放電？</a></div>
+</nav>
+<!-- chapter-nav:end -->
+</main>
+
+<button class="ro-bottom-toc" type="button" onclick="roOpenDrawer('roTocDrawer')">📑 本篇段落導覽</button>
+<a class="ro-up-btn" href="#top" aria-label="回到頂部" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑</a>
+
+<script>
+  function roToggleTheme() {
+    var root = document.documentElement;
+    var current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    var next = current === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('biowiki-theme', next); } catch (e) {}
+    roUpdateThemeBtn();
+  }
+  function roUpdateThemeBtn() {
+    var btn = document.getElementById('roThemeBtn');
+    if (!btn) return;
+    var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    btn.innerHTML = isLight ? '🌙 深色' : '☀️ 亮色';
+    btn.setAttribute('aria-label', isLight ? '切換為深色閱讀模式' : '切換為亮色閱讀模式');
+  }
+  roUpdateThemeBtn();
+
+  function roOpenDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.add('open');
+  }
+  function roCloseDrawer(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.remove('open');
+  }
+  function openLightbox(src, alt) {
+    var lb = document.getElementById('roLightbox');
+    var img = document.getElementById('roLightboxImg');
+    if (lb && img) {
+      img.src = src;
+      img.alt = alt || '';
+      lb.classList.add('open');
+    }
+  }
+  function toggleEnglish() {
+    document.body.classList.toggle('hide-en');
+    var btn = document.getElementById('toggleEnBtn');
+    if (btn) {
+      btn.textContent = document.body.classList.contains('hide-en')
+        ? '完整：顯示英文原文'
+        : '精簡：隱藏英文原文';
+    }
+  }
+  function switchFigLang(btn, lang) {
+    var card = btn.closest('.figure-card');
+    if (!card) return;
+    card.querySelectorAll('.fig-lang-btn').forEach(function(b) {
+      b.classList.remove('active');
+    });
+    btn.classList.add('active');
+    var zhImg = card.querySelector('.fig-zh');
+    var enImg = card.querySelector('.fig-en');
+    if (zhImg && enImg) {
+      zhImg.classList.toggle('fig-hidden', lang !== 'zh');
+      enImg.classList.toggle('fig-hidden', lang !== 'en');
+    }
+  }
+  (function initReadingOutpostShell() {
+    var tocList = document.getElementById('roTocList');
+    var headings = document.querySelectorAll('h2');
+    if (tocList && headings.length) {
+      headings.forEach(function(h, idx) {
+        if (!h.id) h.id = 'ro-sec-' + (idx + 1);
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent.trim();
+        tocList.appendChild(a);
+      });
+    }
+    document.querySelectorAll('table').forEach(function(table) {
+      var headers = Array.from(table.querySelectorAll('thead th, tr:first-child th')).map(function(th) {
+        return th.innerText.trim().replace(/[\r\n\t ]+/g, ' ');
+      });
+      if (!headers.length) return;
+      table.classList.add('ro-resp-table');
+      table.querySelectorAll('tr').forEach(function(tr) {
+        if (tr.querySelector('th')) return;
+        Array.from(tr.children).forEach(function(td, idx) {
+          if (td.tagName === 'TD' && !td.getAttribute('data-label') && headers[idx]) {
+            td.setAttribute('data-label', headers[idx]);
+          }
+        });
+      });
+    });
+    document.querySelectorAll('main img').forEach(function(img) {
+      img.addEventListener('click', function() {
+        openLightbox(img.src, img.alt);
+      });
+    });
+  })();
+</script>
+<script src="site-nav.js?v=eb26c125"></script>
+<script src="figure-language.js"></script>
+</body>
+</html>
