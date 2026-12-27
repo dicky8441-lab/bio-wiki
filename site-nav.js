@@ -1117,3 +1117,190 @@
     buildDrawer();
   }
 })();
+
+/* Bio-Wiki 列印／存成 PDF
+ * 每篇文章頂部列自動加上「列印／PDF」按鈕；按 Cmd+P 也會套用同一套 A4 版面。
+ * 版面跟著目前畫面的選擇走：圖片語言（繁中／英文）、是否隱藏英文原文、摺疊區塊有沒有展開（收合的不印）。
+ */
+(function () {
+  var PRINT_CSS = `
+.bw-print-src { display: none; }
+.bw-print-btn[disabled] { opacity: .6; cursor: progress; }
+@media (max-width: 520px) {
+  .ro-top-actions { gap: 6px; }
+  .bw-print-btn .bw-print-label, .ro-brand-en { display: none; }
+  #roThemeBtn { width: 36px; padding: 6px 0 6px 9px; overflow: hidden; justify-content: flex-start; word-spacing: 24px; }
+}
+@page {
+  size: A4;
+  margin: 16mm 16mm 18mm;
+  @bottom-left { content: "Bio-Wiki｜400X 的日常切片"; font: 8pt "Noto Sans TC", "PingFang TC", sans-serif; color: #777; }
+  @bottom-right { content: counter(page) " / " counter(pages); font: 8pt "Noto Sans TC", "PingFang TC", sans-serif; color: #777; }
+}
+@media print {
+  html:root:root {
+    color-scheme: light;
+    --bg-primary: #fff; --bg-pillbar: #f1f1ee; --bg-card: #fff; --bg-quote: #f7f7f4; --bg-tag: #f1f1ee;
+    --text-primary: #111; --text-body: #1c1c1c; --text-secondary: #333; --text-muted: #555;
+    --primary: #11668a; --primary-light: #eef6fa; --primary-border: #a9cddd;
+    --accent: #8a4b05; --accent-light: #fdf4e0; --warn: #b01c1c; --warn-bg: #fdf3f3;
+    --border-color: #d4d4cf; --border-strong: #b5b5ae; --shadow: none;
+  }
+  html, body { background: #fff !important; }
+  body { padding: 0 !important; font-size: 11pt !important; line-height: 1.65 !important;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .ro-header-wrap, .ro-drawer-backdrop, .ro-lightbox, .ro-bottom-toc, .ro-up-btn, .bw-viewer,
+  .bw-chapter-nav, .bw-languages, .fig-lang-bar, .fig-toggle-bar, .zoom-hint, .toggle-en-btn,
+  .pdf-download-bar, .xref-bar, .sec-xref-pill, main button { display: none !important; }
+
+  main.container, body > .container { max-width: none !important; width: auto !important; margin: 0 !important; padding: 0 !important; }
+  .hero { margin-bottom: 14pt !important; padding: 0 0 10pt !important; }
+  section { margin-bottom: 14pt !important; }
+  h1 { font-size: 20pt !important; line-height: 1.35 !important; margin: 2pt 0 8pt !important; }
+  h2 { font-size: 15pt !important; margin: 16pt 0 8pt !important; padding-bottom: 4pt !important; }
+  h3 { font-size: 12.5pt !important; margin: 12pt 0 6pt !important; }
+  h4 { font-size: 11.5pt !important; margin: 10pt 0 4pt !important; }
+  p, li, .quote-tw { font-size: 11pt !important; line-height: 1.65 !important; }
+  main { overflow-wrap: anywhere; }
+  main details:not([open]), main summary { display: none !important; }
+  p { margin-bottom: 7pt !important; }
+  ul, ol { margin-bottom: 9pt !important; }
+  li { margin-bottom: 4pt !important; }
+  .tldr-label, .callout-title, .source-book, .timeline-step-title { font-size: 11.5pt !important; margin-bottom: 5pt !important; }
+  .meta-pill, .meta-pill-muted, .badge, .hero-eyebrow, .source-loc, .quote-label { font-size: 9pt !important; }
+  .quote-en { font-size: 10pt !important; line-height: 1.5 !important; padding: 6pt 9pt !important; margin: 5pt 0 6pt !important; }
+  .quote-block { margin-bottom: 9pt !important; padding-bottom: 9pt !important; }
+  .figure-title { font-size: 10.5pt !important; }
+  .figure-caption, .figure-guide, .figure-guide * { font-size: 10pt !important; line-height: 1.5 !important; }
+  .figure-caption-en { font-size: 9pt !important; line-height: 1.45 !important; }
+  main a { color: inherit !important; text-decoration: none !important; }
+
+  .tldr-card, .source-card, .callout, .callout-warn { padding: 9pt 12pt !important; margin: 9pt 0 !important;
+    border-radius: 6pt !important; box-shadow: none !important;
+    -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+  /* 手機版會把表格拆成卡片；列印一律還原成表格 */
+  main table { display: table !important; width: 100% !important; margin: 8pt 0 12pt !important; font-size: 9.5pt !important; line-height: 1.5 !important; }
+  main thead { display: table-header-group !important; }
+  main tbody { display: table-row-group !important; }
+  main tr { display: table-row !important; background: none !important; }
+  main th, main td { display: table-cell !important; width: auto !important; padding: 4pt 6pt !important;
+    border: .6pt solid var(--border-strong) !important; font-size: 9.5pt !important; line-height: 1.5 !important;
+    overflow-wrap: break-word; }
+  main td *, main th * { font-size: inherit !important; }
+  main td:first-child { color: var(--text-primary) !important; }
+  main td::before { content: none !important; display: none !important; }
+  .table-wrap { overflow: visible !important; }
+
+  .figure-card { margin: 10pt 0 !important; border-radius: 6pt !important; overflow: visible !important; }
+  .figure-img-wrap { padding: 6pt !important; background: #fff !important; }
+  .figure-body { padding: 4pt 10pt 8pt !important; }
+  .figure-grid { display: block !important; }
+  main img { width: auto !important; max-width: 100% !important; max-height: 74mm !important; padding: 0 !important; border-radius: 0 !important; }
+  main img.bw-print-tall { max-height: 105mm !important; }
+  /* 直式圖：左圖右文，節省版面 */
+  .bw-print-side { display: flex !important; align-items: flex-start; }
+  .bw-print-side > .figure-img-wrap { flex: 0 0 54%; width: 54%; }
+  .bw-print-side > .figure-body { flex: 1 1 0; min-width: 0; padding: 8pt 10pt 8pt 4pt !important; }
+  .figure-body > * { margin-top: 0 !important; margin-bottom: 4pt !important; }
+  main code { overflow-wrap: anywhere; white-space: normal !important; }
+  pre, pre code { white-space: pre-wrap !important; overflow: visible !important; font-size: 9pt !important; }
+
+  /* 分頁：圖與表格列不切開、標題不落單 */
+  h1, h2, h3, h4, .tldr-label, .callout-title, .source-header, .quote-label, .figure-title,
+  .timeline-step-title { break-after: avoid; page-break-after: avoid; }
+  .figure-card, .source-header, .quote-label, main tr, main img, .timeline-step, .mini-card, .quote-en { break-inside: avoid; page-break-inside: avoid; }
+  p, li { orphans: 3; widows: 3; }
+
+  .timeline-step-title span, .layer-badge, .step-num { color: #fff !important; }
+  main footer, body > footer { margin-top: 10pt !important; padding-top: 6pt !important; break-before: avoid; }
+  main footer, main footer *, body > footer, body > footer * { font-size: 8.5pt !important; line-height: 1.45 !important; }
+  .bw-print-src { display: block; margin-top: 8pt; break-before: avoid; padding-top: 6pt; border-top: .6pt solid #b5b5ae;
+    font-size: 8.5pt !important; line-height: 1.5 !important; color: #555; overflow-wrap: anywhere; }
+}`;
+
+  function init() {
+    var actions = document.querySelector('.ro-top-actions');
+    var main = document.querySelector('main') || document.querySelector('.container');
+    var file = window.location.pathname.split('/').pop();
+    if (!actions || !main || !file || file === 'index.html') return; // 首頁是目錄，不放按鈕
+
+    var style = document.createElement('style');
+    style.id = 'bw-print-style';
+    style.textContent = PRINT_CSS;
+    document.head.appendChild(style);
+
+    var src = document.createElement('div');
+    src.className = 'bw-print-src';
+    main.appendChild(src);
+
+    var theme = null, printing = false;
+    window.addEventListener('beforeprint', function () {
+      if (printing) return;
+      printing = true;
+      // 深色模式的淺色字印在白紙上會看不清楚，列印時暫時換成亮色配色
+      theme = document.documentElement.getAttribute('data-theme');
+      document.documentElement.setAttribute('data-theme', 'light');
+      main.querySelectorAll('img').forEach(function (img) {
+        var tall = img.naturalHeight > img.naturalWidth * 0.85;
+        img.classList.toggle('bw-print-tall', tall);
+        var wrap = img.closest('.figure-img-wrap');
+        var card = wrap && wrap.parentElement;
+        if (!card || !card.classList.contains('figure-card')) return;
+        var simple = card.querySelectorAll('.figure-img-wrap').length === 1 &&
+          wrap.querySelectorAll('img').length === 1 &&
+          wrap.nextElementSibling && wrap.nextElementSibling === card.lastElementChild &&
+          wrap.nextElementSibling.classList.contains('figure-body');
+        // 圖說太長時不並排，免得右欄比圖還高（英數字約占半個中文字寬）
+        var text = simple ? wrap.nextElementSibling.textContent.replace(/\s+/g, ' ') : '';
+        var width = text.length - (text.match(/[\x00-\x7f]/g) || []).length / 2;
+        card.classList.toggle('bw-print-side', tall && !!simple && width < 480);
+      });
+      var d = new Date();
+      src.textContent = '本文網址：' + window.location.href.split(/[?#]/)[0] +
+        '　列印日期：' + d.getFullYear() + '/' + (d.getMonth() + 1) + '/' + d.getDate();
+    });
+    window.addEventListener('afterprint', function () {
+      printing = false;
+      if (theme === null) document.documentElement.removeAttribute('data-theme');
+      else document.documentElement.setAttribute('data-theme', theme);
+    });
+
+    // 圖片全部載入後才開啟列印視窗，避免 PDF 出現空白圖；最多等 10 秒
+    function imagesReady() {
+      var waits = Array.from(main.querySelectorAll('img')).map(function (img) {
+        img.loading = 'eager';
+        if (img.complete) return null;
+        return new Promise(function (done) {
+          img.addEventListener('load', done, { once: true });
+          img.addEventListener('error', done, { once: true });
+        });
+      });
+      return Promise.race([
+        Promise.all(waits),
+        new Promise(function (done) { setTimeout(done, 10000); })
+      ]);
+    }
+
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'ro-theme-btn bw-print-btn';
+    btn.title = '排版成 A4，可列印或存成 PDF';
+    btn.setAttribute('aria-label', '列印或存成 PDF');
+    btn.innerHTML = '🖨️<span class="bw-print-label"> 列印／PDF</span>';
+    btn.addEventListener('click', function () {
+      btn.disabled = true;
+      imagesReady().then(function () {
+        btn.disabled = false;
+        window.print();
+      });
+    });
+    actions.insertBefore(btn, actions.firstChild);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
