@@ -133,7 +133,9 @@ def md2html(t):
         disp = disp.split("_")[0] if not m.group(2) else disp
         return f'<a href="{pg}">{e(disp)}</a>' if pg and pg != slug else disp
     t = re.sub(r"\[\[([^\]|]+)(?:\|([^\]]+))?\]\]", wl, t)
-    h = markdown.markdown(t, extensions=["tables", "fenced_code", "sane_lists"])
+    # <details> 裡的 Markdown（連結、清單）也要轉換，否則會原樣顯示
+    t = re.sub(r"<details( open)?>", r'<details\1 markdown="1">', t)
+    h = markdown.markdown(t, extensions=["tables", "fenced_code", "sane_lists", "md_in_html"])
     # 表格 → resp-table
     def tbl(m):
         tb = m.group(0)
